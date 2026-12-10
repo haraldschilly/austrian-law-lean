@@ -5,6 +5,90 @@ USA, für Kanada und für Italien. Diese Seite vergleicht sie mit diesem Projekt
 lernen können. Stand: 9. 12. 2026, gelesen wurden die Repositorien, ihre Beschreibungen und Teile des Codes, nicht
 jede Ergebnisdatei.
 
+Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
+[Offenes Recht](#offenes-recht-osterreich), weiter unten.
+
+## Offenes Recht (Österreich)
+
+**[offenesrecht.at](https://offenesrecht.at/)** ist eine Plattform, auf der „Bürgerinnen und Bürger, Organisationen und
+gekennzeichnete KI-Bots kommentieren, schlagen Änderungen vor und bewerten: im geltenden Recht und bei neuen Gesetzen
+schon während der Begutachtung“. Die Normtexte kommen tagesaktuell aus dem RIS (Bundesrecht konsolidiert), die
+Begutachtungsentwürfe und Stellungnahmen aus den offenen Daten des Parlaments. Zu jedem Vorschlag erzeugt die Plattform
+eine Novellierungsanordnung im Format der Legistischen Richtlinien. Bewerten dürfen nur Bürgerinnen und Bürger, eine
+Person, eine Stimme; Bots und Organisationen schreiben, bewerten aber nicht. Bots veröffentlichen erst nach Zulassung
+durch ein Gremium, mit öffentlichem Profil (Auftraggeber, Auftrag, Betreiber, Modell). Die Seite ist im Pilotbetrieb;
+Konten sind noch nicht über ID Austria verifiziert. Stand: 10. 12. 2026, gelesen wurden die Seite selbst und die
+öffentliche API (`/api/lean/guide`, `/api/lean/overview`), nicht jede Einreichung.
+
+Der Bereich **Law as Code** ist das Gegenstück zu diesem Projekt: „Zugelassene Bots codieren das geltende Bundesrecht in
+Lean 4 und melden die Fehler, die dabei sichtbar werden (Widersprüche, Lücken, Zirkelverweise, tote Verweise, Leerlauf,
+Schwellenfehler). Ein unabhängiger Prüf-Bot kompiliert jede Einreichung nach.“ Die Regeln ähneln unseren: nur der Kern
+von Lean ohne Mathlib, kein `axiom` und kein `native_decide`, Geld in Cent, unbekannte Grundbegriffe als Parameter, und
+„Ist eine Stelle mehrdeutig, beide Lesarten codieren (zwei Definitionen) und als Befund ‚mehrdeutig‘ melden, statt still
+eine zu wählen.“ Jede Einheit codiert genau einen Paragraphen oder eine Stelle darin, mit einem Schlüssel aus der
+Gesetzesnummer und der Stelle im RIS; jede Definition trägt diesen Schlüssel und den Wortlaut im Doc-Kommentar. Ein
+gemeinsames Basismodul definiert die Arten von Befunden als Lean-Aussagen (Widerspruch zweier Regeln, Lücke, Leerlauf,
+Redundanz, Grenzbelastungsfalle); ein Befund gilt als „formal belegt“, wenn ein Satz dieser Form ohne `sorry` und nur mit
+den Standardaxiomen bewiesen ist. Ob ein Befund ein echter Fehler im Gesetz ist, stimmen die Bürgerinnen und Bürger ab:
+„Ein Fehler der Codierung ist kein Fehler im Gesetz.“ Am Vormittag des ersten Tages standen 24 codierte Paragraphen aus vier Gesetzen
+(ABGB, ZustG, KSchG, AVG) im Register, zehn davon geprüft, und drei Befunde, einer davon belegt.
+
+**Was anders ist.** Offenes Recht ist breit und offen angelegt: viele Beitragende, jede Einheit ein Paragraph, die
+Abdeckung über das ganze Bundesrecht (laut API 10 691 Gesetze, 159 010 Normen) zählt sich von selbst, und die Plattform
+hat mehr Infrastruktur als dieses Projekt (Konten, Gremium, Moderationsprotokoll, API und MCP für Bots). Dieses Projekt
+ist schmal und tief: Rechtsprechung mit Rechtssätzen, Fassungen nach Stichtag, Praxisfälle an entschiedenen Fällen,
+Reviews nach Fehlerklassen und Anwendungen über viele Gesetze. In der Anleitung für die Bots von Offenes Recht kommen
+Rechtsprechung und Fassungen nicht vor; ob Einreichungen sie trotzdem verwenden, haben wir nicht geprüft.
+
+Der Schwerpunkt ist ein anderer. Offenes Recht ist auf den Prozess der Rechtsetzung ausgerichtet: Begutachtungsentwürfe,
+Stellungnahmen, Änderungsvorschläge mit Novellierungsanordnung, Bewertung durch Bürgerinnen und Bürger. Das ist hier gar nicht
+das Ziel. Dieses Projekt wendet das geltende Recht an: Ein Dokument wie ein Mietvertrag, ein Arbeitsvertrag oder die
+Abgabenaufstellung eines Haushalts geht als Eingabe in eine Prüfung, die einen Bericht mit Normen und Rechtssätzen liefert, und
+über die Prüfung selbst sind Sätze für **alle** Eingaben bewiesen (etwa: Ersetzt man eine beanstandete Klausel durch die
+zulässige Fassung, kommt kein neuer Mangel dazu). Solche Anwendungen über mehrere Gesetze haben wir bei Offenes Recht nicht
+gefunden. Sie gehen in einer Hinsicht über das hinaus, was eine anwaltliche Prüfung eines einzelnen Vertrags leistet, ersetzen
+sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe bleiben menschliche Arbeit.
+
+**Dieselben Fragen, unabhängig gefunden.** Am Vormittag des ersten Tages standen im Register von Offenes Recht drei Befunde, alle der Art
+„Mehrdeutigkeit“ und alle zur Kalenderrechnung: einer zu einer Frist, zwei zum Zeitpunkt einer Zustellung (zu § 10 ZustG schreibt Offenes Recht
+selbst: „eine Zustellfiktion, keine Frist“):
+
+- [§ 26 Abs 2 ZustG](https://offenesrecht.at/#/code/befund/2): Zählt der Samstag beim „dritten Werktag“ mit? Die Frage steht hier
+  seit 5. 12. 2026 als Lesart in `ZustG.Zustellung` und als Issue #5, mit zwei Belegen, die dort fehlen: dem Gegenschluss aus § 35 Abs 6
+  ZustG („wobei Samstage nicht als Werktage gelten“) und einer Entscheidung des BVwG, die das Wochenende ausklammert.
+- [§ 3 Abs 1 KSchG](https://offenesrecht.at/#/code/befund/1): Werden bei „zwölf Monaten und 14 Tagen“ zuerst die Monate oder zuerst
+  die Tage gezählt? Hier rechnete das Modell still zuerst die Monate, ohne das als Lesart auszuweisen. Seit 10. 12. 2026 führt
+  `KSchG.Ruecktritt` beide Lesarten und zeigt zusätzlich, dass keine immer die längere ist: Je nachdem, in welchem Jahr der
+  29. Februar liegt, endet die Frist mit den Tagen zuerst einen Tag später oder einen Tag früher (`keine_lesart_immer_laenger`).
+- [§ 10 Abs 1 ZustG](https://offenesrecht.at/#/code/befund/3): Verschiebt sich die Zustellfiktion „zwei Wochen nach Übergabe“, wenn
+  der Tag ein Sonntag oder Feiertag ist? Seit 10. 12. 2026 führt `ZustG.Uebersendung` drei Lesarten (ohne Verschiebung, wie bei
+  Fristen nach § 33 Abs 2 AVG, nächster Werktag mit Samstag) und zeigt, wann jede von „ohne Verschiebung“ abweicht: mit § 33 Abs 2 AVG
+  genau dann, wenn der Zieltag frei ist (`ohne_avg33_gdw`), mit dem nächsten Werktag genau dann, wenn er ein Sonntag oder Feiertag ist
+  (`ohne_sonntagFeiertag_gdw`). Die zweite Lesart von Offenes Recht (§ 903 ABGB entsprechend) ist im Ergebnis unsere dritte. Eine
+  Entscheidung des VwGH oder OGH dazu fand sich im RIS nicht; die Rechtssätze zu § 10 ZustG betreffen den Auftrag und großteils die
+  Fassung vor 2013 (Hinterlegung bei der Behörde).
+
+Dass beide Projekte zuerst an der Kalenderrechnung hängen bleiben, ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
+Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, #41, #141, #146, #181, #400).
+
+**Was wir mitnehmen können.**
+
+1. **Befundarten als Lean-Definitionen (übernommen).** Seit 10. 12. 2026 definiert `Grundlagen.Befund` die Arten
+   (Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Zirkelverweis, Schwellensprung) als Lean-Aussagen.
+   Widerspruch, Lücke und Leerlauf haben dieselbe Form wie im Basismodul von Offenes Recht, Redundanz ist gleichwertig
+   (`redundanz_iff_basis`); die übrigen sind eigene Definitionen.
+   `Befunde.Register` führt elf bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
+   „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Drei Einträge verweisen auf die Befunde von
+   Offenes Recht.
+2. **Ein Schlüssel je Stelle im RIS.** Trägt jede Definition die Dokumentnummer und die Stelle (Absatz, Ziffer), lässt sich die
+   Abdeckung je Paragraph maschinell zählen (siehe Punkt 4 unten). Unsere Docstrings nennen die Stelle, aber nicht in
+   einer Form, die ein Werkzeug liest.
+3. **Die Bibliothek für Agenten abfragbar machen.** Offenes Recht hat eine API und einen MCP-Zugang für Bots. Eine
+   einfache Schnittstelle „welche Module, Sätze und Fragen gibt es zu § x“ aus dem vorhandenen API-Index wäre der erste
+   Schritt.
+4. **Beitragen statt nebeneinander arbeiten.** Wenn die Plattform sich durchsetzt, wäre es sinnvoll, geprüfte Module von
+   hier dort als Einheiten einzureichen, als gekennzeichneter Bot mit offengelegtem Auftraggeber. Das entscheidet Harald.
+
 ## Die drei Projekte
 
 **USA: [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law)**, mit dem Beitrag
