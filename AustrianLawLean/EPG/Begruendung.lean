@@ -71,11 +71,30 @@ Adoptionsverhältnis gilt als `Adoption.keine`. (4) „Verwandten bis zum vierte
 liest das Modell als Verwandte **des Adoptivkindes** (**Lesart**; der Wortlaut sagt nicht, wessen Verwandte gemeint
 sind, Rechtsprechung dazu wurde nicht gefunden).
 
+## Spannungen
+
+### Der Verweis in § 5 Abs 2 auf „Abs. 1 Z 2“ wurde 2025 nicht nachgezogen
+**Art:** Materialien
+
+**Wortlaut:** § 5 Abs 2 EPG, unverändert vor und nach dem 1. August 2025 (`NOR40199482`, `NOR40270619`): „Das
+Verbot des Abs. 1 Z 2 steht einer Wiederholung der Begründung der eingetragenen Partnerschaft nicht entgegen, wenn
+die eingetragenen Partner Zweifel an der Gültigkeit oder dem Fortbestand ihrer eingetragenen Partnerschaft
+hegen.“ Abs 1 Z 2 ist bis 31. Juli 2025 das Verbot der Doppelbindung, seither das Verwandtschaftsverbot. Das
+EPaRÄG 2025 (BGBl. I Nr. 46/2025, Art 2 Z 1) ändert nur Abs 1: „§ 5 Abs. 1 lautet: …“.
+
+**Materialien:** ErläutRV 97 BlgNR XXVIII. GP, zu § 5 Abs 1 EPG (nicht bindend): „Die vorgeschlagene Z 1
+entspricht unverändert der geltenden Z 2.“ Zu § 5 Abs 2 sagen die Erläuterungen nichts.
+
+**Modell:** Abs 2 ist nicht modelliert (siehe unten). Nach der Normgeschichte meinte der Verweis das Verbot der
+Doppelbindung, das seit 1. August 2025 in Z 1 steht; nach dem Wortlaut verweist er jetzt auf das
+Verwandtschaftsverbot. Rechtsprechung dazu gibt es im RIS nicht (Justiz, VwGH, VfGH). Issue #167, teilweise.
+
 ## Nicht modelliert
 
 * Die Wiederholung der Begründung bei Zweifeln an Gültigkeit oder Fortbestand (§ 5 Abs 2): Der Absatz
   verweist auf „Abs. 1 Z 2“, das ist in der geltenden Fassung das Verwandtschaftsverbot, in der Fassung bis
-  31. Juli 2025 das Verbot der Doppelbindung; wie der Absatz zu lesen ist, ist eine offene Auslegungsfrage.
+  31. Juli 2025 das Verbot der Doppelbindung; wie der Absatz zu lesen ist, ist eine offene Auslegungsfrage
+  (Normgeschichte und Materialien unter „Spannungen“, Issue #167).
 * Was „Lebensgemeinschaft auf Dauer“ ist (§ 2 Satz 2), die Zuständigkeit der Behörde nach dem
   Personenstandsgesetz, die Beurkundung im Einzelnen, das Verfahren; das Versprechen, eine Partnerschaft zu
   begründen, ist nicht einklagbar (§ 3, nicht modelliert).

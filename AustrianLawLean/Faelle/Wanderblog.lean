@@ -20,7 +20,7 @@ Vereinsfest, das sie ohne seine Zustimmung öffentlich stellt, wodurch seine ber
 verletzt werden. Sie hat eine UID-Nummer. Als Impressum hat sie nur ihren Namen und eine E-Mail-Adresse angegeben. Am
 31. Dezember 2026 schreibt sie im Blog, der Wirt Karl führe sein Lokal ohne Gewerbeberechtigung
 (eine prüfbare Tatsachenbehauptung, die nicht stimmt). Karl, der als Wirt unmittelbar betroffen ist,
-schreibt ihr am 1. März 2027 und verlangt eine Gegendarstellung.
+verlangt schriftlich eine Gegendarstellung; sein Schreiben langt am Montag, 1. März 2027 bei Lena ein.
 
 Darf sie das Foto des Großvaters verwenden? Wie ist es mit dem Zitat und dem Foto von Paul? Was fehlt
 im Impressum und in der Offenlegung? Und kommt Karls Begehren noch rechtzeitig?
@@ -51,13 +51,20 @@ Zitat (§ 42f), Bildnisschutz (§ 78), Offenlegung (MedienG §§ 24, 25), Inform
   und zwei Kommunikationswege, hier fehlen Anschrift und ein weiterer Kommunikationsweg; weil Lena eine
   UID-Nummer hat, fehlt außerdem diese (Z 3), zusammen drei fehlende Angaben.
 * **Gegendarstellung (`karl_gegendarstellung`):** Die Frist von zwei Monaten nach Ablauf des
-  Veröffentlichungstages endet für die Veröffentlichung vom 31. Dezember 2026 nach der Annahme des
-  Moduls am 28. Februar 2027 (der 31. fehlt im Februar; § 902 Abs 2 ABGB). Das ist **offen**: Liest
-  man „nach Ablauf des Tages“ als Fristbeginn am 1. Jänner, endet die Frist am 1. März 2027 und das
-  Begehren wäre rechtzeitig (siehe Issue-Entwurf). Karls Begehren vom 1. März 2027 ist um einen Tag zu spät,
-  eines vom 28. Februar noch rechtzeitig. Für die Website gilt der Termin des § 13 Abs 1 Z 1: spätestens
-  am fünften Werktag. Der Fall zeigt außerdem, dass ein Ausschlussgrund des § 11 den Anspruch stets
-  ausschließt (`ausschluss_nie_anspruch`; hier: Verspätung).
+  Veröffentlichungstages endet für die Veröffentlichung vom 31. Dezember 2026 am 28. Februar 2027 (der
+  31. fehlt im Februar; § 902 Abs 2 ABGB). So rechnet der OGH die Sechsmonatsfrist des § 8a Abs 2
+  MedienG (13 Os 127/95: Artikel vom 31. August 1993, Fristende 28. Februar 1994, der am 1. März 1994
+  eingelangte Antrag war verspätet); für § 11 Abs 1 Z 10 ist das Anwendung (Annahme 1 im Dateikopf von
+  `MedienG/Gegendarstellung.lean`). Die Lesart, nach der die Frist am 1. Jänner beginnt und am 1. März
+  2027 endet, hat dort keine Stütze. **Aber:** Der 28. Februar 2027 ist ein Sonntag. Dass Karls
+  Begehren, das am Montag, 1. März 2027 einlangt, verspätet ist, gilt nur unter der ausgewiesenen
+  Annahme des Moduls, dass ein Fristende am Sonntag nicht verschoben wird (Annahme 2). Mit § 903 Satz 3
+  ABGB, den der OGH auf alle materiellrechtlichen Fristen anwendet (RS0017537), rückte das Ende auf
+  Montag, 1. März 2027, und Karls Begehren wäre rechtzeitig; das OLG Wien hat für § 11 Abs 1 Z 10
+  beiläufig einen Sonntag als letzten Tag behandelt (19 Bs 472/97, Spannung im Modul). Ein Begehren,
+  das am 28. Februar 2027 einlangt, ist in jedem Fall rechtzeitig. Für die Website gilt der Termin des
+  § 13 Abs 1 Z 1: spätestens am fünften Werktag. Der Fall zeigt außerdem, dass ein Ausschlussgrund des
+  § 11 den Anspruch stets ausschließt (`ausschluss_nie_anspruch`; hier: Verspätung).
 
 ## Verwendete Normen
 
@@ -67,7 +74,8 @@ UrhG § 1 (`NOR12024402`), § 3 (`NOR12038391`), § 10 (`NOR12024411`), § 12 (`
 (`NOR12024470`), § 74 (`NOR40241416`), § 78 (`NOR12024485`); MedienG § 1 (`NOR40104327`), § 6
 (`NOR40229339`), § 8 (`NOR40229344`), § 9 (`NOR40229346`), § 10 (`NOR40229347`), § 11
 (`NOR40229348`), § 13 (`NOR40258273`), § 24 (`NOR40064969`), § 25 (`NOR40134353`), § 27
-(`NOR40277087`); ECG § 3 (`NOR40258259`), § 5 (`NOR40025801`); ABGB § 902 (`NOR12018626`).
+(`NOR40277087`); ECG § 3 (`NOR40258259`), § 5 (`NOR40025801`); ABGB § 902 (`NOR12018626`), § 903
+(`NOR12018627`).
 
 ## Nicht modelliert
 
@@ -78,6 +86,8 @@ UrhG § 1 (`NOR12024402`), § 3 (`NOR12038391`), § 10 (`NOR12024411`), § 12 (`
 * Form und Inhalt der Gegendarstellung (§ 13 Abs 2 bis 8), das Verfahren bei Verweigerung (§ 14), Werktage
   (Feiertage), und ob Lena sofort eine gleichwertige Richtigstellung veröffentlichen könnte (§ 12
   Abs 2), was das Begehren erledigen würde.
+* Die Verschiebung des Fristendes vom Sonntag, 28. Februar 2027 auf Montag, 1. März 2027 nach § 903
+  Satz 3 ABGB (Annahme 2 des Moduls, siehe oben).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -133,14 +143,19 @@ def karlsMitteilung : Gegendarstellung.Mitteilung :=
   { periodischesMedium := true, pruefbar := true, nichtBlossMeinung := true,
     nichtBlossAllgemeinBetroffen := true }
 
-/-- Teil 5: Veröffentlichung am 31. Dezember 2026; Fristende 28. Februar 2027. Karls Begehren vom
-    1. März 2027 ist verspätet (§ 11 Abs 1 Z 10), eines vom 28. Februar 2027 wäre rechtzeitig.
-    Eine Website hat den Termin nach § 13 Abs 1 Z 1 (fünfter Werktag). -/
+/-- Teil 5: Veröffentlichung am 31. Dezember 2026; Fristende 28. Februar 2027 (§ 902 Abs 2 ABGB, wie
+    OGH 13 Os 127/95 zu § 8a Abs 2 MedienG). Karls Begehren, das am 1. März 2027 einlangt, ist nur unter
+    der ausgewiesenen Annahme verspätet, dass ein Fristende am Sonntag nicht verschoben wird (§ 11 Abs 1
+    Z 10; Annahme 2 des Moduls): Der 28. Februar 2027 ist ein Sonntag (`Grundlagen.Datum.wochentag` 6).
+    Mit § 903 Satz 3 ABGB rückte das Ende auf Montag, 1. März 2027, und Karl wäre rechtzeitig. Ein
+    Begehren, das am 28. Februar 2027 einlangt, ist rechtzeitig. Eine Website hat den Termin nach § 13
+    Abs 1 Z 1 (fünfter Werktag). -/
 theorem karl_gegendarstellung :
     Gegendarstellung.fristEnde ⟨2026, 12, 31⟩ = ⟨2027, 2, 28⟩ ∧
     Gegendarstellung.pruefe karlsMitteilung ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ []
       = .ausgeschlossen .verspaetet ∧
     Gegendarstellung.pruefe karlsMitteilung ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ [] = .anspruch ∧
+    Datum.wochentag ⟨2027, 2, 28⟩ = 6 ∧
     Gegendarstellung.termin .taeglichOderStaendig 0 = .spaetestensFuenfterWerktag := by
   decide
 

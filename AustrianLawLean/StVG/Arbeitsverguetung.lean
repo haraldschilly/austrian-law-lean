@@ -73,6 +73,15 @@ Rechtssätze betreffen Nebenfragen und sind nicht modelliert.
   mit 1.7.2026“. Die Materialien wollen also die Beträge der Verordnung 2026 nicht mehr gelten lassen; sie sagen aber nicht, dass die Verordnung formell aufgehoben oder verdrängt sei (im RIS steht sie weiter als geltend,
   eine Aufhebung wurde nicht gefunden). Das Modell ändert sich deshalb nicht: Es rechnet seit jeher mit dem Wortlaut des § 52 Abs 1 (7,79 bis 11,68 Euro); der höchste Satz für § 32 Abs 2 ist 11,68 Euro, das Vierfache
   46,72 Euro. Eine Entscheidung zum Verhältnis von Gesetz und Verordnung gibt es nicht.
+  Issue #164, teilweise (9. 12. 2026, an den Quellen gelesen): (1) Die Novelle BGBl. I Nr. 43/2026 (Art 5 Z 1a bis 6, RIS `BGBLA_2026_I_43`) ersetzt in § 52 Abs 1 lit a bis e die Zahlen „3,98“, „4,48“, „4,98“, „5,47“ und „5,97“ durch
+  „7,79“, „8,77“, „9,74“, „10,70“ und „11,68“ und lässt § 52 Abs 2 neu lauten (Index gegenüber „dem Stand zum 1. März 2026“, „20 Cent“); § 181 Abs 34 enthält nur das Inkrafttreten mit 1. Juli 2026. Eine Übergangsbestimmung zur Verordnung
+  BGBl. II Nr. 340/2025 oder deren Aufhebung enthält weder die Novelle noch der Ausschussbericht 521 noch die Begründung des Abänderungsantrags zu Art 5 (neu), die nur § 17 Abs 2 behandelt. (2) Die Verordnung nennt als Grundlage „Auf Grund des § 52 Abs. 1 und 2 des
+  Strafvollzugsgesetzes, BGBl. Nr. 144/1969, zuletzt geändert durch das Bundesgesetz BGBl. I Nr. 31/2025“ (`NOR40274978`): Sie wurde also auf Grund der alten Fassung erlassen (Valorisierung der Grundbeträge von 3,98 Euro bis 5,97 Euro), die es seit
+  1. Juli 2026 nicht mehr gibt; im RIS ist sie weiterhin als geltend ausgewiesen, eine Aufhebung wurde in `BgblAuth` nicht gefunden. (3) Zur Rechtslage bei weggefallener Grundlage (Analogie, keine Entscheidung zu § 52 StVG): VfGH V2/09, 2. 3. 2009
+  (`JFR_09909698_09V00002_01`): Mit der Aufhebung des Gesetzes „hat die in Prüfung gezogene Bestimmung [der Verordnung] ... ihre gesetzliche Grundlage verloren“, und der VfGH hob sie auf; ebenso V50/72, 28. 6. 1973 (`JFR_19730628_72V00050_01`):
+  Eine derogierte Verordnungsermächtigung „gehört ... nicht mehr dem Rechtsbestand an“. Beide Entscheidungen betreffen andere Konstellationen (Aufhebung des Gesetzes durch den VfGH, Wegfall einer bloß formalgesetzlichen Ermächtigung) und
+  sagen nicht, ob eine Verordnung, die dem neuen Gesetzesbetrag widerspricht, von selbst außer Kraft tritt oder bis zur Aufhebung anzuwenden ist. Offen bleibt daher: eine Entscheidung zu Arbeitsvergütung nach dem 1. Juli 2026 oder eine Auskunft
+  des Justizministeriums. Das Modell bleibt beim Wortlaut des Gesetzes.
 * **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `behalt_hoechstens_ein_viertel`, `behalt_mono_im_minimum`,
   `verguetung_mono`, `verordnung_erforderlich_mono` und die Beispiele.
 * **Rundung:** Das Gesetz regelt die Rundung auf den Cent nicht. Das Modell rundet den Stundenlohn für Minuten ab (`verguetungCent`), den Kostenbeitrag ab (75 vH, Rest beim Strafgefangenen) und teilt

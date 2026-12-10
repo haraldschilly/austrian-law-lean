@@ -37,7 +37,18 @@ für § 10 AZG die Rechtsprechung zum Überstundenzuschlag und zum Freizeitausgl
   100 Prozent „abweichend von Abs. 2“. Das Modell liest das als Ersatz, nicht als Zuschlag auf den Überstundenzuschlag (Lesart); eine
   Überstunde am Sonntag kostet danach das Doppelte des Stundenlohns, nicht das Zweieinhalbfache. **Gegenindiz im Gesetz:** Abs 4 Satz 3 sagt, bei einer kollektivvertraglichen Abweichung für die Nachtruhezeit
   müsse „ein Überstundenzuschlag nach Abs. 2 unberührt bleiben“; das spricht dafür, dass nach dem Gesetz neben den 100 % in der Nachtruhezeit ein Überstundenzuschlag nach Abs 2 gedacht sein könnte (oder nur, dass
-  der KV ihn nicht kürzen darf). Offen, Issue-Kandidat; das Modell nimmt die Ersatz-Lesart.
+  der KV ihn nicht kürzen darf). **Issue #176, teilweise:** Keine bindende Quelle entscheidet die Frage; das Modell nimmt die Ersatz-Lesart.
+  Gelesen: Die Regierungsvorlage zum LAG 2021 (687 der Beilagen XXVII. GP, Gesetzestext und Erläuterungen) übernimmt § 166 wortgleich und
+  sagt in den Erläuterungen nichts zu Abs 4. Zum LAG 2021 und zu den früheren Landarbeitsordnungen gibt es im RIS Justiz keine Entscheidung zum
+  Zusammentreffen (Volltextsuchen ohne Treffer). In den §§ 63 bis 68 des Landarbeitsgesetzes 1984 (Grundsatzgesetz, Fassung 1. 12. 2019) steht keine Bestimmung über die Entlohnung von
+  Überstunden oder Sonntagsarbeit.
+  Für die Ersatz-Lesart spricht der Wortlaut „Abweichend von Abs. 2“; Satz 3 passt dazu, wenn „unberührt“ die Untergrenze des Abs 2 meint (der KV
+  darf den Zuschlag für Nachtarbeit senken, nicht aber unter den Überstundenzuschlag von 50 %). **Analogie, kein Beleg:** OGH 21. 11. 1990, 9 ObA 287/90
+  (RS0030914, RIS-Dokument JJR_19901121_OGH0002_009OBA00287_9000000_001) zu einem Kollektivvertrag der chemischen Industrie und § 10 AZG:
+  „Neben dem auch für nicht als Überstundenarbeit anzusehende Arbeitsleistungen gebührenden Sonntagszuschlag von einhundert Prozent ist auch
+  der auf Basis der Entlohnung für die Normalarbeitsstunde zu berechnende Überstundenzuschlag von fünfzig Prozent zu gewähren […]“ (der Rechtssatz fährt fort: „soferne es sich nicht um qualifizierte Überstunden im Sinne des Punktes 50 KollV handelt“). Dort treffen aber
+  ein kollektivvertraglicher Sonntagszuschlag und der gesetzliche Zuschlag des AZG zusammen; im LAG regelt Abs 4 den 100-Prozent-Zuschlag selbst und
+  „abweichend von Abs. 2“. Die Entscheidung weist daher nur auf die Gegenlesart (150 Prozent) hin und wird nicht auf das LAG übertragen.
 * **Mehr Prozent, mehr Entgelt (`entgelt_monoton_in_prozent`):** Der Mindestbetrag wächst mit dem Zuschlagssatz.
 * **Feiertagsarbeit (`feiertagsarbeit_doppelt`):** Wer an einem Feiertag arbeitet, erhält das regelmäßige Entgelt plus das Entgelt für die
   Arbeit, bei gleichem Betrag das Doppelte.

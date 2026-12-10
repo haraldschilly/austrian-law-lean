@@ -40,6 +40,7 @@ Abgefragt: `ris.py judikatur "HeimAufG §3" --gericht Justiz --text` (14 Treffer
 * **OGH RS0121221** (ECLI:AT:OGH0002:2006:RS0121221): „Wenn eine Bewohnerin auf Grund ihrer fortgeschrittenen Altersdemenz und der daraus resultierenden Orientierungslosigkeit zu einer selbständigen Fortbewegung nicht mehr in der Lage ist, bedarf die Anbringung von Seitengittern am Bett der betroffenen
   Bewohnerin einer gerichtlichen Kontrolle.“
 * **OGH RS0135232** (ECLI:AT:OGH0002:2024:RS0135232): „Der nicht einschlägig ausgebildete Einrichtungsleiter einer Behinderteneinrichtung hat keine Anordnungsbefugnis für rein pflegerische freiheitsbeschränkende Maßnahmen.“
+* **OGH 7Ob141/24x** (23. 10. 2024, ECLI:AT:OGH0002:2024:0070OB00141.24X.1023.000, Entscheidung zu § 5 Abs 1 HeimAufG; Rechtssatz RS0135232 betrifft nur den Einrichtungsleiter, die Rz 17 und 21 stehen in den Entscheidungsgründen): siehe Annahmen zur Anordnungsbefugnis (Issue #131).
 * **OGH RS0123874** (ECLI:AT:OGH0002:2008:RS0123874): siehe Spannungen.
 * **OGH RS0075908** (zum UbG, siehe `UbG.Voraussetzungen`): Beim UbG genügt die geistige Behinderung allein nicht; nach § 4 Z 1 HeimAufG genügt sie (`behinderung_genuegt_nur_im_heim`).
 
@@ -51,10 +52,10 @@ Abgefragt: `ris.py judikatur "HeimAufG §3" --gericht Justiz --text` (14 Treffer
   sondern „keine Freiheitsbeschränkung“ (`Beurteilung.keineFreiheitsbeschraenkung`); das HeimAufG regelt sie dann nicht (Abs 3 des § 2: keine Regelung der Pflege im Übrigen).
 * **Zustimmung nur des entscheidungsfähigen Bewohners (`zustimmung_schliesst_beschraenkung_aus`):** Nach § 3 Abs 2 schließt nur die Zustimmung des entscheidungsfähigen Bewohners selbst den Begriff aus; die Zustimmung eines Vertreters genügt nicht („kann nur der Bewohner selbst erteilen“). Das Modell hat dafür genau einen Parameter, die Zustimmung des entscheidungsfähigen Bewohners.
 * **Wer anordnen darf, hängt von der Art der Maßnahme ab (`pflege_nur_dgkp_mit_betrauung`):** Für Maßnahmen im Rahmen der Pflege nur ein dazu betrauter Angehöriger des gehobenen Dienstes für Gesundheits- und Krankenpflege, nicht ein Arzt, nicht eine Heimhilfe, nicht der nicht einschlägig ausgebildete Einrichtungsleiter (RS0135232);
-  für ärztlich vorbehaltene Maßnahmen ein Arzt; für die Behindertenhilfe die pädagogische Leitung und ihr Vertreter. Der Arzt ist in Z 2 nicht genannt; das Modell liest das als Wortlaut so, dass er für rein pflegerische Maßnahmen nicht anordnungsbefugt ist (Lesart; die Sätze sind insoweit nur ausgewiesen: Sie entfalten die Tabelle `anordnungsbefugt`).
-* **48 Stunden bis zum ärztlichen Dokument (`dokument_ab_48_stunden`):** Wird der Bewohner länger als 48 Stunden dauernd oder wiederholt über diesen Zeitraum hinaus beschränkt, muss der Leiter unverzüglich ein ärztliches Dokument einholen; genau 48 Stunden genügen nicht (`dokument_bei_genau_48_stunden`).
+  für ärztlich vorbehaltene Maßnahmen ein Arzt; für die Behindertenhilfe die pädagogische Leitung und ihr Vertreter. Der Arzt ist in Z 2 nicht genannt; er ist für rein pflegerische Maßnahmen nicht anordnungsbefugt (Issue #131, gestützt durch die Gründe von OGH 7Ob141/24x, 23. 10. 2024, Rz 17, ECLI:AT:OGH0002:2024:0070OB00141.24X.1023.000, RIS JJT_20241023_OGH0002_0070OB00141_24X0000_000: „Es wird damit ein gleichberechtigtes, nebeneinander bestehendes und sich gegenseitig ausschließendes Anordnungsrecht der bezeichneten Berufsgruppen begründet, das an die konkret zu setzende Maßnahme anknüpft.“ Der OGH gibt damit die einhellige Lehre wieder und stützt sich zusätzlich auf ErläutRV 601 BlgNR XXIV. GP 20; Rz 21: Bei Beschränkungen, die dem ärztlichen oder pflegerischen Bereich zuzuordnen sind, obliegt die Anordnungskompetenz den Ärzten bzw den Angehörigen des gehobenen Dienstes. Entschieden wurde dort der Fall der nicht einschlägig ausgebildeten Einrichtungsleiterin, nicht der eines Arztes; die Rz 17 und 21 geben die einhellige Lehre wieder und tragen die Lesart des Modells, binden aber nicht als Rechtssatz. Die Sätze entfalten die Tabelle `anordnungsbefugt`. Die Zuordnung einer Maßnahme zum ärztlichen oder pflegerischen Bereich bleibt Parameter `Massnahmeart`; nach den Erläuterungen richtet sie sich nach § 2 ÄrzteG 1998 bzw. § 14 GuKG).
+* **48 Stunden bis zum ärztlichen Dokument (`dokument_ab_48_stunden`):** Wird der Bewohner länger als 48 Stunden dauernd oder über diesen Zeitraum hinaus wiederholt beschränkt, muss der Leiter unverzüglich ein ärztliches Dokument einholen; genau 48 Stunden genügen nicht (`dokument_bei_genau_48_stunden`). Die 48 Stunden laufen ab der erstmaligen Vornahme der Freiheitsbeschränkung, die Einzelmaßnahmen werden nicht zusammengezählt (`dokument_nicht_addiert`, Issue #130 gelöst, siehe Annahmen).
 
-**Annahmen und Lesarten:** „über diesen Zeitraum hinaus wiederholt“ wird so gelesen, dass die Beschränkungen wiederholt vorkommen und zusammen länger als 48 Stunden dauern (Parameter `wiederholt` und `gesamtStunden`); der Wortlaut sagt das nicht ausdrücklich (Issue-Kandidat). `ununterbrochenStunden` und `gesamtStunden` zählen ganze Stunden: 48 heißt genau 48 Stunden (Zwischenwerte hat das Modell nicht: alles über 48 Stunden zählt wie 49, alles unter 48 Stunden wie 47). Als Mittel der Freiheitsbeschränkung gelten mechanische, elektronische und
+**Issue #130 gelöst (Materialien): Zählung bei „über diesen Zeitraum hinaus wiederholt“.** Der Wortlaut sagt nicht, ob kurze Beschränkungen zusammengezählt werden. Der Bericht des Justizausschusses 608 BlgNR XXIV. GP (Abänderungsantrag zu § 5 Abs 2, die Fassung BGBl. I Nr. 18/2010) sagt es ausdrücklich: „Dabei kommt es nicht darauf an, ob die Einzelmaßnahmen zeitlich ‚addiert‘ 48 Stunden überschreiten, sondern ob seit der erstmaligen Vornahme der Freiheitsbeschränkung 48 Stunden vergangen sind.“ Und weiter: Ist die Maßnahme „auch in weiterer Folge – also hier in der Nacht von Montag auf Dienstag oder auch erst später – zu setzen, muss vom Einrichtungsleiter [...] ebenfalls unverzüglich ein ärztliches Dokument [...] eingeholt werden.“ Einen Bezugszeitraum (je Woche, je Monat) gibt es nach dieser Quelle nicht: Maßgeblich ist die Zeit seit der ersten Vornahme. Wann eine viel spätere Beschränkung als neue „erstmalige Vornahme“ zählt (etwa nach längerer Zeit ohne Beschränkung), sagen die Materialien nicht („oder auch erst später“); das Modell zählt stets ab der ersten Vornahme (Lesart). Das Modell hat dies übernommen (`aerztlichesDokumentNoetig`: Stunden seit der erstmaligen Vornahme und Parameter, ob der Bewohner danach weiter oder wieder beschränkt wird). Quelle sind Materialien, keine Rechtsprechung: eine OGH-Entscheidung zur Zählung wurde im RIS nicht gefunden (Abfrage `HeimAufG §5`, Justiz). Ob „länger als 48 Stunden“ bei der Zählung ab der ersten Vornahme genau 48 Stunden einschließt, sagen die Materialien („längstens bis Montagmorgen“) nicht genau; das Modell folgt dem Wortlaut (mehr als 48 Stunden). Die Stundenangaben zählen ganze Stunden: 48 heißt genau 48 Stunden (Zwischenwerte hat das Modell nicht: alles über 48 Stunden zählt wie 49, alles unter 48 Stunden wie 47). Als Mittel der Freiheitsbeschränkung gelten mechanische, elektronische und
 medikamentöse Maßnahmen sowie deren Androhung; weitere Mittel sind nicht modelliert. Welche Einrichtung als „andere Einrichtung“ mit mindestens drei Plätzen gilt, ist ein Zahlenparameter.
 
 ## Spannungen
@@ -336,7 +337,7 @@ inductive Anordnender where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 HeimAufG: Ist die Person für diese Art der Maßnahme anordnungsbefugt? `false` heißt: Die Freiheitsbeschränkung darf auf Grund dieser Anordnung nicht vorgenommen werden. Wen die Ziffer nicht nennt, hat keine Befugnis (Lesart des Wortlauts; das gilt auch für den Arzt bei rein pflegerischen Maßnahmen). -/
+/-- § 5 Abs 1 HeimAufG: Ist die Person für diese Art der Maßnahme anordnungsbefugt? `false` heißt: Die Freiheitsbeschränkung darf auf Grund dieser Anordnung nicht vorgenommen werden. Wen die Ziffer nicht nennt, hat keine Befugnis; das gilt auch für den Arzt bei rein pflegerischen Maßnahmen (OGH 7Ob141/24x, Rz 17: sich gegenseitig ausschließendes Anordnungsrecht; Issue #131, gestützt durch die Gründe, nicht durch einen Rechtssatz). -/
 def anordnungsbefugt : Massnahmeart → Anordnender → Bool
   | .aerztlichVorbehalten, .arzt => true
   | .pflege, .gehobenerDienstMitBetrauung => true
@@ -345,25 +346,31 @@ def anordnungsbefugt : Massnahmeart → Anordnender → Bool
   | _, _ => false
 
 /-- § 5 Abs 1 Z 2: Für Maßnahmen im Rahmen der Pflege sind nur die dazu betrauten Angehörigen des gehobenen Dienstes befugt; ein nicht betrauter Angehöriger des gehobenen Dienstes, ein nicht einschlägig ausgebildeter Einrichtungsleiter
-    und jede andere Person nicht (RS0135232 für den Einrichtungsleiter). Dass auch ein Arzt nicht anordnen darf, ist Lesart des Wortlauts (Z 2 nennt ihn nicht). Ausgewiesen: entfaltet die Tabelle `anordnungsbefugt`. -/
+    und jede andere Person nicht (RS0135232 für den Einrichtungsleiter). Dass auch ein Arzt nicht anordnen darf, ist die Lesart des Modells, gestützt durch die Gründe von OGH 7Ob141/24x, Rz 17 (sich gegenseitig ausschließendes Anordnungsrecht der Berufsgruppen, je nach Maßnahme). Ausgewiesen: entfaltet die Tabelle `anordnungsbefugt`. -/
 theorem pflege_nur_dgkp_mit_betrauung (a : Anordnender) :
     anordnungsbefugt .pflege a = true ↔ a = .gehobenerDienstMitBetrauung := by
   cases a <;> simp [anordnungsbefugt]
 
-/-- § 5 Abs 2 Satz 1 HeimAufG: Muss der Leiter der Einrichtung ein ärztliches Dokument einholen? Länger als 48 Stunden dauernd (mehr als 48, genau 48 genügt nicht) oder wiederholt, und zusammen länger als 48 Stunden. -/
-def aerztlichesDokumentNoetig (ununterbrochenStunden : Nat) (wiederholt : Bool) (gesamtStunden : Nat) : Bool :=
-  decide (48 < ununterbrochenStunden) || (wiederholt && decide (48 < gesamtStunden))
+/-- § 5 Abs 2 Satz 1 HeimAufG: Muss der Leiter der Einrichtung ein ärztliches Dokument einholen? Der Bewohner wird „länger als 48 Stunden dauernd oder über diesen Zeitraum hinaus wiederholt“ beschränkt. Nach dem Bericht des Justizausschusses 608 BlgNR XXIV. GP zählt nicht die Summe der Einzelmaßnahmen, sondern ob seit der erstmaligen Vornahme der Freiheitsbeschränkung 48 Stunden vergangen sind (mehr als 48, genau 48 genügt nicht) und die Beschränkung danach andauert oder wieder vorgenommen wird (`weiterBeschraenkt`). -/
+def aerztlichesDokumentNoetig (stundenSeitErstmaligerVornahme : Nat) (weiterBeschraenkt : Bool) : Bool :=
+  decide (48 < stundenSeitErstmaligerVornahme) && weiterBeschraenkt
 
-/-- § 5 Abs 2: Bei mehr als 48 Stunden ununterbrochener Beschränkung ist das Dokument nötig; bei genau 48 nur bei wiederholten Beschränkungen mit mehr als 48 Stunden insgesamt. -/
-theorem dokument_ab_48_stunden (n : Nat) (h : 48 < n) (w : Bool) (g : Nat) : aerztlichesDokumentNoetig n w g = true := by
+/-- § 5 Abs 2: Sind seit der erstmaligen Vornahme mehr als 48 Stunden vergangen und wird der Bewohner weiter oder wieder beschränkt, ist das Dokument nötig. -/
+theorem dokument_ab_48_stunden (n : Nat) (h : 48 < n) : aerztlichesDokumentNoetig n true = true := by
   simp [aerztlichesDokumentNoetig, h]
 
-/-- Genau 48 Stunden ununterbrochen, nicht wiederholt: Das Dokument ist nach dem Wortlaut noch nicht nötig. -/
-theorem dokument_bei_genau_48_stunden : aerztlichesDokumentNoetig 48 false 48 = false := by
+/-- Genau 48 Stunden seit der erstmaligen Vornahme: Das Dokument ist nach dem Wortlaut noch nicht nötig. -/
+theorem dokument_bei_genau_48_stunden : aerztlichesDokumentNoetig 48 true = false := by
   decide
 
-/-- Bei 30 Stunden ununterbrochener Beschränkung braucht der Leiter nach dem Wortlaut kein Dokument (siehe Spannungen: Der Rechtssatz von 2008 spricht von 24 Stunden). -/
-theorem dokument_bei_30_stunden : aerztlichesDokumentNoetig 30 false 30 = false := by
+/-- Bei 30 Stunden seit der erstmaligen Vornahme braucht der Leiter nach dem Wortlaut kein Dokument (siehe Spannungen: Der Rechtssatz von 2008 spricht von 24 Stunden). -/
+theorem dokument_bei_30_stunden : aerztlichesDokumentNoetig 30 true = false := by
+  decide
+
+/-- Issue #130 (Justizausschuss 608 BlgNR XXIV. GP): Die Einzelmaßnahmen werden nicht zeitlich addiert. Dreimal 20 Stunden, nie länger als 48 Stunden am Stück: Liegt die dritte Beschränkung 72 Stunden nach der ersten (auch Monate später; Lesart, denn die Materialien sagen „oder auch erst später“ und nennen keine Grenze), ist das Dokument nötig; läge sie schon 40 Stunden nach der ersten, nicht. Ohne weitere Beschränkung nach Ablauf der 48 Stunden ist es nie nötig. -/
+theorem dokument_nicht_addiert :
+    aerztlichesDokumentNoetig 72 true = true ∧ aerztlichesDokumentNoetig 40 true = false ∧
+    aerztlichesDokumentNoetig 8760 true = true ∧ aerztlichesDokumentNoetig 72 false = false := by
   decide
 
 /-! ## Dokumentation (§ 6 Abs 1) -/
@@ -484,10 +491,10 @@ theorem anordnungsbefugt_beispiele :
     anordnungsbefugt .betreuungBehindertenhilfe .arzt = false := by
   decide
 
-/-- Das ärztliche Dokument: 49 Stunden ununterbrochen ja, 48 nein; wiederholt mit 50 Stunden zusammen ja, wiederholt mit 40 Stunden zusammen nein. -/
+/-- Das ärztliche Dokument: 49 Stunden seit der ersten Vornahme und weiter beschränkt ja, 48 nein; ohne weitere Beschränkung nein. -/
 theorem dokument_beispiele :
-    aerztlichesDokumentNoetig 49 false 49 = true ∧ aerztlichesDokumentNoetig 48 false 48 = false ∧
-    aerztlichesDokumentNoetig 20 true 50 = true ∧ aerztlichesDokumentNoetig 20 true 40 = false := by
+    aerztlichesDokumentNoetig 49 true = true ∧ aerztlichesDokumentNoetig 48 true = false ∧
+    aerztlichesDokumentNoetig 49 false = false := by
   decide
 
 /-- Alle Ausgänge der Dokumentation. -/

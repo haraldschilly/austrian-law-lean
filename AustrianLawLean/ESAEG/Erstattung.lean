@@ -88,7 +88,13 @@ OGH 11 Os 74/22z, RS0134239, siehe `ESAEG.Deckung`). Zu den Fristen und zum Aufs
 * **Ausgewiesen:** `ohne_grund_sieben_arbeitstage`, `aussetzung_hat_vorrang`, `drei_monate_ende`, `antrag_nur_bei_paragraph12`, `sicherungsfall_nur_mit_anlass` und `erlischt_nur_ohne_mitgliedschaft` entfalten die Definitionen; die Vorrangordnung Aussetzung vor Aufschub ist eine Lesart des Modells.
 
 **Annahmen:** „Arbeitstag“ ist im ESAEG nicht erklärt; das Modell rechnet Montag bis Freitag ohne gesetzliche
-Feiertage (Liste vom Aufrufer), Samstag zählt nicht (Lesart, keine Rechtsprechung gefunden). Die Zwölfmonatsfristen
+Feiertage (Liste vom Aufrufer), Samstag zählt nicht (Lesart, keine Rechtsprechung gefunden). Issue #141, teilweise: Weder
+das ESAEG noch die Einlagensicherungs-Richtlinie 2014/49/EU (Art 8 Abs 1 „binnen sieben Arbeitstagen“, ohne Begriffsbestimmung;
+EUR-Lex CELEX 32014L0049) erklären „Arbeitstag“, und die Erläuterungen zur Regierungsvorlage (686 der Beilagen XXV. GP) nennen
+nur „maximal sieben Arbeitstage“ ohne Erklärung. Die Verordnung (EWG, Euratom) Nr. 1182/71 bestimmt in Art 2 Abs 2: „Für die Anwendung
+dieser Verordnung sind als Arbeitstage alle Tage ausser Feiertagen, Sonntagen und Sonnabenden zu berücksichtigen“; sie gilt nach ihrem
+Art 1 aber für „Rechtsakte, die der Rat und die Kommission“ erlassen haben, also nicht ohne Weiteres für ein nationales
+Gesetz (Analogie, keine Rechtsprechung dazu gefunden). Eine Entscheidung des OGH oder VwGH zum Samstag im ESAEG fand sich nicht. Die Zwölfmonatsfristen
 enden am Tag gleicher Zahl (`Grundlagen.Datum.plusMonate`, Klemmregel); die Dreimonatsfrist ebenso. Mehrere
 Aufschubgründe zugleich sind nicht modelliert (ein Grund oder keiner).
 

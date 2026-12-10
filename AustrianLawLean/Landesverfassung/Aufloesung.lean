@@ -55,6 +55,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Entscheidung zu den Auflösungsregeln abgefragt oder zitiert; die Auflösung steht im Wortlaut. (Die VfGH-Abfrage zu Art 99 B-VG ist in `Organe` und
 `Volksrechte` beschrieben und lieferte nichts zur Auflösung des Landtages, soweit die Normenlisten das erkennen lassen.)
 
+Zur Fristberechnung (Issue #170, beantwortet durch Übertragung des allgemeinen Grundsatzes des VfGH, also als Analogie; siehe Befunde „Lesart der Fristenberechnung“):
+
+* **VfGH A5/68, 16. 10. 1968** (Rechtssatz `JFR_19681016_68A00005_01`, `ECLI:AT:VFGH:1968:A5.1968`; VfSlg 5814): „Im österreichischen Recht ist ganz allgemein
+  für Fristen der Grundsatz aufgestellt, daß bei einer nach Wochen, Monaten oder Jahren bestimmten Frist diese mit dem Ablauf desjenigen Tages der letzten
+  Woche oder des letzten Monates, der durch seine Benennung oder Zahl dem für den Beginn der Frist maßgebenden Tag entspricht, endet. […] Dieser Grundsatz
+  gilt in gleicher Weise für prozessuale wie für materiellrechtliche Fristen.“ (Der Rechtssatz nennt dazu § 902 Abs 2 ABGB.)
+* **VfGH WI-13/70, 16. 3. 1971** (Rechtssatz `JFR_19710316_70W0I_13_01`, `ECLI:AT:VFGH:1971:WI_13.1971`; VfSlg 6424; Beschwerdefrist nach einer Landes-Gemeindewahlordnung,
+  „binnen 14 Tagen, von dem Tage angefangen, der auf der Verlautbarung … angegeben ist“): „Der erste Tag der Frist ist demnach der auf die Verlautbarung
+  folgende Tag, der 14. Tag der Frist ist der auf die Verlautbarung folgende 14. Tag.“ Der VfGH verweist auf die „seit langem“ geltenden Fristgrundsätze
+  (§ 902 Abs 1 ABGB, § 125 Abs 1 ZPO, § 32 Abs 1 AVG, § 108 Abs 1 BAO) und rechnet den Tag, „von dem“ die Frist „angefangen“ wird, nicht in die Frist ein.
+* **VwGH 92/12/0190, 3. 10. 1995** (Rechtssatz `JWR_1992120190_19951003X02`) und **2000/12/0231, 13. 10. 2004** (`JWR_2000120231_20041013X03`): Eine
+  materiell-rechtliche Wahlfrist ist „mangels einer eigenen Regelung“ nach den §§ 902 f ABGB zu berechnen.
+
+Diese Entscheidungen betreffen keine Landesverfassung ausdrücklich; sie tragen den Grundsatz für materiellrechtliche Fristen des öffentlichen Rechts, auch
+für Landesrecht und Wahlfristen. Ein Fall, in dem der VfGH eine Frist einer Landesverfassung nach § 902 ABGB berechnet, wurde nicht gefunden (RIS, 9. 12. 2026).
+
 ## Befunde
 
 * **Wer „Landesverfassungsgesetz“ sagt, braucht Art 99 Abs 2 B-VG:** Oberösterreich verlangt für die Selbstauflösung ein
@@ -74,11 +90,13 @@ Keine Entscheidung zu den Auflösungsregeln abgefragt oder zitiert; die Auflösu
   Tag der Auflösung“ und „längstens binnen zehn Wochen ab dem Tag der Ausschreibung“. Das Modell rechnet die letzte Frist im Sinn des
   § 902 Abs 2 ABGB (die Frist endet an dem Tag, der dem Ereignistag nach Benennung oder Zahl entspricht, bei Monaten mit Klemmregel):
   Ausschreibung spätestens 21 Tage, Wahl spätestens vier Monate (Niederösterreich, Vorarlberg) oder 70 Tage (Steiermark) nach dem
-  Bezugstag. Das ist eine Lesart und ausgewiesen: Ob § 902 ABGB für Fristen der Landesverfassung gilt, sagt der Text nicht. Zweifel bei „ab dem Tag der
-  Auflösung“ und „ab dem Tag der Ausschreibung“: Das Modell rechnet den Bezugstag nicht mit (die Frist endet am Tag gleicher Benennung, zum Beispiel
-  31. 1. plus vier Monate gleich 31. 5.); wird der Bezugstag eingerechnet (vergleiche VwGH 95/08/0240 zu Fristen bei Dauerzuständen, siehe `Grundlagen.Lebensalter`; ob das für
-  Fristen der Landesverfassung gilt, ist offen), endet die Frist einen Tag früher (30. 5.). Das Modell nennt eine Wahl am letzten Tag nach der
-  längeren Lesart `gewahrt`.
+  Bezugstag. Issue #170, beantwortet durch Übertragung (Analogie, keine Entscheidung zu einer Landesverfassung): Der VfGH wendet den Grundsatz des § 902 ABGB auf materiellrechtliche Fristen des öffentlichen Rechts an
+  (VfGH A5/68, VfSlg 5814) und liest „von dem Tage angefangen“ in einer Landesvorschrift so, dass der erste Tag der Frist der auf das Ereignis folgende Tag ist
+  (VfGH WI-13/70, VfSlg 6424; Wortlaut im Abschnitt Rechtsprechung). Zu „ab dem Tag der Auflösung“ und „ab dem Tag der Ausschreibung“ rechnet das Modell
+  den Bezugstag daher nicht mit (die Frist endet am Tag gleicher Benennung, zum Beispiel 31. 1. plus vier Monate gleich 31. 5.). Die Einrechnung des
+  Ereignistages bei Dauerschuldverhältnissen und Dauerzuständen (VwGH 95/08/0240, siehe `Grundlagen.Lebensalter`) betrifft Fristen wie das Lebensalter und
+  nicht eine Wahl, die binnen einer Frist stattzufinden hat. Ausdrücklich eine Landesverfassung entscheidet keine der Entscheidungen; die Übertragung ist der
+  Grundsatz des VfGH für materiellrechtliche Fristen. Dauerschuldverhältnis und Dauerzustand liegen hier nicht vor.
 
 **Annahmen:** Der „Tag der Auflösung“ ist ein Eingabewert (der Tag, an dem die Auflösung wirksam wird); wann das ist (Beschluss, Kundmachung des
 Gesetzes im Burgenland und in Oberösterreich), ist nicht modelliert. Der „Tag der Einbringung“ und der „Tag des Einlangens“ des Antrages
