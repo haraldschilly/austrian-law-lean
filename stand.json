@@ -57,6 +57,7 @@
         "AustrianLawLean/BVG/Bundesrat.lean",
         "AustrianLawLean/BVG/Gesetzgebung.lean",
         "AustrianLawLean/BVG/Verfassungsgesetz.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -375,6 +376,7 @@
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
@@ -392,7 +394,8 @@
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
-        "AustrianLawLean/Grundlagen/Lebensalter.lean"
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -1035,6 +1038,7 @@
       "dokumentnummer": "NOR12018602",
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
@@ -4409,12 +4413,24 @@
       "dokumentnummer": "NOR40168637",
       "dateien": [
         "AustrianLawLean/BMSVG/Abfertigung.lean",
-        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
       "notiz": "Abs 1, 2, 2a zitiert; NOR40280896 (ab 2028-01-01, BGBl. I Nr. 88/2026): Abs 1 Z 4 lit a um die Einmalprämie in eine Lebensversicherung erweitert, neuer Abs 4 (Rechtsanspruch auf kostenfreie Übertragung in ein Pensionskassen-Standardprodukt, § 12b PKG); noch nicht im Modell (Verfügung 2028)",
       "bekannt": [
         "NOR40280896"
       ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40280923",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "nur Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
     },
     {
       "kurz": "BMSVG",
@@ -7885,7 +7901,8 @@
       "dokumentnummer": "NOR12063019",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -7896,8 +7913,10 @@
       "dokumentnummer": "NOR40254631",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -7930,6 +7949,17 @@
         "AustrianLawLean/AVG/Bescheid.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean"
       ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40096019",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean"
+      ],
+      "notiz": "zitiert (Anwendungsbereich: Gerichte und Verwaltungsbehörden)"
     },
     {
       "kurz": "ZustG",
@@ -7969,6 +7999,8 @@
       "nummer": "26",
       "dokumentnummer": "NOR40096041",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean",
         "AustrianLawLean/ZustG/Zustellung.lean"
       ]
     },
@@ -7979,6 +8011,8 @@
       "nummer": "35",
       "dokumentnummer": "NOR40211388",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean",
         "AustrianLawLean/ZustG/Zustellung.lean"
       ],
       "notiz": "Abs 6 zitiert (Gegenschluss zu § 26 Abs 2)"
@@ -12818,8 +12852,9 @@
       "nummer": "3",
       "dokumentnummer": "NOR40204682",
       "dateien": [
-        "AustrianLawLean/KSchG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/KSchG/Ruecktritt.lean"
       ]
     },
     {
@@ -17826,6 +17861,8 @@
       "dateien": [
         "AustrianLawLean/BStMG/Mautschuldner.lean",
         "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ]
     },
@@ -17836,7 +17873,9 @@
       "nummer": "12",
       "dokumentnummer": "NOR40272739",
       "dateien": [
-        "AustrianLawLean/BStMG/Vignette.lean"
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
       ]
     },
     {
@@ -20019,6 +20058,7 @@
       "nummer": "9",
       "dokumentnummer": "NOR12017699",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -23777,6 +23817,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40218376",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
       "notiz": "Abs 1 und 4: Abfuhr und Grenze von 10 000 Euro (Lesart Freigrenze)"
@@ -27943,7 +27984,11 @@
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
       ],
-      "land": "Wien"
+      "land": "Wien",
+      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026) im RIS kundgemacht; im Modell noch nicht nachgezogen (offener Punkt Jahreswechsel 2027).",
+      "bekannt": [
+        "LWI40018471"
+      ]
     },
     {
       "kurz": "Stmk. BaumschutzG 1989",
@@ -29723,7 +29768,8 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
-      "land": "Niederösterreich"
+      "land": "Niederösterreich",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "NÖ JG",
@@ -36960,7 +37006,8 @@
         "AustrianLawLean/AMG/Bevorratung.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
-      "notiz": "Entschädigung für Bevorratung von Arzneispezialitäten; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer; weiter anwendbar auf bis dahin entstandene Ansprüche"
+      "notiz": "Entschädigung für Bevorratung von Arzneispezialitäten; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer; weiter anwendbar auf bis dahin entstandene Ansprüche",
+      "befristet": "2027-12-31"
     },
     {
       "kurz": "AMG",
@@ -36972,7 +37019,8 @@
         "AustrianLawLean/AMG/Bevorratung.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
-      "notiz": "Entschädigung für Bevorratung von Wirkstoffen; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer"
+      "notiz": "Entschädigung für Bevorratung von Wirkstoffen; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer",
+      "befristet": "2027-12-31"
     },
     {
       "kurz": "AMG",
@@ -38526,6 +38574,9 @@
       "notiz": "Kanzleisitz; Mitteilung von Ruhen und Erlöschen an den Rechtsanwaltskammertag (geltende Fassung bis 31. 12. 2027)",
       "historisch": [
         "NOR40280252"
+      ],
+      "bekannt": [
+        "NOR40280252"
       ]
     },
     {
@@ -38561,6 +38612,9 @@
       ],
       "notiz": "Entscheidung über Leistungen der Versorgungseinrichtung binnen drei Monaten (geltende Fassung bis 31. 12. 2027)",
       "historisch": [
+        "NOR40280272"
+      ],
+      "bekannt": [
         "NOR40280272"
       ]
     },
@@ -38780,6 +38834,7 @@
       "nummer": "127",
       "dokumentnummer": "NOR40252060",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/WTBG/Disziplinar.lean"
       ],
       "notiz": "Strafarten und Geldbußenrahmen, ersatzweise Untersagung (Lücke bei genau 25 000 Euro)"
@@ -39188,6 +39243,7 @@
       "nummer": "5",
       "dokumentnummer": "NOR40270619",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/EPG/Begruendung.lean",
         "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
       ],
@@ -39312,6 +39368,7 @@
       "nummer": "19",
       "dokumentnummer": "NOR40270620",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/EPG/Nichtigkeit.lean"
       ],
       "notiz": "Nichtigkeit; Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3, die es seit 1. 8. 2025 nicht mehr gibt"
@@ -39434,6 +39491,7 @@
       "nummer": "45",
       "dokumentnummer": "NOR40270621",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/EPG/Begruendung.lean",
         "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
       ],
@@ -40599,7 +40657,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2017 (Abs 1 bis 4); Verordnung Bedarfsorientierte Mindestsicherung in Wien (WMG-VO 2017), LGBl. Nr. 32/2017"
+      "notiz": "Mindeststandards 2017 (Abs 1 bis 4); Verordnung Bedarfsorientierte Mindestsicherung in Wien (WMG-VO 2017), LGBl. Nr. 32/2017",
+      "ausser_kraft": "2017-12-31"
     },
     {
       "kurz": "WMG-VO 2017",
@@ -40623,7 +40682,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "LGBl. Nr. 3/2018, gilt nur für Sachverhalte im Jänner 2018 (danach WMG-VO LGBl. Nr. 4/2018); Abs 1 bis 4"
+      "notiz": "LGBl. Nr. 3/2018, gilt nur für Sachverhalte im Jänner 2018 (danach WMG-VO LGBl. Nr. 4/2018); Abs 1 bis 4",
+      "ausser_kraft": "2018-01-31"
     },
     {
       "kurz": "WMG-VO 2018",
@@ -40647,7 +40707,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "LGBl. Nr. 4/2018, ab 1.2.2018, erste Verordnung in der Gliederung der Abs 1 bis 13; Abs 1 bis 12"
+      "notiz": "LGBl. Nr. 4/2018, ab 1.2.2018, erste Verordnung in der Gliederung der Abs 1 bis 13; Abs 1 bis 12",
+      "ausser_kraft": "2018-12-31"
     },
     {
       "kurz": "WMG-VO",
@@ -40659,7 +40720,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Inkrafttreten 1. Februar 2018, Sachverhalte nach dem 31. Jänner 2018"
+      "notiz": "Inkrafttreten 1. Februar 2018, Sachverhalte nach dem 31. Jänner 2018",
+      "ausser_kraft": "2018-12-31"
     },
     {
       "kurz": "WMG-VO",
@@ -40684,7 +40746,8 @@
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2019 (Abs 1 bis 12; Verordnung ohne Paragraphenzählung)"
+      "notiz": "Mindeststandards 2019 (Abs 1 bis 12; Verordnung ohne Paragraphenzählung)",
+      "ausser_kraft": "2019-12-31"
     },
     {
       "kurz": "WMG-VO 2019",
@@ -40711,7 +40774,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2020; heutige Fassung (ab 22.4.2023) mit aufgehobenem Abs 3; Wortlaut des Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40013784)"
+      "notiz": "Mindeststandards 2020; heutige Fassung (ab 22.4.2023) mit aufgehobenem Abs 3; Wortlaut des Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40013784)",
+      "ausser_kraft": "2020-12-31"
     },
     {
       "kurz": "WMG-VO 2020",
@@ -40738,7 +40802,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2021; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40014900)"
+      "notiz": "Mindeststandards 2021; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40014900)",
+      "ausser_kraft": "2021-12-31"
     },
     {
       "kurz": "WMG-VO 2021",
@@ -40765,7 +40830,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2022; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40015156)"
+      "notiz": "Mindeststandards 2022; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40015156)",
+      "ausser_kraft": "2022-12-31"
     },
     {
       "kurz": "WMG-VO 2022",
@@ -40789,7 +40855,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2023 (Paar noch 75 Prozent)"
+      "notiz": "Mindeststandards 2023 (Paar noch 75 Prozent)",
+      "ausser_kraft": "2023-12-31"
     },
     {
       "kurz": "WMG-VO 2023",
@@ -40813,7 +40880,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2024 (Paar 70 Prozent)"
+      "notiz": "Mindeststandards 2024 (Paar 70 Prozent)",
+      "ausser_kraft": "2024-12-31"
     },
     {
       "kurz": "WMG-VO 2024",
@@ -40838,7 +40906,8 @@
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2025"
+      "notiz": "Mindeststandards 2025",
+      "ausser_kraft": "2025-12-31"
     },
     {
       "kurz": "WMG-VO 2025",
@@ -41417,6 +41486,7 @@
       "nummer": "28",
       "dokumentnummer": "NOR40257133",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Personenstand.lean",
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
@@ -42346,6 +42416,1789 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Verfolgung.lean"
       ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229808",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40197121",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40249583",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40267051",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12111853",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40205994",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40269702",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12111985",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12111852",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "121j",
+      "dokumentnummer": "NOR40269704",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40277180",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "bekannt": [
+        "NOR40277186"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40035136",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40043134",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40249589",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40274460",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40229819",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40277182",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean"
+      ],
+      "bekannt": [
+        "NOR40277202"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40106243",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40031365",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40212429",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "NOR40160320",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "NOR40229821",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40249591",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40265447",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ],
+      "historisch": [
+        "NOR40172304"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40265448",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ],
+      "historisch": [
+        "NOR40160322"
+      ]
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40277183",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "NOR40197291",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "243a",
+      "dokumentnummer": "NOR40269718",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40163776",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ],
+      "bekannt": [
+        "NOR40280841"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40080973",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40275760",
+      "dateien": [
+        "AustrianLawLean/PKG/Berechtigte.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40209128",
+      "dateien": [
+        "AustrianLawLean/PKG/Gemeinschaft.lean"
+      ],
+      "bekannt": [
+        "NOR40280842"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40243409",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean",
+        "AustrianLawLean/PKG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40280845",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "gilt_ab": "2028-01-01"
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12076912",
+      "dateien": [
+        "AustrianLawLean/PKG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40139479",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40209131",
+      "dateien": [
+        "AustrianLawLean/PKG/Kosten.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40209132",
+      "dateien": [
+        "AustrianLawLean/PKG/Kuendigung.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40243410",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40195292",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR40280846",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "gilt_ab": "2028-01-01"
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40139488",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40155838",
+      "dateien": [
+        "AustrianLawLean/PKG/Berechtigte.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40139494",
+      "dateien": [
+        "AustrianLawLean/PKG/Berechtigte.lean",
+        "AustrianLawLean/Faelle/Pensionskasse.lean"
+      ]
+    },
+    {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40280844",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean",
+        "AustrianLawLean/PKG/Gemeinschaft.lean",
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40106521",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40024574",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40106522",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016211",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12016212",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40166616",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40024575",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40166621",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40060209",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40143383",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40166618",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "BBezG",
+      "gesetzesnummer": "10001475",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40279075",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BezBegrBVG",
+      "gesetzesnummer": "10001474",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40196878",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BezBegrBVG",
+      "gesetzesnummer": "10001474",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40134243",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12015573",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40042214",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40058631",
+      "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40058632",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "49e",
+      "dokumentnummer": "NOR40106520",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean",
+        "AustrianLawLean/Faelle/Nationalrat.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "49f",
+      "dokumentnummer": "NOR12016240",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "BezügeG",
+      "gesetzesnummer": "10000513",
+      "art": "§",
+      "nummer": "49g",
+      "dokumentnummer": "NOR40058645",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12017123",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40166714",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean",
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40166723",
+      "dateien": [
+        "AustrianLawLean/Faelle/Nationalrat.lean",
+        "AustrianLawLean/GOGNR/Fristen.lean",
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40170791",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40166727",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12015923",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12015924",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean",
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12008339",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12011656",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12017126",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40166730",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12017127",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12012477",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12011659",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40166735",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12011663",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12008362",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12008363",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40166736",
+      "dateien": [
+        "AustrianLawLean/Faelle/Nationalrat.lean",
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12015940",
+      "dateien": [
+        "AustrianLawLean/Faelle/Nationalrat.lean",
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12015941",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "97a",
+      "dokumentnummer": "NOR12014663",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12008376",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40166739",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12008378",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "kurz": "GOG-NR",
+      "gesetzesnummer": "10000576",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40223641",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218043",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218044",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40218045",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218046",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40246270",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40124333",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40246258",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40246259",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40246260",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40246262",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean",
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "historisch": [
+        "NOR12051701"
+      ],
+      "notiz": "Altfassung NOR12051701 (Stand 1. 6. 2010, Z 2 gleich Sachen entzogen, heute Z 3) in AbgEO/Einstellung.lean und AbgEO/Sachen.lean zur Einordnung der Rechtssätze zitiert."
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40246263",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40246264",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40246265",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40246266",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40218062"
+      ],
+      "notiz": "Altfassung NOR40218062 (Stand 1. 1. 2022, Abs 6 betraf die Herabsetzung der Abgabenschuld) in AbgEO/Gebuehren.lean zur Einordnung des Rechtssatzes VwGH 96/15/0044 zitiert."
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40218063",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40072312",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40218066",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40218071",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12042277",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40145167",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40218077",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40218080",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40218081",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40218083",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40246267",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40218085",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40218086",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40218087",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40218089",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40072316",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40218091",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40218092",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40218093",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40218096",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40218097",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40218098",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40246269",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40246311",
+      "bekannt": [
+        "NOR40274686"
+      ],
+      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2); Abs 2 (Mahnfrist) unverändert, in AbgEO/Vollstreckbarkeit.lean im Kopf vermerkt.",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40145080",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40246313",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40145082",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40246323",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40176407",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40176409",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40176419",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40263662",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40263664",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR40151271",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40263665",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "21b",
+      "dokumentnummer": "NOR40228450",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40078956",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40078974",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40134558",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40228453",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40228480",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40078999",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40079000",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40079004",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40228485",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40263679",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40117172",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean",
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40228572",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40228573",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40228574",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40228576",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40140447",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40140476",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40140479",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40140481",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40140482",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40280413",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ],
+      "notiz": "Fassung ab 5. August 2026"
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40140540",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40280415",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40140543",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12017696",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12017697",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12029542",
+      "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ],
+      "notiz": "Abs 1 zitiert; Abs 2 (Rückwirkungsverbot) nicht modelliert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12016938",
+      "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40192229",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
     },
     {
       "kurz": "LAG 1984",
@@ -46203,6 +48056,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
@@ -46236,6 +48090,8 @@
       "norm": "ABGB §7",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -48864,7 +50720,25 @@
     {
       "gesichtet": [],
       "norm": "EAG §28",
-      "gericht": "Justiz, Vwgh, Bvwg",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EAG/Ausschreibung.lean"
       ],
@@ -48873,7 +50747,16 @@
     {
       "gesichtet": [],
       "norm": "EAG §73",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §73",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EAG/Foerdermittel.lean"
       ],
@@ -48882,7 +50765,34 @@
     {
       "gesichtet": [],
       "norm": "EAG §79",
-      "gericht": "Justiz, Vwgh, Vfgh, Bvwg",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EAG/Gemeinschaft.lean"
       ],
@@ -48891,7 +50801,16 @@
     {
       "gesichtet": [],
       "norm": "EAG §83",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §82)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §83",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EAG/Herkunftsnachweis.lean"
       ],
@@ -48900,7 +50819,16 @@
     {
       "gesichtet": [],
       "norm": "EAG §56",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §56",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EAG/Investitionszuschuss.lean"
       ],
@@ -48909,7 +50837,25 @@
     {
       "gesichtet": [],
       "norm": "EAG §11",
-      "gericht": "Justiz, Vwgh, Bvwg",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
@@ -48918,7 +50864,7 @@
     {
       "gesichtet": [],
       "norm": "EAG §98",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/EAG/Strafen.lean"
       ],
@@ -48926,6 +50872,17 @@
     },
     {
       "gesichtet": [],
+      "norm": "EAG §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [
+        "JWR_2024120070_20261022L08@2026-12-09"
+      ],
       "norm": "EStG 1988 §3",
       "gericht": "Vwgh",
       "dateien": [
@@ -49404,7 +51361,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §1",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
       ],
@@ -49413,7 +51379,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §19",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Beitraege.lean"
       ],
@@ -49422,7 +51397,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §43",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Leistungen.lean"
       ],
@@ -49458,7 +51442,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §95",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Versehrtenrente.lean"
       ],
@@ -49494,7 +51487,16 @@
     {
       "gesichtet": [],
       "norm": "NVG §25",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 23)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §25",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NVG/Beitrag.lean"
       ],
@@ -49503,7 +51505,16 @@
     {
       "gesichtet": [],
       "norm": "NVG §52",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 55, 56, 57, 58)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §52",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NVG/Pension.lean"
       ],
@@ -49512,7 +51523,16 @@
     {
       "gesichtet": [],
       "norm": "NVG §62",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 65, 67, 68)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §62",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NVG/Hinterbliebene.lean"
       ],
@@ -49603,7 +51623,20 @@
     {
       "gesichtet": [],
       "norm": "NISG",
-      "gericht": "Vwgh und Vfgh",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean",
+        "AustrianLawLean/NISG/Registrierung.lean",
+        "AustrianLawLean/NISG/Meldung.lean",
+        "AustrianLawLean/NISG/Aufsicht.lean",
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Abfragen \"NISG\", \"NISG §34\", \"NISG 2026 §34\": je 0 Treffer (das Gesetz gilt seit 1. Oktober 2026); Keine Rechtsprechung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NISG",
+      "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/NISG/Einstufung.lean",
         "AustrianLawLean/NISG/Registrierung.lean",
@@ -49635,7 +51668,16 @@
     {
       "gesichtet": [],
       "norm": "E-GovG 2004 §1b",
-      "gericht": "Vwgh und Vfgh",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 21; BVwG ebenfalls 0)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1b",
+      "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/EGovG/Verkehr.lean"
       ],
@@ -49653,7 +51695,16 @@
     {
       "gesichtet": [],
       "norm": "KDD-G",
-      "gericht": "Vwgh und Vfgh",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "je 0 Treffer (ebenso BVwG); KoPl-G (aufgehoben): 2 VwGH-Rechtssätze und 12 BVwG-Treffer zum Feststellungsverfahren, nicht zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KDD-G",
+      "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/KDDG/Strafen.lean"
       ],
@@ -50089,6 +52140,844 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Mehrdienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §53",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Berufsschule.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LDG 1984 §72",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean",
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PKG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PKG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §82",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Beschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §91",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §93",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §97a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Anfragen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §69",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §74",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Gesetzgebungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §101",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §102",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GOG-NR §103",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GOGNR/Ordnungsruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Anfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBezG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezBegrBVG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pyramide.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §24",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §25",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §49e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BezügeG §49e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §227",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §230",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §6a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §85",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisbKrV 2012 §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §225",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/StGB/Analogieverbot.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     }
   ],
