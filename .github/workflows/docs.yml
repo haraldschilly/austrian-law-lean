@@ -81,7 +81,12 @@ jobs:
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
           lake env lean --run verify/ApiIndex.lean > "$RUNNER_TEMP/api-index.tsv"
-          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE"
+          # Seite „Ausprobieren“: echte Ausgabe des Mietvertrags-Checks und des Beispiels site/beispiele/MeinVertrag.lean
+          mkdir -p "$RUNNER_TEMP/ausprobieren"
+          lake env lean AustrianLawLean/Pruefungen/Mietvertragscheck.lean > "$RUNNER_TEMP/ausprobieren/mietvertragscheck.txt"
+          lake env lean site/beispiele/MeinVertrag.lean > "$RUNNER_TEMP/ausprobieren/meinvertrag.txt"
+          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
+            --ausprobieren "$RUNNER_TEMP/ausprobieren"
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:

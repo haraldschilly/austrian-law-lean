@@ -87,6 +87,20 @@ theorem frage_gesellschafterdarlehen :
     rueckerstattung 2000000 (rueckforderbar true false none 2000000) = 2000000 := by
   decide
 
+open EKEG.Eigenkapitalersatz in
+/-- **Frage:** Unsere GmbH hat einen Sanierungsplan mit 30 % Quote erfüllt und ist jetzt saniert. Kann ich
+    mein Eigenkapital ersetzendes Darlehen von 20 000 Euro jetzt ganz zurückfordern?
+    **Antwort:** Nein, im Modell nur 6 000 Euro. Nach § 14 Abs 1 EKEG bleibt die Forderung nach einem
+    bestätigten Sanierungsplan gesperrt, „soweit der Rückzahlungsanspruch die Sanierungsplanquote
+    übersteigt“, und nach den Erläuterungen zur Regierungsvorlage gilt diese Kürzung auch nach der Sanierung
+    (eine Entscheidung des OGH dazu fand sich nicht). Ohne Sanierungsplan wäre nach der Sanierung alles
+    rückforderbar; vor der Sanierung wäre auch mit dem Sanierungsplan nichts rückforderbar. -/
+theorem frage_darlehen_nach_sanierungsplan :
+    rueckforderbar true true (some 300) 2000000 = 600000 ∧
+    rueckforderbar true true none 2000000 = 2000000 ∧
+    rueckforderbar true false (some 300) 2000000 = 0 := by
+  decide
+
 /-! ## Verlust des Stammkapitals -/
 
 open IO.InsolvenzGmbH URG.Reorganisation in
