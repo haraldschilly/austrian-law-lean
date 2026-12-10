@@ -112,15 +112,30 @@ Rechtssatz gefunden).
   offen):** § 8 Abs 6 Satz 1 WMG sagt, der Mindeststandard nach Abs 2 Z 1 erhöhe sich „mit dem gleichen Prozentsatz wie der
   Ausgleichszulagenrichtsatz“; 2017 bis 2025 trifft das bis auf ein Promille zu, 2026 nicht (1,7 gegen 2,7 Prozent). Ob der
   Abzug nach Abs 2 Z 1 vorgeht oder die Verordnung 2026 dem Satz 1 widerspricht, ist nicht entschieden (keine Rechtsprechung
-  gelesen); das Modell stellt nur den Zahlenunterschied fest.
-* **Wohngemeinschaft 2025 auf 2026: nach der Lesart minus 29 Prozent (`wg_2026_unter_2025`, `wg_sinkt_nur_2026`):** Die Verordnungen
+  gelesen); das Modell stellt nur den Zahlenunterschied fest. **Issue #172, teilweise:** Der Wortlaut des Abs 2 Z 1 („100 vH des
+  Ausgleichszulagenrichtsatzes nach § 293 Abs. 1 lit. a sublit. bb ASVG abzüglich des Betrages für die Krankenversicherung“,
+  `LWI40017903`) legt den Mindeststandard selbst als Richtsatz abzüglich des Krankenversicherungsbetrags fest; 1 308,39 mal 0,94
+  ergibt die 1 229,89 Euro der Verordnung 2026. Die Materialien zur Novelle (Initiativantrag LG-1492616-2025, Eingang 10. 11. 2025,
+  Erläuterungen zu Art I Z 7, wien.gv.at/ma08/infodat/2025/lg-1492616-2025-lat.pdf) sprechen von dem Basiswert als „Netto-
+  Ausgleichszulagenrichtsatz“: „Z 1: 100% des Netto-Ausgleichszulagenrichtsatzes (AZ) stehen weiterhin volljährigen Personen ab
+  dem vollendeten 25. Lebensjahr, die alleine in einer Wohnung leben, zu.“ Das stützt, dass der Abzug Teil des Mindeststandards
+  ist, entscheidet aber nicht, ob Abs 6 Satz 1 eine Fortschreibung des Nettobetrags oder des Bruttorichtsatzes meint. Weder in
+  den Materialien noch im RIS (Lvwg, Abfrage „WMG §8“) ein Rechtssatz zu Abs 6 gefunden.
+* **Wohngemeinschaft 2025 auf 2026: minus 29 Prozent (`wg_2026_unter_2025`, `wg_sinkt_nur_2026`):** Die Verordnungen
   2018 bis 2025 haben für die Wohngemeinschaft keine eigene Zeile (die Verordnung 2017 nennt sie in Abs 1 bei den
   Alleinstehenden).
   Nach dem Wortlaut des § 7 Abs 2 Z 1 WMG bildet jede volljährige Person in einer Wohngemeinschaft eine eigene Bedarfsgemeinschaft;
-  das Modell liest das so, dass für sie 2018 bis 2025 die Zeile der Alleinstehenden gilt (Lesart, kein Rechtssatz gefunden). 2026 gibt
+  **Issue #173, erster Teil beantwortet (Wortlaut; zweiter Teil, die Vereinbarkeit der Zeile mit § 5 Abs 2 SH-GG, bleibt offen):** § 8 Abs 2 Z 1 lit a WMG gibt den Mindeststandard „100 vH des Ausgleichszulagenrichtsatzes […]
+  abzüglich des Betrages für die Krankenversicherung a) für volljährige Personen ab dem vollendeten 25. Lebensjahr, die in einer
+  Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 1 leben (Alleinstehende)“ (gleichlautend in allen Fassungen vom 1. Februar 2018 bis
+  31. Dezember 2025: `LWI40012415`, `LWI40012854`, `LWI40013897`, `LWI40014774`, `LWI40016392`, `LWI40016850`). Die
+  Bedarfsgemeinschaft nach § 7 Abs 2 Z 1 ist genau die der Wohngemeinschaft („auch wenn sie mit anderen Personen in der Wohnung
+  leben (Wohngemeinschaft)“, `LWI40016849`; ebenso schon die Fassung ab 1. Februar 2018, `LWI40012414`). Für Volljährige ab 25 in einer
+  Wohngemeinschaft gilt daher 2018 bis 2025 die Zeile der Alleinstehenden; das Gesetz sagt es selbst, keine bloße Lesart. Ein
+  Rechtssatz dazu wurde nicht gefunden und ist nicht nötig. Erst die Novelle zum 1. Jänner 2026 (`LWI40017903`) trennt: lit a gilt
+  nur noch für Personen, „die alleine in der Wohnung leben“. 2026 gibt
   es für Personen ab 25 in einer Wohngemeinschaft eine eigene Zeile mit 70 Prozent. Sie ist die einzige Zeile, deren Betrag im
-  Jahreswechsel sinkt (`monoton_ausser_wohngemeinschaft`, `wg_sinkt_nur_2026`). Das Ergebnis hängt an der Lesart; nach einer anderen
-  Lesart des § 7 Abs 2 Z 1 WMG gäbe es für die Wohngemeinschaft vor 2026 keinen eigenen Wert (`none`). Zum Vergleich: Das
+  Jahreswechsel sinkt (`monoton_ausser_wohngemeinschaft`, `wg_sinkt_nur_2026`). Zum Vergleich: Das
   Grundsatzgesetz zählt Personen in einer Wohngemeinschaft zur Haushaltsgemeinschaft (§ 5 Abs 2 SH-GG), mit 70 Prozent je
   leistungsberechtigter volljähriger Person als Höchstsatz; ein Zahlenvergleich, keine Aussage über die Zulässigkeit der Zeile 2018
   bis 2025.
@@ -144,7 +159,7 @@ Rechtssatz gefunden).
 
 **Annahmen:** (1) Die Konstellationen sind Parameter; die Zuordnung (`Konstellation`) folgt dem Wortlaut der Absätze, in
 `Satz18` sind die zwölf Zeilen der Verordnungen ab 1. Februar 2018 getrennt. Die Wohngemeinschaft hat in den Verordnungen
-2018 bis 2025 keine eigene Zeile; `wert` setzt für sie die Zeile der Alleinstehenden (Lesart des § 7 Abs 2 Z 1 WMG, siehe Befund). (2) Die Jahreswerte sind der Stand im Dezember des
+2018 bis 2025 keine eigene Zeile; `wert` setzt für sie die Zeile der Alleinstehenden (§ 8 Abs 2 Z 1 lit a in Verbindung mit § 7 Abs 2 Z 1 WMG, siehe Befund, Issue #173, erster Teil). (2) Die Jahreswerte sind der Stand im Dezember des
 Jahres (2018: Verordnung ab 1. Februar 2018). (3) Der Basiswert nach § 5 SH-GG (Netto-Ausgleichszulagenrichtsatz für
 Alleinstehende) ist der Mindeststandard der Alleinstehenden desselben Jahres; ein eigener Wortlaut des Begriffs „Netto“ wurde
 nicht gelesen. (4) Gerundet wird kaufmännisch auf ganze Cent (`rund`); weder WMG noch Verordnungen regeln die Rundung.
@@ -272,7 +287,7 @@ def vo2025 : Satz18 :=
   ⟨120901, 120901, 84631, 90676, 60450, 120901, 90676, 90676, 60450, 120901, 90676, 32644⟩
 
 /-- Zeilen der Konstellationen in der Gliederung ab 1. Februar 2018. Die Wohngemeinschaft hat keine eigene Zeile
-    (`none`); die Lesart für 2018 bis 2025 steht in `wert`. -/
+    (`none`); die Zuordnung für 2018 bis 2025 steht in `wert`. -/
 def Satz18.zeile (s : Satz18) : Konstellation → Option Nat
   | .alleinstehend => some s.alleinstehend
   | .paar => some s.paarKundgemacht
@@ -316,8 +331,8 @@ def satz17 : Nat → Option Satz17
 
 /-- Mindeststandard einer Konstellation im Jahr `jahr` in Cent je Monat (Stand Dezember); `none`, wenn die Gliederung
     der Verordnung die Zeile nicht kennt oder für das Jahr keine Verordnung modelliert ist (nicht „null Euro“). 2026
-    ist `Mindeststandards.vo2026`. Für 2018 bis 2025 ist die Wohngemeinschaft die Zeile der Alleinstehenden (Lesart: § 7
-    Abs 2 Z 1 WMG, in den Fassungen seit 2018: Volljährige in Wohngemeinschaft bilden je eine eigene Bedarfsgemeinschaft; die
+    ist `Mindeststandards.vo2026`. Für 2018 bis 2025 ist die Wohngemeinschaft die Zeile der Alleinstehenden (§ 8 Abs 2 Z 1 lit a WMG: Alleinstehende sind
+    Volljährige „in einer Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 1“, und diese umfasst die Wohngemeinschaft; die
     Verordnungen nennen die Wohngemeinschaft nicht). 2017 steht sie in Abs 1 der Verordnung. -/
 def wert (jahr : Nat) (k : Konstellation) : Option Nat :=
   if jahr = 2026 then some (vo2026 k)
@@ -350,8 +365,8 @@ theorem wert_2026_ist_vo2026 : Konstellation.alle.all (fun k => wert 2026 k == s
 
 /-- Befund (ausgewiesen, folgt aus der Definition von `wert`): Zählt man die Zellen der Tabelle (zehn Jahre, neun
     Konstellationen), gibt es 85 Werte und 5 Lücken: 2017 hat nur vier Zeilen (Alleinstehende, Paar, Wohngemeinschaft,
-    Minderjährige); ab 2018 sind alle neun Zeilen belegt, die Wohngemeinschaft 2018 bis 2025 nach der Lesart in `wert`. Ohne
-    diese Lesart wären es 78 Werte und 12 Lücken. Lücken sind keine Nullwerte. -/
+    Minderjährige); ab 2018 sind alle neun Zeilen belegt, die Wohngemeinschaft 2018 bis 2025 nach `wert` (Wortlaut § 8 Abs 2 Z 1 lit a WMG). Ohne
+    diese Zuordnung wären es 78 Werte und 12 Lücken. Lücken sind keine Nullwerte. -/
 theorem luecken_und_werte :
     (jahre.map fun j => (Konstellation.alle.filter fun k => (wert j k).isSome).length) =
       [4, 9, 9, 9, 9, 9, 9, 9, 9, 9] := by
@@ -480,16 +495,16 @@ theorem monoton_nicht_leer :
       (jahrespaare.filter (fun p => (wert p.1 k).isSome ∧ (wert p.2 k).isSome)).length)).foldl (· + ·) 0 = 67 := by
   decide
 
-/-- Befund (nach der Lesart in `wert`): Die Wohngemeinschaft (Personen ab 25) bekommt 2026 weniger als 2025: 2025 die Zeile
+/-- Befund (Zuordnung nach § 8 Abs 2 Z 1 lit a WMG, siehe `wert`): Die Wohngemeinschaft (Personen ab 25) bekommt 2026 weniger als 2025: 2025 die Zeile
     der Alleinstehenden (1 209,01 Euro), 2026 die eigene Zeile mit 860,92 Euro, im Verhältnis 71 Prozent; das sind 348,09 Euro
-    weniger im Monat, obwohl die Alleinstehenden-Zeile um 1,7 Prozent stieg. Ohne die Lesart gibt es für 2025 keinen Wert. -/
+    weniger im Monat, obwohl die Alleinstehenden-Zeile um 1,7 Prozent stieg. Die Zeile 2025 folgt aus § 8 Abs 2 Z 1 lit a in Verbindung mit § 7 Abs 2 Z 1 WMG. -/
 theorem wg_2026_unter_2025 :
     wert 2025 .wohngemeinschaft = some 120901 ∧ wert 2026 .wohngemeinschaft = some 86092 ∧
     verhaeltnisProzent 120901 86092 = 71 ∧ 120901 - 86092 = 34809 ∧
     steigt (wert 2025 .wohngemeinschaft) (wert 2026 .wohngemeinschaft) = false := by
   decide
 
-/-- Befund (nach der Lesart in `wert`): Die Wohngemeinschaft sinkt nur im Jahreswechsel 2025 auf 2026; in allen anderen
+/-- Befund (Zuordnung nach `wert`): Die Wohngemeinschaft sinkt nur im Jahreswechsel 2025 auf 2026; in allen anderen
     Jahrespaaren (2017/2018 bis 2024/2025) ist der Betrag mindestens so groß wie im Vorjahr. -/
 theorem wg_sinkt_nur_2026 :
     (jahrespaare.filter fun p => !nichtSinkend (wert p.1 .wohngemeinschaft) (wert p.2 .wohngemeinschaft)) = [(2025, 2026)] := by

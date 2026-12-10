@@ -44,21 +44,36 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur` zu „PStG 2013 §9“, „§28“ und „§71“ beim VwGH, beim OGH (Justiz) und beim VfGH: jeweils 0 Treffer.
 Rechtsprechung zur Anzeigefrist, zur Reihenfolge der Anzeigepflichtigen oder zur Strafe nach § 71 wurde nicht gefunden; das Modell
-setzt den Wortlaut um.
+setzt den Wortlaut um. Zum Fristende an einem Samstag, Sonntag oder Feiertag (Issue #181, gelöst) tragen drei Quellen:
+* **Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983, Art 1 Abs 1** (`NOR12010622`): „Dieses Übereinkommen ist auf die Berechnung von Fristen auf dem Gebiet des Zivil-, Handels- und Verwaltungsrechts einschließlich des diese Gebiete betreffenden Verfahrensrechts anzuwenden, soweit diese Fristen festgesetzt worden sind a) durch Gesetz, von einem Gericht oder einer Verwaltungsbehörde“; **Art 5** (`NOR12010626`): „Samstage, Sonntage und gesetzliche Feiertage werden bei der Berechnung einer Frist mitgezählt. Fällt jedoch der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt.“ Österreichs Erklärung nach Art 1 Abs 2 (`NOR40232557`) schließt Art 3 Abs 1 und Art 5 nur „auf Fristen in Angelegenheiten – der Wahlen zu den allgemeinen Vertretungskörpern und den gesetzlichen beruflichen Interessenvertretungen, und – der Volksabstimmungen und Volksbegehren“ aus; das Personenstandsrecht ist nicht ausgenommen.
+* **VwGH 14. 12. 1995, 95/18/0786** (`JWT_1995180786_19951214X00`, Erkenntnis zur vierwöchigen Frist des § 6 Abs 3 AufG): „Da es sich bei der vierwöchigen Frist des § 6 Abs. 3 erster Satz Aufenthaltsgesetz (idF. vor der Novelle BGBl. Nr. 351/1995) um eine materiell rechtliche Frist handelt (vgl. etwa das hg. Erkenntnis vom 17. November 1994, Zl. 94/18/0748), kommt zwar nicht die nur für verfahrensrechtliche Fristen geltende Bestimmung des § 33 Abs. 2 AVG, wohl aber Art. 5 des Europäischen Übereinkommens über die Berechnung von Fristen samt Erklärung der Republik Österreich, BGBl. Nr. 254/1983, zur Anwendung“; die Frist wird verlängert, „daß sie den nächstfolgenden Werktag einschließt“ (so auch VwGH 18. 5. 1995, 95/18/0850). Der OGH folgt dem (1 Ob 9/03k, 25. 3. 2003, `JJT_20030325_OGH0002_0010OB00009_03K0000_000`, Punkt 4. 4.): Der VwGH löste die Frage dahin, „dass sich die Frist […] auf den nächstfolgenden Werktag verlängerte, wenn der letzte Fristtag auf einen Samstag, Sonntag, gesetzlichen Feiertag […] fiel“; der Ablauf einer materiell-rechtlichen Frist des Verwaltungsrechts sei „an sich in analoger Anwendung der §§ 902 f ABGB zu ermitteln, soweit es an spezifischen verwaltungsrechtlichen Regeln mangelt“ (Rechtssatz RS0117587, `ECLI:AT:OGH0002:2003:RS0117587`).
+* **OGH RS0060996** (`ECLI:AT:OGH0002:1991:RS0060996`, 5 Ob 100/90 ua, Normen Eur Fristenübk Art 1 und Art 5, GBG): „Fällt aber der letzte Tag einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen solchen Tag, so wird die Frist dahin verlängert, dass sie den nächstfolgenden Werktag einschließt.“
+Zu einer Frist des PStG selbst gibt es keine Entscheidung (jeweils 0 Treffer zu „PStG 2013 §9“, „§13“, „§28“, „§29“ bei VwGH, OGH, VfGH).
+
+## Spannungen
+
+### Die Anzeigefrist des § 9 Abs 1 PStG verlängert sich bei Fristende an einem Samstag, Sonntag oder Feiertag, obwohl der Wortlaut nur „spätestens eine Woche nach der Geburt“ sagt
+**Art:** Ergänzung
+
+**Wortlaut:** § 9 Abs 1 PStG: „Die Anzeige der Geburt hat spätestens eine Woche nach der Geburt […] zu erfolgen.“ (`NOR40258626`)
+
+**Rechtsprechung:** VwGH 14. 12. 1995, 95/18/0786 (zum AufG; keine Entscheidung zum PStG): Bei einer materiell rechtlichen Frist komme Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen zur Anwendung; fällt der letzte Tag auf einen Samstag, Sonntag oder gesetzlichen Feiertag, „so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt“. Die Übertragung auf die Anzeige nach dem PStG ist unsere Schlussfolgerung aus dem Wortlaut der Art 1 Abs 1 und Art 5 (Fristen des Verwaltungsrechts, durch Gesetz festgesetzt, vor deren Ablauf eine Handlung vorzunehmen ist).
+
+**Modell:** `geburtsanzeigeRechtzeitig` rechnet mit dem verschobenen Ende (`geburtsanzeigeLetzterTag`); `geburtsanzeige_sonntag` zeigt den Unterschied zum bloßen Wortlaut: Geburt am Sonntag, 6. 12. 2026, Anzeige am Montag, 14. 12. 2026: rechtzeitig, obwohl `geburtsanzeigeEnde` der 13. 12. ist.
 
 ## Annahmen (Lesart)
 
-1. **Fristende:** Das PStG ordnet keine Fristberechnung an. „Spätestens eine Woche nach der Geburt“ wird nach der Lesart des
-   § 902 Abs 2 ABGB gerechnet: Der Tag der Geburt zählt nicht mit, die Frist endet am Tag der nächsten Woche mit derselben Benennung,
-   das sind sieben Tage nach der Geburt (`geburtsanzeigeEnde`). Eine Verschiebung bei einem Samstag, Sonntag oder Feiertag (wie § 33 Abs 2
-   AVG) kennt das Modell nicht, weil das PStG sie nicht anordnet. Käme die analoge Anwendung der §§ 902 f ABGB (OGH RS0117587, nächster Satz) auch für
-   § 903 Satz 3 ABGB in Betracht („Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder
-   anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag“), endete die Frist bei
-   einer Geburt an einem Sonntag (6. 12. 2026) erst am Montag, 14. 12., nicht am Sonntag, 13. 12.; ob eine Anzeige eine „Erklärung“ in diesem Sinn ist
-   und ob § 903 Satz 3 hier analog gilt, ist nicht entschieden und im Modell nicht abgebildet (ebenso bei den Fristen in `Zustaendigkeit` und
-   `Vornamen`). Der OGH hält die §§ 902 f ABGB für materiell-rechtliche Fristen des
-   Verwaltungsrechts „an sich“ für analog anwendbar (OGH RS0117587, wörtlich in `Grundlagen/Lebensalter.lean`); ob die Anzeigefrist
-   eine solche Frist ist, ist nicht entschieden.
+1. **Fristende (Issue #181, gelöst):** Das PStG ordnet keine Fristberechnung an. „Spätestens eine Woche nach der Geburt“ wird so gerechnet: Der Tag der
+   Geburt zählt nicht mit, die Frist endet am Tag der nächsten Woche mit derselben Benennung, das sind sieben Tage nach der Geburt (`geburtsanzeigeEnde`, rechnerisches
+   Ende; Lesart nach § 902 Abs 2 ABGB, ebenso Art 4 Abs 1 des Fristenübereinkommens, „Tag der letzten Woche, der dem dies a quo im Namen entspricht“). Fällt dieser Tag auf einen Samstag, Sonntag oder
+   gesetzlichen Feiertag, verlängert sich die Frist auf den nächstfolgenden Werktag (`geburtsanzeigeLetzterTag`), und zwar unmittelbar nach **Art 5 des Europäischen Übereinkommens über
+   die Berechnung von Fristen** (BGBl. Nr. 254/1983), das die Berechnung von Fristen des Verwaltungsrechts erfasst, die durch Gesetz festgesetzt sind (Art 1 Abs 1), und das Österreich nur für Wahlen und
+   Volksabstimmungen ausgeschlossen hat; die Anzeige ist eine Handlung, die vor Ablauf der Frist vorzunehmen ist. Der VwGH wendet Art 5 auf materiell-rechtliche Fristen des Verwaltungsrechts an (95/18/0786, 95/18/0850); § 903 Satz 3 ABGB muss
+   dafür nicht herangezogen werden (er sagt dasselbe: „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag“).
+   Ob die Anzeigefrist materiell-rechtlich oder verfahrensrechtlich ist, ist nicht entschieden; im zweiten Fall verschöbe § 33 Abs 2 AVG sie ebenso, aber zusätzlich bei Karfreitag und 24. Dezember. Das Modell nimmt den
+   Kalender als Parameter (`AVG.Fristen.Kalender`, `verschiebe`): Wer Art 5 folgt, nimmt Karfreitag (notifizierter Feiertag) und lässt den 24. Dezember aus der Liste, sonst gilt die Liste des § 33 Abs 2 AVG.
+   Beispiel: Geburt am Sonntag, 6. 12. 2026: rechnerisches Ende Sonntag, 13. 12.; letzter Tag Montag, 14. 12. (`geburtsanzeige_sonntag`). Dasselbe gilt für die 14 Tage in `Zustaendigkeit` und die 40 Tage in `Vornamen`.
+   Nicht entschieden ist nur, ob die Anzeige am letzten Tag nur während der gewöhnlichen Amts- oder Geschäftsstunden möglich ist (Art 3 Abs 2): Uhrzeiten sind nicht modelliert.
 2. **Werktag:** „Am auf den Todesfall folgenden Werktag“ (§ 28 Abs 1): Das PStG sagt nicht, ob der Samstag ein Werktag ist; es nennt
    auch keine Feiertage. Der Werktagsbegriff ist deshalb Parameter (`werktag : Tag → Bool`); die Beispiele zeigen beide Lesarten
    (`werktagMoSa`: Samstag ist Werktag; `werktagMoFr`: Montag bis Freitag, beide ohne gesetzliche Feiertage, aus `AVG.Fristen`). Rechtsprechung zum
@@ -73,8 +88,9 @@ setzt den Wortlaut um.
 
 ## Befunde
 
-* **Eine Woche sind sieben Tage (`geburtsanzeige_grenze`):** Am siebten Tag nach der Geburt ist die Anzeige noch rechtzeitig, am achten nicht
-  mehr (Lesart, siehe oben).
+* **Eine Woche sind sieben Tage (`geburtsanzeige_grenze`):** Ist der siebte Tag nach der Geburt ein Werktag, ist die Anzeige an diesem Tag noch rechtzeitig, am achten nicht
+  mehr (Lesart, siehe oben). Fällt der siebte Tag auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (`geburtsanzeige_sonntag`,
+  `geburtsanzeige_feiertag`; Art 5 des Fristenübereinkommens, Annahme 1). Gilt nur für die Wochenfrist des § 9 Abs 1; die Todesanzeige hängt am „Werktag“ (Annahme 2).
 * **Der Werktagsbegriff entscheidet die Todesanzeige (`todesanzeige_freitag`):** Stirbt jemand am Freitag, 4. Dezember 2026, ist die Anzeige
   nach der Lesart „Samstag ist Werktag“ bis Samstag, 5. Dezember, fällig, nach der Lesart „Montag bis Freitag“ erst bis Montag, 7. Dezember.
   Das Gesetz entscheidet das nicht.
@@ -104,6 +120,11 @@ open AustrianLawLean.AVG.Fristen
 
 /-! ## Geburtsanzeige (§ 9 PStG) -/
 
+/-- Der erste Tag ab `t` (einschließlich), für den `werktag` wahr ist; höchstens `f` Tage werden geprüft (Termination). -/
+def ersterWerktagAb (werktag : Tag → Bool) : Nat → Tag → Tag
+  | 0, t => t
+  | f + 1, t => if werktag t then t else ersterWerktagAb werktag f (t + 1)
+
 /-- § 9 Abs 1 Satz 1 PStG: Die Anzeige der Geburt hat „spätestens eine Woche nach der Geburt“ zu erfolgen: Lesart sieben Tage
     (Annahme 1). -/
 def geburtsfristTage : Nat := 7
@@ -112,10 +133,16 @@ def geburtsfristTage : Nat := 7
     § 902 Abs 2 ABGB, Annahme 1). `geburt` ist die Tageszahl des Geburtstags. -/
 def geburtsanzeigeEnde (geburt : Tag) : Tag := geburt + geburtsfristTage
 
+/-- § 9 Abs 1 Satz 1 PStG: Letzter Tag der Anzeigefrist nach Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983): Fällt das
+    rechnerische Ende (`geburtsanzeigeEnde`) auf einen Samstag, Sonntag oder Feiertag des Kalenders `k`, so ist es der nächstfolgende Tag, der keiner dieser Tage ist
+    (`AVG.Fristen.verschiebe`; Annahme 1, Issue #181). -/
+def geburtsanzeigeLetzterTag (k : Kalender) (geburt : Tag) : Tag :=
+  verschiebe k maxVerschiebung (geburtsanzeigeEnde geburt)
+
 /-- § 9 Abs 1 PStG: Die Anzeige, die am Tag `eingang` bei der Behörde (oder dem Service) einlangt, ist rechtzeitig, wenn dieser Tag nicht
-    nach dem Fristende liegt. Vorausgesetzt ist `geburt ≤ eingang`. -/
-def geburtsanzeigeRechtzeitig (geburt eingang : Tag) : Bool :=
-  decide (eingang ≤ geburtsanzeigeEnde geburt)
+    nach dem letzten Tag der Frist (`geburtsanzeigeLetzterTag`) liegt. Vorausgesetzt ist `geburt ≤ eingang`. -/
+def geburtsanzeigeRechtzeitig (k : Kalender) (geburt eingang : Tag) : Bool :=
+  decide (eingang ≤ geburtsanzeigeLetzterTag k geburt)
 
 /-- Wer von den Umständen her als Anzeigender der Geburt in Betracht kommt (§ 9 Abs 2 Z 1 bis 5 PStG). -/
 inductive Anzeigender where
@@ -203,11 +230,6 @@ def todesanzeiger (t : Todesumstaende) : Todesanzeiger :=
   else if t.sonstigeWissen then .sonstige
   else .niemandGenannt
 
-/-- Der erste Tag ab `t` (einschließlich), für den `werktag` wahr ist; höchstens `f` Tage werden geprüft (Termination). -/
-def ersterWerktagAb (werktag : Tag → Bool) : Nat → Tag → Tag
-  | 0, t => t
-  | f + 1, t => if werktag t then t else ersterWerktagAb werktag f (t + 1)
-
 /-- Der erste Werktag nach dem Tag `tod` (Annahme 3): der Todestag selbst zählt nicht. Es werden höchstens 14 Tage geprüft; mehr als
     14 aufeinanderfolgende Nicht-Werktage gibt es nicht. -/
 def folgenderWerktag (werktag : Tag → Bool) (tod : Tag) : Tag :=
@@ -288,18 +310,47 @@ def sanktion (gerichtlichStrafbar : Bool) (v : Verstoss) : Sanktion :=
 
 /-! ## Sätze -/
 
-/-- § 9 Abs 1: Eine Woche sind sieben Tage; am siebten Tag nach der Geburt noch rechtzeitig, am achten nicht mehr (Lesart). -/
-theorem geburtsanzeige_grenze (geburt : Tag) :
-    geburtsanzeigeRechtzeitig geburt (geburt + 7) = true ∧
-    geburtsanzeigeRechtzeitig geburt (geburt + 8) = false := by
-  simp [geburtsanzeigeRechtzeitig, geburtsanzeigeEnde, geburtsfristTage]
+/-- § 9 Abs 1: Eine Woche sind sieben Tage; ist der siebte Tag nach der Geburt kein freier Tag, ist die Anzeige an diesem Tag noch rechtzeitig, am achten nicht mehr (Lesart). -/
+theorem geburtsanzeige_grenze (k : Kalender) (geburt : Tag) (h : frei k (geburt + 7) = false) :
+    geburtsanzeigeRechtzeitig k geburt (geburt + 7) = true ∧
+    geburtsanzeigeRechtzeitig k geburt (geburt + 8) = false := by
+  have hl : geburtsanzeigeLetzterTag k geburt = geburt + 7 := by
+    simpa [geburtsanzeigeLetzterTag, geburtsanzeigeEnde, geburtsfristTage, maxVerschiebung] using
+      werktag_bleibt k 13 (geburt + 7) h
+  simp [geburtsanzeigeRechtzeitig, hl]
 
-/-- Eine Anzeige am Geburtstag selbst ist rechtzeitig (Nicht-Leerheit zu `geburtsanzeige_grenze`): Geburt am 4. 12. 2026, Anzeige am 11. 12.
-    ist rechtzeitig, am 12. 12. nicht. -/
+/-- Das verschobene Ende liegt nie vor dem rechnerischen Ende (die Verlängerung macht die Frist nie kürzer). -/
+theorem letzter_tag_nie_frueher (k : Kalender) (geburt : Tag) :
+    geburtsanzeigeEnde geburt ≤ geburtsanzeigeLetzterTag k geburt :=
+  verschiebe_nie_frueher k maxVerschiebung _
+
+/-- Beispiel (Nicht-Leerheit zu `geburtsanzeige_grenze`): Geburt am Freitag, 4. 12. 2026 (siebter Tag: Freitag, 11. 12., kein freier Tag): Anzeige am 4. 12. und am 11. 12. rechtzeitig,
+    am 12. 12. nicht. -/
 theorem geburtsanzeige_beispiel :
-    geburtsanzeigeRechtzeitig (tagNr 2026 12 4) (tagNr 2026 12 4) = true ∧
-    geburtsanzeigeRechtzeitig (tagNr 2026 12 4) (tagNr 2026 12 11) = true ∧
-    geburtsanzeigeRechtzeitig (tagNr 2026 12 4) (tagNr 2026 12 12) = false := by
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 4) (tagNr 2026 12 4) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 4) (tagNr 2026 12 11) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 4) (tagNr 2026 12 12) = false := by
+  decide
+
+/-- Art 5 Fristenübereinkommen, Issue #181 (Sonntag): Geburt am Sonntag, 6. 12. 2026. Das rechnerische Ende ist Sonntag, der 13. 12.; letzter Tag ist Montag, der 14. 12.:
+    Anzeige am 13. und 14. 12. rechtzeitig, am 15. 12. nicht. Ohne die Verlängerung wäre der 14. 12. verspätet (`geburtsanzeigeEnde`). -/
+theorem geburtsanzeige_sonntag :
+    geburtsanzeigeEnde (tagNr 2026 12 6) = tagNr 2026 12 13 ∧
+    geburtsanzeigeLetzterTag kalender2026 (tagNr 2026 12 6) = tagNr 2026 12 14 ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 13) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 14) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 15) = false := by
+  decide
+
+/-- Art 5 (Samstag und Feiertag): Geburt am Samstag, 5. 12. 2026: rechnerisches Ende Samstag, 12. 12., letzter Tag Montag, 14. 12. Geburt am Dienstag, 1. 12. 2026: rechnerisches Ende
+    ist Dienstag, der 8. 12. (Mariä Empfängnis), letzter Tag Mittwoch, der 9. 12.; am 10. 12. ist die Anzeige verspätet. -/
+theorem geburtsanzeige_feiertag :
+    geburtsanzeigeLetzterTag kalender2026 (tagNr 2026 12 5) = tagNr 2026 12 14 ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 5) (tagNr 2026 12 14) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 5) (tagNr 2026 12 15) = false ∧
+    geburtsanzeigeLetzterTag kalender2026 (tagNr 2026 12 1) = tagNr 2026 12 9 ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 9) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 1) (tagNr 2026 12 10) = false := by
   decide
 
 /-- Vorrang der Krankenanstalt (§ 9 Abs 2 Z 1): ist das Kind in einer Krankenanstalt geboren, obliegt die Anzeige deren Leiter, was immer

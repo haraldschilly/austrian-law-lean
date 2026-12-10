@@ -96,8 +96,8 @@ theorem geburt :
     Anzeige.geburtsanzeiger
       { inKrankenanstalt := true, arztOderHebammeAnwesend := true, elternteilImstande := true,
         behoerdeErmittelt := false, sonstigeWissen := false } = .krankenanstalt ∧
-    Anzeige.geburtsanzeigeRechtzeitig (tagNr 2027 3 15) (tagNr 2027 3 22) = true ∧
-    Anzeige.geburtsanzeigeRechtzeitig (tagNr 2027 3 15) (tagNr 2027 3 23) = false ∧
+    Anzeige.geburtsanzeigeRechtzeitig kalender2026 (tagNr 2027 3 15) (tagNr 2027 3 22) = true ∧
+    Anzeige.geburtsanzeigeRechtzeitig kalender2026 (tagNr 2027 3 15) (tagNr 2027 3 23) = false ∧
     Zustaendigkeit.geburtseintragung (.ermittelt "Graz") = "Graz" := by
   decide
 

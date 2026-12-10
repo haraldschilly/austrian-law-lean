@@ -15,7 +15,7 @@ Modell kommt mit derselben Stichtagsregel zum selben Ergebnis.
 * **Angewandte Rechtssätze:** RS0028823 (`JJR_19530421_OGH0002_0040OB00081_5300000_001`; 4 Ob 81/53 bis 8 ObS 4/24g, neun Entscheidungen): „Die Dauer der
   Kündigungsfrist richtet sich nach den Verhältnissen im Zeitpunkt der Kündigung.“ Und RS0134935 (`JJR_20240626_OGH0002_008OBS00005_23B0000_000`,
   bisher nur diese Entscheidung, die sich auf 4 Ob 81/53, den Stammrechtssatz RS0028823 und Literatur stützt; eine gegenteilige Entscheidung ist im RIS
-  nicht zu finden; **Einzelentscheidung**, daher nur bedingt „gefestigt“, siehe unten): „Relevanter Stichtag ist also der Tag, an dem für den anvisierten Endtermin unter Wahrung der kürzeren Frist letztmöglich die
+  nicht zu finden; der Rechtssatz selbst nennt nur diese Entscheidung, die Regel wird aber von weiteren Senatsentscheidungen angewandt, siehe unten, Issue #116 gelöst): „Relevanter Stichtag ist also der Tag, an dem für den anvisierten Endtermin unter Wahrung der kürzeren Frist letztmöglich die
   Kündigung ausgesprochen werden kann. Hat der Arbeitnehmer an diesem Tag bereits das entsprechende Dienstjahr vollendet, dann muss die längere Frist
   eingehalten werden.“
 * **Tragende Stelle (RIS-Volltext, Rz 15 bis 17):** „Im hier vorliegenden Fall wäre bei einem anvisierten Kündigungstermin 30. 9. 2022 der letzte die
@@ -29,6 +29,18 @@ Modell kommt mit derselben Stichtagsregel zum selben Ergebnis.
   zuletzt 8 ObS 5/23b).“ Gegenstück im selben Rechtssatz: T4 (4 Ob 99/82, 21. 9. 1982): Dass der Kündigungstermin „bereits in jene Zeit fiel, in der
   eine sechsmonatige Kündigungsfrist gegolten hätte, ist unerheblich“. Beides ist mit dem Fall vereinbar (es entscheidet der letzte Kündigungstag, nicht der
   Endtermin); das ist eine Lesart, ein Gericht sagt es nicht ausdrücklich. Eine gegenteilige Entscheidung zum Stichtag ist nicht bekannt.
+* **Zweite Entscheidung, die die Regel anwendet (Issue #116 gelöst; selbst im RIS gelesen):** OGH 8 ObS 5/24d, 14. 1. 2025
+  (`JJT_20250114_OGH0002_008OBS00005_24D0000_000`, ECLI:AT:OGH0002:2025:008OBS00005.24D.0114.000; Arbeiter nach dem KV für Bedienstete der österreichischen
+  Seilbahnen, Austritt nach § 25 IO; strittig war, ob es bei der zweiwöchigen Frist nach § 14 Z 2 KV bleibt; die Revision kam auf den Stichtag nicht
+  mehr zurück, der OGH verweist in Rz 30 auf 8 ObS 5/23b, „welche das Berufungsgericht zutreffend auf den vorliegenden Fall angewandt hat“), Rz 15: „Dieses Recht muss bereits in dem Zeitpunkt vorhanden sein, in dem spätestens
+  gekündigt werden konnte (8 ObS 5/23b Rz 12).“ Und Rz 31: „Relevanter Stichtag ist der Tag, an dem für den anvisierten Endtermin unter Wahrung der
+  kürzeren Frist die Kündigung durch den Arbeitgeber letztmöglich ausgesprochen werden könnte. Der letzte Tag zur Wahrung der zweiwöchigen Frist zur
+  Kündigung zum 13. 8. 2023 wäre hier der 30. 7. 2023 gewesen, an dem der Kläger aber das zweite Dienstjahr noch nicht vollendet hatte.“ Das ist zugleich die
+  Gegenprobe zur Grenze: Dort bleibt es bei der kürzeren Frist, weil das Dienstjahr am Stichtag noch nicht vollendet war. Das Modell rechnet die Stufen des
+  § 20 Abs 2 AngG, nicht die des KV; die Stichtagsregel ist aber dieselbe. Der OGH wendet sie damit (8 ObS 5/23b, 8 ObS 5/24d, 9 ObA 60/24z) in drei
+  Senatsentscheidungen an. Das OLG Graz, 12. 3. 2026, 7 Ra 1/26k (`JJT_20260312_OLG0639_0070RA00001_26K0000_000`, kein Höchstgericht, nur Hinweis), übernimmt
+  sie für eine vertragliche Frist nach vollendetem ersten Dienstjahr. 8 ObS 4/24g (27. 2. 2025), das RS0028823 ebenfalls führt, nennt nur den Grundsatz „nach den
+  Verhältnissen im Zeitpunkt der Kündigung“ (Rz 14) und wendet den Stichtag nicht an.
 
 ## Sachverhalt
 

@@ -100,7 +100,19 @@ den Rechtssatz RS0134239 (siehe `ESAEG.Deckung`), zur Anlegerentschädigung kein
 Gesetz sagt nichts zur Rundung; Lesart). Das Fristende der Anmeldefrist (ein Jahr „ab der Kundmachung“) ist der Tag gleicher Zahl
 im Folgejahr (`Grundlagen.Datum.plusJahre`); das ESAEG ordnet eine Fristregel nicht an (Lesart, keine Rechtsprechung gefunden).
 Ebenso die drei Monate ab Feststellung (`Datum.plusMonate`). Die Übergangsregel für Sicherungsfälle vor dem 1. 1. 2028, die
-nach 2027 abgewickelt werden, steht nicht in § 61 (keine Übergangsvorschrift gelesen): Das Modul wählt die Fassung nach dem
+nach 2027 abgewickelt werden, steht nicht in § 61. Issue #142, teilweise: Die Kundmachung BGBl. I Nr. 88/2026 (ausgegeben am
+16. 10. 2026, Art 15) enthält für das ESAEG nur die Aufhebung der §§ 45 Abs 4 Z 4, 50 Abs 4 letzter Satz und 51 Abs 2 und den
+neuen § 61 Abs 9; ein Wort zu „Sicherungsfall“ oder zu laufenden Verfahren steht in keinem der 16 Artikel (Volltext gelesen).
+Auch die Parallelnormen schweigen: BWG § 107 Abs 122 (Art 14 Z 5) lässt § 3 Abs 8 neu mit 1. Jänner 2028 in Kraft treten und
+bestimmt sonst nur, dass § 1 Abs 1 Z 21, § 2 Z 59 und 59a und § 3 Abs 7 „mit Ablauf des 31. Dezember 2027 außer Kraft“ treten;
+die Inkrafttretensregel des BMSVG (§ 73 Abs 43 idF Art 8 Z 48) enthält keine Regel für die Sicherungseinrichtung, und § 47
+Abs 7 BMSVG (Art 8 Z 43) lässt nur bestehende Konzessionen „als Zulassung gemäß § 20a Abs. 1“ gelten. Die Erläuterungen
+(592 BlgNR XXVIII. GP, Zu Artikel 15 Z 1) nennen als Grund nur: „Da Betriebliche Vorsorgekassen künftig nicht mehr als
+Kreditinstitute gemäß § 1 Abs. 1 BWG gelten werden und somit auch nicht mehr Mitglied der gemäß diesem Bundesgesetz für
+Kreditinstitute zuständigen Sicherheitseinrichtungen sein sollen“, und zu Z 2: „Bestimmung zum Inkrafttreten.“ Eine
+Sonderregel für zuvor eingetretene Sicherungsfälle gibt es also weder im Gesetz noch in den Materialien; welche Fassung dann für
+einen Sicherungsfall im Dezember 2027 mit Auszahlung 2028 gilt (Zeitpunkt des Sicherungsfalls, der Anmeldung oder der
+Auszahlung), entscheidet keine gefundene bindende Quelle (keine ESAEG-Judikatur im RIS). Das Modul wählt die Fassung nach dem
 Datum des Sicherungsfalls nicht selbst, sondern nimmt sie als Parameter. Die Höhe der Forderung ist der Marktwert zum
 Sicherungsfall (§ 50 Abs 2) und wird vom Aufrufer übergeben.
 
