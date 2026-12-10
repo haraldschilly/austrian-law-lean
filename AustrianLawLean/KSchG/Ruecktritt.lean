@@ -89,6 +89,13 @@ Text gelesen).
   (Monatsende nach der Regel des § 32 Abs 2 AVG, `AVG.Fristen.plusMonate`) ist die Frist bei einem
   dazwischenliegenden 29. Februar einen Tag länger: 380 statt 379 Tage (`fristendeAbDatum`,
   `schaltjahr_380_tage`). Die Zahl 379 gilt also nur im Tagesmodell.
+* **Lesart: zuerst die Monate oder zuerst die Tage? (`LesartReihenfolge`, `reihenfolge_weicht_ab`, `keine_lesart_immer_laenger`):**
+  „zwölf Monaten und 14 Tagen“ sagt nicht, in welcher Reihenfolge gezählt wird. Das Modell rechnete bis 10. 12. 2026 still zuerst
+  die Monate (`fristendeAbDatum_monateZuerst`); das ist eine Lesart. Die beiden Reihenfolgen weichen nur bei einem Fristbeginn ab
+  dem 15. Februar ab, wenn genau eines der beiden Februare 29 Tage hat, und dann um einen Tag (`reihenfolge_grenzen`,
+  `reihenfolge_maerz_gleich`). Keine Lesart ist immer die längere: Von 2023 nach 2024 endet die Frist mit den Tagen zuerst einen
+  Tag später, von 2028 nach 2029 einen Tag früher. Eine Entscheidung dazu fand sich im RIS nicht. Offenes Recht hat dieselbe Frage
+  unabhängig gemeldet (https://offenesrecht.at/#/code/befund/1).
 * **Ohne Urkunde läuft die lange Frist (`ohne_urkunde_379_tage`)**; wird die Urkunde mit der Belehrung am
   Anfang übergeben, sind es 14 Tage (`urkunde_am_anker_14_tage`); wird sie innerhalb der zwölf Monate
   nachgeholt, endet die Frist 14 Tage danach (`nachholung_14_tage_danach`). Eine spätere Urkunde bringt nie
@@ -233,6 +240,55 @@ def fristendeAbDatum (a : AVG.Fristen.Datum) (urkunde : Option AVG.Fristen.Datum
   match urkunde with
   | none => langEnde + 14
   | some u => if u.toTag ≤ langEnde then max u.toTag a.toTag + 14 else langEnde + 14
+
+/-- § 3 Abs 1 Satz 4 KSchG: „eine Frist von zwölf Monaten und 14 Tagen“. Der Wortlaut sagt nicht, in welcher Reihenfolge
+    die beiden Teile im Kalender gezählt werden. `monateZuerst`: erst zwölf Monate, dann 14 Tage (so rechnen
+    `fristendeAbDatum` und `fristendeAb`); `tageZuerst`: erst 14 Tage, dann zwölf Monate. Eine Entscheidung dazu fand sich
+    im RIS nicht (`ris.py judikatur --suchworte "zwölf Monaten und 14 Tagen" --gericht Justiz`, 10. 12. 2026: kein Treffer
+    zum KSchG). Die Frage hat die Plattform Offenes Recht unabhängig als Mehrdeutigkeit gemeldet (Befund 1, 10. 12. 2026). -/
+inductive LesartReihenfolge where
+  /-- Erst zwölf Monate, dann 14 Tage. -/
+  | monateZuerst
+  /-- Erst 14 Tage, dann zwölf Monate. -/
+  | tageZuerst
+  deriving DecidableEq, Repr
+
+/-- Ende der langen Frist ohne Urkunde (§ 3 Abs 1 Satz 4) ab dem Fristbeginn `a`, je nach Lesart der Reihenfolge; Monate nach
+    `AVG.Fristen.plusMonate` (gleicher Kalendertag, fehlender Tag: Monatsletzter). -/
+def langesEnde (l : LesartReihenfolge) (a : AVG.Fristen.Datum) : Nat :=
+  match l with
+  | .monateZuerst => (AVG.Fristen.plusMonate a 12).toTag + 14
+  | .tageZuerst => (AVG.Fristen.plusMonate (AVG.Fristen.Datum.ofTag (a.toTag + 14)) 12).toTag
+
+/-- *Ausgewiesen:* `fristendeAbDatum` ohne Urkunde rechnet nach der Lesart `monateZuerst` (Entfaltung der Definitionen). -/
+theorem fristendeAbDatum_monateZuerst (a : AVG.Fristen.Datum) :
+    fristendeAbDatum a none = langesEnde .monateZuerst a := rfl
+
+/-- **Befund (Lesarten weichen ab):** Fristbeginn 17. Februar 2023: erst die Monate ergibt den 2. März 2024, erst die Tage den
+    3. März 2024. -/
+theorem reihenfolge_weicht_ab :
+    langesEnde .monateZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 2 ∧
+    langesEnde .tageZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 3 := by decide
+
+/-- **Befund (keine Lesart ist immer die längere):** Liegt nach einem Fristbeginn ab dem 15. Februar das Schaltjahr im zweiten
+    Jahr (2023 → 2024), endet die Frist nach `tageZuerst` einen Tag später; liegt es im ersten (2028 → 2029), einen Tag früher. -/
+theorem keine_lesart_immer_laenger :
+    (List.range 14).all (fun i => langesEnde .tageZuerst ⟨2023, 2, 15 + i⟩ = langesEnde .monateZuerst ⟨2023, 2, 15 + i⟩ + 1) = true ∧
+    (List.range 14).all (fun i => langesEnde .tageZuerst ⟨2028, 2, 15 + i⟩ + 1 = langesEnde .monateZuerst ⟨2028, 2, 15 + i⟩) = true := by
+  decide
+
+/-- **Grenzen beidseitig:** Beginn am 14. Februar 2023: beide Lesarten gleich; am 15. Februar: verschieden. Beginn am 28. Februar
+    2023: verschieden; am 1. März 2023: gleich. -/
+theorem reihenfolge_grenzen :
+    langesEnde .tageZuerst ⟨2023, 2, 14⟩ = langesEnde .monateZuerst ⟨2023, 2, 14⟩ ∧
+    langesEnde .tageZuerst ⟨2023, 2, 15⟩ ≠ langesEnde .monateZuerst ⟨2023, 2, 15⟩ ∧
+    langesEnde .tageZuerst ⟨2023, 2, 28⟩ ≠ langesEnde .monateZuerst ⟨2023, 2, 28⟩ ∧
+    langesEnde .tageZuerst ⟨2023, 3, 1⟩ = langesEnde .monateZuerst ⟨2023, 3, 1⟩ := by decide
+
+/-- **Befund (meist gleich):** Ohne Februar im Zeitraum stimmen beide Lesarten überein, etwa für jeden Fristbeginn im März 2026. -/
+theorem reihenfolge_maerz_gleich :
+    (List.range 31).all (fun i => langesEnde .tageZuerst ⟨2026, 3, 1 + i⟩ = langesEnde .monateZuerst ⟨2026, 3, 1 + i⟩) = true := by
+  decide
 
 /-- Fristende einer Fristlage (siehe `fristendeAb`). -/
 def fristende (f : Fristlage) : Nat := fristendeAb (anker f) f.urkundeTag
