@@ -76,14 +76,55 @@ Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm 
 * **RS0078856 (OGH, zuletzt 4 Ob 91/24x, 25.2.2025):** „§ 7 Abs 1 UWG gewährt dem durch die Behauptung oder
   Verbreitung herabsetzender Tatsachen Verletzten einen Schadenersatzanspruch, sofern diese Tatsachen
   nicht erweislich wahr sind. Das Gesetz normiert hier eine Verschuldenshaftung mit umgekehrter
-  Beweislast, also gegebenenfalls auch eine Haftung bei gutem Glauben.“ Das Modell gibt den
-  Schadenersatz bei „nicht erweislich wahr“ ohne Entlastungsbeweis (Parameter fehlt, offen).
+  Beweislast, also gegebenenfalls auch eine Haftung bei gutem Glauben.“ Gleichlautend RS0079042
+  (Stammentscheidung OGH 4 Ob 126/89 vom 5.12.1989, SZ 62/192, `ECLI:AT:OGH0002:1989:0040OB00126.89.1205.000`).
+  In beiden Stammentscheidungen folgt der Anspruch allein aus dem gescheiterten Wahrheitsbeweis, ein
+  Vorbringen zum Verschulden prüft der OGH nicht: „Da den Beklagten der Wahrheitsbeweis nicht gelungen
+  ist, besteht der Schadenersatzanspruch der Klägerin grundsätzlich zu Recht.“ (4 Ob 126/89) „Da der
+  Beklagte in Ansehung der in Rede stehenden Behauptung zu Punkt 1.a des Klagebegehrens den
+  Wahrheitsbeweis gar nicht angetreten hat, besteht der Schadenersatzanspruch der Klägerin grundsätzlich
+  zu Recht.“ (4 Ob 135/90 vom 6.11.1990, `ECLI:AT:OGH0002:1990:0040OB00135.9.1106.000`) Umgesetzt in
+  `schadenersatzRechtsprechung` mit dem Parameter `Entlastungsbeweis` (Spannung unten).
 * **RS0079736 (OGH, 4 Ob 1089/93 vom 28.9.1993, zuletzt 6 Ob 262/10p; zu § 7 UWG und § 1330 Abs 2
   ABGB):** „Der gute Glaube reicht nicht aus, einen Verstoß gegen § 7 UWG auszuschließen. Der Verbreiter
-  einer kreditschädigenden Tatsachenbehauptung muss den Wahrheitsbeweis erbringen.“ Damit ist
-  entschieden, dass der gute Glaube allein (zum Beispiel nach einem Gerücht) nicht entlastet. Nicht
-  entschieden ist, ob und welche andere Entlastung (etwa Sorgfalt bei der Prüfung) der Mitteilende
-  gegenüber dem Schadenersatzanspruch führen kann; die Rechtssätze sagen dazu nichts (Issue 27).
+  einer kreditschädigenden Tatsachenbehauptung muss den Wahrheitsbeweis erbringen.“ Die Stammentscheidung
+  (`ECLI:AT:OGH0002:1993:0040OB01089.93.0928.000`) erging im Provisorialverfahren (Revisionsrekurs, § 528
+  ZPO; die Beklagte hatte die Wahrheit nicht „bescheinigt“), nicht zum Schadenersatz: „Die Beklagte hat
+  sich nur darauf berufen, daß sie die Aussage […] im guten Glauben auf die Aussage des Geschäftsführers
+  der Klägerin gemacht habe.“
+* **OGH 4 Ob 163/89 vom 20.2.1990** (`ECLI:AT:OGH0002:1990:0040OB00163.89.0220.000`; Klage auf
+  Unterlassung und Urteilsveröffentlichung): „§ 7 UWG setzt kein Verschulden des Beklagten voraus (SZ
+  50/86); es genügt, daß die wahrheitswidrig behauptete Tatsache objektiv geeignet ist, das Unternehmen
+  oder den Kredit des Klägers zu schädigen (ÖBl 1984, 102). Den Verbreiter einer zur Schädigung
+  geeigneten Behauptung schützt nur der Wahrheitsbeweis, nicht sein guter Glaube“. Zum Widerruf OGH
+  6 Ob 2334/96w vom 27.2.1997 (`ECLI:AT:OGH0002:1997:0060OB02334.96W.0227.000`, zu § 1330 ABGB): Der
+  Widerrufsanspruch ist „für den Bereich des gewerblichen Rechtsschutzes zufolge des § 15 UWG ein vom
+  Unterlassungsanspruch umfaßter Beseitigungsanspruch, dort also nicht verschuldensabhängig (SZ
+  63/110).“ Deshalb hat `herabsetzung` für Unterlassung und Widerruf keinen Parameter zum Verschulden.
+* **OGH 4 Ob 320/77 vom 14.6.1977 (SZ 50/86,** `ECLI:AT:OGH0002:1977:0040OB00320.77.0614.000`**):** „Nach
+  dieser Gesetzesstelle - welche allerdings entgegen der Meinung des Berufungsgerichtes keineswegs ein
+  Verschulden des Beklagten voraussetzt - kann auf Unterlassung, Schadenersatz und Widerruf in Anspruch
+  genommen werden, wer […] Tatsachen behauptet oder verbreitet, […] sofern diese Tatsachen nicht
+  erweislich wahr sind.“ Für den Schadenersatz ist das ein obiter dictum: Begehrt waren nur Unterlassung
+  und Widerruf („Der Kläger hat sein Unterlassungs- und Widerrufsbegehren einerseits auf § 1330 Abs. 1 und
+  Abs. 2 ABGB andererseits aber auch auf § 7 UWG gestützt.“), und § 7 scheiterte schon am fehlenden
+  Handeln zu Zwecken des Wettbewerbs („von vornherein der Boden entzogen“). Die spätere Rechtsprechung
+  zum Schadenersatz (RS0079042, RS0078856) folgt dem nicht (Spannung unten).
+* **Was der Entlastungsbeweis enthält (Analogie, keine Entscheidung des OGH gefunden):** Eine
+  Entscheidung des OGH, die den Inhalt des Entlastungsbeweises nach § 7 Abs 1 UWG bestimmt, wurde nicht
+  gefunden (RIS-Volltextsuche am 9.12.2026 nach „umgekehrter Beweislast“ mit UWG, nach
+  Verschuldenshaftung mit „7 UWG“ und nach Anhaltspunkte mit „7 UWG“, Schadenersatz und Wahrheit: in den
+  gefundenen Entscheidungen des OGH nur die Formel von RS0078856). Zu § 1330 Abs 2 ABGB, wo der Kläger die Unwahrheit
+  und die Erkennbarkeit beweist, sagt **RS0031822** (`ECLI:AT:OGH0002:1971:RS0031822`, 1 Ob 87/71 = SZ
+  44/45, 4 Ob 320/77 u. a.): „Sache des Beklagten ist es dann, zu behaupten, dass ihm dennoch keine grobe
+  Fahrlässigkeit bei Verbreitung der unwahren Tatsachen treffe, und zu beweisen, dass er Anhaltspunkte für
+  die Wahrheit der von ihm verbreiteten Tatsachen hatte.“ Ein Instanzgericht überträgt das auf § 7 UWG:
+  OLG Linz 2 R 56/04z vom 29.3.2004 (`ECLI:AT:OLG0459:2004:00200R00056.04Z.0329.000`): „Nach der zu § 7
+  Abs 1 UWG ergangenen Rechtsprechung besteht für den Schadenersatzanspruch Verschuldenshaftung mit
+  umgekehrter Beweislast (SZ 68/177), dh der Beklagte muss beweisen, dass er wenigstens Anhaltspunkte für
+  die Richtigkeit seiner Behauptung hatte und sie daher mit Grund als wahr ansehen konnte (SZ 23/354,
+  44/45 uva).“ SZ 23/354 und SZ 44/45 führt OGH 4 Ob 320/77 als Entscheidungen zu § 1330 Abs 2 ABGB an.
+  Das Modell lässt offen, was als `Entlastungsbeweis.keinVerschulden` genügt (Issue 27).
 * **RS0079693 (OGH, zuletzt 4 Ob 138/24h u. a.; zu § 7 UWG E1):** „Der Wahrheitsbeweis ist schon dann als
   erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.“ Das Modell kennt nur
   die drei Stufen der Wahrheit (`Wahrheit`), nicht diese Abstufung.
@@ -93,6 +134,29 @@ Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
 * **RS0037461 (OGH):** „Ein Unterlassungsgebot ist dann zu weit gefasst, wenn der Beklagte damit zu
   Unterlassungen verurteilt worden ist, zu denen er bei richtiger Auslegung des materiellen Rechtes nicht
   verpflichtet wäre.“ Das Modell enthält keine Fassung des Gebots (nicht modelliert).
+
+## Spannungen
+
+### Schadenersatz wegen Herabsetzung: Der Wortlaut nennt kein Verschulden, der OGH sieht eine Verschuldenshaftung mit umgekehrter Beweislast
+**Art:** Einschränkung
+
+**Wortlaut:** § 7 Abs 1 Satz 1 UWG: „Wer […] Tatsachen behauptet oder verbreitet, die geeignet sind, den
+Betrieb des Unternehmens oder den Kredit des Inhabers zu schädigen, ist, sofern die Tatsachen nicht
+erweislich wahr sind, dem Verletzten zum Schadenersatz im Sinne des § 16 Abs. 2 verpflichtet.“
+(`NOR40245450`). Ein Verschulden nennt Abs 1 nicht, anders als Abs 2 Satz 2 („kannte oder kennen mußte“).
+
+**Rechtsprechung:** OGH 4 Ob 126/89 (SZ 62/192), RS0079042 und RS0078856 (zuletzt 4 Ob 91/24x vom
+25.2.2025, Rn 10): „Das Gesetz normiert hier eine Verschuldenshaftung mit umgekehrter Beweislast, also
+gegebenenfalls auch eine Haftung bei gutem Glauben.“ Was der Mitteilende für diese Entlastung beweisen
+muss, steht in keiner gefundenen Entscheidung des OGH zu § 7 (siehe Rechtsprechung oben). Früher sagte
+OGH 4 Ob 320/77 (SZ 50/86) obiter, § 7 Abs 1 UWG setze „keineswegs ein Verschulden des Beklagten“ voraus,
+auch für den Schadenersatz; begehrt waren dort nur Unterlassung und Widerruf, und § 7 scheiterte am
+fehlenden Wettbewerbszweck. Für die Unterlassung verlangt der OGH kein Verschulden (4 Ob 163/89).
+
+**Modell:** `herabsetzung` folgt beim Schadenersatz dem Wortlaut, `schadenersatzRechtsprechung` dem OGH
+seit SZ 62/192. Ohne den Beweis, dass ihn kein Verschulden trifft, auch bei bloß gutem Glauben, stimmen
+beide überein (`herabsetzung_wie_rechtsprechung`; `guter_glaube_entlastet_nicht` ist ausgewiesen); führt
+der Mitteilende diesen Beweis, gibt nur der Wortlaut Schadenersatz (`herabsetzung_wortlaut_ne_rechtsprechung`).
 
 ## Befunde
 
@@ -107,12 +171,17 @@ Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
   § 1 Abs 1 Z 2, § 1a Abs 1 bis 3, § 2 oder § 2a unlauteren Praktiken. Die Z 32 (Preisparität der
   Buchungsplattform) allein begründet im Modell keinen Verbraucherschadenersatz, wohl aber, wenn die
   Praktik zugleich aggressiv nach § 1a Abs 1 oder irreführend nach § 2 ist. § 2a ist nicht modelliert.
-* **Herabsetzung: Schadenersatz bei nicht erweislich wahren Tatsachen (`herabsetzung_unbewiesen_alles`):**
-  Nach dem Wortlaut des § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind. Nach **OGH
-  RS0078856** ist das aber „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls
-  auch eine Haftung bei gutem Glauben“. Das Modell nimmt an, dass der Mitteilende den Entlastungsbeweis
-  nicht führt (er ist nicht modelliert; seine Reichweite ist offen, nur der gute Glaube allein genügt
-  nach RS0079736 nicht). Bei
+* **Herabsetzung: Schadenersatz bei nicht erweislich wahren Tatsachen (`herabsetzung_unbewiesen_alles`,
+  `herabsetzung_wortlaut_ne_rechtsprechung`):** Nach dem Wortlaut des § 7 Abs 1 genügt, dass die
+  Tatsachen nicht erweislich wahr sind. Nach **OGH RS0078856** ist das aber „eine
+  Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls auch eine Haftung bei gutem
+  Glauben“ (`schadenersatzRechtsprechung`). Das Modell liest das so (Lesart des Modells, keine eigene
+  Aussage des OGH; ausgewiesen in `guter_glaube_entlastet_nicht`): Wer nur seinen guten Glauben
+  zeigt, nicht aber, dass ihn kein Verschulden trifft, haftet wie nach dem Wortlaut; nur der Beweis,
+  dass ihn kein Verschulden trifft, entlastet vom Schadenersatz, nie von Unterlassung und Widerruf (OGH
+  4 Ob 163/89, 6 Ob 2334/96w). Eine Entscheidung des OGH zu § 7, die bestimmt, was dieser Beweis
+  enthalten muss, wurde nicht gefunden (RIS-Volltextsuche, siehe Rechtsprechung); zu § 1330 Abs 2 ABGB
+  verlangt der OGH Anhaltspunkte für die Wahrheit (RS0031822, Analogie). Bei
   vertraulichen Mitteilungen mit berechtigtem Interesse braucht es dagegen die erwiesene Unwahrheit
   (Unterlassung) und Kennen oder Kennenmüssen (Schadenersatz): `vertraulich_unbewiesen_reicht_nicht`.
 * **Abmahnung nur bei allen drei Merkmalen (`abmahnung_alle_drei`):** Fehlt eines der drei Merkmale des
@@ -122,6 +191,8 @@ Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
 **Annahmen:** (1) Ob die Tatsachen „geeignet sind, den Betrieb … zu schädigen“, ob eine Verwechslung zu
 befürchten ist und ob die Abmahnungen „sehr ähnlich“ sind, geben Parameter vor. (2) Ob § 7 Abs 2 den
 Widerrufsanspruch des Abs 1 einschränkt, sagt der Wortlaut nicht; das Modell lässt ihn unberührt.
+(3) Ob der Mitteilende bewiesen hat, dass ihn kein Verschulden trifft, gibt der Parameter
+`Entlastungsbeweis` vor; welche Sorgfalt bei der Prüfung der Tatsachen dafür genügt, ist offen.
 
 ## Nicht modelliert
 
@@ -339,8 +410,10 @@ structure Herabsetzung where
   deriving DecidableEq, Repr
 
 /-- § 7: Ansprüche bei der Behauptung oder Verbreitung kreditschädigender Tatsachen. Der Schadenersatz
-    folgt dem Wortlaut („nicht erweislich wahr“); die Verschuldenshaftung mit umgekehrter Beweislast
-    nach OGH RS0078856 ist nur als Annahme „kein Entlastungsbeweis“ enthalten. `tatbestand`:
+    folgt dem Wortlaut („nicht erweislich wahr“, so auch OGH SZ 50/86 obiter); die Verschuldenshaftung mit
+    umgekehrter Beweislast nach OGH RS0078856 setzt `schadenersatzRechtsprechung` um, ohne Beweis, dass
+    den Mitteilenden kein Verschulden trifft, stimmen beide überein (`herabsetzung_wie_rechtsprechung`).
+    Unterlassung und Widerruf hängen nach dem OGH nicht am Verschulden (4 Ob 163/89, 6 Ob 2334/96w). `tatbestand`:
     zu Zwecken des Wettbewerbes über das Unternehmen eines anderen Tatsachen behauptet oder
     verbreitet, die geeignet sind, den Betrieb oder den Kredit zu schädigen (Parameter).
     `vertraulich`: vertrauliche Mitteilung, an der der Mitteilende oder der Empfänger ein berechtigtes
@@ -354,8 +427,8 @@ def herabsetzung (tatbestand : Bool) (w : Wahrheit) (vertraulich kannteOderMusst
 
 /-- Befund: Nach dem Wortlaut des § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind: alle
     drei Ansprüche. Beim Schadenersatz ist das nach OGH RS0078856 eine Verschuldenshaftung mit
-    umgekehrter Beweislast; das Modell nimmt an, dass der Mitteilende den Entlastungsbeweis nicht
-    führt (nicht modelliert). -/
+    umgekehrter Beweislast; das gilt hier, wenn der Mitteilende nicht beweist, dass ihn kein Verschulden
+    trifft (`schadenersatzRechtsprechung`, `herabsetzung_wie_rechtsprechung`). -/
 theorem herabsetzung_unbewiesen_alles :
     herabsetzung true .unbewiesen false false = ⟨true, true, true⟩ ∧
     herabsetzung true .unwahr false false = ⟨true, true, true⟩ := by
@@ -374,6 +447,80 @@ theorem vertraulich_unbewiesen_reicht_nicht :
 theorem wahre_tatsachen_kein_anspruch (t v k : Bool) :
     herabsetzung t .erweislichWahr v k = ⟨false, false, false⟩ := by
   simp [herabsetzung]
+
+/-- Was der Mitteilende dem Schadenersatz nach § 7 Abs 1 entgegenhält, wenn ihm der Wahrheitsbeweis nicht
+    gelingt (Verschuldenshaftung mit umgekehrter Beweislast, OGH RS0078856, RS0079042). -/
+inductive Entlastungsbeweis where
+  /-- Kein Vorbringen zum Verschulden (wie in OGH 4 Ob 135/90: Wahrheitsbeweis „gar nicht angetreten“). -/
+  | keiner
+  /-- Nur der gute Glaube: Der Mitteilende hielt die Tatsachen für wahr, beweist aber nicht, dass ihn kein
+      Verschulden trifft (etwa weil er einem Gerücht glaubte). -/
+  | guterGlaube
+  /-- Der Mitteilende beweist, dass ihn kein Verschulden trifft. Eine Entscheidung des OGH zu § 7, die
+      bestimmt, was dafür genügt, wurde nicht gefunden (RIS-Volltextsuche 9. 12. 2026, siehe Kopf); zu
+      § 1330 Abs 2 ABGB verlangt er Anhaltspunkte für die Wahrheit (RS0031822, nur
+      Analogie; OLG Linz 2 R 56/04z überträgt das auf § 7 UWG). Offen, Parameter. -/
+  | keinVerschulden
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 1 Satz 1 und Abs 2 Satz 2: Schadenersatz nach der Rechtsprechung des OGH seit SZ 62/192
+    (4 Ob 126/89; RS0079042, RS0078856: „Verschuldenshaftung mit umgekehrter Beweislast, also
+    gegebenenfalls auch eine Haftung bei gutem Glauben“). Ohne erweislich wahre Tatsachen haftet der
+    Mitteilende, außer er beweist, dass ihn kein Verschulden trifft; der gute Glaube allein genügt dafür
+    nicht. Bei vertraulichen Mitteilungen (Abs 2) bleibt es beim Kennen oder Kennenmüssen des Wortlauts;
+    dort spielt `e` keine Rolle (`Entlastungsbeweis.keinVerschulden` zusammen mit `kannteOderMusste = true`
+    wäre widersprüchlich, denn Kennenmüssen ist Verschulden). Die übrigen Parameter wie bei `herabsetzung`. -/
+def schadenersatzRechtsprechung (tatbestand : Bool) (w : Wahrheit) (vertraulich kannteOderMusste : Bool)
+    (e : Entlastungsbeweis) : Bool :=
+  if !tatbestand || w == .erweislichWahr then false
+  else if vertraulich then kannteOderMusste
+  else e != .keinVerschulden
+
+/-- Jeder Ausgang von `schadenersatzRechtsprechung` an einem Beispiel: Ohne Entlastung und bei bloß gutem
+    Glauben Schadenersatz, nach dem Beweis, dass kein Verschulden vorliegt, keiner; erweislich wahre
+    Tatsachen und ein fehlender Tatbestand nie; bei vertraulicher Mitteilung je nach Kennen oder
+    Kennenmüssen. -/
+theorem schadenersatzRechtsprechung_beispiele :
+    schadenersatzRechtsprechung true .unbewiesen false false .keiner = true ∧
+    schadenersatzRechtsprechung true .unbewiesen false false .guterGlaube = true ∧
+    schadenersatzRechtsprechung true .unbewiesen false false .keinVerschulden = false ∧
+    schadenersatzRechtsprechung true .unwahr false false .keinVerschulden = false ∧
+    schadenersatzRechtsprechung true .erweislichWahr false false .keiner = false ∧
+    schadenersatzRechtsprechung false .unwahr false false .keiner = false ∧
+    schadenersatzRechtsprechung true .unwahr true false .keiner = false ∧
+    schadenersatzRechtsprechung true .unwahr true true .keiner = true := by
+  decide
+
+/-- Wer Tatsachen, die nicht erweislich wahr sind, außerhalb einer vertraulichen Mitteilung verbreitet
+    und nur seinen guten Glauben zeigt, haftet auf Schadenersatz, gleich ob die Tatsachen unbewiesen oder
+    unwahr sind. Ausgewiesen: entfaltet `schadenersatzRechtsprechung`. Das „nie entlastet“ folgt aus der
+    Modellierung von `Entlastungsbeweis.guterGlaube` (guter Glaube ohne den Beweis, dass kein Verschulden
+    vorliegt), nicht aus dem Rechtssatz. RS0078856 sagt nur: „Das Gesetz normiert hier eine
+    Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls auch eine Haftung bei gutem
+    Glauben.“ -/
+theorem guter_glaube_entlastet_nicht (w : Wahrheit) (k : Bool) (h : w ≠ .erweislichWahr) :
+    schadenersatzRechtsprechung true w false k .guterGlaube = true := by
+  cases w <;> simp_all [schadenersatzRechtsprechung]
+
+/-- Befund: Ohne den Beweis, dass den Mitteilenden kein Verschulden trifft, gibt der Wortlaut
+    (`herabsetzung`) denselben Schadenersatz wie die Rechtsprechung (`schadenersatzRechtsprechung`), für
+    alle Eingaben. Die Annahme des Wortlautmodells „kein Entlastungsbeweis“ ist damit genau dieser Fall. -/
+theorem herabsetzung_wie_rechtsprechung (t : Bool) (w : Wahrheit) (v k : Bool) (e : Entlastungsbeweis)
+    (h : e ≠ .keinVerschulden) :
+    (herabsetzung t w v k).schadenersatz = schadenersatzRechtsprechung t w v k e := by
+  cases t <;> cases w <;> cases v <;> cases k <;> cases e <;>
+    simp_all [herabsetzung, schadenersatzRechtsprechung]
+
+/-- Spannung (Kopf, Schadenersatz wegen Herabsetzung): Beweist der Mitteilende, dass ihn kein Verschulden
+    trifft, gibt der Wortlaut (so auch das obiter dictum in OGH SZ 50/86) Schadenersatz, die
+    Rechtsprechung seit SZ 62/192 nicht.
+    Unterlassung und Widerruf bleiben (OGH 4 Ob 163/89, 6 Ob 2334/96w). -/
+theorem herabsetzung_wortlaut_ne_rechtsprechung :
+    (herabsetzung true .unbewiesen false false).schadenersatz = true ∧
+    schadenersatzRechtsprechung true .unbewiesen false false .keinVerschulden = false ∧
+    (herabsetzung true .unbewiesen false false).unterlassung = true ∧
+    (herabsetzung true .unbewiesen false false).widerruf = true := by
+  decide
 
 /-- § 7a Abs 2 und 5: Rechtsmissbräuchliche Abmahnung. Alle drei Merkmale müssen zusammentreffen, und
     eine klageberechtigte Einrichtung mahnt nie rechtsmissbräuchlich ab. -/

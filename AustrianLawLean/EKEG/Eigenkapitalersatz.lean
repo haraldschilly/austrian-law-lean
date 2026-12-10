@@ -5,7 +5,8 @@ import AustrianLawLean.URG.Reorganisation
 # Eigenkapital ersetzende Gesellschafterkredite (§§ 1 bis 5, 14 EKEG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. EKEG § 1 (`NOR40045357`), § 2 (`NOR40118815`),
-§ 3 (`NOR40045359`), § 4 (`NOR40045360`), § 5 (`NOR40045361`), § 14 (`NOR40120153`).
+§ 3 (`NOR40045359`), § 4 (`NOR40045360`), § 5 (`NOR40045361`), § 14 (`NOR40120153`, abgefragt am
+9. Dezember 2026); zum Vergleich § 14 in der Stammfassung (`NOR40045370`, Fassung vom 1. Juni 2004).
 
 Zitate:
 * **§ 1 EKEG:** „Ein Kredit, den eine Gesellschafterin oder ein Gesellschafter der Gesellschaft in der
@@ -42,11 +43,45 @@ Zitate:
   sie zahlungsunfähig oder überschuldet ist oder Reorganisationsbedarf besteht oder einer dieser
   Umstände durch Rückzahlung des Eigenkapital ersetzenden Kredits eintreten würde. Dennoch geleistete
   Zahlungen hat der Gesellschafter der Gesellschaft rückzuerstatten.“
+* **§ 14 Abs 1 EKEG in der Stammfassung** (BGBl. I Nr. 92/2003, `NOR40045370`, Auszug): „solange die
+  Gesellschaft nicht saniert ist und, wenn der Konkurs nach einem bestätigten Zwangsausgleich oder das
+  Ausgleichsverfahren nach einem bestätigten Ausgleich aufgehoben wird, soweit der Rückzahlungsanspruch die
+  Zwangsausgleichs- oder Ausgleichsquote übersteigt“. Die geltende Fassung des ersten Satzes stammt aus
+  Art. 30 des Insolvenzrechtsänderungs-Begleitgesetzes (BGBl. I Nr. 58/2010, in Kraft seit 1. August 2010)
+  und unterscheidet sich nur in der Bezeichnung von Verfahren und Quote (Sanierungsplan) und in „aufgehoben
+  ist“ statt „aufgehoben wird“. Die Materialien unten erläutern also denselben Satz.
 * **§ 14 Abs 3 EKEG:** „Der Rückerstattungsanspruch der Gesellschaft verjährt in fünf Jahren ab Zahlung
   oder sonstiger Befriedigung, wenn sie nicht beweist, dass der Ersatzpflichtige die Widerrechtlichkeit
   der Zahlung kannte.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Materialien
+
+* **ErläutRV 124 BlgNR XXII. GP** (Gesellschafts- und Insolvenzrechtsänderungsgesetz 2003, mit dem das EKEG
+  erlassen wurde; https://www.parlament.gv.at/dokument/XXII/I/124/imfname_004687.pdf, gescanntes PDF),
+  „Zu § 14“, S. 19 f (gedruckte Seitenzahlen; PDF-Seiten 12 f von 26): „Solange die Gesellschaft zahlungsunfähig oder überschuldet ist oder
+  Reorganisationsbedarf besteht oder ein solcher Zustand durch Rückzahlung des Eigenkapital ersetzenden
+  Kredits wieder eintreten würde, also bis zur Sanierung, sind Eigenkapital ersetzende Kredite "gesperrt".“
+  S. 20 (PDF-Seite 13): „Kommt es zu einem Insolvenzverfahren und wird dies nach einem bestätigten (Zwangs)Ausgleich
+  aufgehoben, so ist dadurch in der Regel auch die Krise behoben. Dies soll jedoch nicht dazu führen, dass
+  die Gläubiger aus Eigenkapital ersetzenden Krediten gegenüber Konkursgläubigern bevorzugt werden, deren
+  Forderungen gekürzt wurden. Deshalb beschränkt Satz 1 in diesen Fällen die Forderung aus einem Eigenkapital
+  ersetzenden Kredit auf die Zwangsausgleichs- beziehungsweise Ausgleichsquote.“
+* **Dieselben Erläuterungen, „Zu § 23a“ der Ausgleichsordnung**, S. 25 f (PDF-Seiten 18 f; der Satz steht auf S. 26): „Wird der Ausgleich aufgehoben und
+  ist die Gesellschaft saniert, so können nach den §§ 14 f EKEG Forderungen aus Eigenkapital ersetzenden
+  Leistungen wieder geltend gemacht werden; jedoch wirkt sich die Kürzung im Ausgleich auch auf sie aus.“
+* **ErläutRV 771 BlgNR XXIV. GP** (Insolvenzrechtsänderungs-Begleitgesetz, Erläuterungen, 4. Abschnitt
+  „Justiz“, „Allgemeines“, S. 6, zugleich PDF-Seite 6 von 14; https://www.parlament.gv.at/dokument/XXIV/I/771/fname_188881.pdf): „Soweit
+  die einzelnen Änderungen im Folgenden nicht im Einzelnen erläutert sind, handelt es sich um bloße
+  terminologische Anpassungen ohne weiteren Erklärungsbedarf.“ Art. 30 (EKEG) wird dort nicht im Einzelnen
+  erläutert.
+* **Umsetzung:** `rueckforderbar` folgt diesen Erläuterungen: Bis zur Sanierung ist ein Eigenkapital
+  ersetzender Kredit ganz gesperrt, auch nach einem bestätigten Sanierungsplan; nach der Sanierung ist er
+  rückforderbar, nach einem bestätigten Sanierungsplan aber nur bis zur Sanierungsplanquote. Die Sätze
+  `sperre_bis_zur_sanierung` und `quote_begrenzt_auch_nach_sanierung` entfalten nur diese Definition
+  (ausgewiesen); der Beleg für die Lesart sind die Materialien, nicht die Sätze. Materialien binden die
+  Gerichte nicht; eine Entscheidung des OGH zur Quote nach der Sanierung fand sich nicht (siehe Annahme 3).
 
 ## Rechtsprechung
 
@@ -72,26 +107,29 @@ Abgefragt: `ris.py judikatur "EKEG §14"`, Gericht `Justiz`.
   wenn Abs 2 erfüllt ist (Jahresabschluss, rechtzeitiger Jahresabschluss oder Wissen des Kreditgebers).
 * **Kurzkredite sind frei (`beispiele_kreditgewaehrung`):** Ein Geldkredit bis 60 Tage ist keiner im
   Sinn des EKEG, ab dem 61. Tag schon; Warenkredit bis sechs Monate ebenso.
-* **Die Rückzahlungssperre (`sperre_ohne_sanierung`, `beispiele_rueckzahlungssperre`):** Solange die
-  Gesellschaft nicht saniert ist, kann der Gesellschafter einen Eigenkapital ersetzenden Kredit im Modell
-  gar nicht zurückfordern; nach einem bestätigten Sanierungsplan nur bis zur Sanierungsplanquote;
-  Eigenkapital ersetzende Kredite werden nach einer echten Sanierung wieder rückzahlbar. Was dennoch
-  gezahlt wurde, ist zurückzuerstatten (`rueckerstattung`).
+* **Die Rückzahlungssperre (`beispiele_rueckzahlungssperre`, `quote_grenze_rueckerstattung`):** Nach den
+  Materialien (Abschnitt „Materialien“, nicht nach einem eigenen Beweis) ist ein Eigenkapital ersetzender
+  Kredit bis zur Sanierung ganz gesperrt, auch nach einem bestätigten Sanierungsplan, und nach einem
+  bestätigten Sanierungsplan auch nach der Sanierung nur bis zur Sanierungsplanquote rückforderbar. Das
+  Modell übernimmt das in `rueckforderbar`; `sperre_bis_zur_sanierung` und
+  `quote_begrenzt_auch_nach_sanierung` entfalten nur diese Definition (ausgewiesen). Was darüber hinaus
+  gezahlt wurde, ist zurückzuerstatten (`rueckerstattung`; Grenze auf den Cent genau in
+  `quote_grenze_rueckerstattung`).
 * **Kleine Beteiligungen sind frei (`beteiligung_unter_25_prozent_frei`):** Wer weder kontrolliert noch
   beherrschenden Einfluss hat und unter 25 % hält, ist kein Gesellschafter im Sinn des § 5 Abs 1; mit
   genau 25 % schon (`beteiligung_25_prozent_erfasst`).
 
 **Annahmen:** (1) „Es sei denn, die Gesellschaft bedarf nicht der Reorganisation“ im § 2 Abs 1 Z 3 wird
 auf Z 3 bezogen (Parameter `keinReorganisationsbedarf`). (2) Zeiträume in Tagen und Monaten, Anteile in
-Promille. (3) Die Auslegung von § 14 Abs 1 („soweit der Rückzahlungsanspruch die Sanierungsplanquote
-übersteigt“) ist als Wortlautauslegung modelliert: Nach einem bestätigten Sanierungsplan bleibt der Teil
-über der Quote gesperrt, der Teil bis zur Quote ist rückforderbar. Rechtsprechung dazu fand sich in den
-abgefragten Rechtssätzen nicht (`ris.py judikatur "EKEG §14"`, drei Treffer, keiner zur Quote). Das
-Modell liest die Doppelbedingung des § 14 Abs 1 (nicht saniert; nach Sanierungsplan: soweit über der
-Quote) so, dass die Quote die Sperre im Zustand „nicht saniert“ auf den überschießenden Teil
-begrenzt und die Sperre mit der Sanierung ganz endet (`rueckforderbar true true (some q) f = f`,
-`saniert_hebt_sperre_auf`). Eine strengere Lesart, nach der die Quote auch nach der Sanierung
-begrenzt, ist nicht ausgeschlossen. Der Quotenanteil wird abgerundet.
+Promille. (3) Die Doppelbedingung des § 14 Abs 1 (nicht saniert; nach Sanierungsplan: soweit über der
+Quote) liest das Modell mit den Materialien (Abschnitt „Materialien“) als zwei Sperren nebeneinander: Die
+erste gilt ganz und endet mit der Sanierung, die zweite begrenzt nach einem bestätigten Sanierungsplan die
+Forderung auch nach der Sanierung auf die Quote (`quote_begrenzt_auch_nach_sanierung`). Bis zum
+9. Dezember 2026 las das Modell es anders: Die Quote begrenzte nur im Zustand „nicht saniert“, die Sperre
+endete mit der Sanierung ganz (früher ein eigener Satz); das widerspricht den Erläuterungen
+(GitHub-Issue #1). Eine Entscheidung des OGH zur Quote nach der Sanierung fand sich nicht
+(`ris.py judikatur "EKEG §14"`, drei Treffer, keiner zur Quote; Volltextsuchen in Entscheidungstexten und
+im Web, siehe Issue #1). Der Quotenanteil wird abgerundet.
 
 ## Nicht modelliert
 
@@ -287,17 +325,20 @@ theorem beispiele_ersetzend :
 def saniert (zahlungsunfaehig ueberschuldet reorganisationsbedarf durchRueckzahlung : Bool) : Bool :=
   !(zahlungsunfaehig || ueberschuldet || reorganisationsbedarf || durchRueckzahlung)
 
-/-- § 14 Abs 1: Betrag (in Cent), den der Gesellschafter von seiner Forderung zurückfordern kann. Ein
-    nicht Eigenkapital ersetzender Kredit und eine sanierte Gesellschaft: die ganze Forderung. Sonst
-    nichts, außer nach einem bestätigten Sanierungsplan (`planQuotePromille`): der Teil bis zur
-    Sanierungsplanquote (abgerundet). Ist die Gesellschaft saniert, entfällt die Sperre ganz, auch
-    mit Sanierungsplan (Lesart, siehe Annahme 3 im Dateikopf); die Quote begrenzt nur im Zustand
-    „nicht saniert“. -/
+/-- § 14 Abs 1 Satz 1: Betrag (in Cent), den der Gesellschafter von seiner Forderung zurückfordern kann.
+    Ein nicht Eigenkapital ersetzender Kredit: die ganze Forderung. Ein Eigenkapital ersetzender Kredit:
+    nichts, solange die Gesellschaft nicht saniert ist („solange die Gesellschaft nicht saniert ist“, erste
+    Sperre, auch nach einem bestätigten Sanierungsplan); nach der Sanierung die ganze Forderung, nach einem
+    bestätigten Sanierungsplan (`planQuotePromille`) aber nur der Teil bis zur Sanierungsplanquote
+    (abgerundet; zweite Sperre, „soweit der Rückzahlungsanspruch die Sanierungsplanquote übersteigt“). Dass
+    die zweite Sperre auch nach der Sanierung gilt, folgt den Materialien (ErläutRV 124 BlgNR XXII. GP,
+    S. 20 und 26, PDF-Seiten 13 und 19; Abschnitt „Materialien“ und Annahme 3 im Dateikopf). -/
 def rueckforderbar (ersetzend saniert : Bool) (planQuotePromille : Option Nat) (forderung : Nat) :
     Nat :=
-  if !ersetzend || saniert then forderung
+  if !ersetzend then forderung
+  else if !saniert then 0
   else match planQuotePromille with
-    | none => 0
+    | none => forderung
     | some q => forderung * q / 1000
 
 /-- § 14 Abs 1 Satz 2: Was der Gesellschafter dennoch über das Rückforderbare hinaus erhalten hat,
@@ -310,11 +351,43 @@ def rueckerstattung (gezahlt rueckforderbarGesamt : Nat) : Nat := gezahlt - ruec
 def kurzVerjaehrt (monateSeitZahlung : Nat) (kenntnisBewiesen : Bool) : Bool :=
   !kenntnisBewiesen && decide (60 ≤ monateSeitZahlung)
 
-/-- Befund (§ 14 Abs 1): Solange die Gesellschaft nicht saniert ist und kein Sanierungsplan bestätigt
-    wurde, kann der Gesellschafter einen Eigenkapital ersetzenden Kredit nicht zurückfordern. -/
+/-- Ausgewiesen (entfaltet die Definition `rueckforderbar`, § 14 Abs 1): Solange die Gesellschaft nicht
+    saniert ist und kein Sanierungsplan bestätigt wurde, kann der Gesellschafter einen Eigenkapital
+    ersetzenden Kredit nicht zurückfordern. Allgemeiner, auch mit Sanierungsplan:
+    `sperre_bis_zur_sanierung`. -/
 theorem sperre_ohne_sanierung (forderung : Nat) :
     rueckforderbar true false none forderung = 0 := by
   simp [rueckforderbar]
+
+/-- Ausgewiesen (entfaltet die Definition `rueckforderbar`, § 14 Abs 1, erste Sperre): Solange die
+    Gesellschaft nicht saniert ist, kann der Gesellschafter einen Eigenkapital ersetzenden Kredit gar nicht
+    zurückfordern, mit oder ohne bestätigten Sanierungsplan. Der Beleg dafür sind die Materialien (gesperrt
+    „bis zur Sanierung“, ErläutRV 124 BlgNR XXII. GP, S. 19 f, PDF-Seiten 12 f), nicht dieser Satz. -/
+theorem sperre_bis_zur_sanierung (q : Option Nat) (f : Nat) :
+    rueckforderbar true false q f = 0 := by
+  simp [rueckforderbar]
+
+/-- Ausgewiesen (der erste Teil entfaltet die Definition `rueckforderbar`, § 14 Abs 1, zweite Sperre):
+    Nach einem bestätigten Sanierungsplan bleibt die Forderung auch nach der Sanierung auf die
+    Sanierungsplanquote begrenzt, abgerundet auf ganze Cent. Beispiele: Von 20 000 Euro sind nach der
+    Sanierung bei einem Sanierungsplan mit 30 % Quote 6 000 Euro rückforderbar, ohne Sanierungsplan
+    20 000 Euro; von 5 Cent bei 30 % Quote 1 Cent (1,5 Cent abgerundet). Der Beleg für die Lesart sind die
+    Materialien (ErläutRV 124 BlgNR XXII. GP, S. 20 und 26, PDF-Seiten 13 und 19; Dateikopf, Abschnitt
+    „Materialien“), nicht dieser Satz; eine Entscheidung des OGH dazu fand sich nicht. -/
+theorem quote_begrenzt_auch_nach_sanierung (q f : Nat) :
+    rueckforderbar true true (some q) f = f * q / 1000 ∧
+    rueckforderbar true true (some 300) 2000000 = 600000 ∧
+    rueckforderbar true true none 2000000 = 2000000 ∧
+    rueckforderbar true true (some 300) 5 = 1 := by
+  refine ⟨by simp [rueckforderbar], by decide, by decide, by decide⟩
+
+/-- Grenze der zweiten Sperre (§ 14 Abs 1 Satz 2): Nach Sanierung und Sanierungsplan mit 30 % Quote darf der
+    Gesellschafter von 20 000 Euro genau 6 000 Euro (600 000 Cent) behalten; hat er einen Cent mehr
+    erhalten, muss er diesen Cent zurückerstatten. -/
+theorem quote_grenze_rueckerstattung :
+    rueckerstattung 600000 (rueckforderbar true true (some 300) 2000000) = 0 ∧
+    rueckerstattung 600001 (rueckforderbar true true (some 300) 2000000) = 1 := by
+  decide
 
 /-- Befund: Rückforderbar ist nie mehr als die Forderung. -/
 theorem rueckforderbar_le (e s : Bool) (q : Option Nat) (f : Nat) (hq : ∀ x, q = some x → x ≤ 1000) :
@@ -322,39 +395,37 @@ theorem rueckforderbar_le (e s : Bool) (q : Option Nat) (f : Nat) (hq : ∀ x, q
   unfold rueckforderbar
   split
   · exact Nat.le_refl _
-  · cases hqq : q with
-    | none => simp
-    | some x =>
-      have := hq x hqq
-      simp only
-      calc f * x / 1000 ≤ f * 1000 / 1000 :=
-            Nat.div_le_div_right (Nat.mul_le_mul_left f this)
-        _ = f := by omega
+  · split
+    · exact Nat.zero_le _
+    · cases hqq : q with
+      | none => simp
+      | some x =>
+        have := hq x hqq
+        simp only
+        calc f * x / 1000 ≤ f * 1000 / 1000 :=
+              Nat.div_le_div_right (Nat.mul_le_mul_left f this)
+          _ = f := by omega
 
 /-- Beispiele: Darlehen 20 000 Euro (2 000 000 Cent). Eigenkapital ersetzend und nicht saniert: nichts
-    rückforderbar; nach Sanierungsplan mit 30 % Quote 6 000 Euro; saniert: alles; Kredit nicht Eigenkapital
-    ersetzend: alles. Hat der Gesellschafter 20 000 Euro erhalten, muss er 20 000 zurückerstatten (nicht
-    saniert), bei 30 % Quote 14 000 Euro, wenn saniert: nichts. Die Rückzahlung allein kann die
+    rückforderbar, auch nicht nach einem Sanierungsplan mit 30 % Quote; saniert ohne Sanierungsplan: alles;
+    saniert nach einem Sanierungsplan mit 30 % Quote: 6 000 Euro; Kredit nicht Eigenkapital ersetzend:
+    alles. Hat der Gesellschafter 20 000 Euro erhalten, muss er zurückerstatten: 20 000 Euro, solange die
+    Gesellschaft nicht saniert ist (mit oder ohne Sanierungsplan); nach Sanierung und Sanierungsplan mit
+    30 % Quote 14 000 Euro; nach Sanierung ohne Sanierungsplan nichts. Die Rückzahlung allein kann die
     Sanierung kippen. -/
 theorem beispiele_rueckzahlungssperre :
     rueckforderbar true false none 2000000 = 0 ∧
-    rueckforderbar true false (some 300) 2000000 = 600000 ∧
+    rueckforderbar true false (some 300) 2000000 = 0 ∧
     rueckforderbar true true none 2000000 = 2000000 ∧
+    rueckforderbar true true (some 300) 2000000 = 600000 ∧
     rueckforderbar false false none 2000000 = 2000000 ∧
     rueckerstattung 2000000 (rueckforderbar true false none 2000000) = 2000000 ∧
-    rueckerstattung 2000000 (rueckforderbar true false (some 300) 2000000) = 1400000 ∧
+    rueckerstattung 2000000 (rueckforderbar true false (some 300) 2000000) = 2000000 ∧
+    rueckerstattung 2000000 (rueckforderbar true true (some 300) 2000000) = 1400000 ∧
     rueckerstattung 2000000 (rueckforderbar true true none 2000000) = 0 ∧
     saniert false false false false = true ∧ saniert false false false true = false ∧
     saniert true false false false = false := by
   decide
-
-/-- Lesart (Annahme 3): Ist die Gesellschaft saniert, ist die Forderung auch mit bestätigtem
-    Sanierungsplan voll rückforderbar; ist sie nicht saniert, kommt es bei Eigenkapital ersetzenden
-    Krediten auf die Quote an (ohne Plan nichts, mit Plan der Teil bis zur Quote). -/
-theorem saniert_hebt_sperre_auf (q : Option Nat) (f : Nat) :
-    rueckforderbar true true q f = f ∧ rueckforderbar true false none f = 0 ∧
-    rueckforderbar true false (some 300) 2000000 = 600000 := by
-  refine ⟨?_, ?_, by decide⟩ <;> simp [rueckforderbar]
 
 /-- Beispiele zur Verjährung: nach 60 Monaten verjährt, nach 59 nicht, bei bewiesener Kenntnis der
     Widerrechtlichkeit greift die kurze Frist nicht. -/

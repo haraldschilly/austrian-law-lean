@@ -35,7 +35,7 @@ Namensbestimmung mit E-ID wurde nicht gefunden; das Modell setzt den Wortlaut um
 ## Annahmen (Lesart)
 
 1. **Die 40 Tage (§ 13 Abs 3):** „Innerhalb von 40 Tagen ab dem Zeitpunkt der Geburt“ wird nach ganzen Tagen gerechnet: Am 40. Tag nach dem Geburtstag ist noch „innerhalb“, am 41. nicht mehr (`tage > 40`). Das PStG ordnet keine Fristberechnung an
-   (vgl. `PStG/Anzeige.lean`, Annahme 1). Ob die Frist an einem Samstag, Sonntag oder Feiertag verlängert wird, ist nicht geregelt (keine Verschiebung im Modell; zu § 903 Satz 3 ABGB und RS0117587 siehe `PStG/Anzeige.lean`, Annahme 1). Die Zählung „40 Tage ab dem Zeitpunkt der Geburt“ ist eine Lesart: Zählt der Geburtstag als erster Tag mit, wäre schon der 40. Tag nach der Geburt der 41. Tag, und das Gericht wäre einen Tag früher zu verständigen.
+   (vgl. `PStG/Anzeige.lean`, Annahme 1). Fällt das Ende der 40 Tage auf einen Samstag, Sonntag oder Feiertag, verlängert sich die Frist auf den nächstfolgenden Werktag (Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, BGBl. Nr. 254/1983; Quelle, VwGH 95/18/0786 und Vorbehalte in `PStG/Anzeige.lean`, Annahme 1; Issue #181, gelöst). `vornamen` zählt nur Tage seit der Geburt; die Verlängerung bildet `vornamenAmTag` mit Kalender ab (`vornamenFristLetzterTag`). Ob die Wochenfrist der PStG-DV (§ 2 Abs 2, ohne Rechtsfolge, `dvVorlagefristVersaeumt`) ebenso verlängert wird, ist nicht untersucht. Die Zählung „40 Tage ab dem Zeitpunkt der Geburt“ ist eine Lesart: Zählt der Geburtstag als erster Tag mit, wäre schon der 40. Tag nach der Geburt der 41. Tag, und das Gericht wäre einen Tag früher zu verständigen.
 2. **„Bis zum vollendeten ersten Lebensjahr“ (§ 38 Abs 6):** Das Gesetz sagt nicht, ob die Bestimmung noch am ersten Geburtstag zulässig ist. Das Modell führt beide Lesarten als Parameter (`Lesart`): Nach der ersten ist das Lebensjahr vollendet, sobald der
    erste Geburtstag beginnt (`Lebensalter.vollendetAmAnfang`, § 902 Abs 2 und § 903 Satz 1 ABGB), die Bestimmung also bis zum Vortag des Geburtstags zulässig; nach der zweiten ist sie noch am ersten Geburtstag zulässig (Vollendung mit Ablauf des Geburtstags,
    `Lebensalter.vollendetNachAblauf`). Rechtsprechung dazu: keine.
@@ -68,7 +68,7 @@ namespace AustrianLawLean.PStG.Vornamen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
-open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.AVG.Fristen (Tag tagNr Kalender verschiebe maxVerschiebung kalender2026)
 open AustrianLawLean.PStG.Zustaendigkeit (Person imPersonenkreis)
 
 /-! ## Vornamensgebung (§ 13 PStG) -/
@@ -108,6 +108,16 @@ def vornamen (f : Vornamensfall) : Vornamensgebung :=
     if vornamenFristTage < f.tageSeitGeburt then .pflegschaftsgerichtVerstaendigen else .abwarten
   else if !f.vornamenGegeben || f.abs2Widerspruch then .pflegschaftsgerichtVerstaendigen
   else .eintragen
+
+/-- § 13 Abs 3 PStG: Letzter Tag der 40 Tage: Geburtstag plus 40 Tage, bei einem Samstag, Sonntag oder Feiertag des Kalenders `k` der nächstfolgende Tag, der keiner dieser Tage ist
+    (Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen; Annahme 1, Issue #181). -/
+def vornamenFristLetzterTag (k : Kalender) (geburt : Tag) : Tag :=
+  verschiebe k maxVerschiebung (geburt + vornamenFristTage)
+
+/-- § 13 Abs 3 PStG mit Verlängerung des Fristendes: `vornamen` für den Tag `heute` bei Geburt am Tag `geburt`. Die Zahl `tageSeitGeburt` des Sachverhalts wird ersetzt: Liegt `heute` nicht nach dem
+    letzten Tag der Frist (`vornamenFristLetzterTag`), zählt die Frist als nicht abgelaufen. -/
+def vornamenAmTag (k : Kalender) (geburt heute : Tag) (f : Vornamensfall) : Vornamensgebung :=
+  vornamen { f with tageSeitGeburt := if heute ≤ vornamenFristLetzterTag k geburt then 0 else vornamenFristTage + 1 }
 
 /-- § 13 Abs 1 Satz 2 PStG: Genügt die Erklärung bei Vornamen, die von den Eltern einvernehmlich zu geben sind? Beide Eltern erklären, oder ein Elternteil versichert das Einverständnis des anderen (Annahme 3). -/
 def vornamenErklaerungGenuegt (beideErklaeren versichertEinverstanden : Bool) : Bool :=
@@ -206,6 +216,19 @@ def schreibweiseGilt : Betroffener → Bool
 theorem vornamen_40_tage_grenze :
     vornamen ⟨0, true, false, false, 40⟩ = .abwarten ∧
     vornamen ⟨0, true, false, false, 41⟩ = .pflegschaftsgerichtVerstaendigen := by
+  decide
+
+/-- § 13 Abs 3 mit Art 5 Fristenübereinkommen (Issue #181): Geburt am Montag, 7. 12. 2026; der 40. Tag ist Samstag, der 16. 1. 2027, letzter Tag Montag, der 18. 1. 2027. Ohne Erklärung wartet die Behörde
+    bis einschließlich 18. 1. und verständigt am 19. 1. das Pflegschaftsgericht (am 18. 1. nach `vornamen` allein, also ohne Verlängerung, schon das Gericht: 42 Tage). Bei einem Werktag als 40. Tag
+    (Geburt Freitag, 4. 12. 2026, 40. Tag Mittwoch, 13. 1. 2027) ändert sich nichts. -/
+theorem vornamen_40_tage_wochenende :
+    vornamenFristLetzterTag kalender2026 (tagNr 2026 12 7) = tagNr 2027 1 18 ∧
+    vornamenAmTag kalender2026 (tagNr 2026 12 7) (tagNr 2027 1 18) ⟨0, true, false, false, 42⟩ = .abwarten ∧
+    vornamenAmTag kalender2026 (tagNr 2026 12 7) (tagNr 2027 1 19) ⟨0, true, false, false, 43⟩ = .pflegschaftsgerichtVerstaendigen ∧
+    vornamen ⟨0, true, false, false, tagNr 2027 1 18 - tagNr 2026 12 7⟩ = .pflegschaftsgerichtVerstaendigen ∧
+    vornamenFristLetzterTag kalender2026 (tagNr 2026 12 4) = tagNr 2027 1 13 ∧
+    vornamenAmTag kalender2026 (tagNr 2026 12 4) (tagNr 2027 1 13) ⟨0, true, false, false, 40⟩ = .abwarten ∧
+    vornamenAmTag kalender2026 (tagNr 2026 12 4) (tagNr 2027 1 14) ⟨0, true, false, false, 41⟩ = .pflegschaftsgerichtVerstaendigen := by
   decide
 
 /-- § 13 Abs 3: Alle Ausgänge von `vornamen`. Eine Erklärung mit Vornamen: eintragen; zwei nicht übereinstimmende Erklärungen: Gericht; zwei übereinstimmende: eintragen; eine Erklärung ohne Vornamen: Gericht; Vornamen
