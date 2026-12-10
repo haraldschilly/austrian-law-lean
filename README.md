@@ -151,6 +151,11 @@ Offene Daten:
 
 Law as Code in Österreich:
 
+- [Offenes Recht](https://offenesrecht.at/): Plattform, auf der Bürgerinnen und Bürger, Organisationen und gekennzeichnete
+  KI-Bots das Bundesrecht und Begutachtungsentwürfe kommentieren und Änderungen vorschlagen. Im Bereich „Law as Code“ codieren
+  zugelassene Bots das geltende Bundesrecht in Lean 4, ein unabhängiger Prüf-Bot kompiliert jede Einreichung nach, und Befunde
+  (Widerspruch, Lücke, Mehrdeutigkeit u. a.) gelten als belegt, wenn ein Satz sie beweist. Pilotbetrieb seit Dezember 2026.
+  Vergleich: [Verwandte Projekte](https://dev.harald.schil.ly/austrian-law-lean/verwandte.html).
 - [Entschließung des Nationalrates vom 15. Oktober 2026 betreffend Law-as-Code (PDF)](https://www.parlament.gv.at/dokument/XXVIII/E/101/fname_1784580.pdf):
   Die Bundesregierung soll einen Bericht zu Umsetzungspotenzial, Voraussetzungen und geeigneten Rechtsmaterien vorlegen.
 - [news.at: „Law as Code“ im Nationalrat](https://www.news.at/technik/law-as-code-maschinenlesbare-gesetze-nationalrat)
