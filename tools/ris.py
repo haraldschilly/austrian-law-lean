@@ -228,9 +228,20 @@ def gesetz(titel: str, gesetzesnummer: str | None, datum: str, land: str | None,
 # --- Judikatur --------------------------------------------------------------------------------
 
 
-def judikatur(norm: str, gericht: str, anzahl: int, mit_text: bool) -> int:
-    hits, docs = abfrage("Judikatur", {"Applikation": gericht, "Norm": norm, "DokumenteProSeite": SEITE[anzahl]})
-    print(f"{hits} Treffer für Norm {norm!r} ({gericht}), gezeigt: {len(docs)}\n")
+def judikatur_params(norm: str | None, suchworte: str | None, gericht: str, anzahl: int) -> dict:
+    """Abfrageparameter der Judikatur: Norm und/oder Suchworte (OGD-API v2.6, Parameter `Suchworte`)."""
+    params = {"Applikation": gericht, "DokumenteProSeite": SEITE[anzahl]}
+    if norm:
+        params["Norm"] = norm
+    if suchworte:
+        params["Suchworte"] = suchworte
+    return params
+
+
+def judikatur(norm: str | None, gericht: str, anzahl: int, mit_text: bool, suchworte: str | None = None) -> int:
+    hits, docs = abfrage("Judikatur", judikatur_params(norm, suchworte, gericht, anzahl))
+    was = " und ".join(x for x in (f"Norm {norm!r}" if norm else "", f"Suchworte {suchworte!r}" if suchworte else "") if x)
+    print(f"{hits} Treffer für {was} ({gericht}), gezeigt: {len(docs)}\n")
     for d in docs:
         j = d["Data"]["Metadaten"]["Judikatur"]
         g = j.get(gericht, {})
@@ -698,14 +709,17 @@ def main(argv: list[str]) -> int:
         return stand(a.datei, a.speichern)
 
     if argv[:1] == ["judikatur"]:
-        p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm")
-        p.add_argument("norm", help="Norm wie im RIS, z. B. 'ABGB §367', 'B-VG Art44', 'EStG 1988 §33'")
+        p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm und/oder zu Suchworten im Volltext")
+        p.add_argument("norm", nargs="?", help="Norm wie im RIS, z. B. 'ABGB §367', 'B-VG Art44', 'EStG 1988 §33'")
+        p.add_argument("--suchworte", help="Suchworte im Volltext der Judikatur, z. B. 'bewegliches System'")
         p.add_argument("--gericht", choices=GERICHTE, default="Justiz",
                        help="Justiz (OGH und andere ordentliche Gerichte), Vfgh, Vwgh, … (Standard: Justiz)")
         p.add_argument("--anzahl", type=int, choices=sorted(SEITE), default=10, help="Treffer pro Seite")
         p.add_argument("--text", action="store_true", help="auch den Text jedes Dokuments holen (je eine Abfrage)")
         a = p.parse_args(argv[1:])
-        return judikatur(a.norm, a.gericht, a.anzahl, a.text)
+        if not a.norm and not a.suchworte:
+            p.error("Norm oder --suchworte angeben")
+        return judikatur(a.norm, a.gericht, a.anzahl, a.text, a.suchworte)
 
     heute = datetime.date.today().isoformat()
     if argv[:1] == ["gesetz"]:
