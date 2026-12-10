@@ -73,11 +73,13 @@ SEITEN = [
     ("site/praxisfaelle.md", "praxisfaelle.html", "Praxisfälle"),
     ("site/steuern.md", "steuern.html", "Steuern und Abgaben"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
+    ("site/ausprobieren.md", "ausprobieren.html", "Ausprobieren"),
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
-                          "praxisfaelle.html", "steuern.html", "pruefungen.html", "plan.html", "verwandte.html")
+                          "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
+                          "verwandte.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -164,7 +166,7 @@ THEMA_GESETZ = {
     1: "EheG EPG KBGG FLAG PatVG OTPG NAeG UVG VKG AussStrG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG UG HSG UrlG SHGG WMG SOHAG NOeKGG "
-       "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG",
+       "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG",
     3: "MRG RichtWG WEG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
     4: "ABGB FAGG KSchG VGG PRG VKrG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
@@ -172,12 +174,12 @@ THEMA_GESETZ = {
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
-       "WKG AKG LWKammer WerbeAbgG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG FSchStG TourismusAbg GemeindeAbg",
+       "WKG AKG LWKammer WerbeAbgG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG FSchStG TourismusAbg GemeindeAbg AbgEO",
     6: "AVG VStG VwGVG ZustG StGB StPO JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
-       "NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG",
+       "NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG",
     7: "BVG EMRK StGG DSG DSGVO NRWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG ORFBeitrG ZDG WG "
-       "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung",
-    8: "Grundlagen Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
+       "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR",
+    8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
 }
 THEMA_DATEI = {
     "ABGB/Adoption": 1, "ABGB/AdoptionEnde": 1, "ABGB/AdoptionWirkung": 1, "ABGB/Erbantritt": 1,
@@ -787,7 +789,7 @@ FRAGEN_GRUPPE = {
     "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "Datenschutz": 7, "Testament": 1, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Behinderung": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "Digitales": 7, "Landesverfassungen": 7,
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
     "Nachbarn": 3, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2,
-    "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4,
+    "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6,
 }
 
 
@@ -1102,6 +1104,77 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
 """
 
 
+# --- Ausprobieren: der Mietvertrags-Check mit Eingabe, Befehl und echter Ausgabe ---------------------------
+
+AUSPROBIEREN_MODUL = ROOT / "AustrianLawLean" / "Pruefungen" / "Mietvertragscheck.lean"
+AUSPROBIEREN_BEISPIEL = ROOT / "site" / "beispiele" / "MeinVertrag.lean"
+AUSPROBIEREN_DEFS = ("zinsAltbauWien", "beispielVertrag", "musterVertrag")
+
+
+def code_block(text: str, sprache: str) -> str:
+    zaun = "~~~~" if "```" in text else "```"
+    return f"{zaun}{sprache}\n{text.rstrip()}\n{zaun}"
+
+
+def lean_defs(datei: Path, namen: tuple[str, ...]) -> str:
+    """Die Definitionen `namen` aus einer Lean-Datei, jede samt ihrem Docstring, bis zur nächsten Leerzeile."""
+    zeilen = datei.read_text(encoding="utf-8").splitlines()
+    bloecke = []
+    for name in namen:
+        start = next((i for i, z in enumerate(zeilen) if re.match(rf"def {re.escape(name)}\b", z)), None)
+        if start is None:
+            raise SystemExit(f"Ausprobieren: `def {name}` fehlt in {datei}")
+        anfang = start
+        if anfang > 0 and zeilen[anfang - 1].rstrip().endswith("-/"):
+            while anfang > 0 and not zeilen[anfang].lstrip().startswith("/--"):
+                anfang -= 1
+        ende = start
+        while ende < len(zeilen) and zeilen[ende].strip():
+            ende += 1
+        bloecke.append("\n".join(zeilen[anfang:ende]))
+    return "\n\n".join(bloecke)
+
+
+def lean_evals(datei: Path) -> str:
+    """Die `#eval`-Befehle einer Lean-Datei samt Fortsetzungszeilen."""
+    zeilen = datei.read_text(encoding="utf-8").splitlines()
+    aus, drin = [], False
+    for z in zeilen:
+        if z.startswith("#eval"):
+            drin = True
+        elif not z.startswith(" "):
+            drin = False
+        if drin:
+            aus.append(z)
+    return "\n".join(aus)
+
+
+def ausprobieren_ersetzen(text: str, ausgaben: Path | None) -> str:
+    """Füllt die Platzhalter von site/ausprobieren.md. `ausgaben` enthält `mietvertragscheck.txt` und
+    `meinvertrag.txt`, die Ausgaben von `lake env lean` auf den beiden Dateien (in der CI erzeugt)."""
+    if "<!-- AUSPROBIEREN_" not in text:
+        return text
+    text = text.replace("<!-- AUSPROBIEREN_LEAN -->", code_block(lean_defs(AUSPROBIEREN_MODUL, AUSPROBIEREN_DEFS), "lean"))
+    text = text.replace("<!-- AUSPROBIEREN_EVAL -->", code_block(lean_evals(AUSPROBIEREN_MODUL), "lean"))
+    text = text.replace("<!-- AUSPROBIEREN_MEIN_QUELLE -->",
+                        code_block(AUSPROBIEREN_BEISPIEL.read_text(encoding="utf-8"), "lean"))
+    if ausgaben is None:
+        hinweis = ("*Die Ausgabe erzeugt Lean beim Bau der Webseite (`site/build.py --ausprobieren`); "
+                   "in diesem Bau fehlt sie.*")
+        return re.sub(r"<!-- AUSPROBIEREN_[A-Z_0-9]+ -->", hinweis, text)
+    mv = (ausgaben / "mietvertragscheck.txt").read_text(encoding="utf-8")
+    teile = re.split(r"(?m)^(?=PRÜFBERICHT:)", mv)
+    formular, berichte = teile[0], teile[1:]
+    if not formular.startswith("MIETVERTRAG") or len(berichte) != 3:
+        raise SystemExit("Ausprobieren: unerwartete Ausgabe des Mietvertrags-Checks "
+                         f"({len(berichte)} Berichte statt 3)")
+    text = text.replace("<!-- AUSPROBIEREN_FORMULAR -->", code_block(formular, "text"))
+    for i, b in enumerate(berichte, 1):
+        text = text.replace(f"<!-- AUSPROBIEREN_BERICHT_{i} -->", code_block(b, "text"))
+    mein = (ausgaben / "meinvertrag.txt").read_text(encoding="utf-8")
+    return text.replace("<!-- AUSPROBIEREN_MEIN_AUSGABE -->", code_block(mein, "text"))
+
+
 def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
     (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
@@ -1119,6 +1192,9 @@ def main() -> None:
     p.add_argument("ausgabe", type=Path)
     p.add_argument("--api-docs", type=Path, default=None)
     p.add_argument("--leanviz", type=Path, default=None)
+    p.add_argument("--ausprobieren", type=Path, default=None,
+                   help="Verzeichnis mit den Ausgaben von `lake env lean` für die Seite „Ausprobieren“ "
+                        "(mietvertragscheck.txt, meinvertrag.txt)")
     p.add_argument("--api-index", type=Path, default=None,
                    help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
     a = p.parse_args()
@@ -1172,6 +1248,7 @@ def main() -> None:
         text = text.replace("<!-- STEUERN -->", steuern_tabellen)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
+        text = ausprobieren_ersetzen(text, a.ausprobieren)
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)

@@ -121,8 +121,8 @@ theorem heim_beurteilung :
 
 /-- Frage 7: Mehr als 48 Stunden: ärztliches Dokument nötig; bei genau 48 Stunden noch nicht. -/
 theorem heim_dokument :
-    HeimAufG.Freiheitsbeschraenkung.aerztlichesDokumentNoetig 49 false 49 = true ∧
-    HeimAufG.Freiheitsbeschraenkung.aerztlichesDokumentNoetig 48 false 48 = false := by
+    HeimAufG.Freiheitsbeschraenkung.aerztlichesDokumentNoetig 49 true = true ∧
+    HeimAufG.Freiheitsbeschraenkung.aerztlichesDokumentNoetig 48 true = false := by
   decide
 
 /-- Fragen 8 und 9: Antrag eingelangt Dienstag, 12. Jänner 2027: Anhörung spätestens Dienstag, 19. Jänner; Verhandlung spätestens Dienstag, 2. Februar; Verkündung am 2. Februar: Höchstende Montag, 2. August 2027 (sechs Monate ab Verkündung), im UbG
