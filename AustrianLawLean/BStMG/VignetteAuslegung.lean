@@ -23,9 +23,9 @@ Zitate:
 
 Das Bundesstraßen-Mautgesetz ist öffentliches Recht. Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Allgemein sagen Rechtssätze: Der VwGH geht im
 öffentlichen Recht nach „jenen grundlegenden Regeln des Rechtsverständnisses“ vor, „die im ABGB für den Bereich der Privatrechtsordnung normiert sind“
-(ECLI:AT:VWGH:2018:RO2018080019.J01, 5 Entscheidungen unter den gelesenen Treffern), und nach „der grundlegenden Auslegungsregel des § 6 ABGB“
+(seit 98/06/0240 vom 23. 2. 2001, ECLI:AT:VWGH:2001:1998060240.X01, 6 Entscheidungen), und nach „der grundlegenden Auslegungsregel des § 6 ABGB“
 (ECLI:AT:VWGH:2017:RA2014080056.L02, 2); für § 7 nennt der VfGH B54/72 (1 Entscheidung, 1972) die „auch für den Bereich des öffentlichen Rechtes
-geltende allgemeine Auslegungsregel“ des § 7 ABGB. Das Modell nimmt § 6 mit der Schwelle 5 als belegt (`geltung_paragraph6_schwelle`), § 7 mit der Schwelle 1
+geltende allgemeine Auslegungsregel“ des § 7 ABGB. Das Modell nimmt § 6 mit der Schwelle 6 als belegt (`geltung_paragraph6_schwelle`), § 7 mit der Schwelle 1
 (`geltung_belegt`). **Ausgewiesen:** Das sind Untergrenzen des Lesestands; für § 7 stehen nur VfGH-Sätze von 1950 bis 1972 und ein VwGH-Satz zur Analogie.
 
 ## Die Argumente (`argumente`)

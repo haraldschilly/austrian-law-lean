@@ -57,12 +57,12 @@ theorem frage_luecke_verwaltungsrecht :
 open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
 /-- **Frage:** Gelten die Auslegungsregeln der §§ 6, 7 ABGB auch für das Bundesstraßen-Mautgesetz, also für öffentliches Recht?
     **Antwort:** Im Grundsatz ja, aber nicht für beide gleich gut belegt. Zu § 6: Der VwGH geht im öffentlichen Recht nach „den im ABGB normierten
-    grundlegenden Regeln“ vor und nennt § 6 ABGB die „grundlegende Auslegungsregel“ (ECLI:AT:VWGH:2018:RO2018080019.J01, 5 Entscheidungen, und
-    ECLI:AT:VWGH:2017:RA2014080056.L02, 2, unter den gelesenen Treffern). Zu § 7: Nur der VfGH nennt ihn die „auch für den Bereich des öffentlichen
+    grundlegenden Regeln“ vor und nennt § 6 ABGB die „grundlegende Auslegungsregel“ (ständige Rechtsprechung seit 98/06/0240 vom 23. 2. 2001, dieser Stammrechtssatz mit
+    6 Entscheidungen; ECLI:AT:VWGH:2017:RA2014080056.L02 mit 2). Zu § 7: Nur der VfGH nennt ihn die „auch für den Bereich des öffentlichen
     Rechtes geltende allgemeine Auslegungsregel“ (B54/72, 1972, und WI-3/49, 1950, je 1 Entscheidung), der VwGH erkennt die Analogie an (Ro 2026/12/0001).
     Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Die Zahlen sind Untergrenzen. -/
 theorem frage_abgb_im_oeffentlichen_recht :
-    belegt 5 geltungParagraph6Oeffentlich = true ∧ belegt 6 geltungParagraph6Oeffentlich = false ∧
+    belegt 6 geltungParagraph6Oeffentlich = true ∧ belegt 7 geltungParagraph6Oeffentlich = false ∧
     belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by
   decide
 

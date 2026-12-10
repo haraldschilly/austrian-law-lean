@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Rechtssatz
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Dokumentnummern: § 6 ABGB `NOR12017696`, § 7 ABGB `NOR12017697`.
 Rechtsprechung (RIS) am 10. Dezember 2026 abgefragt: `ris.py judikatur "ABGB §6"` und `"ABGB §7"` (Justiz, je 50 Rechtssätze von 182
 bzw. 217 Treffern gelesen), `"StGB §1"` (Justiz, alle 94), `"ABGB §6"` und `"ABGB §7"` beim VwGH (je 20 Treffer von 481 bzw. 333) und
-beim VfGH (alle, 5 bzw. 7), dazu `ris.py judikatur "ABGB §6" --suchworte "öffentlichen Recht"` beim VwGH (20 von 38 Treffern; Review vom
+beim VfGH (alle, 5 bzw. 7), dazu `ris.py judikatur "ABGB §6" --suchworte "öffentlichen Recht"` beim VwGH (alle 38 Treffer; Reviews vom
 10. Dezember 2026). **Nur** Normtext und Rechtssätze des RIS; keine Lehrbücher, Kommentare oder Methodenlehre. Was eine
 Methode ist und wann sie greift, steht im Modell nur so weit, wie § 6, § 7 oder ein zitierter Rechtssatz es sagt.
 
@@ -70,8 +70,9 @@ Zitate:
 * **Im öffentlichen Recht:** OGH RS0008912 (4): „Analogie ist zwar grundsätzlich auch im Verwaltungsrecht erlaubt“, aber „im Zweifel“
   dürfe „aus dem Fehlen einer ausdrücklichen Gesetzesregelung nicht auf eine Lücke geschlossen werden“. VwGH
   (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke „im Zweifel als beabsichtigt“.
-* **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** Zu § 6 sagt der VwGH es mehrfach: ECLI:AT:VWGH:2018:RO2018080019.J01 (5 Entscheidungen unter den
-  gelesenen Treffern): „Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
+* **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** Zu § 6 sagt der VwGH es in ständiger Rechtsprechung seit 2001: Unter den 38 Treffern der Abfrage tragen
+  16 Rechtssätze den Satz, der älteste Stammrechtssatz ECLI:AT:VWGH:2001:1998060240.X01 (98/06/0240) mit 6 Entscheidungen, ebenso
+  ECLI:AT:VWGH:2018:RO2018080019.J01 (5): „Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
   vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind. § 6 ABGB verweist zunächst auf die Bedeutung des Wortlautes in
   seinem Zusammenhang.“ ECLI:AT:VWGH:2017:RA2014080056.L02 (2): „Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im
   öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen“. Zu § 7: VfGH B54/72 (1) nennt die „auch für den Bereich
@@ -112,7 +113,7 @@ Zitate:
 * **Die Gefestigtheit einer Methode ist eine Schwelle** (`wortsinn_schwelle`, `groessenschluss_nur_einzelentscheidungen`): Der Wortsinn ist
   mit bis zu 40 Entscheidungen belegt, der Größenschluss nur mit je einer; mit der Schwelle 2 fällt er heraus.
 * **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** (`geltung_paragraph6_schwelle`, `geltung_paragraph7_schwelle`, `luecke_zweifel_oeffentlich_schwelle`): Für § 6
-  ja, nach dem VwGH in ständiger Rechtsprechung (der stärkste Rechtssatz hat 5 Entscheidungen unter den gelesenen Treffern, mit der Schwelle 6 fehlt er);
+  ja, nach dem VwGH in ständiger Rechtsprechung (der stärkste Rechtssatz, 98/06/0240, hat 6 Entscheidungen, mit der Schwelle 7 fehlt er);
   für § 7 stehen die VfGH-Sätze von 1950 bis 1972 und der VwGH-Satz zur Analogie, je mit einer Entscheidung. Der Zweifelssatz zur Lücke trägt RS0008912
   mit 4 Entscheidungen, bei Schwelle 5 fehlt er. Die Zahlen sind Untergrenzen (Lesestand), keine Aussage über die Rechtslage.
 
@@ -425,7 +426,14 @@ def vfghB175_57 : Rechtssatz :=
   { nummer := "ECLI:AT:VFGH:1958:B175.1958", gericht := .vfgh, normen := ["ABGB §6", "ABGB §7"], entscheidungen := 1,
     leitsatz := "Zur Auslegung des § 90 Linzer Bauordnung auch § 85 heranzuziehen und dadurch zum Schluß zu kommen, daß es dem Geist des Gesetzes entspreche, […] entspricht den allgemein anerkannten Auslegungsgrundsätzen (§§ 6, 7 ABGB) und ist daher auch zulässig." }
 
-/-- VwGH Ro 2018/08/0019 u. a. (5 Entscheidungen, Untergrenze: Ro 2018/08/0019, Ro 2018/10/0033, Ra 2019/01/0312, Ro 2020/01/0013, Fe 2020/05/0001):
+/-- VwGH 98/06/0240 vom 23. 2. 2001, Stammrechtssatz (6 Entscheidungen: 98/06/0240, 2001/06/0047, 2001/06/0057, 2001/06/0059, 2009/05/0080,
+    Ra 2025/12/0085; alle 38 Treffer der Abfrage mit dem Suchwort „öffentlichen Recht“ gelesen): im öffentlichen Recht gelten die im ABGB normierten
+    grundlegenden Regeln. Zitiert sind die ersten beiden Sätze; danach verweist der Rechtssatz auf Literatur, die hier nicht übernommen wird. -/
+def vwgh98060240 : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2001:1998060240.X01", gericht := .vwgh, normen := ["ABGB §6", "B-VG Art18", "VwRallg"], entscheidungen := 6,
+    leitsatz := "Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind. § 6 ABGB verweist zunächst auf die Bedeutung des Wortlautes in seinem Zusammenhang." }
+
+/-- VwGH Ro 2018/08/0019 u. a. (5 Entscheidungen: Ro 2018/08/0019, Ro 2018/10/0033, Ra 2019/01/0312, Ro 2020/01/0013, Fe 2020/05/0001):
     im öffentlichen Recht gelten die im ABGB normierten grundlegenden Regeln; § 6 ABGB verweist zunächst auf den Wortlaut im Zusammenhang. -/
 def vwghGrundlegendeRegeln : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2018:RO2018080019.J01", gericht := .vwgh, normen := ["ABGB §6", "ABGB §7", "VwRallg"], entscheidungen := 5,
@@ -436,9 +444,9 @@ def vwghParagraph6 : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2017:RA2014080056.L02", gericht := .vwgh, normen := ["ABGB §6"], entscheidungen := 2,
     leitsatz := "Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen" }
 
-/-- Rechtssätze, die sagen, dass **§ 6 ABGB** auch im öffentlichen Recht gilt (alle VwGH; `vwghAbgbOeffentlich` und `vwghGrundlegendeRegeln` nennen
-    „die im ABGB normierten grundlegenden Regeln“, `vwghParagraph6` nennt § 6). -/
-def geltungParagraph6Oeffentlich : List Rechtssatz := [vwghGrundlegendeRegeln, vwghParagraph6, vwghAbgbOeffentlich]
+/-- Rechtssätze, die sagen, dass **§ 6 ABGB** auch im öffentlichen Recht gilt (alle VwGH; `vwgh98060240`, `vwghAbgbOeffentlich` und `vwghGrundlegendeRegeln`
+    nennen „die im ABGB normierten grundlegenden Regeln“, `vwghParagraph6` nennt § 6). -/
+def geltungParagraph6Oeffentlich : List Rechtssatz := [vwgh98060240, vwghGrundlegendeRegeln, vwghParagraph6, vwghAbgbOeffentlich]
 
 /-- Rechtssätze, die sagen, dass **§ 7 ABGB** im öffentlichen Recht gilt: VfGH (1950, 1958, 1972) und der VwGH-Satz zur Analogie im öffentlichen Recht. -/
 def geltungParagraph7Oeffentlich : List Rechtssatz := [vfghB54_72, vfghWI3_49, vfghB175_57, vwghAnalogieOeffentlich]
@@ -1043,20 +1051,20 @@ example : ({ lageBsp .privatrecht with planwidrig := fun _ => none } : Lage (Fin
 
 /-! ## Rechtssätze zur Geltung im öffentlichen Recht -/
 
-/-- **Satz (§ 6 im öffentlichen Recht, Schwelle):** Der stärkste Rechtssatz (`vwghGrundlegendeRegeln`) hat unter den gelesenen Treffern 5
-    Entscheidungen: mit der Schwelle 5 belegt, mit 6 nicht (Grenze beidseitig; Untergrenze, keine Aussage über die Rechtslage). -/
+/-- **Satz (§ 6 im öffentlichen Recht, Schwelle):** Der stärkste Rechtssatz (`vwgh98060240`) hat 6 Entscheidungen: mit der Schwelle
+    6 belegt, mit 7 nicht (Grenze beidseitig; Untergrenze, keine Aussage über die Rechtslage). -/
 theorem geltung_paragraph6_schwelle :
-    belegt 5 geltungParagraph6Oeffentlich = true ∧ belegt 6 geltungParagraph6Oeffentlich = false := by decide
+    belegt 6 geltungParagraph6Oeffentlich = true ∧ belegt 7 geltungParagraph6Oeffentlich = false := by decide
 
 /-- **Satz (§ 7 im öffentlichen Recht, Schwelle):** Die Rechtssätze zu § 7 tragen je eine Entscheidung (unter den gelesenen Treffern):
     mit der Schwelle 1 belegt, mit 2 nicht. -/
 theorem geltung_paragraph7_schwelle :
     belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by decide
 
-/-- **Satz (Geltung im öffentlichen Recht, Schwelle):** Alle Rechtssätze zusammen: mit der Schwelle 5 belegt, mit 6 nicht. Die Schwelle 5 trägt
+/-- **Satz (Geltung im öffentlichen Recht, Schwelle):** Alle Rechtssätze zusammen: mit der Schwelle 6 belegt, mit 7 nicht. Die Schwelle 6 trägt
     nur die Aussage zu § 6; für § 7 siehe `geltung_paragraph7_schwelle`. -/
 theorem geltung_oeffentliches_recht_schwelle :
-    belegt 5 geltungOeffentlichesRecht = true ∧ belegt 6 geltungOeffentlichesRecht = false := by decide
+    belegt 6 geltungOeffentlichesRecht = true ∧ belegt 7 geltungOeffentlichesRecht = false := by decide
 
 /-- **Satz (Zweifel zur Lücke im öffentlichen Recht, Schwelle):** Der Satz „Lücke im Zweifel beabsichtigt“ ist durch RS0008912 mit 4
     Entscheidungen belegt: mit der Schwelle 4 belegt, mit 5 nicht (Grenze beidseitig). -/

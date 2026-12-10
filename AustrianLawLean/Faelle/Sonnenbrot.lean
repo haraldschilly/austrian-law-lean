@@ -16,8 +16,9 @@ eingetragen und wird laufend benutzt; eine zweite Marke „Sonnenkorn“, ebenfa
 (Monat 0) eingetragen, hat sie nie benutzt. Im Oktober 2026 eröffnet Leo nebenan die Bäckerei
 „Sonnenbrod“ und verkauft dort Brot und Gebäck. Er wirbt mit „Gratis-Kaffee zum Frühstück“, den es
 aber nur zu einem Frühstücksmenü um 12 Euro gibt, und erzählt einem Großkunden, in Evas Backstube
-gebe es Hygieneprobleme (er kann das nicht beweisen). Ein Verwechslungsfall liegt aus Evas Sicht
-vor; Leo hatte die Marke bei einer Recherche gesehen und trotzdem den Namen gewählt (grob fahrlässig).
+gebe es Hygieneprobleme (er glaubt einem Gerücht, kann es aber nicht beweisen). Ein Verwechslungsfall
+liegt aus Evas Sicht vor; Leo hatte die Marke bei einer Recherche gesehen und trotzdem den Namen
+gewählt (grob fahrlässig).
 Das angemessene Entgelt für die Benutzung der Marke setzt Eva mit 3 000 Euro an.
 
 Außerdem sucht die Stadt Linz einen Lieferanten für das Schulfrühstücksgebäck: Grundauftrag 90 000
@@ -41,10 +42,13 @@ Drei Gesetze an einem Straßenzug: Markenschutzgesetz (MSchG), UWG und BVergG 20
 * **Hygienebehauptung:** Weil Leo die Tatsachen nicht beweisen kann, stehen Eva nach dem Wortlaut des
   § 7 Abs 1 UWG Unterlassung, Widerruf und Schadenersatz zu. Nach OGH RS0078856 ist das beim
   Schadenersatz „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls auch eine
-  Haftung bei gutem Glauben“: Das Modell nimmt an, dass Leo keinen Entlastungsbeweis führt (offen,
-  wie weit dieser reicht; sein guter Glaube nach dem Gerücht allein entlastet ihn nach OGH RS0079736
-  nicht). Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, bräuchte es
-  die erwiesene Unwahrheit (`leo_hygiene`).
+  Haftung bei gutem Glauben“. Der Fall nimmt an, dass Leo nur seinen guten Glauben an das Gerücht
+  zeigt, nicht, dass ihn kein Verschulden trifft: Dann haftet er auch nach der Rechtsprechung
+  (`schadenersatzRechtsprechung`). Ob ein
+  Gerücht für den Beweis fehlenden Verschuldens genügen könnte, ist offen (zu § 1330 Abs 2 ABGB
+  verlangt der OGH Anhaltspunkte für die Wahrheit, RS0031822). Unterlassung und Widerruf hängen
+  ohnehin nicht an seinem guten Glauben (OGH 4 Ob 163/89, 6 Ob 2334/96w). Wäre es eine vertrauliche
+  Mitteilung mit berechtigtem Interesse, bräuchte es die erwiesene Unwahrheit (`leo_hygiene`).
 * **Vergabe:** Der geschätzte Wert zählt die Option mit (§ 13 Abs 1 BVergG): 135 000 Euro, unter der
   Grenze von 140 000 Euro; das Frühstücksgebäck darf direkt vergeben werden, ab mehr als 50 000 Euro mit
   dem Bemühen um drei Angebote. Würde die Stadt den Auftrag auf 150 000 Euro schätzen, wäre keine
@@ -144,11 +148,15 @@ theorem leo_gratis_kaffee :
 
 /-- Teil 3: Leo kann die Hygienebehauptung nicht beweisen („unbewiesen“): Unterlassung, Schadenersatz
     und Widerruf (§ 7 Abs 1). Beim Schadenersatz handelt es sich nach OGH RS0078856 um eine
-    Verschuldenshaftung mit umgekehrter Beweislast; das Modell nimmt an, dass Leo den Entlastungsbeweis
-    nicht führt. Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, gäbe es
-    für „nicht erweislich“ keine Unterlassung (§ 7 Abs 2). -/
+    Verschuldenshaftung mit umgekehrter Beweislast, „also gegebenenfalls auch eine Haftung bei gutem
+    Glauben“: Leo zeigt nur seinen guten Glauben an das Gerücht und haftet auch nach der Rechtsprechung;
+    nur der Beweis, dass ihn kein Verschulden trifft, nähme ihm den Schadenersatz (was dafür genügt, ist
+    offen), nicht aber Unterlassung und Widerruf. Wäre es eine vertrauliche Mitteilung mit berechtigtem
+    Interesse, gäbe es für „nicht erweislich“ keine Unterlassung (§ 7 Abs 2). -/
 theorem leo_hygiene :
     herabsetzung true .unbewiesen false false = ⟨true, true, true⟩ ∧
+    schadenersatzRechtsprechung true .unbewiesen false false .guterGlaube = true ∧
+    schadenersatzRechtsprechung true .unbewiesen false false .keinVerschulden = false ∧
     (herabsetzung true .unbewiesen true false).unterlassung = false := by
   decide
 

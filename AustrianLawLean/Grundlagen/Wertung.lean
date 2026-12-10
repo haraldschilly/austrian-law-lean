@@ -242,8 +242,8 @@ def zuOption : Wertung → Option Bool
 /-- Ausgewiesen: Bei `offen` ist das Ergebnis die Voreinstellung. -/
 theorem mitVoreinstellung_offen (d : Bool) : mitVoreinstellung d offen = d := rfl
 
-/-- **Satz (die Voreinstellung ist eine Wertung):** Bei `offen` bestimmt allein die Voreinstellung das Ergebnis: Zwei
-    Voreinstellungen ergeben zwei verschiedene Ergebnisse. -/
+/-- **Ausgewiesen (die Voreinstellung ist eine Wertung; entfaltet `mitVoreinstellung`):** Bei `offen` bestimmt allein die Voreinstellung
+    das Ergebnis: Zwei Voreinstellungen ergeben zwei verschiedene Ergebnisse. -/
 theorem voreinstellung_entscheidet_bei_offen :
     mitVoreinstellung true offen = true ∧ mitVoreinstellung false offen = false := ⟨rfl, rfl⟩
 

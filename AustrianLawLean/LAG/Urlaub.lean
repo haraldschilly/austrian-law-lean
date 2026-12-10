@@ -56,7 +56,17 @@ hat 1982 zu „LAG §65b“ und „§68“ des damals geltenden (früheren) Land
 Ansprüchen auf Urlaub oder Resturlaub an keine besonderen Voraussetzungen, also auch nicht an eine Geltendmachung des Urlaubsanspruches durch den
 Arbeitnehmer.“ Das betrifft das UrlG und Vorgängerbestimmungen vor dem LAG 1984 (die Paragrafen sind weder die §§ 98 ff LAG 2021 noch die Bestimmungen des LAG 1984 gleicher Nummer); eine Übertragung auf § 100 Abs 7 LAG 2021 wäre
 eine Analogie und ist nicht modelliert. Das Modul `AngG.Arbeitsvertrag` führt die Spannung des unionsrechtlich gesicherten Urlaubs (OGH RS0134421) für
-§ 4 Abs 5 UrlG; ob sie für § 100 Abs 7 LAG gilt, ist offen (Issue-Kandidat); das Modell rechnet die Frist nach dem Wortlaut.
+§ 4 Abs 5 UrlG; ob sie für § 100 Abs 7 LAG gilt, ist offen (Issue #178, teilweise): Eine Entscheidung zu § 100 Abs 7 LAG oder zu einer anderen
+Landarbeits-Urlaubsverjährung gibt es im RIS nicht (am 9. 12. 2026 gesucht: Norm „LAG“ 20 Treffer, nur alte Paragraphen; „LAG 2021“ 0 Treffer; Volltext
+zu Landarbeitsgesetz, Urlaub, Hinweispflicht, Verjährung ohne Entscheidung zum LAG). Die Begründung der Entscheidung OGH 8 ObA 23/23z, 27. 6. 2023
+(`JJT_20230627_OGH0002_008OBA00023_23Z0000_000`) stützt sich aber nicht auf das UrlG, sondern auf das Unionsrecht: „Nach Art 31 Abs 2 GRC hat jeder
+Arbeitnehmer das Recht auf bezahlten Jahresurlaub. Nach Art 7 Abs 1 der Arbeitszeit-Richtlinie 2003/88/EG gebührt dem Arbeitnehmer ein bezahlter
+Mindestjahresurlaub von vier Wochen.“ (Rz 10) und: „Aufgrund dieser Entscheidung des EuGH steht nunmehr fest, dass der unionsrechtlich gesicherte
+Urlaubsanspruch nicht verjähren kann, wenn der Arbeitgeber seiner Aufforderungs- und Hinweispflicht gegenüber dem Arbeitnehmer nicht nachgekommen ist.“
+(Rz 13, nach EuGH C-120/21). Beide Vorgaben unterscheiden nach ihrem Wortlaut nicht nach Branchen; eine Übertragung auf die vier Wochen
+Mindesturlaub im LAG liegt daher nahe, ist aber eine **Analogie** (eigene Überlegung, keine Entscheidung zum LAG) und nicht modelliert; das Modell rechnet die
+Frist nach dem Wortlaut (`verjaehrt`) und gibt nicht an, ob die Verjährung bei fehlendem Hinweis eintritt. Wie § 4 Abs 5 UrlG kennt der
+Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Satz 2 verweist auf die Karenz nach den §§ 35 bis 39 LAG).
 
 ## Befunde
 

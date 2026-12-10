@@ -66,8 +66,8 @@ Zitat: **§ 879 Abs 1 ABGB:** „Ein Vertrag, der gegen ein gesetzliches Verbot 
   Befund über das Recht): Ist ein Fall mit Ergebnis `e` entschieden und spricht der neue Fall mindestens
   so stark für `e`, ist `e` für ihn gedeckt (vorausgesetzt, kein Präjudiz deckt das Gegenteil). Ein `ja` oder `nein` der Abwägung hat immer
   ein deckendes Präjudiz; sonst bleibt der Fall `offen`.
-* **Ein neues Präjudiz dreht nichts um** (`neues_praejudiz_dreht_nicht_um`): Ein von Präjudizien gedecktes `ja` wird durch ein weiteres
-  Präjudiz höchstens `offen`, nie `nein`.
+* **Ein neues Präjudiz dreht nichts um** (`neues_praejudiz_dreht_nicht_um`): Ein von Präjudizien gedecktes `ja` oder `nein` wird durch ein
+  weiteres Präjudiz höchstens `offen`, nie das Gegenteil.
 * **Widersprüchliche Präjudizien** (`widerspruch_iff`, `beispiel_widerspruch`): Zwei Präjudizien mit entgegengesetztem Ergebnis decken
   einen neuen Fall in beide Richtungen genau dann, wenn das Nein-Präjudiz mindestens so stark für „ja“ spricht wie das Ja-Präjudiz.
   Dann entscheidet `abwaegung` nicht, sie bleibt `offen` (`widerspruch_gibt_offen`).
@@ -237,15 +237,15 @@ theorem ohne_praejudiz_offen (ps : List (Praejudiz K)) (neu : Fall K) (h : ¬ �
 /-- Ausgewiesen: Ohne Präjudizien ist jeder Fall offen. -/
 theorem abwaegung_nil (neu : Fall K) : abwaegung [] neu = .offen := rfl
 
-/-- **Satz (ein neues Präjudiz dreht nichts um):** Ist ein Fall mit `ja` gedeckt, so wird er durch ein weiteres Präjudiz nie zu `nein`
-    (höchstens zu `offen`, wenn das neue Präjudiz das Gegenteil deckt). -/
-theorem neues_praejudiz_dreht_nicht_um (ps : List (Praejudiz K)) (neu : Fall K) (p : Praejudiz K)
-    (h : abwaegung ps neu = .ja) : abwaegung (p :: ps) neu ≠ .nein := by
-  have hja := (nie_umgekehrt ps neu true (by simpa [ofBool] using h)).1
+/-- **Satz (ein neues Präjudiz dreht nichts um):** Ist ein Fall mit `e` gedeckt (`ja` oder `nein`), so wird er durch ein weiteres Präjudiz
+    nie zum Gegenteil (höchstens zu `offen`, wenn das neue Präjudiz das Gegenteil deckt). -/
+theorem neues_praejudiz_dreht_nicht_um (ps : List (Praejudiz K)) (neu : Fall K) (p : Praejudiz K) (e : Bool)
+    (h : abwaegung ps neu = ofBool e) : abwaegung (p :: ps) neu ≠ ofBool (!e) := by
+  have he := (nie_umgekehrt ps neu e h).1
   intro h'
-  have := (nie_umgekehrt (p :: ps) neu false (by simpa [ofBool] using h')).2
-  obtain ⟨q, hq, hd⟩ := hja
-  exact this ⟨q, List.mem_cons_of_mem _ hq, hd⟩
+  have := (nie_umgekehrt (p :: ps) neu (!e) h').2
+  obtain ⟨q, hq, hd⟩ := he
+  exact this ⟨q, List.mem_cons_of_mem _ hq, by simpa using hd⟩
 
 /-- Zwei Präjudizien widersprechen sich, wenn das erste „ja“ und das zweite „nein“ entschieden hat und das zweite mindestens so stark für
     „ja“ spricht wie das erste. -/
@@ -408,7 +408,11 @@ example : abwaegung praejudizien fallN1 = ofBool true :=
 
 /-- Nicht-Leerheit von `neues_praejudiz_dreht_nicht_um`: Zu `beispiel_ja` ein weiteres Präjudiz (B). -/
 example : abwaegung (praejudizB :: praejudizien) fallN1 ≠ .nein :=
-  neues_praejudiz_dreht_nicht_um praejudizien fallN1 praejudizB beispiel_ja
+  neues_praejudiz_dreht_nicht_um praejudizien fallN1 praejudizB true beispiel_ja
+
+/-- Nicht-Leerheit von `neues_praejudiz_dreht_nicht_um` für `nein`: Zu `beispiel_nein` ein weiteres Präjudiz (A). -/
+example : abwaegung (praejudizA :: praejudizien) fallN2 ≠ .ja :=
+  neues_praejudiz_dreht_nicht_um praejudizien fallN2 praejudizA false beispiel_nein
 
 /-- **Beispiel (ohne Präjudizien offen):** Ohne Präjudiz bleibt auch N1 offen. -/
 theorem beispiel_ohne_praejudiz : abwaegung [] fallN1 = .offen := rfl

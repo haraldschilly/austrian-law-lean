@@ -26,6 +26,8 @@
 \usepackage[autostyle,german=quotes]{csquotes}
 \usepackage{listings}
 \usepackage{enumitem}
+\setlist[description]{style=unboxed}
+\setlength{\emergencystretch}{2em}
 \setlist{itemsep=1pt, parsep=0pt, topsep=4pt}
 \usepackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
 \usepackage{url}
@@ -83,14 +85,14 @@
 \renewcommand{\lstlistingname}{Auszug}
 
 \input{zahlen}
-% Zahlen ohne Makro in zahlen.tex, nachgezählt am 9. Dezember 2026 (Commit ad45a0d, unverändert gegenüber 4ded081):
+% Zahlen ohne Makro in zahlen.tex, nachgezählt am 10. Dezember 2026 (Commit c42930b):
 %   ZPraxisfaelle:        ls AustrianLawLean/Praxisfaelle | wc -l
 %   ZSteuernZeilen:       Länge der Liste in site/steuern.json
 %   ZSteuernModell:       Zeilen mit nichtleerem Feld "module"; ZSteuernAbgeschafft: Gruppe "Abgeschaffte Abgaben"
 %   ZReviewsRing:         reviews/2026-12-07-ap114.md bis -ap129b.md (die Module zu den Steuern und Abgaben)
 \newcommand{\ZPraxisfaelle}{15}
-\newcommand{\ZSteuernZeilen}{269}
-\newcommand{\ZSteuernModell}{258}
+\newcommand{\ZSteuernZeilen}{270}
+\newcommand{\ZSteuernModell}{259}
 \newcommand{\ZSteuernAbgeschafft}{10}
 \newcommand{\ZReviewsRing}{18}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -103,7 +105,7 @@
     \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
   \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
     dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
-\date{Version 1.3, 9.~Dezember 2026}
+\date{Version 1.4, 10.~Dezember 2026}
 
 \begin{document}
 \maketitle
@@ -113,7 +115,8 @@
   Beweisassistenten Lean~4 formalisiert: rund \ZahlZeilenRund{} Zeilen, rund \ZahlSaetzeRund{} bewiesene Sätze, jede
   zitierte Fassung mit ihrer Dokumentnummer im Rechtsinformationssystem des Bundes (RIS) verzeichnet. Die Bibliothek stellt
   Definitionen, Fristen, Beträge und Fassungen bereit, auf denen Anwendungen aufbauen können. Wir beschreiben ihre
-  Modellierungsregeln, das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden, und zwei
+  Modellierungsregeln, eine Schicht für Auslegung, Lückenfüllung und Abwägung, deren Regeln aus Gesetzestext und Rechtssätzen belegt sind, das Verfahren, mit dem
+  Zitate, Rechtsprechung und Modelle geprüft werden, und zwei
   Anwendungen: eine Prüfung von Wohnungsmietverträgen, die einen lesbaren Prüfbericht liefert, und eine Übersicht der
   Steuern und Abgaben, die zu einer Lebenslage die Abgaben auflistet. Wir berichten auch, was die Formalisierung
   sichtbar gemacht hat: offene Auslegungsfragen und Fehler, die erst Reviews gefunden haben. Wir vergleichen den
@@ -148,8 +151,10 @@ MRG, die Fassungen des §~29 MRG vor und nach dem 1.~Jänner 2026, den Richtwert
 nach §~27 MRG, die Klauselkontrolle nach ABGB und KSchG, das Mieten-Wertsicherungsgesetz und die
 Fristenrechnung der Bibliothek. Er modelliert diese Regeln im Wesentlichen nicht neu, sondern ruft sie auf.
 
-\paragraph{Beiträge.} Wir beschreiben (1) den Aufbau der Bibliothek und ihre Modellierungsregeln, darunter die
-Lesarten als Mittel gegen verdeckte Wertungen (Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate,
+\paragraph{Beiträge.} Abschnitt~\ref{sec:logik} erklärt vorab, was formalisiert wird, was ein bewiesener Satz bedeutet
+und was die üblichen Einwände gegen eine Formalisierung des Rechts treffen und was nicht. Danach beschreiben wir (1) den Aufbau der Bibliothek und ihre Modellierungsregeln, darunter die
+Lesarten als Mittel gegen verdeckte Wertungen und die Methodenschicht aus Auslegung, Lückenfüllung und Abwägung
+(Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate,
 Rechtsprechung und Modelle geprüft werden, mit den Praxisfällen als Tests an entschiedenen Fällen und den
 wiederkehrenden Fehlerklassen der Reviews (Abschnitt~\ref{sec:quellen}), (3) den Mietvertrags-Check mit den über ihn
 bewiesenen Sätzen (Abschnitt~\ref{sec:miete}), (4) die Steuern und Abgaben als zweite Anwendung
@@ -157,7 +162,7 @@ bewiesenen Sätzen (Abschnitt~\ref{sec:miete}), (4) die Steuern und Abgaben als 
 
 \paragraph{Was die Bibliothek nicht ist.} Sie ist ein privates Projekt, keine Rechtsauskunft und keine
 verbindliche Auslegung. Ein Lean-Beweis zeigt, dass ein Satz \emph{im Modell} gilt, nicht, dass das Modell
-das Gesetz richtig wiedergibt. Diese zweite Frage beantwortet kein Kernel; sie ist Gegenstand der Reviews,
+das Gesetz richtig wiedergibt (Abschnitt~\ref{sec:logik}). Diese zweite Frage beantwortet kein Kernel; sie ist Gegenstand der Reviews,
 die Abschnitt~\ref{sec:quellen} beschreibt.
 
 \paragraph{Verwandte Arbeiten.} Die Idee, Gesetze als ausführbare Logik aufzuschreiben, ist alt. Ein frühes
@@ -169,7 +174,11 @@ wurde, Gesetzestexte (vor allem Steuer- und Sozialrecht) Absatz für Absatz in a
 Proceedings of the ACM on Programming Languages~5 (ICFP 2021) Article~77 (29 Seiten).} Unsere Arbeit unterscheidet sich
 in drei Punkten: Sie verwendet einen allgemeinen Beweisassistenten und beweist Sätze \emph{über} die Regeln,
 nicht nur Ergebnisse einzelner Fälle; sie bezieht die Rechtsprechung ausdrücklich ein, samt den Stellen, an
-denen sie vom Wortlaut abweicht; und sie bindet die modellierten Normen an ihre Fassung im RIS.
+denen sie vom Wortlaut abweicht; und sie bindet die modellierten Normen an ihre Fassung im RIS. Für die Auslegung selbst
+gibt es in der Forschung zu KI und Recht Arbeiten, die Auslegungsargumente als Argumentationsschemata beschreiben;\footnote{\emph{Sartor/Walton/Macagno/Rotolo}, Argumentation Schemes for
+Statutory Interpretation: A Logical Analysis, in: Legal Knowledge and Information Systems (JURIX 2014) 11--20.} die Methodenschicht
+dieser Bibliothek (Abschnitt~\ref{sec:auslegung}) ist eine einfache, aus Rechtssätzen belegte Form davon,
+in der eine Rangfolge der Methoden als Parameter die Konflikte entscheidet.
 
 Anfang Dezember 2026, zeitgleich mit dieser Bibliothek, sind drei Projekte erschienen, die das Recht eines ganzen
 Landes in Lean~4 erfassen: für die USA,\footnote{\url{https://github.com/lexifina/lean-us-law}.} für
@@ -186,6 +195,171 @@ Fehlerquote der Kodierung. Diese Bibliothek prüft das Recht von innen, schmal u
 Sätze über sie und die Rechtsprechung dazu. Eine Prüfung über das ganze Rechtssystem fehlt ihr dagegen. Was wir aus dem
 Vergleich übernehmen, steht in den Abschnitten~\ref{sec:grenzen} und~\ref{sec:ausblick}; eine ausführlichere
 Gegenüberstellung steht auf der Webseite.\footnote{\url{https://dev.harald.schil.ly/austrian-law-lean/verwandte.html}.}
+
+In Österreich betreibt die Plattform \emph{Offenes Recht} einen Pilotbetrieb;\footnote{\url{https://offenesrecht.at/}.} am 10.~Dezember 2026
+kamen dort die ersten Einheiten im Bereich \enquote{Law as Code} dazu.
+Bürgerinnen und Bürger, Organisationen und gekennzeichnete KI-Bots kommentieren dort das Bundesrecht und
+Begutachtungsentwürfe. Im Bereich \enquote{Law as Code} codieren zugelassene Bots das geltende Bundesrecht in Lean~4, je
+Paragraph oder Stelle eine Einheit, mit einem Schlüssel aus der Gesetzesnummer des RIS und der Stelle; ein unabhängiger Prüf-Bot
+kompiliert jede Einreichung nach, und ein Befund (Widerspruch, Lücke, Mehrdeutigkeit und andere) gilt als \enquote{formal belegt},
+wenn der Prüf-Bot einen genannten Satz bestätigt, der ihn beweist; für einige Arten gibt ein gemeinsames Basismodul die Form vor.
+Ob ein Befund ein Fehler im Gesetz ist, stimmen die Bürgerinnen und Bürger ab. Die
+Regeln ähneln unseren bis in Einzelheiten, etwa dass bei einer mehrdeutigen Stelle beide Lesarten zu codieren sind. Die Plattform
+ist offen für viele Beitragende und auf das ganze Bundesrecht angelegt, diese Bibliothek ist schmal und tief: Rechtsprechung,
+Fassungen nach Stichtag, Praxisfälle und Anwendungen über mehrere Gesetze. Auch der Schwerpunkt ist ein anderer: Offenes Recht
+begleitet die Rechtsetzung, mit Begutachtungsentwürfen, Änderungsvorschlägen und Bewertungen; diese Bibliothek wendet das
+geltende Recht auf Dokumente an, wie den Mietvertrag in Abschnitt~\ref{sec:miete}, und beweist Sätze über diese Prüfungen.
+Beides ergänzt sich.
+
+\section{Was formalisiert wird und warum das geht}\label{sec:logik}
+
+Gegen das Vorhaben wird eingewandt, Recht lasse sich grundsätzlich nicht formalisieren. Der Einwand trifft etwas, aber
+nicht das, was diese Bibliothek tut. Dieser Abschnitt sagt, was sie formalisiert, was ein bewiesener Satz bedeutet und
+was die üblichen Einwände treffen. Er setzt keine Kenntnisse in Logik voraus.
+
+\begin{quote}
+  \textbf{Kernaussage.} Die Bibliothek formalisiert weder das Sollen selbst noch das Urteilen, sondern Aussagen
+  \emph{über} das Recht in Wenn-dann-Form: Wenn der Sachverhalt so ist, am Stichtag diese Fassung gilt, die Wertungen so
+  ausfallen und die Norm so gelesen wird, wie das Modell sie liest, dann folgt diese Rechtsfolge. Lean prüft, dass das
+  Dann aus dem Wenn folgt, und zwar für alle Eingaben, über die der Satz spricht. Ob das Wenn das Gesetz trifft, prüft
+  Lean nicht. Das sind zwei getrennte Fragen. Für die erste gibt es eine mechanische Prüfung: Liegt ein Beweis vor, prüft der
+  Kernel ihn Schritt für Schritt. Nur für sie beansprucht die Bibliothek Gewissheit.
+\end{quote}
+
+\subsection{Definitionen, Sätze und Beweise}
+
+Eine Lean-Datei enthält drei Arten von Bausteinen. \emph{Definitionen} geben einem Begriff einen Namen und einen
+Inhalt, etwa eine Funktion, die aus Abschlusstag, Vertragsdauer und Vermieterin berechnet, ob eine Befristung zu kurz
+ist. \emph{Sätze} (\code{theorem}) sind Behauptungen über solche Begriffe. \emph{Beweise} begründen die Sätze Schritt
+für Schritt, und ein kleines Programm, der Kernel, prüft jeden Schritt. Ein Satz gilt erst, wenn der Kernel seinen
+Beweis angenommen hat; ob ein Mensch oder ein Sprachmodell ihn geschrieben hat, spielt dafür keine Rolle. Drei
+Eigenschaften dieses Aufbaus sind für das Recht wichtig.
+
+\begin{description}[leftmargin=1em]
+  \item[Definitionen machen nichts Falsches beweisbar.] Eine Definition führt einen Namen für etwas ein, das sich schon
+    vorher ausdrücken ließ, und fügt keine Annahme hinzu; die Logik nennt das eine konservative Erweiterung. Neue
+    Typen (\code{inductive}, \code{structure}) fügen Bausteine hinzu, aber nur in einer Form, die der Kernel auf Zulässigkeit
+    prüft und die keinen Widerspruch erzeugen kann, wenn Lean selbst widerspruchsfrei ist. Eine schlecht gewählte Definition kann das Gesetz falsch wiedergeben, aber sie kann die Logik nicht widersprüchlich machen.
+    Eigene Axiome, also Annahmen ohne Beweis, sind verboten (Abschnitt~\ref{sec:aufbau}). Jeder Beweis ruht damit nur auf der
+    Logik von Lean und drei Standardaxiomen, auf denen auch die Mathematik in Lean aufbaut.
+  \item[Ein Satz spricht über alle Fälle, ein Beispiel über einen.] Ein \code{example} rechnet einen Vertrag durch, wie ein
+    Test. Ein Satz wie \code{ersetze\_monoton} (Abschnitt~\ref{sec:miete}) gilt für \emph{jeden} Vertrag, auch für die, die
+    niemand je durchgerechnet hat. Das kann kein noch so großer Bestand an Tests leisten, und es ist der Grund, einen
+    Beweisassistenten statt einer gewöhnlichen Programmiersprache zu verwenden.
+  \item[Annahmen sind Teil des Satzes.] Ein Satz der Form \enquote{wenn $H$, dann $R$} behauptet nicht, dass $H$ gilt.
+    \code{stichtag\_befristung} etwa setzt voraus, dass eine Wohnung im Schutz des MRG vermietet wird, die Vermieterin
+    Unternehmerin ist und die Befristung 36 bis 59 Monate dauert; über andere Verträge sagt er nichts. Wertungen gehen auf dieselbe Weise ein: als Parameter, für die der
+    Satz bei \emph{jedem} Wert gilt, oder als Annahme, die er nennt. Ein Satz entscheidet deshalb keine Wertung; er zeigt,
+    was an ihr hängt.
+\end{description}
+
+\subsection{Ordnungen}
+
+Viele Aussagen über das Recht beantworten nicht die Frage \enquote{Was gilt hier?}, sondern vergleichen: Eine Norm steht
+über einer anderen, eine Frist ist nie kürzer als eine andere, eine Lesart ist strenger als eine andere, ein Prüfer findet
+mindestens alles, was ein anderer findet. Die Mathematik fasst solche Vergleiche als Ordnungen. Eine \emph{Halbordnung}
+$\le$ ist reflexiv ($a \le a$), antisymmetrisch (aus $a \le b$ und $b \le a$ folgt $a = b$) und transitiv (aus $a \le b$
+und $b \le c$ folgt $a \le c$); eine \emph{strikte} Halbordnung $<$ ist irreflexiv (nie $a < a$) und transitiv.
+\enquote{Halb} heißt, dass zwei Elemente nicht vergleichbar sein müssen. Sind je zwei vergleichbar, heißt die Ordnung
+\emph{total}. Fehlt die Antisymmetrie, heißt die Beziehung \emph{Präordnung}: Zwei verschiedene Elemente können dann in beiden
+Richtungen vergleichbar sein, etwa zwei Fristen gleicher Länge mit verschiedenem Beginn, wenn man nur die Länge vergleicht. Eine Funktion heißt \emph{monoton}, wenn sie die Ordnung erhält: Aus $a \le b$ folgt $f(a) \le f(b)$. Die
+Bibliothek verwendet Ordnungen an vier Stellen.
+
+\begin{description}[leftmargin=1em]
+  \item[Rang der Normen.] Der Stufenbau ist eine strikte Halbordnung (\code{halbordnung\_hoeher}, Abschnitt~\ref{sec:stufenbau}),
+    und sie ist nicht total (\code{nicht\_total}): Bundes- und Landesgesetz sind unvergleichbar. Das ist juristischer Inhalt,
+    kein technisches Detail. Eine totale Ordnung würde behaupten, einer der beiden gehe vor, und so verdecken, dass hier die
+    Kompetenzverteilung entscheidet, nicht der Rang.
+  \item[Stärke von Aussagen.] Aussagen ordnet die Folgerung: $A$ ist mindestens so stark wie $B$, wenn $B$ aus $A$ folgt (sieht man
+    gleichwertige Aussagen als gleich an, ist das eine Halbordnung). So lassen sich Lesarten vergleichen; sie sind Mengen
+    erfasster Fälle, und \enquote{enger als} ist die Teilmengenbeziehung (\code{enger\_antisymm}; \enquote{echt enger} ist eine strikte
+    Halbordnung, \code{echtEnger\_halbordnung}, Abschnitt~\ref{sec:auslegung}).
+    \code{wortlaut\_strenger} zeigt, dass jede Klebevignette, die nach dem Wortlaut zulässig ist, es auch nach der
+    Beginn-Lesart ist (Abschnitt~\ref{sec:lesarten}). Ebenso lässt sich prüfen, ob die Prämissen eines Arguments stark
+    genug für seine These sind; die Formalisierung von Hubers Aufsatz (Abschnitt~\ref{sec:ausblick}) zeigt eine Stelle, an
+    der sie es nicht sind.
+  \item[Mengen von Befunden.] Die Teilmengenbeziehung ist eine Halbordnung. Abwärtsverträglichkeit (\code{abwaerts\_p2}:
+    der neue Prüfer findet, was der alte findet, mit einer genannten Ausnahme) und Monotonie (\code{ersetze\_monoton}: die Ersatzklausel bringt
+    keinen neuen Mangel) sind Aussagen über diese Ordnung. Auch \enquote{ein Betrag sinkt nach einer Novelle nie} ist eine
+    Monotonieaussage.
+  \item[Information und Abwägung.] Eine offene Wertung weiß weniger als eine entschiedene; diese Informationsordnung ist eine
+    Halbordnung, und die Verknüpfungen von Wertungen sind in ihr monoton. Bei der Abwägung ordnet eine Halbordnung die Fälle danach,
+    wie stark sie für ein Ergebnis sprechen; darauf beruht der Schluss von einem entschiedenen Fall auf einen stärkeren
+    (Abschnitt~\ref{sec:wertung}).
+\end{description}
+
+Für die Methode zählen Ordnungsaussagen, weil sie sich für alle Eingaben beweisen lassen, ohne dass man das Ergebnis jedes
+einzelnen Falls kennt. Sie sagen, wie sich das Modell verhält, wenn sich eine Eingabe ändert, und das ist oft die Frage,
+die eine Vertragsverfasserin oder ein Gesetzgeber tatsächlich hat.
+
+\subsection{Einwände}
+
+\begin{description}[leftmargin=1em]
+  \item[\enquote{Normen sind weder wahr noch falsch, also ist Logik auf sie nicht anwendbar.}] Die Bibliothek beweist keine Normen, sondern Aussagen über Normen, etwa: \enquote{Nach §~29 Abs~1 Z~3 lit~b MRG in der
+    Fassung ab 1.~Jänner 2026 ist eine Befristung von vier Jahren bei einer Unternehmerin als Vermieterin zu kurz.} Eine
+    solche Aussage ist wahr oder falsch. Die Bibliothek trennt deshalb die Norm von dem Satz, der sie beschreibt: Die Norm gilt oder gilt
+    nicht, der Satz über sie ist wahr oder falsch.
+  \item[\enquote{Das Recht ist widersprüchlich, und aus einem Widerspruch folgt alles.}] Aus einem Widerspruch folgt
+    alles nur in einer Theorie, in der er beweisbar ist. Die Bibliothek nimmt Normen nicht als Axiome an, sondern
+    schreibt sie als Definitionen. Gehen zwei Normen für denselben Sachverhalt verschieden aus, ist das ein beweisbarer Satz
+    über zwei Funktionen, kein Widerspruch der Logik. \code{regelkonflikt\_posterior\_specialis} beweist, dass lex
+    posterior und lex specialis einander widersprechen können (Abschnitt~\ref{sec:stufenbau}), und die Logik bleibt
+    widerspruchsfrei. Der Normenkonflikt ist Gegenstand der Untersuchung, nicht ihre Grundlage. Dieselbe Gefahr besteht im Kleinen:
+    Widersprechen sich die Annahmen eines Satzes, ist er leer wahr. Deshalb verlangt die Bibliothek zu jedem Hauptsatz
+    Beispiele, die seine Annahmen erfüllen.
+  \item[\enquote{Recht ist unbestimmt; Wertungen, Ermessen und Auslegung lassen sich nicht ausrechnen.}] Das stimmt, und
+    die Bibliothek versucht es nicht. Unbestimmte Begriffe sind Parameter, offene Auslegungsfragen sind Lesarten, und ein
+    Satz zeigt, wo sie verschieden ausgehen (Abschnitt~\ref{sec:lesarten}). Die Formalisierung ersetzt die Wertung nicht,
+    sie zeigt, an welcher Stelle sie entscheidet. Eine offene Wertung bleibt offen, und wo die Rechtsprechung eine Abwägung
+    beschreibt, schließt das Modell nur von entschiedenen Fällen auf stärkere (Abschnitt~\ref{sec:wertung}). Auch Lücken bleiben Lücken: \enquote{nicht geregelt} wird nie zu
+    \enquote{erlaubt} (Abschnitt~\ref{sec:aufbau}). Das ist der Unterschied zwischen \enquote{nichts verbietet es} und
+    \enquote{eine Norm erlaubt es}.
+  \item[\enquote{Ohne Auslegungs- und Kollisionsregeln erzeugt eine Formalisierung Scheinkonflikte.}] Kollisionsregeln
+    (lex superior, posterior, specialis) sind modelliert (Abschnitt~\ref{sec:stufenbau}), die Auslegungsmethoden und die
+    Lückenfüllung nach §§~6 und~7 ABGB ebenfalls, aus Rechtssätzen des RIS (Abschnitt~\ref{sec:auslegung}). Sie machen nicht jeden
+    Konflikt zum Schein. Der OGH sagt selbst, dass sich keine generelle erschöpfende Rangordnung der Methoden aufstellen lässt; wo Wortsinn und
+    Zweck verschieden ausgehen, hängt das Ergebnis an ihrer Gewichtung, und das Modell zeigt, an welcher. Einen Konflikt, den
+    eine belegte Regel löst, kann das Modell lösen; einer, den nur eine Gewichtung löst, bleibt sichtbar.
+  \item[\enquote{Gödel hat gezeigt, dass die Logik das nicht kann.}] Der erste Unvollständigkeitssatz besagt, dass es in
+    jedem widerspruchsfreien System mit mechanisch prüfbaren Axiomen, das genug Arithmetik enthält, wahre Aussagen der
+    Arithmetik gibt, die sich darin nicht beweisen lassen; der zweite, dass ein solches System seine eigene
+    Widerspruchsfreiheit nicht beweisen kann. Dass Lean widerspruchsfrei ist, ist deshalb eine Annahme, die kein
+    Lean-Beweis liefert. Gegen bewiesene Sätze sagen die beiden nichts: Was der Kernel angenommen hat, bleibt bewiesen. Die Bibliothek
+    beansprucht auch nicht, jede Rechtsfrage zu beantworten. Viele ihrer Sätze betreffen endlich viele Fälle (zehn Stufen,
+    die Klauselarten eines Vertrags) oder konkrete Zahlen und werden durch Nachrechnen bewiesen; wo das Modell eine Antwort
+    nicht kennt, sagt es das.
+  \item[\enquote{Rechtsanwendung ist kein Syllogismus.}] Richtig ist, dass dem Schluss das Feststellen des Sachverhalts,
+    das Auslegen und das Werten vorausgehen. Die Bibliothek tut nichts davon; sie beginnt, wo diese Schritte eine Eingabe
+    geliefert haben (Abschnitt~\ref{sec:grenzen}). Was bleibt, ist der Schritt von festgelegten Prämissen zur Rechtsfolge,
+    mit Fristen, Beträgen, Fassungen und Verweisen. Diesen Schritt prüft Lean: Das Modell wendet seine eigenen Regeln
+    fehlerfrei an. Ob es die richtigen Regeln sind, ist die nächste Frage. In Praxisfall~1 (Abschnitt~\ref{sec:praxis})
+    verschob das Modell das Fristende anders als der VwGH; gefunden hat das nicht der Kernel, sondern der Vergleich mit der
+    Entscheidung.
+  \item[\enquote{Das Modell kann falsch sein.}] Ja. Ein Beweis überträgt Richtigkeit von den Prämissen auf die Folgerung,
+    er erzeugt sie nicht. Die Logik unterscheidet die Gültigkeit eines Schlusses von der Wahrheit seiner Prämissen; über
+    die zweite entscheiden Quellendisziplin, Praxisfälle und Reviews (Abschnitt~\ref{sec:quellen}). Die Formalisierung
+    verhindert Modellfehler nicht, aber sie macht sie auffindbar: Jede Annahme steht ausgeschrieben da, jede Zahl hat eine
+    Fundstelle, und eine falsche Annahme führt an einem entschiedenen Fall zu einem Ergebnis, das nachweisbar vom Spruch
+    abweicht.
+\end{description}
+
+\subsection{Was \enquote{funktionieren} heißt}
+
+Die Behauptung, der Ansatz funktioniere, zerfällt in drei Behauptungen mit verschiedenen Prüfmaßstäben:
+
+\begin{enumerate}
+  \item \textbf{Die Folgerungen stimmen.} Das garantiert der Kernel, und eine Prüfung aller Deklarationen auf ihre Axiome zeigt, dass kein Beweis eine
+    Abkürzung nimmt (Tabelle~\ref{tab:umfang}).
+  \item \textbf{Das Modell trifft das Gesetz.} Das ist eine empirische Frage und nie abschließend beantwortet. Die
+    Abschnitte~\ref{sec:quellen} und~\ref{sec:grenzen} beschreiben, wie sie geprüft wird und was noch fehlt, etwa eine
+    gemessene Fehlerquote.
+  \item \textbf{Das Ergebnis nützt.} Das zeigen die Anwendungen (Abschnitte~\ref{sec:miete} und~\ref{sec:steuern}) und
+    die Befunde: offene Auslegungsfragen und Fehler, die ohne den Zwang zur Vollständigkeit unbemerkt geblieben wären.
+\end{enumerate}
+
+Der Einwand, das könne nicht funktionieren, betrifft meist die zweite Behauptung. Die erste ist durch den Kernel
+gesichert. Die zweite ist berechtigte Kritik, und dieses
+Paper versucht, sie offen zu behandeln.
 
 \section{Aufbau der Bibliothek}\label{sec:aufbau}
 
@@ -397,6 +571,92 @@ der Definition), im Docstring \emph{ausgewiesen}, damit niemand sie für einen B
 (\code{imFagRahmen} und \code{satzImRahmen} in \datei{LandesAbg/Umlagen.lean}), gaben \code{true}, wo kein Satz gelesen
 war, und ein Satz darüber bewies für Wien \enquote{im Rahmen}. Sie geben jetzt \code{Option Bool} zurück, und
 \code{satz\_im\_fag\_rahmen} weist \code{none} für Wien 2026 aus.
+
+\subsection{Auslegung und Lücken: die Methodenschicht}\label{sec:auslegung}
+
+Lesarten sagen, \emph{dass} eine Stelle mehrdeutig ist; wie Gerichte zwischen Lesarten wählen und Lücken füllen, regeln
+§§~6 und~7 ABGB und eine umfangreiche Rechtsprechung dazu. Eine erste Rückmeldung mit juristischem Hintergrund hat darauf
+hingewiesen, dass diese Meta-Ebene fehlte. Seit dem 10.~Dezember 2026 gibt es sie, gebaut nur aus dem RIS: aus dem Wortlaut
+der §§~6 und~7 ABGB und des §~1 StGB und aus Rechtssätzen von OGH, VwGH und VfGH, nicht aus Lehrbüchern.
+
+Das Modul \datei{ABGB/Auslegung.lean} führt eine Lesart als Menge der Fälle, die sie erfasst. \enquote{Enger als} ist die
+Teilmengenbeziehung dieser Mengen und eine Halbordnung (\code{enger\_antisymm} mit \code{enger\_refl} und \code{enger\_trans};
+\enquote{echt enger} ist eine strikte Halbordnung, \code{echtEnger\_halbordnung}). Daran lassen sich die Methoden als Operationen
+beschreiben. Die Analogie erweitert eine Lesart, aber nur um Fälle außerhalb des äußersten möglichen Wortsinns, bei denen eine
+planwidrige Lücke erwiesen und der Fall vergleichbar ist (\code{analogie\_nur\_ausserhalb\_wortsinn}). Die Grenze ziehen die
+Rechtssätze selbst: \enquote{Der äußerste mögliche Wortsinn bildet die Grenze zwischen objektiv teleologischer Auslegung und
+ergänzender Rechtsfortbildung}, und \enquote{Eine Rechtslücke ist eine planwidrige Unvollständigkeit innerhalb des positiven
+Rechts}.\footnote{RS0016495; RS0008866.} Die teleologische Reduktion verengt; jede reduzierte Lesart ist enger als jede analog
+erweiterte desselben Ausgangs (\code{reduktion\_analogie\_kette}). Die Stufenfolge des §~7 (Worte und natürlicher Sinn, dann
+ähnliche Fälle und verwandte Gesetze, dann natürliche Rechtsgrundsätze) ist eine Vorrangfolge, und entscheidet keine Stufe, ist
+der Ausgang \enquote{offen}, nicht \enquote{kein Anspruch} (\code{offen\_gdw}). Im Strafrecht ist die Analogie zulasten des Täters gesperrt:
+\datei{StGB/Analogieverbot.lean} zeigt, dass eine analog erweiterte Lesart keinen einzigen Fall strafbar macht, den die
+Ausgangslesart nicht schon erfasst (\code{analogie\_nicht\_strafbegruendend}); dass die \enquote{ausdrückliche gesetzliche
+Strafdrohung} des §~1 Abs~1 StGB als Wortsinngrenze zu lesen ist, ist dabei eine Modellentscheidung nach den Rechtssätzen, kein
+Wortlaut.
+
+Eine feste Rangfolge der Methoden gibt der OGH ausdrücklich nicht vor: \enquote{eine generelle erschöpfende Rangordnung der
+einzelnen Auslegungskriterien} könne nicht aufgestellt werden, es sei \enquote{eine Gesamtwürdigung vorzunehmen}.\footnote{RS0008877.}
+Einzelne Vorränge nennen Rechtssätze sehr wohl, etwa dass die Auslegung mit dem Wortsinn beginnt und Materialien erst bei
+zweifelhafter Ausdrucksweise heranzuziehen sind, aber jeweils unter Bedingungen.\footnote{RS0008896; RS0008800; RS0008836; RS0109735.}
+Das Modell macht die Rangfolge deshalb zum Parameter, wie die Rangfolge der Kollisionsregeln im Stufenbau
+(Abschnitt~\ref{sec:stufenbau}), und zeigt, dass zwei Rangfolgen bei widerstreitenden Argumenten verschieden entscheiden
+(\code{rangfolgen\_aendern\_antwort}). An der Vignette (Abschnitt~\ref{sec:lesarten}) wird das konkret: Den beiden Lesarten
+sind ihre Argumente mit Methode und Stütze zugeordnet (Wortsinn und Zusammenhang für die wörtliche Lesart; Zusammenhang, Zweck und Materialien für die Beginn-Lesart). Mit Vorrang
+des Wortsinns gewinnt die wörtliche Lesart, mit Vorrang des Zwecks die Beginn-Lesart, und mit Wortsinn und Zusammenhang als
+gleichrangig bleibt die Frage offen, weil je ein Zusammenhangsargument für jede Lesart spricht
+(\code{rangfolge\_entscheidet\_vignette}). Die Methodenschicht löst den Konflikt also nicht
+auf; sie zeigt, an welcher Gewichtung er hängt.
+
+Die Rechtssätze selbst sind Werte einer Struktur \code{Rechtssatz} (\datei{Grundlagen/Rechtssatz.lean}) mit Nummer, Gericht,
+Normen und der Zahl der Entscheidungen, die das RIS dazu nennt. Ob ein Rechtssatz \enquote{gefestigt} ist, ist eine Schwelle, und
+sie ist ein Parameter, denn keine Norm legt sie fest. Das hat Folgen: Dass §~6 ABGB auch im öffentlichen Recht gilt, sagt der
+VwGH in ständiger Rechtsprechung seit 2001: Unter den 38 Treffern der Abfrage tragen den Satz 16 Rechtssätze, der älteste
+Stammrechtssatz mit sechs Entscheidungen (\code{geltung\_paragraph6\_schwelle}). Für §~7 gibt es nur Rechtssätze des VfGH aus den
+Jahren 1950 bis 1972 und einen des VwGH zur Analogie, je mit einer Entscheidung, und schon mit der Schwelle~2 ist das nicht mehr gefestigt belegt (\code{geltung\_paragraph7\_schwelle}). Die Reviews
+haben hier zweimal nachgezählt: Das Paket hatte aus den ersten zwanzig Treffern auf eine Entscheidung je Rechtssatz geschlossen,
+das erste Review fand fünf, erst alle 38 Treffer zeigten den älteren Stammrechtssatz. Was das Modell nicht abbildet, nennt es: Für den Größenschluss gibt es
+nur Einzelentscheidungen, die Rechtsanalogie nennt ein Rechtssatz nur beim Namen, und Figuren, für die wir keinen Rechtssatz
+gelesen haben, fehlen ganz.
+
+\subsection{Wertungen und Abwägung}\label{sec:wertung}
+
+Unbestimmte Begriffe wie \enquote{sittenwidrig} oder \enquote{grob fahrlässig} lassen sich nicht ausrechnen; die
+Modellierungsregeln machen sie zu Parametern (Abschnitt~\ref{sec:aufbau}). In vielen Modulen ist ein solcher Parameter aber ein
+\code{Bool} mit Voreinstellung, und die Reviews haben mehrfach gefunden, dass gerade die Voreinstellung eine Wertung versteckt
+(Abschnitt~\ref{sec:reviews}). \datei{Grundlagen/Wertung.lean} führt deshalb einen eigenen Typ mit drei Werten: \code{ja},
+\code{nein} und \code{offen}. Er ist nach Information geordnet: \code{offen} liegt unter \code{ja} und unter \code{nein}, diese
+beiden sind unvergleichbar, und das ist eine Halbordnung. Die Verknüpfungen \enquote{und}, \enquote{oder} und \enquote{nicht}
+rechnen so, dass eine entschiedene Wertung das Ergebnis bestimmt, wo sie es allein bestimmt (\enquote{nein und offen} ist
+\code{nein}); sonst bleibt es \code{offen}. Das ist vorsichtig: \code{offen} kann auch herauskommen, wo jede Entscheidung dasselbe
+ergäbe (\enquote{a oder nicht a}), aber nie ein Ergebnis, das eine spätere Entscheidung umstößt. Die Verknüpfungen sind monoton in
+dieser Ordnung. Daraus folgt der Satz, auf den es ankommt: Hat ein aus Wertungen zusammengesetzter Ausdruck schon einen bestimmten
+Wert, solange eine Wertung offen ist, behält er ihn bei jeder Entscheidung dieser Wertung (\code{ausdruck\_bestimmt\_bleibt}). Umgekehrt zeigt
+\code{voreinstellung\_entscheidet\_bei\_offen}, dass bei einem \code{Bool} mit Voreinstellung allein die Voreinstellung das
+Ergebnis bestimmt, wenn niemand die Wertung getroffen hat. Die alten Parameter sind noch nicht umgestellt; die Liste der
+Kandidaten liegt vor.
+
+Wo die Rechtsprechung eine Wertung als Abwägung mehrerer Umstände beschreibt, geht das Modell einen Schritt weiter
+(\datei{Grundlagen/Abwaegung.lean}). Bei der Sittenwidrigkeit von Haftungserklärungen volljähriger Familienangehöriger ohne zulängliches Einkommen
+und Vermögen verlangt der OGH \enquote{eine auf den Zeitpunkt des
+Vertragsabschlusses bezogene Gesamtwürdigung aller objektiven und subjektiven Umstände} und nennt Umstände, die bei der
+\enquote{Abwägung der für und gegen die Sittenwidrigkeit sprechenden Umstände} zu berücksichtigen sind; die weiteren Indikatoren
+seien nach einem \enquote{beweglichen System} zu beurteilen.\footnote{RS0048309; RS0113490.} Zahlen als Gewichte nennt kein
+Rechtssatz, den wir gelesen haben. Wie ein solches System arbeitet, beschreibt ein Rechtssatz zur Pistensicherung: Die Kriterien verhielten sich
+so zueinander, \enquote{dass das größere Gewicht des einen Moments das des anderen ausgleicht}.\footnote{RS0023237; ähnlich
+RS0107723.} Diesen Ausgleich bildet das Modell nicht ab, weil es dafür Gewichte erfinden müsste, und es rechnet die Abwägung nicht aus. Ein Fall ist die Menge der Umstände, die vorliegen, jeder mit
+der Richtung, in die er spricht, und ein neuer Fall spricht mindestens so stark für ein Ergebnis wie ein entschiedener, wenn er
+alle Umstände des entschiedenen hat, die dafür sprechen, und keine weiteren, die dagegen sprechen. Auf Mengen von Umständen ist diese
+Beziehung eine Halbordnung, und sie ist nicht total; das Modul beweist Reflexivität und Transitivität (\code{praeordnung}), weil es
+einen Fall als Liste führt. Ist ein Fall mit diesem Ergebnis entschieden und deckt kein anderer entschiedener Fall das Gegenteil,
+gilt es für den neuen Fall \emph{a fortiori} (\code{a\_fortiori}). Das setzt voraus, dass jeder Umstand immer in dieselbe Richtung
+spricht und ein weiterer Umstand für ein Ergebnis es nie schwächt; beides ist eine Annahme des Modells, und auch die Richtung der
+einzelnen Kriterien sagen die Rechtssätze nicht ausdrücklich. Deckt kein entschiedener Fall den neuen, bleibt er \code{offen}
+(\code{ohne\_praejudiz\_offen}), und ein weiterer entschiedener Fall kann ein gedecktes Ergebnis höchstens offen machen, nie
+umdrehen (\code{neues\_praejudiz\_dreht\_nicht\_um}). Das entspricht einer einfachen Form der faktorbasierten Bindung an Präjudizien in der Forschung zu
+KI und Recht; dort zählt statt aller Umstände des Präjudizes die Begründung, die das Gericht gegeben hat.\footnote{\emph{Horty/Bench-Capon}, A factor-based definition of precedential constraint, Artificial
+Intelligence and Law~20 (2012) 181--214.} Die Fälle im Modul sind erfunden; Entscheidungstexte als Präjudizien und die Kriterien
+der groben Fahrlässigkeit, deren Richtung der Rechtssatz nicht angibt, fehlen noch.
 
 \subsection{Anwendungen: Fragen, Fälle und Prüfungen}
 
@@ -981,6 +1241,21 @@ die Verweise im Text der modellierten Paragraphen, deren Treffer gegen das Über
 fehlt bisher in der Reihe der Länder, deren Verweise so geprüft sind. Zweitens eine gemessene Fehlerquote an einer
 Zufallsstichprobe, veröffentlicht mit allen Urteilen, nach dem Vorbild Kanadas. Drittens Mutationstests für die Frage,
 ob die Sätze das Modell festlegen. Viertens, wenn die Mittel reichen, eine unabhängige Nachrechnung aus dem Wortlaut.
+
+Für die Methodenschicht (Abschnitte~\ref{sec:auslegung} und~\ref{sec:wertung}) liegen zwei Schritte nahe. Erstens die
+Umstellung der Wertungen, die heute noch ein \code{Bool} mit Voreinstellung sind, auf den dreiwertigen Typ, Modul für Modul,
+mit Sätzen, die zeigen, welche Ergebnisse auch bei offener Wertung feststehen. Zweitens Entscheidungstexte als Präjudizien der
+Abwägung, mit Sachverhalt und Ergebnis, wie das Gericht sie festgestellt hat, nach den Regeln der Praxisfälle. Für die Befunde
+selbst ist ein Schritt schon getan: Sie haben seit dem 10.~Dezember 2026 Arten als Lean-Definitionen (\datei{Grundlagen/Befund.lean};
+Widerspruch, Lücke und Leerlauf in derselben Form wie bei Offenes Recht, Redundanz gleichwertig), und ein Register führt elf Befunde
+mit dem Satz, der sie belegt (\datei{Befunde/Register.lean}). Offen ist, geprüfte Module dort als Einheiten einzureichen; das
+verlangt das Format der Plattform (eine Einheit je Stelle, nur ihr Basismodul, eine andere Lean-Version).
+
+\section*{Dank}
+
+Wir danken einer Leserin oder einem Leser mit juristischem Hintergrund für die erste fachliche Rückmeldung zu diesem Projekt:
+Die Rückmeldung wies auf die fehlende Methodenschicht, auf die Rechtssätze als Korrektiv des Wortlauts und auf die unbestimmten
+Begriffe hin. Daraus sind die Abschnitte~\ref{sec:auslegung} und~\ref{sec:wertung} entstanden.
 
 \section*{Verfügbarkeit}
 

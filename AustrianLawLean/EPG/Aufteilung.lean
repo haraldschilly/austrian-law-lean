@@ -44,7 +44,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "EPG §24"`, `"EPG §25"`, `"EPG §38"` (beim Gericht `Justiz`): keine Treffer. Die
+Abgefragt: `ris.py judikatur "EPG §24"`, `"EPG §25"`, `"EPG §38"` (beim Gericht `Justiz`): keine Treffer. Auch eine Volltextsuche (Justiz, Verfassungsgerichtshof)
+nach eingetragener Partnerschaft, Aufteilung, Wohnung und Kind ergab keine Entscheidung zu § 25 Abs 2 EPG oder zur
+Reichweite von § 43 Abs 1 Z 27 EPG. Materialien zu Z 27: siehe Befunde (Issue #165). Die
 umfangreiche Rechtsprechung zu §§ 81 ff EheG wurde nicht abgefragt und nicht auf das EPG übertragen (Analogie nur
 nach Rechtsprechung zu klären).
 
@@ -57,7 +59,15 @@ nach Rechtsprechung zu klären).
   entscheidet der Kindesbedarf bei der Partnerschaft nichts; alles, was nach dem EPG-Modell aufteilbar ist, ist es
   auch nach dem EheG-Modell, nicht umgekehrt. Ob § 43 Abs 1 Z 27 (sinngemäße Anwendung der die gemeinsamen
   Kinder betreffenden kindschaftsrechtlichen Bestimmungen) die Lücke schließt, ist eine offene Auslegungsfrage und
-  nicht modelliert.
+  nicht modelliert. Issue #165, teilweise: Z 27 (`NOR40233249`; angefügt durch AdRÄG 2013, in Kraft seit
+  1. August 2013, Fassung ab diesem Tag `NOR40154956`, gleicher Wortlaut) lautet „27. die jeweiligen, die gemeinsamen Kinder betreffenden ehe- und
+  kindschaftsrechtlichen Bestimmungen, die die Gestaltung der ehelichen Lebensgemeinschaft sowie die Voraussetzungen
+  und Folgen der Auflösung oder Scheidung der Ehe regeln.“ Die Erläuterungen dazu (**Materialien**, nicht bindend:
+  ErläutRV 2403 BlgNR XXIV. GP, Zu § 43 EPG) sagen: „Insbesondere sollen daher für diese Fälle die §§ 91, 92, 179, 180
+  und 231 ABGB, aber auch die §§ 55a, 68a, 82, 83 und 97 EheG relevant sein.“ Das nennt § 82 EheG ausdrücklich, sagt
+  aber nicht, dass dessen Kindesbedarf-Tatbestand (Abs 2) neben § 25 Abs 2 EPG gilt. Entscheidungen dazu fehlen im RIS
+  (Justiz und Verfassungsgerichtshof, Volltextsuchen zu eingetragenen Partnern, Aufteilung und Wohnung ohne Treffer);
+  das Modell bleibt beim Wortlaut des § 25 Abs 2 (Lesart).
 * **Kein Aufteilungsanspruch beim Tod (`tod_keine_aufteilung`):** § 24 Abs 1 nimmt den Tod und die
   Todeserklärung aus; bei Auflösung durch Urteil oder gemeinsamen Antrag und bei Nichtigerklärung besteht der
   Anspruch.
