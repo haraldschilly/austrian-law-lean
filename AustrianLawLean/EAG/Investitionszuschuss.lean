@@ -47,8 +47,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EAG §56"` (Justiz, Verwaltungsgerichtshof): kein Treffer. Keine Rechtsprechung zum Investitionszuschuss
-für Photovoltaik; alles folgt dem Wortlaut. Die Fördersätze stehen in einer Verordnung nach § 58 EAG (nicht gelesen, keine Zahl
-modelliert).
+für Photovoltaik; alles folgt dem Wortlaut. Die Fördersätze stehen in einer Verordnung nach § 58 EAG (keine Zahl modelliert).
+
+**Issue #152, teilweise (Reihenfolge von Deckel und Abschlag):** Die Verordnung nach § 58 EAG, die EAG-Investitionszuschüsseverordnung-Strom
+(BGBl. II Nr. 64/2023, Gesetzesnummer 20012195), regelt die Reihenfolge nicht ausdrücklich. Gelesen (RIS, Fassung vom 9. Dezember 2026):
+* **§ 6 Abs 1 (`NOR40275221`):** „verringert sich die Höhe des Investitionszuschusses um einen Abschlag von 25%.“
+* **§ 6 Abs 9 (`NOR40275221`):** „ist zunächst der Zu- bzw. Abschlag gemäß Abs. 1 bzw. 4 auf den Investitionszuschuss anzuwenden; auf den
+  daraus errechneten Investitionszuschuss ist sodann der Zuschlag gemäß Abs. 6 anzuwenden.“ (Reihenfolge nur zwischen Abschlag und Zuschlag.)
+* **§ 11 Abs 1a (`NOR40269248`):** „Die Höhe des Investitionszuschusses ist mit maximal 30% der förderfähigen Kosten (netto) begrenzt.“
+  Und Abs 2: Für innovative Photovoltaikanlagen und Anlagen mit Zuschlag nach § 6 Abs 6 ist „die Höhe des Investitionszuschusses mit maximal
+  65% der förderfähigen Kosten (netto) für kleine Unternehmen, 55% für mittlere Unternehmen und 45% für große Unternehmen begrenzt.“
+* Lesehinweis (eigene Auslegung, keine Rechtsprechung): Weil die Grenzen in § 11 für den Betrag nach den Zu- und Abschlägen gelten
+  (Abs 2 hebt sie gerade für Anlagen mit Zuschlag an), spricht der Verordnungstext eher dafür, den Deckel als Grenze der Höhe nach dem Abschlag
+  anzuwenden, also zuerst Abschlag, dann Deckel (`abschlagVorDeckel`). Das Gesetz (§ 56 Abs 7, 8) und die Verordnung sagen es nicht
+  ausdrücklich; entschieden ist die Frage damit nicht. Gegenindiz im Gesetz: Dort steht der Deckel (Abs 7: Die Höhe bestimmt sich aus Förderbedarf oder Fördersatz „und ist mit maximal 30% des unmittelbar für die Errichtung oder Erweiterung erforderlichen Investitionsvolumens“ begrenzt)
+  vor dem Abschlag (Abs 8: „verringert sich der Investitionszuschuss um einen Abschlag von 25 %“), was zur Modelllesart Deckel vor Abschlag passt; auch das entscheidet nicht. Das Modell (`zuschussCent`) bleibt bei der Lesart Deckel vor Abschlag, die für den
+  Antragsteller nie günstiger ist. Rechtsprechung dazu gibt es nach den Abfragen im RIS nicht; die Erläuterungen (733 der Beilagen XXVII. GP)
+  äußern sich zu § 56 nicht zur Reihenfolge (sie stammen aus der Fassung vor Einfügung der Abs 7 und 8).
 
 ## Befunde
 
@@ -74,7 +89,8 @@ modelliert).
 **Annahmen:** (1) Leistungen in Watt peak, Speicher in Wattstunden, Beträge in Cent, ganze Prozent; Rundung: die Zuschüsse werden
 abgerundet (das Gesetz nennt keine Rundung). (2) „Bis zu 1 000 kW peak Engpassleistung einer Anlage“ gilt für die Anlage, nicht für den
 Standort; bei einer Erweiterung gibt der Aufrufer die Leistung der erweiterten Anlage an (die Kategorie bei einer Erweiterung nennt
-das Gesetz nicht). (3) Die Reihenfolge Deckel vor Abschlag ist eine Lesart (Issue-Kandidat, keine Rechtsprechung). (4) Der Abschlag
+das Gesetz nicht). (3) Die Reihenfolge Deckel vor Abschlag ist eine Lesart (Issue #152, teilweise: der Text der Verordnung spricht eher für Abschlag vor Deckel, siehe
+`## Rechtsprechung`; keine Rechtsprechung). (4) Der Abschlag
 nach Abs 8 beträgt 25 Prozent; die Verordnung kann ihn nach Abs 9 ändern (nicht modelliert), und in den Fällen des Abs 10 entfällt er
 „zur Gänze oder teilweise“ (Parameter `prozent`, höchstens 25).
 

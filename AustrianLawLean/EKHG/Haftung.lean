@@ -75,6 +75,90 @@ Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
 * **OGH RS0109832** (Auszug): „bei Ansprüchen nach dem EKHG muss der Geschädigte nachweisen, dass die
   Schädigung beim Betrieb des Fahrzeuges erfolgte.“
 
+Ausweichen vor einem Tier oder Dritten (Issue #13). Abgefragt zusätzlich: RIS-Volltextsuche in den
+Entscheidungstexten des OGH („außergewöhnliche Betriebsgefahr“ mit „Verreißen“, „Reh“, „Fuchs“, „Hund“).
+* **ErläutRV 470 BlgNR VIII. GP, S. 11** (Regierungsvorlage zur Stammfassung BGBl. Nr. 48/1959, zu § 9;
+  https://www.parlament.gv.at/dokument/VIII/I/470/imfname_332689.pdf, Materialien, keine
+  Rechtsprechung): „Ähnlich zu beurteilen wäre der Fall, daß ein Kraftfahrer, weil ein Fußgänger knapp
+  vor seinen Wagen stürzt, um ihn nicht zu überfahren, sein Fahrzeug jäh zur Seite verreißt und dadurch
+  einen anderen Menschen überfährt. Hier ist das, erst durch die Eigentümlichkeit des gefährlichen
+  Betriebes ermöglichte jähe Verreißen aus der gewöhnlichen Bahn, die außergewöhnliche Betriebsgefahr,
+  die unmittelbar den Schaden zugefügt hat.“ Das Beispiel davor nennt das Tier ausdrücklich, und dort
+  ist es gerade das Anhalten: Leitet der Lokomotivführer, „weil sich ein Tier oder ein Selbstmörder auf
+  das Gleis begeben hat, eine Schnellbremsung“ ein, so wird die Betriebsgefahr „zu einer
+  außergewöhnlichen gemacht, die in der brüsken Anhaltung des Zuges infolge der Schnellbremsung
+  bestand. Unmittelbar ursächlich für den Schaden der Reisenden war diese Notbremsung.“ Zur Abgrenzung
+  heißt es, nach diesen Beispielen „wird sich die Frage, ob der Unfall unmittelbar durch eine
+  außergewöhnliche Betriebsgefahr ausgelöst wurde, vermutlich in jedem Einzelfall leicht lösen lassen“.
+* **OGH RS0058840** (Kernsatz, zuerst 2 Ob 274/74): „Die Berufung auf den Haftungsbefreiungsgrund des
+  § 9 EKHG versagt dort, wo die den Schaden unmittelbar verursachende Betriebsgefahr des
+  Kraftfahrzeuges, die durch das Verhalten des Dritten oder eines Tieres ausgelöst wurde, zu einer
+  außergewöhnlichen wird. Dies ist dann der Fall, wenn die durch die Eigentümlichkeit des gefährlichen
+  Betriebes bestehende, für den Schaden unmittelbar ursächliche Gefahr gegenüber dem Eingriff des
+  Dritten oder des Tieres übergewichtig und damit als Schadenursache verselbständigt wird.“ [T3]
+  (2 Ob 25/78): „Die Frage, ob ein Unfall unmittelbar durch eine außergewöhnliche Betriebsgefahr
+  ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst werden.“ [T6]
+  (8 Ob 7/81): „Beis wie T3; Beisatz: Verreißen des Fahrzeuges.“ [T7] (2 Ob 50/82): „Schnellbremsung
+  der Straßenbahn.“ Der OGH entscheidet also auch das Verreißen nach dem Einzelfall. Zu 8 Ob 7/81 steht
+  kein Entscheidungstext im RIS (nur Rechtssätze); wie dort entschieden wurde, ist nicht nachgelesen.
+  Eine Entscheidung, die bei jähem Verreißen die außergewöhnliche Betriebsgefahr verneint, wurde nicht
+  gefunden.
+* **OGH 2 Ob 224/65** (SZ 38/152, ECLI:AT:OGH0002:1965:0020OB00224.65.0930.000; ein Insektenstich ins
+  Auge des Lenkers, der den Wagen verreißt, ein Insasse wurde getötet; der Ausschluss nach § 9 greift
+  nicht, offen blieb dort nur § 3 Z 2). Kein Ausweichen, sondern eine „Reflexhandlung des Lenkers, die
+  durch den Insektenstich ausgelöst worden war“: „auslösend war das Verhalten des Tieres
+  (vorliegendenfalls der Insektenstich ins Auge des Beklagten), wodurch es zum Verreißen des Fahrzeuges
+  nach rechts und zum Anprall des Wagens an den neben der Straße befindlichen Fahrleitungsmast kam; der
+  Schaden wurde unmittelbar durch die im Betrieb rascher Fahrzeuge liegende außergewöhnliche
+  Betriebsgefahr verursacht.“
+* **OGH 2 Ob 25/78** (SZ 51/36): Ein Hase verklemmt sich im Vorderrad, der Pkw gerät nach rechts, der
+  Lenker gleicht durch „scharfes Gegenlenken nach links“ aus und stößt mit dem Gegenverkehr zusammen;
+  außergewöhnliche Betriebsgefahr bejaht. Dort auch: „Eine Ausnahme wird nur gemacht, wenn das
+  Verhalten des Geschädigten selbst die außergewöhnliche Betriebsgefahr herbeiführte“.
+* **OGH 2 Ob 252/03b** (RS0058467 [T8], ECLI:AT:OGH0002:2003:0020OB00252.03B.1030.000): Motorrad, ein
+  Wildschwein überquert plötzlich die Straße, der Lenker versucht auszuweichen, Sturz und
+  Ausschlittern; außergewöhnliche Betriebsgefahr gegenüber der Mitfahrerin bejaht. Dort auch, zum
+  Eigentümer des Tieres, siehe Spannungen.
+* **OGH RS0058467** [T17] (2 Ob 112/11a, ECLI:AT:OGH0002:2011:0020OB00112.11A.0916.000): „Kann ein
+  Fahrzeug nach dem Kontakt mit einem Reh, wodurch dieses weggeschleudert wird und gegen ein anderes
+  Fahrzeug prallt, ohne Verreißen, Ausbrechen oder Schleudern zum Stillstand gebracht werden, so ist
+  eine diesem Fahrzeug zuzurechnende außergewöhnliche Betriebsgefahr nicht anzunehmen.“ Geschädigt war
+  dort der Lenker des entgegenkommenden Pkw, gegen den das Reh prallte; der OGH wies die Revision
+  zurück, in der Verneinung durch die Vorinstanzen liege „jedenfalls keine korrekturbedürftige
+  Fehlbeurteilung dieses ungewöhnlichen Einzelfalls“. Das Modell leitet daraus keine Regel für das
+  Anhalten ab (Einzelfall, `Abwehrverlauf.sonstiger`). Für das Schleudern sagt derselbe Rechtssatz nur
+  „in der Regel“ ([T14]: „Gerät ein Kraftfahrzeug ins Schleudern, sodass es von seinem Lenker nicht
+  mehr voll beherrscht werden kann, so wird die von ihm ausgehende Gefahr in der Regel als
+  außergewöhnliche Betriebsgefahr qualifiziert.“); im Modell bleibt es deshalb Einzelfall.
+* **OGH RS0010119** (2 Ob 460/61; eine Ankündigungstafel stürzt auf die Fahrbahn, kein Tier): „gerät er
+  aber beim Ausweichmanöver auf die linke Fahrbahnhälfte, so hat er für die so ausgelöste
+  außergewöhnliche Betriebsgefahr seines Fahrzeuges einzustehen.“
+
+## Spannungen
+
+### Gegenüber dem Eigentümer des Tieres befreit die Sorgfalt auch bei außergewöhnlicher Betriebsgefahr
+**Art:** Einschränkung
+
+**Wortlaut:** § 9 Abs 2 EKHG: „Als unabwendbar gilt ein Ereignis insbesondere dann, wenn es auf das
+Verhalten des Geschädigten, eines nicht beim Betrieb tätigen Dritten oder eines Tieres zurückzuführen
+ist, sowohl der Betriebsunternehmer oder Halter als auch die mit Willen des Betriebsunternehmers oder
+Halters beim Betrieb tätigen Personen jede nach den Umständen des Falles gebotene Sorgfalt beachtet
+haben und der Unfall nicht unmittelbar auf die durch das Verhalten eines nicht beim Betrieb tätigen
+Dritten oder eines Tieres ausgelöste außergewöhnliche Betriebsgefahr zurückzuführen ist.“
+(`NOR12026259`). Wer Ersatz verlangt, unterscheidet der Satz nicht.
+
+**Rechtsprechung:** OGH 2 Ob 252/03b, 30. 10. 2003, ECLI:AT:OGH0002:2003:0020OB00252.03B.1030.000 (in
+der Begründung, mit Verweis auf die Lehre; entschieden war der Anspruch der Mitfahrerin): „Während die
+Haftungsbefreiung bei Einhaltung jeder gebotenen Sorgfalt gegenüber dem Eigentümer des verletzten oder
+getöteten Tieres zum Tragen kommt, haftet der Halter gegenüber einem anderen Geschädigten, wenn das Tier
+eine außergewöhnliche Betriebsgefahr ausgelöst hat“.
+
+**Modell:** folgt der Rechtsprechung: `pruefeAbwehr` lässt die außergewöhnliche Betriebsgefahr
+gegenüber dem Eigentümer, der Ersatz für das Tier verlangt, außer Betracht (`gefahrZaehlt`).
+`tiereigentuemer_wortlaut_anders` zeigt den Unterschied: Bei beachteter Sorgfalt und außergewöhnlicher
+Betriebsgefahr haftet der Halter nach dem Wortlaut (`pruefe`), gegenüber dem Eigentümer des Tieres nach
+2 Ob 252/03b nicht.
+
 ## Befunde
 
 * **Unabwendbarkeit schützt nur, wenn die Technik nicht mitgewirkt hat (`fehler_verhindert_ausschluss`):**
@@ -84,6 +168,25 @@ Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
   Verhalten eines Tieres, so gilt er nach § 9 Abs 2 nur dann als unabwendbar, wenn außerdem alle
   gebotene Sorgfalt beachtet wurde und keine unmittelbar ausgelöste außergewöhnliche Betriebsgefahr
   vorliegt.
+* **Jähes Verreißen: Haftung gegenüber Insassen und unbeteiligten Dritten trotz Sorgfalt
+  (`verreissen_haftet_trotz_sorgfalt`, Definitionssatz, ausgewiesen):** Verreißt der Lenker das Fahrzeug
+  nach dem Verhalten eines Tieres oder Dritten jäh aus der gewöhnlichen Bahn und fügt das unmittelbar den
+  Schaden zu, so gibt `pruefeAbwehr` einem Geschädigten gegenüber, der weder Eigentümer des Tieres ist
+  noch die Gefahr selbst herbeigeführt hat, Haftung, auch wenn alle gebotene Sorgfalt beachtet wurde.
+  Das ist **Anwendung** des Beispiels der Materialien (ein Fußgänger stürzt, ein anderer Mensch wird
+  überfahren), von 2 Ob 224/65 (Reflexhandlung nach einem Insektenstich) und 2 Ob 25/78 (Gegenlenken
+  nach einem Hasen) auf jedes jähe Verreißen; der OGH entscheidet nach dem Einzelfall (RS0058840 [T3],
+  [T6]).
+* **Eigentümer des Tieres und Auslöser (`befreit_ohne_gegenausnahme`, Definitionssatz, ausgewiesen):**
+  Verlangt der Eigentümer Ersatz für das Tier (2 Ob 252/03b, siehe Spannungen) oder hat der Geschädigte
+  die außergewöhnliche Betriebsgefahr selbst herbeigeführt (2 Ob 25/78; § 9 Abs 2 nennt in der
+  Gegenausnahme nur Dritte und Tiere), so ist die Haftung bei beachteter Sorgfalt bei jedem Verlauf
+  ausgeschlossen.
+* **Jeder andere Verlauf ist offen (`anderer_verlauf_offen`, Definitionssatz, ausgewiesen):** Bremsen,
+  Anhalten (auch ohne Verreißen, Ausbrechen oder Schleudern), Schleudern oder Schlingern: Bei
+  anwendbarem Gesetz und beachteter Sorgfalt gibt `pruefeAbwehr` dem anderen Geschädigten gegenüber
+  `none` zurück (Einzelfall; die Materialien sehen in der „brüsken Anhaltung“ eines Zuges die
+  außergewöhnliche Betriebsgefahr, RS0058467 [T17] verneint sie für den eigenen Sachverhalt).
 * **Mitverschulden wie im ABGB (`mitverschulden_wie_abgb`):** § 7 verweist auf § 1304 ABGB; das Modell
   verwendet dieselbe Teilung `ersatz`/`eigenanteil` wie dort. Der Satz selbst belegt nur, dass Ersatz und
   Eigenanteil zusammen den Schaden ergeben. Die Zurechnung nach Abs 2 steht in `anrechenbaresVerschulden`
@@ -97,7 +200,10 @@ Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
 
 **Annahmen:** (1) Beträge in ganzen Cent. (2) Dass der Unfall „beim Betrieb“ geschah, dass ein
 Ereignis unabwendbar ist, Sorgfalt beachtet wurde und eine außergewöhnliche Betriebsgefahr
-vorliegt, sind Parameter (unbestimmte Begriffe, Einzelfall, RS0058444). (3) Für die Höhe wird zuerst
+vorliegt, sind Parameter (unbestimmte Begriffe, Einzelfall, RS0058444); nur für das jähe Verreißen
+leitet `ausserordentlicheBetriebsgefahrBei` die außergewöhnliche Betriebsgefahr ab (**Anwendung** der
+Materialien und von 2 Ob 224/65 und 2 Ob 25/78, siehe Befunde). Wer Ersatz verlangt (`Geschaedigter`), ist
+Eingabe. (3) Für die Höhe wird zuerst
 das Mitverschulden berücksichtigt und dann der Höchstbetrag angewendet (`ersatzKapital`); die
 Reihenfolge ist im Gesetz nicht geregelt (**Annahme, offen**, kein Rechtsprechungsbeleg gefunden;
 GitHub-Issue-Entwurf in `paket/tmp-review-ap26-ap27/issues.md`). (4) Die Verringerung nach § 15 Abs 3 und
@@ -113,6 +219,9 @@ GitHub-Issue-Entwurf in `paket/tmp-review-ap26-ap27/issues.md`). (4) Die Verring
 * § 3 (beförderte Personen): Das Gesetz gilt nicht für Personen, die ohne den Willen des Halters befördert
   wurden oder beim Betrieb tätig waren (`NOR40055771`). Das Modell nimmt an, dass Insassen mit Willen des
   Halters mitfahren und nicht beim Betrieb tätig sind (so in `Faelle/HundUndFahrrad.lean`, Mia).
+* Beim Ausweichen vor einem Tier: andere Ansprüche des Eigentümers des Tieres (etwa für die eigene
+  Verletzung) und Ansprüche eines Tierhalters, der nicht Eigentümer ist. 2 Ob 252/03b nennt nur den
+  „Eigentümer des verletzten oder getöteten Tieres“; `Geschaedigter` hat dafür keinen Konstruktor.
 * § 15 Abs 3 Z 2 und 3 (Omnibusse, Lastkraftwagen, Gefahrgut) und § 16 Abs 1 Z 2 (Gefahrgut); § 16
   Abs 3 (Liegenschaften bei Eisenbahnunfällen). Ob die Höchstbeträge bei Verschuldenshaftung
   nach dem ABGB gelten, ist nicht modelliert.
@@ -250,6 +359,124 @@ example :
     pruefe { kfz with beimBetrieb := false } ⟨false, false, false, false, false⟩ = .nichtAnwendbar ∧
     pruefe { kfz with art := .eisenbahn, bauartHoechstgeschwindigkeit := 0 }
       ⟨true, false, false, false, false⟩ = .ausgeschlossen := by
+  decide
+
+/-! ### Ausweichen vor einem Tier oder Dritten (§ 9 Abs 2, Materialien und Rechtsprechung) -/
+
+/-- Wie sich das Fahrzeug nach dem Verhalten des Tieres oder Dritten bewegte, soweit Materialien und
+    Rechtsprechung daraus auf die außergewöhnliche Betriebsgefahr nach § 9 Abs 2 schließen lassen. -/
+inductive Abwehrverlauf where
+  /-- Der Lenker verreißt das Fahrzeug jäh aus der gewöhnlichen Bahn (um auszuweichen oder als Reflex),
+      und dieses Verreißen fügt unmittelbar den Schaden zu (ErläutRV 470 BlgNR VIII. GP, S. 11;
+      OGH 2 Ob 224/65, 2 Ob 25/78). -/
+  | jaehVerrissen
+  /-- Jeder andere Verlauf, etwa Bremsen oder Anhalten (auch ohne Verreißen, Ausbrechen oder
+      Schleudern), Schleudern, Schlingern: Einzelfall (RS0058444, RS0058840 [T3]). -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- Wer Ersatz verlangt, soweit die Rechtsprechung bei der außergewöhnlichen Betriebsgefahr danach
+    unterscheidet. -/
+inductive Geschaedigter where
+  /-- Ein Geschädigter, der weder Ersatz für das Tier als dessen Eigentümer verlangt noch die
+      außergewöhnliche Betriebsgefahr selbst herbeigeführt hat (etwa ein Insasse oder ein unbeteiligter
+      Dritter). -/
+  | anderer
+  /-- Der Eigentümer verlangt Ersatz für das verletzte oder getötete Tier (OGH 2 Ob 252/03b). -/
+  | eigentuemerDesTieres
+  /-- Der Geschädigte hat die außergewöhnliche Betriebsgefahr durch sein eigenes Verhalten
+      herbeigeführt (OGH 2 Ob 25/78). -/
+  | selbstAusgeloest
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 2 letzter Halbsatz: Liegt eine außergewöhnliche Betriebsgefahr vor? Beim jähen Verreißen
+    `some true`: **Anwendung** des Beispiels der Materialien (ErläutRV 470 BlgNR VIII. GP, S. 11) und
+    von OGH 2 Ob 224/65 und 2 Ob 25/78; der OGH entscheidet nach dem Einzelfall (RS0058840 [T3], [T6]).
+    Sonst `none`, weil nur der Einzelfall entscheidet (RS0058444). -/
+def ausserordentlicheBetriebsgefahrBei : Abwehrverlauf → Option Bool
+  | .jaehVerrissen => some true
+  | .sonstiger => none
+
+/-- Zählt die außergewöhnliche Betriebsgefahr gegenüber diesem Geschädigten? Nicht gegenüber dem
+    Eigentümer, der Ersatz für das Tier verlangt (OGH 2 Ob 252/03b, Spannung zum Wortlaut), und nicht
+    gegenüber dem, der sie selbst herbeigeführt hat (OGH 2 Ob 25/78; § 9 Abs 2 nennt in der
+    Gegenausnahme nur Dritte und Tiere). -/
+def gefahrZaehlt : Geschaedigter → Bool
+  | .anderer => true
+  | .eigentuemerDesTieres => false
+  | .selbstAusgeloest => false
+
+/-- § 9 für einen Unfall, der auf das Verhalten eines Tieres oder eines nicht beim Betrieb tätigen
+    Dritten zurückgeht (kein Fehler am Fahrzeug, keine Unabwendbarkeit aus anderen Gründen), nach
+    Sorgfalt, Abwehrverlauf und Geschädigtem. Zählt die außergewöhnliche Betriebsgefahr gegenüber dem
+    Geschädigten nicht (`gefahrZaehlt`), wird ohne sie geprüft. `none` nur, wenn sie offen ist und das
+    Ergebnis von ihr abhängt. -/
+def pruefeAbwehr (u : Unfall) (sorgfalt : Bool) (v : Abwehrverlauf) (g : Geschaedigter) :
+    Option Ergebnis :=
+  let mit := pruefe u ⟨false, true, sorgfalt, true, false⟩
+  let ohne := pruefe u ⟨false, true, sorgfalt, false, false⟩
+  if gefahrZaehlt g then
+    match ausserordentlicheBetriebsgefahrBei v with
+    | some b => some (if b then mit else ohne)
+    | none => if mit = ohne then some mit else none
+  else some ohne
+
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeAbwehr` und `ausserordentlicheBetriebsgefahrBei`.)
+    Befund (§ 9 Abs 2; Anwendung von ErläutRV 470 BlgNR VIII. GP, S. 11, OGH 2 Ob 224/65 und
+    2 Ob 25/78): Verreißt der Lenker das Fahrzeug jäh und fügt das unmittelbar den Schaden zu, so haftet
+    der Halter einem anderen Geschädigten (etwa einem Insassen) gegenüber, ob er alle gebotene Sorgfalt
+    beachtet hat oder nicht. -/
+theorem verreissen_haftet_trotz_sorgfalt (u : Unfall) (hu : anwendbar u = true) (sorgfalt : Bool) :
+    pruefeAbwehr u sorgfalt .jaehVerrissen .anderer = some .haftet := by
+  simp [pruefeAbwehr, gefahrZaehlt, ausserordentlicheBetriebsgefahrBei, pruefe, haftungAusgeschlossen,
+    unabwendbar, hu]
+
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeAbwehr` und `gefahrZaehlt`.) Befund (OGH
+    2 Ob 252/03b, 2 Ob 25/78): Dem Eigentümer, der Ersatz für das Tier verlangt, und dem, der die
+    außergewöhnliche Betriebsgefahr selbst herbeigeführt hat, gegenüber ist die Haftung bei beachteter
+    Sorgfalt ausgeschlossen, bei jedem Verlauf. -/
+theorem befreit_ohne_gegenausnahme (u : Unfall) (hu : anwendbar u = true) (v : Abwehrverlauf)
+    (g : Geschaedigter) (hg : gefahrZaehlt g = false) :
+    pruefeAbwehr u true v g = some .ausgeschlossen := by
+  simp [pruefeAbwehr, hg, pruefe, haftungAusgeschlossen, unabwendbar, hu]
+
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeAbwehr` und `ausserordentlicheBetriebsgefahrBei`.)
+    Befund (RS0058444, RS0058840 [T3]): Bei jedem anderen Verlauf als dem jähen Verreißen gibt das
+    Modell einem anderen Geschädigten gegenüber bei beachteter Sorgfalt keine Antwort (Einzelfall). -/
+theorem anderer_verlauf_offen (u : Unfall) (hu : anwendbar u = true) :
+    pruefeAbwehr u true .sonstiger .anderer = none := by
+  simp [pruefeAbwehr, gefahrZaehlt, ausserordentlicheBetriebsgefahrBei, pruefe, haftungAusgeschlossen,
+    unabwendbar, hu]
+
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefe` und `pruefeAbwehr`.) Spannung (siehe Kopf):
+    Nach dem Wortlaut des § 9 Abs 2 haftet der Halter bei außergewöhnlicher Betriebsgefahr trotz
+    Sorgfalt jedem gegenüber; nach OGH 2 Ob 252/03b nicht dem Eigentümer, der Ersatz für das Tier
+    verlangt. -/
+theorem tiereigentuemer_wortlaut_anders (u : Unfall) (hu : anwendbar u = true) :
+    pruefe u ⟨false, true, true, true, false⟩ = .haftet ∧
+    pruefeAbwehr u true .jaehVerrissen .eigentuemerDesTieres = some .ausgeschlossen := by
+  simp [pruefeAbwehr, gefahrZaehlt, pruefe, haftungAusgeschlossen, unabwendbar, hu]
+
+/-- Beispiele, jeder Ausgang von `pruefeAbwehr`, `ausserordentlicheBetriebsgefahrBei` und
+    `gefahrZaehlt`: Pkw (Bauart 130 km/h) mit beachteter Sorgfalt, Insassin verletzt: jäh verrissen,
+    Haftung; anderer Verlauf, offen. Eigentümer des Tieres oder Auslöser: Ausschluss. Ohne Sorgfalt
+    haftet der Halter jedem gegenüber. Rasenmäher (Bauart 6 km/h): nicht anwendbar. -/
+example :
+    let kfz : Unfall := ⟨.kraftfahrzeug, true, .verletzung, 130⟩
+    ausserordentlicheBetriebsgefahrBei .jaehVerrissen = some true ∧
+    ausserordentlicheBetriebsgefahrBei .sonstiger = none ∧
+    gefahrZaehlt .anderer = true ∧
+    gefahrZaehlt .eigentuemerDesTieres = false ∧
+    gefahrZaehlt .selbstAusgeloest = false ∧
+    pruefeAbwehr kfz true .jaehVerrissen .anderer = some .haftet ∧
+    pruefeAbwehr kfz true .sonstiger .anderer = none ∧
+    pruefeAbwehr { kfz with schaden := .sache } true .jaehVerrissen .eigentuemerDesTieres
+      = some .ausgeschlossen ∧
+    pruefeAbwehr kfz true .sonstiger .selbstAusgeloest = some .ausgeschlossen ∧
+    pruefeAbwehr kfz false .sonstiger .anderer = some .haftet ∧
+    pruefeAbwehr kfz false .jaehVerrissen .selbstAusgeloest = some .haftet ∧
+    pruefeAbwehr { kfz with bauartHoechstgeschwindigkeit := 6 } true .sonstiger .anderer
+      = some .nichtAnwendbar := by
   decide
 
 /-! ## Mitverschulden (§ 7) -/

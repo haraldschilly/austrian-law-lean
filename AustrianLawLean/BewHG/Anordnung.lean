@@ -42,6 +42,14 @@ Abgefragt: `ris.py judikatur "StGB §50"`, `"StGB §52"`, `"StGB §48"` und `"Be
   Bewährungshilfe jedenfalls nach Ablauf eines Jahres seit der Entlassung mangels Anordnung derselben aus Anlass der bedingten Entlassung nicht wirksam statuiert.“ Der Rechtssatz
   (Norm: § 50 Abs 2 Z 2a) hält die Überprüfung nach § 52 Abs 3 für einen Fall der Z 2a für bedeutsam; dass „Z 1 bis 3“ ausdrücklich auch die Z 2a einschließt, sagt er nicht. Das Modell liest „Z 1 bis 3“
   als Zahlenbereich einschließlich Z 2a (Lesart, `jahrespruefung`).
+  Issue #155, teilweise: Im Entscheidungstext (JJT_20180130_OGH0002_0110OS00154_17G0000_000) steht derselbe Satz („wäre auch die in den Fällen des § 50 Abs 2 Z 1 bis Z 3 StGB nach § 52 Abs 3 letzter
+  Satz StGB normierte verpflichtende Überprüfung … nicht wirksam statuiert“) als Begründung dafür, dass bei der bedingten Entlassung nach einer Verurteilung (u. a. nach § 206 StGB, Strafe zwei Jahre
+  sechs Monate, junger Erwachsener) die Bewährungshilfe nach Z 2a anzuordnen ist. Der Verurteilte heißt dort aber „der junge Erwachsene“ (verurteilt unter Anwendung von § 19 JGG), die Tat also vor
+  Vollendung des 21. Lebensjahres begangen; damit lag zugleich Z 2 vor, und die Stelle zeigt nicht, dass Z 2a allein die Jahresprüfung auslöst. Materialien: Die Z 2a wurde
+  durch das Zweite Gewaltschutzgesetz eingefügt: „Im § 50 Abs. 2 wird nach der Z 2 folgende Z 2a eingefügt“ (RV 678 BlgNR 23. GP, Art I Z 3); § 52 Abs 3 blieb unverändert, die Erläuterungen
+  „Zu Z 3, 5 und 6 (§ 50 Abs. 2 Z 2a, § 52 Abs. 2 Z 4, § 52a StGB)“ nennen die Jahresprüfung nicht. Der Satz „In den Fällen des § 50 Abs. 2 Z 1 bis 3 …“ stammt aus dem davor beschlossenen Gesetz
+  (331 BlgNR 23. GP, Ausschussbericht, Art I Z 6 lit b), als es Z 2a noch nicht gab. Eine Entscheidung, die die Frage ausdrücklich beantwortet, wurde im RIS nicht gefunden (Norm `StGB §50 Abs2 Z2a`:
+  nur RS0131914; `StGB §52`: nur RS0133463, anderes Thema). Offen bleibt das Modell eine Lesart.
 * **RS0131740 (OGH 15Os133/17y, 24.10.2017, zu § 48 Abs 1 StGB):** „Nach § 48 Abs 1 dritter Satz zweiter Fall StGB kommt es nicht auf die Reststrafe an, und es ist im Falle einer teilbedingten
   Strafnachsicht (§ 43a Abs 3 und 4 StGB) nicht erforderlich, dass der unbedingte Strafteil, aus dem entlassen wird, die Grenze von einem Jahr übersteigt. Es genügt, wenn die Summe von bedingtem
   und unbedingtem Strafteil jenseits dieser Grenze liegt, um im Falle einer bedingten Entlassung aus dem unbedingten Strafteil eine Probezeit von fünf Jahren aussprechen zu müssen.“ Das Modell

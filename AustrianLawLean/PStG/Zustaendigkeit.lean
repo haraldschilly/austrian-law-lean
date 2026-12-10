@@ -59,14 +59,17 @@ in `PStG/Berichtigung.lean`. Rechtsprechung zu den Auslandsfällen des § 35 Abs
    Beziehungen zum Heimatstaat) oder auch für Flüchtlinge gilt. Das Modell folgt dem Satzbau („oder eine Person, […] wenn sie […] und eine Eintragung beantragt“): Der Antrag
    ist nur für die zweite Gruppe verlangt (`auslandsfall`). Rechtsprechung dazu wurde nicht gefunden.
 2. **§ 29 Abs 1:** „Innerhalb von 14 Tagen nach dem Zeitpunkt des Todes“ wird nach ganzen Tagen gerechnet: Ein Begehren am Tag der Frist (Todestag plus 14 Tage) ist noch
-   innerhalb. Das PStG ordnet keine Fristberechnung an (siehe `PStG/Anzeige.lean`, Annahme 1); Uhrzeiten und Wochenenden bleiben außer Betracht. Es zählt nur das erste Begehren.
+   innerhalb. Das PStG ordnet keine Fristberechnung an. Fällt das Ende der 14 Tage (Todestag plus 14) auf einen Samstag, Sonntag oder Feiertag, verlängert sich die Frist auf den nächstfolgenden Werktag
+   (`todesfristLetzterTag`): Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, BGBl. Nr. 254/1983, gilt für Fristen des Verwaltungsrechts, die durch Gesetz festgesetzt sind und vor deren Ablauf eine
+   Handlung (hier: das Begehren) vorzunehmen ist; zu Quelle, VwGH 95/18/0786 und Vorbehalten siehe `PStG/Anzeige.lean`, Annahme 1 (Issue #181, gelöst). Uhrzeiten bleiben außer Betracht. Es zählt nur das erste Begehren.
 3. **§ 35 Abs 5:** Hat der Betroffene oder ein Elternteil mehrere verschiedene Anknüpfungspunkte im Inland, sagt das Gesetz nicht, welcher zählt; das Modell gibt dann
    `mehrdeutig` mit allen zurück.
 
 ## Befunde
 
 * **Todesfall: Wer zuerst fragt, hat die Zuständigkeit, aber nur 14 Tage lang (`todeseintragung_grenze`):** Wird die Eintragung eines Todesfalls bei einer anderen
-  Behörde als der am Sterbeort am 14. Tag nach dem Tod begehrt, ist diese zuständig; am 15. Tag ist es die Behörde am Ort des Todes.
+  Behörde als der am Sterbeort am 14. Tag nach dem Tod begehrt, ist diese zuständig; am 15. Tag ist es die Behörde am Ort des Todes. Endet die Frist an einem Samstag, Sonntag oder Feiertag
+  (Tod am Sonntag, 6. 12. 2026: 14. Tag Sonntag, 20. 12.), reicht ein Begehren bis zum nächsten Werktag, Montag, 21. 12. (`todeseintragung_sonntag`).
 * **Ehe und Partnerschaft: jede Behörde im Bundesgebiet (`zweitpruefung_beispiele`):** Die Behörde, vor der geschlossen wird, prüft die Ehefähigkeit nochmals nur,
   wenn sie nicht dieselbe wie die ermittelnde ist und berechtigte Zweifel bestehen (`keine_zweitpruefung_bei_gleicher_behoerde`).
 * **Auslandsfälle (`auslandsfall_beispiele`):** Im Ausland eingetretene Fälle sind einzutragen bei österreichischen Staatsbürgern, bei Staatenlosen und Personen ungeklärter
@@ -136,12 +139,17 @@ structure Begehren where
 /-- § 29 Abs 1 Satz 2 PStG: Frist in Tagen nach dem Zeitpunkt des Todes. -/
 def todesfristTage : Nat := 14
 
+/-- § 29 Abs 1 Satz 2 PStG: Letzter Tag der Frist: Todestag plus 14 Tage, bei einem Samstag, Sonntag oder Feiertag des Kalenders `k` der nächstfolgende Tag, der keiner dieser Tage ist
+    (Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen; Annahme 2, Issue #181). -/
+def todesfristLetzterTag (k : Kalender) (tod : Tag) : Tag :=
+  verschiebe k maxVerschiebung (tod + todesfristTage)
+
 /-- § 29 Abs 1 PStG: Die zuständige Behörde für die Eintragung des Todes. Wurde die Eintragung innerhalb von 14 Tagen nach dem Tod bei einer Behörde zuerst begehrt, ist sie
-    zuständig; wurde in der Frist keine Eintragung begehrt, die Behörde am Ort des Todes (`todesort`). Annahme 2: Es zählt das erste Begehren; ein Begehren am 14. Tag ist noch
-    innerhalb der Frist. -/
-def todeseintragung (todesort : Gemeinde) (tod : Tag) (erstes : Option Begehren) : Gemeinde :=
+    zuständig; wurde in der Frist keine Eintragung begehrt, die Behörde am Ort des Todes (`todesort`). Annahme 2: Es zählt das erste Begehren; ein Begehren am letzten Tag der Frist
+    (`todesfristLetzterTag`) ist noch innerhalb der Frist. -/
+def todeseintragung (k : Kalender) (todesort : Gemeinde) (tod : Tag) (erstes : Option Begehren) : Gemeinde :=
   match erstes with
-  | some b => if b.tag ≤ tod + todesfristTage then b.behoerde else todesort
+  | some b => if b.tag ≤ todesfristLetzterTag k tod then b.behoerde else todesort
   | none => todesort
 
 /-! ## Zweitprüfung bei Ehe und Partnerschaft (§ 19 Abs 2, § 26 Abs 2 PStG) -/
@@ -263,21 +271,29 @@ theorem geburtsort_fiktion :
   decide
 
 /-- § 29 Abs 1: Wurde in der Frist nichts begehrt, ist die Behörde am Ort des Todes zuständig. -/
-theorem todeseintragung_ohne_begehren (todesort : Gemeinde) (tod : Tag) :
-    todeseintragung todesort tod none = todesort := rfl
+theorem todeseintragung_ohne_begehren (k : Kalender) (todesort : Gemeinde) (tod : Tag) :
+    todeseintragung k todesort tod none = todesort := rfl
 
 /-- § 29 Abs 1: Frist von 14 Tagen, beidseitig. Tod am 4. 12. 2026 in Linz. Ein Begehren in Salzburg am 18. 12. 2026 (dem 14. Tag) macht Salzburg zuständig; am 19. 12. 2026 (dem 15. Tag)
     ist die Behörde in Linz zuständig. -/
 theorem todeseintragung_grenze :
-    todeseintragung "Linz" (tagNr 2026 12 4) (some ⟨"Salzburg", tagNr 2026 12 18⟩) = "Salzburg" ∧
-    todeseintragung "Linz" (tagNr 2026 12 4) (some ⟨"Salzburg", tagNr 2026 12 19⟩) = "Linz" := by
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 4) (some ⟨"Salzburg", tagNr 2026 12 18⟩) = "Salzburg" ∧
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 4) (some ⟨"Salzburg", tagNr 2026 12 19⟩) = "Linz" := by
   decide
 
 /-- Ein Begehren innerhalb der Frist bei der Behörde am Todesort selbst ändert nichts am Ergebnis; ein Begehren am Todestag bei einer anderen Behörde macht sie zuständig. -/
 theorem todeseintragung_beispiele :
-    todeseintragung "Linz" (tagNr 2026 12 4) (some ⟨"Wels", tagNr 2026 12 4⟩) = "Wels" ∧
-    todeseintragung "Linz" (tagNr 2026 12 4) (some ⟨"Linz", tagNr 2026 12 5⟩) = "Linz" ∧
-    todeseintragung "Linz" (tagNr 2026 12 4) none = "Linz" := by
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 4) (some ⟨"Wels", tagNr 2026 12 4⟩) = "Wels" ∧
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 4) (some ⟨"Linz", tagNr 2026 12 5⟩) = "Linz" ∧
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 4) none = "Linz" := by
+  decide
+
+/-- § 29 Abs 1 mit Art 5 Fristenübereinkommen (Issue #181): Tod am Sonntag, 6. 12. 2026 in Linz. Der 14. Tag ist Sonntag, der 20. 12.; letzter Tag ist Montag, der 21. 12.
+    Ein Begehren in Salzburg am 21. 12. macht Salzburg zuständig, am 22. 12. ist es Linz; ohne die Verlängerung (rechnerisch 20. 12.) wäre schon der 21. 12. zu spät. -/
+theorem todeseintragung_sonntag :
+    todesfristLetzterTag kalender2026 (tagNr 2026 12 6) = tagNr 2026 12 21 ∧
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 6) (some ⟨"Salzburg", tagNr 2026 12 21⟩) = "Salzburg" ∧
+    todeseintragung kalender2026 "Linz" (tagNr 2026 12 6) (some ⟨"Salzburg", tagNr 2026 12 22⟩) = "Linz" := by
   decide
 
 /-- § 19 Abs 2: Bei derselben Behörde gibt es keine Zweitprüfung, auch bei Zweifeln. -/

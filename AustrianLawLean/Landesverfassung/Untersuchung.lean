@@ -70,7 +70,12 @@ nicht als Verlangensrecht (Lesart: Es kann auch anders gelesen werden). Dagegen 
 (`LTI40055421`) verlangt für den Antrag zehn Unterschriften, bringt ihn „unverändert zur Abstimmung“ und sagt: „Ein Beschluss über die Einsetzung eines
 Untersuchungsausschusses bedarf der Zustimmung von mindestens zehn Abgeordneten“; die Parlamentsdirektion (Fachdossier zu den Untersuchungsausschüssen in den
 Bundesländern auf parlament.gv.at, Tabelle 2: Tirol 10 Abgeordnete; Tabelle 3: 2019 ein Ausschuss per Minderheitsrecht) führt Tirol als Minderheitsrecht seit 1998. Das ist eine
-Sekundärquelle; Rechtsprechung dazu gibt es nicht. Offen als Issue (Review AP 160 b). (3) Für Oberösterreich ist die Untersuchungskommission des
+Sekundärquelle; Rechtsprechung dazu gibt es nicht. Offen als Issue (Review AP 160 b; Issue #169, teilweise): Zwei weitere Fundstellen grenzen die Frage ein,
+entscheiden sie aber nicht. (a) § 61 Abs 1 Geschäftsordnung des Tiroler Landtages 2015 (`LTI40055411`): „Zu einem gültigen Beschluss des Landtages ist, soweit verfassungsgesetzlich
+nichts anderes bestimmt ist und in diesem Gesetz keine strengeren Voraussetzungen festgelegt sind, die Anwesenheit von mindestens der Hälfte der Abgeordneten und die einfache
+Mehrheit der abgegebenen Stimmen erforderlich.“ Ob Art 23 Abs 8 Satz 2 ein „anderes“ im Sinn dieses Vorbehalts ist (dann genügen zehn Zustimmende), sagt der Wortlaut nicht; das ist eine Folgerung, kein Beleg. (b) Die
+Stammfassung des Art 23 Abs 8 (LGBl Nr 104/1998, Landesverfassungsgesetz vom 7. 10. 1998; zugleich LGBl Nr 105/1998, Gesetz über Untersuchungsausschüsse, RIS-Fassung `LTI12006384`) hatte denselben Satz 2 wortgleich („Ein solcher Beschluss bedarf der Zustimmung von mindestens zehn Abgeordneten.“), damals für Angelegenheiten „des selbständigen Wirkungsbereiches des Landes“;
+die Erläuterungen dazu sind auf den freigegebenen Hosts nicht gefunden (Landtag Tirol nicht erreichbar), Entscheidungen von VfGH, VwGH und OGH zu Tirol gibt es im RIS nicht. (3) Für Oberösterreich ist die Untersuchungskommission des
 Art 35a gemeint, die den Untersuchungsausschüssen der anderen Länder entspricht.
 
 ## Nicht modelliert

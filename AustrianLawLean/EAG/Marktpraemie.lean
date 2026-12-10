@@ -92,6 +92,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "EAG §11"` (Justiz, Verwaltungsgerichtshof, Bundesverwaltungsgericht), `"EAG §10"` (Verwaltungsgerichtshof),
 `"EAG §79"` (Verfassungsgerichtshof): kein Treffer. Keine Rechtsprechung zur Marktprämie; alles folgt dem Wortlaut.
 
+Issue #151, teilweise: Der Volltext der Bundesverwaltungsgericht-Suche „EAG-Förderabwicklungsstelle rückzuvergüten“ ergab einen Treffer
+(W147 2281859-1, 7. 6. 2024, zu § 72 EAG), der § 11 Abs 6 nicht behandelt. Die Materialien (ErläutRV 733 BlgNR XXVII. GP, Zu § 11,
+https://www.parlament.gv.at/dokument/XXVII/I/733/fname_933186.pdf, Seite 10; kein Höchstgericht, nur Auslegungshilfe) sagen zu Abs 6:
+„Für den Fall, dass der Referenzmarktwert den anzulegenden Wert signifikant übersteigt, soll bei größeren Anlagen eine teilweise
+Rückzahlung der Marktprämie vorgesehen werden, um Überförderungen zu vermeiden. Damit enthält das Marktprämienmodell Elemente eines
+Differenzkontrakts. Für kleinere Anlagen soll der anzulegende Wert in diesem Fall bei null angesetzt werden.“ Das beantwortet nicht, ob
+bei großen Anlagen zwischen null und 40 Prozent Überschreitung die negative Differenz stehen bleibt; der Ausschussbericht (982 d.B.,
+https://www.parlament.gv.at/dokument/XXVII/I/982/fname_986625.pdf) enthält zu § 11 nichts. Die Frage bleibt offen (`keineRegelBeiNegativ`).
+
 Issue #150, teilweise (Normgeschichte und Materialien zu Abs 6, gelesen an den Quellen; keine bindende Quelle, die „übersteigenden Teil“ erklärt):
 Die Zahlen 40 % und 66 % standen schon in der Regierungsvorlage (733 d.B. XXVII. GP, Gesetzestext, Seite 13 von 96,
 https://www.parlament.gv.at/dokument/XXVII/I/733/fname_933183.pdf): „(6) Windkraftanlagen mit einer Engpassleistung ab 20 MW,
@@ -101,8 +110,8 @@ rückzuvergüten.“ Der Abänderungsantrag im Nationalrat (Stenographisches Pro
 https://www.parlament.gv.at/dokument/XXVII/NRSITZ/115/fnameorig_1032818.html) änderte in Abs 6 nur die Photovoltaik-Grenze: „30. In § 11
 Abs. 6 wird die Wortfolge „Photovoltaikanlagen mit einer Engpassleistung ab 1 MW“ durch die Wortfolge „Photovoltaikanlagen mit einer
 Engpassleistung ab 5 MW“ ersetzt.“ Eine Begründung zu „übersteigenden Teil“ oder ein Rechenbeispiel steht dort nicht. Die Fassung
-vom 1. 1. 2022 (`NOR40242315`) hatte Abs 6 mit „Referenzmarktwert“ allein; „bzw. der Referenzmarktpreis“ kam später dazu (Fassung ab
-2023, `NOR40249497`); der Zahlenteil blieb. Nicht gefunden: eine Verordnung, ein Erlass, Rechtsprechung (Volltextsuche Bundesrecht, Justiz,
+vom 1. 1. 2022 (NOR40242315) hatte Abs 6 mit „Referenzmarktwert“ allein; „bzw. der Referenzmarktpreis“ kam später dazu (Fassung ab
+2023, NOR40249497); der Zahlenteil blieb. Nicht gefunden: eine Verordnung, ein Erlass, Rechtsprechung (Volltextsuche Bundesrecht, Justiz,
 Verwaltungsgerichtshof, Verfassungsgerichtshof, Bundesverwaltungsgericht: keine Treffer) oder eine Fundstelle der Fördervertrags-Bedingungen,
 die die Rechnung vorgibt. Art 19d Verordnung (EU) 2019/943 idF (EU) 2024/1747 (zweiseitige Differenzverträge) nennt keine Zahlen. Die
 Frage bleibt Lesart; die Gegenlesart steht als `ergebnisGanzeDifferenz`.

@@ -59,14 +59,16 @@ theorem frage_dienstwohnung_raeumung :
 
 /-! ## Abfertigung -/
 
-/-- **Frage:** Mein Arbeitsverhältnis in der Landwirtschaft hat im Jänner 2021 begonnen. Habe ich nach 13 Jahren bei Kündigung durch den Betrieb Anspruch auf Abfertigung nach § 111 LAG (52 Prozent des Jahresentgelts)?
-    **Antwort:** Nein. § 111 LAG (Abfertigung alt) gilt nur für Arbeitsverhältnisse, die bis zum Ablauf des 31. Dezember 2019 unter das frühere Recht fielen, solange kein Übertritt nach § 96 erfolgt ist (so die Lesart
-    des Modells; Ausnahmen in Abs 2). Wer 2021 beginnt, hat die Abfertigung neu (betriebliche Mitarbeitervorsorge, §§ 93 ff LAG) und kann nach der Beendigung über sie verfügen (§ 95). Für ein Arbeitsverhältnis seit
-    2014 wären es nach 13 vollen Arbeitsjahren 52 Prozent. -/
+/-- **Frage:** Mein Arbeitsverhältnis in der Landwirtschaft (NÖ) hat im März 2014 begonnen. Habe ich nach 13 Jahren bei Kündigung durch den Betrieb Anspruch auf Abfertigung nach § 111 LAG (52 Prozent des Jahresentgelts)?
+    **Antwort:** Nein. § 111 LAG (Abfertigung alt) gilt nur für Arbeitsverhältnisse, auf die bis zum Ablauf des 31. Dezember 2019 die Ausführungsbestimmung zu § 31 LAG 1984 anwendbar war, solange kein Übertritt nach § 96 erfolgt ist; das waren
+    nach § 285 Abs 17 Z 2 LAG 1984 nur Arbeitsverhältnisse mit Beginn vor dem Stichtag des Landesausführungsgesetzes (NÖ: 1. Jänner 2003, Art. VIII Abs 2 der Übergangsbestimmungen zur 19. NÖ Landarbeitsordnungs-Novelle). Wer 2014 oder 2021 beginnt,
+    hat die Abfertigung neu (betriebliche Mitarbeitervorsorge, §§ 93 ff LAG, § 86 Abs 1) und kann nach der Beendigung über sie verfügen (§ 95). Für ein Arbeitsverhältnis seit 2002 wären es nach 25 vollen Arbeitsjahren 100 Prozent
+    (Ausnahmen in Abs 2; die Stichtage der anderen Länder sind im Modell Parameter). -/
 theorem frage_abfertigung_beginn_2021 :
-    LAG.Abfertigung.system ⟨2021, 1, 1⟩ false false = .mitarbeitervorsorge ∧
-    LAG.Abfertigung.system ⟨2014, 3, 1⟩ false false = .abfertigungAlt ∧
-    LAG.Abfertigung.prozent 13 = 52 := by
+    LAG.Abfertigung.system ⟨2021, 1, 1⟩ ⟨2003, 1, 1⟩ false false = .mitarbeitervorsorge ∧
+    LAG.Abfertigung.system ⟨2014, 3, 1⟩ ⟨2003, 1, 1⟩ false false = .mitarbeitervorsorge ∧
+    LAG.Abfertigung.system ⟨2002, 3, 1⟩ ⟨2003, 1, 1⟩ false false = .abfertigungAlt ∧
+    LAG.Abfertigung.prozent 25 = 100 := by
   decide
 
 end AustrianLawLean.Fragen.LandarbeitsG
