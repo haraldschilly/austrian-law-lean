@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Lebensalter
 # Bundesbeamte: Übertritt und Versetzung in den Ruhestand (§§ 13, 14, 15b, 15c BDG 1979)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Dienstrechtsgesetz 1979 (BDG 1979)
-§ 13 (`NOR40185489`), § 14 (`NOR40220666`), § 15b (`NOR40229996`), § 15c (`NOR40269716`, in Kraft seit 1. Jänner 2026).
-Alle vier lauten in der Fassung vom 2. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das Gehalt
+§ 13 (`NOR40185489`), § 14 (`NOR40220666`), § 15b (`NOR40229996`), § 15c (`NOR40269716`, in Kraft seit 1. Jänner 2026), § 243a (`NOR40269718`, Übergang zu § 15c Abs 1).
+Alle fünf lauten in der Fassung vom 2. Jänner 2027 gleich; eine kundgemachte künftige Fassung gibt es nicht. Das Gehalt
 und die Höhe der Pension (Pensionsgesetz 1965, Abschläge, Ruhegenuss) sind nicht Gegenstand dieses Moduls (AP 133).
 
 Zitate:
@@ -54,6 +54,12 @@ Zitate:
   Gesamtdienstzeit verringert sich um die Zeiten der Kindererziehung gemäß § 25a Abs. 3 und 7 Pensionsgesetz 1965, die nicht
   ruhegenussfähig sind, jedoch um höchstens sechs Monate pro Kind. Sich überlagernde Zeiten der Kindererziehung zählen für jedes
   Kind gesondert.“
+* **§ 243a BDG (Einleitung):** „§ 15c Abs. 1 in der Fassung des Budgetbegleitgesetzes 2025, BGBl. I Nr. 25/2025, ist auf Versetzungen in den
+  Ruhestand durch Erklärung, die nach Ablauf des 31. Dezember 2025 wirksam werden, so anzuwenden, dass 1. an die Stelle des vollendeten 63.
+  Lebensjahres das in der rechten Spalte genannte Alter (in vollendeten Jahren und Monaten) tritt, wenn die Beamtin oder der Beamte in dem in
+  der linken Spalte genannten Zeitraum geboren ist“. Die Tabelle gibt für Geburten vor dem 1. 1. 1964 ein Alter von 62 Jahren, dann je Vierteljahr
+  zwei Monate mehr bis 62 Jahre und 10 Monate (Geburt 1. 1. bis 31. 3. 1965). Z 2 ersetzt die 504 Monate bei Geburt vor dem 1. 1. 1964 durch 480, dann je
+  Vierteljahr um zwei Monate mehr bis 502 Monate (Geburt 1. 7. bis 30. 9. 1966).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -85,6 +91,10 @@ Abgefragt: `ris.py judikatur "BDG 1979 §13" --gericht Vwgh --text` (19 Treffer,
   gesetzlichen Pensionsalter und der der Schwerarbeitspension (60) 60 Monate davor, jeweils bei einem Geburtstag, der nicht am
   29. Februar liegt (Beispiele). Sie verlangt 504 Monate Gesamtdienstzeit, bei Kindererziehungszeiten bis zu 6 Monate weniger je Kind
   (`korridor_erforderliche_monate_untergrenze`).
+* **Übergangstabelle (`korridor_stufen_grenzen`, AP 167):** Für Erklärungen, die ab 1. 1. 2026 wirksam werden, gilt für die Geburtsjahrgänge bis
+  31. 3. 1965 (Alter) und bis 30. 9. 1966 (Dienstzeit) das Alter und die Dienstzeit der Tabelle des § 243a (`korridorAlterMonate`,
+  `korridorDienstzeitMonate`), nicht 63 Jahre und 504 Monate; das Modell hatte bis AP 167 für alle Jahrgänge 63 und 504 angenommen und ist
+  hier berichtigt. Wirksamkeiten vor 2026 sind nicht modelliert (`Fruehpension.fruehereFassung`).
 * **Aufschub (`aufschub_zulaessig`):** Der Aufschub nach § 13 Abs 2 ist je Entscheidung höchstens zwölf Monate und insgesamt höchstens
   60 Monate zulässig (`aufschub_hoechstens_fuenf_jahre`).
 * **Dienstunfähigkeit (`dienstunfaehig_nur_ohne_gleichwertigen_arbeitsplatz`):** Wer dauernd nicht leisten kann, aber auf einen
@@ -342,6 +352,8 @@ inductive Fruehpension where
   | schwerarbeitFehlt (fehlend : Nat)
   /-- Die Erklärung wurde mehr als zwölf Monate vor dem Wirksamkeitstermin abgegeben (§ 15b Abs 6). -/
   | erklaerungZuFrueh
+  /-- Die Versetzung würde vor dem 1. 1. 2026 wirksam; die frühere Fassung des § 15c (62 Jahre, 480 Monate) ist nicht modelliert. -/
+  | fruehereFassung
   deriving DecidableEq, Repr
 
 /-- § 15b Abs 4 (und § 15c Abs 2): Der Monat (Monatsindex), mit dessen Ablauf die Versetzung wirksam wird. `abgabe` ist der Monat
@@ -380,10 +392,58 @@ def schwerarbeitspension (geb : Datum) (gesamtdienstzeit schwerarbeit abgabe : N
   else if schwerarbeit < 120 then .schwerarbeitFehlt (120 - schwerarbeit)
   else .wirksam w
 
-/-- § 15c Abs 3 BDG: Die erforderliche Gesamtdienstzeit der Korridorpension in Monaten: 504 weniger die nicht ruhegenussfähigen
-    Zeiten der Kindererziehung, je Kind höchstens sechs Monate. Die Liste enthält je Kind die Monate. -/
-def korridorErforderlicheMonate (kindererziehungJeKind : List Nat) : Nat :=
-  504 - (kindererziehungJeKind.map (fun m => min m 6)).sum
+/-- § 243a Z 1 BDG: Das für die Korridorpension erforderliche Lebensalter in Monaten (statt 63 Jahren = 756 Monate): 744 (62 Jahre) bei Geburt vor dem 1. 1. 1964,
+    dann je Vierteljahr zwei Monate mehr (746, 748, 750, 752, 754), ab Geburt am 1. 4. 1965 756. -/
+def korridorAlterMonate (geb : Datum) : Nat :=
+  if lt geb ⟨1964, 1, 1⟩ then 744
+  else if lt geb ⟨1964, 4, 1⟩ then 746
+  else if lt geb ⟨1964, 7, 1⟩ then 748
+  else if lt geb ⟨1964, 10, 1⟩ then 750
+  else if lt geb ⟨1965, 1, 1⟩ then 752
+  else if lt geb ⟨1965, 4, 1⟩ then 754
+  else 756
+
+/-- § 243a Z 2 BDG: Die für die Korridorpension erforderliche ruhegenussfähige Gesamtdienstzeit in Monaten (statt 504): 480 bei Geburt vor dem 1. 1. 1964,
+    dann je Vierteljahr zwei Monate mehr (482 bis 502), ab Geburt am 1. 10. 1966 504. -/
+def korridorDienstzeitMonate (geb : Datum) : Nat :=
+  if lt geb ⟨1964, 1, 1⟩ then 480
+  else if lt geb ⟨1964, 4, 1⟩ then 482
+  else if lt geb ⟨1964, 7, 1⟩ then 484
+  else if lt geb ⟨1964, 10, 1⟩ then 486
+  else if lt geb ⟨1965, 1, 1⟩ then 488
+  else if lt geb ⟨1965, 4, 1⟩ then 490
+  else if lt geb ⟨1965, 7, 1⟩ then 492
+  else if lt geb ⟨1965, 10, 1⟩ then 494
+  else if lt geb ⟨1966, 1, 1⟩ then 496
+  else if lt geb ⟨1966, 4, 1⟩ then 498
+  else if lt geb ⟨1966, 7, 1⟩ then 500
+  else if lt geb ⟨1966, 10, 1⟩ then 502
+  else 504
+
+/-- Befund: Die Stufen der Übergangstabelle liegen zwischen 62 Jahren und 63 Jahren (744 bis 756 Monate) und zwischen 480 und 504 Monaten. -/
+theorem korridor_stufen_zwischen (geb : Datum) :
+    744 ≤ korridorAlterMonate geb ∧ korridorAlterMonate geb ≤ 756 ∧
+    480 ≤ korridorDienstzeitMonate geb ∧ korridorDienstzeitMonate geb ≤ 504 := by
+  unfold korridorAlterMonate korridorDienstzeitMonate
+  repeat' split
+  all_goals omega
+
+/-- Befund: Grenzen der Tabelle auf beiden Seiten: Der letzte Tag eines Vierteljahres gehört noch zur Stufe, der Folgetag zur nächsten. -/
+theorem korridor_stufen_grenzen :
+    korridorAlterMonate ⟨1963, 12, 31⟩ = 744 ∧ korridorAlterMonate ⟨1964, 1, 1⟩ = 746 ∧
+    korridorAlterMonate ⟨1964, 3, 31⟩ = 746 ∧ korridorAlterMonate ⟨1964, 4, 1⟩ = 748 ∧
+    korridorAlterMonate ⟨1965, 3, 31⟩ = 754 ∧ korridorAlterMonate ⟨1965, 4, 1⟩ = 756 ∧
+    korridorDienstzeitMonate ⟨1963, 12, 31⟩ = 480 ∧ korridorDienstzeitMonate ⟨1964, 1, 1⟩ = 482 ∧
+    korridorDienstzeitMonate ⟨1966, 9, 30⟩ = 502 ∧ korridorDienstzeitMonate ⟨1966, 10, 1⟩ = 504 := by
+  decide
+
+/-- Der früheste Wirksamkeitsmonat nach einem Alter in Monaten: der Monat (Monatsindex) des Tages vor dem Tag, der `m` Monate nach der Geburt dieselbe Zahl trägt. -/
+def fruehestensMonatMonate (geb : Datum) (m : Nat) : Nat := monatsindex (vortag (plusMonate geb m))
+
+/-- § 15c Abs 3 BDG: Die erforderliche Gesamtdienstzeit der Korridorpension in Monaten: der Wert der Tabelle (`korridorDienstzeitMonate`, 504 für Geburten ab 1. 10. 1966)
+    weniger die nicht ruhegenussfähigen Zeiten der Kindererziehung, je Kind höchstens sechs Monate. Die Liste enthält je Kind die Monate. -/
+def korridorErforderlicheMonate (geb : Datum) (kindererziehungJeKind : List Nat) : Nat :=
+  korridorDienstzeitMonate geb - (kindererziehungJeKind.map (fun m => min m 6)).sum
 
 /-- Die Summe der auf sechs begrenzten Zeiten ist höchstens sechs mal die Zahl der Kinder. -/
 theorem summe_begrenzt (l : List Nat) : (l.map (fun m => min m 6)).sum ≤ 6 * l.length := by
@@ -394,45 +454,54 @@ theorem summe_begrenzt (l : List Nat) : (l.map (fun m => min m 6)).sum ≤ 6 * l
     have : min a 6 ≤ 6 := Nat.min_le_right _ _
     omega
 
-/-- Befund: Die Korridorpension verlangt höchstens 504 Monate, und bei `k` Kindern nie weniger als `504 - 6k` Monate. -/
-theorem korridor_erforderliche_monate_untergrenze (l : List Nat) :
-    504 - 6 * l.length ≤ korridorErforderlicheMonate l ∧ korridorErforderlicheMonate l ≤ 504 := by
+/-- Befund: Die Korridorpension verlangt höchstens den Tabellenwert (höchstens 504 Monate), und bei `k` Kindern nie weniger als dieser Wert minus `6k`. -/
+theorem korridor_erforderliche_monate_untergrenze (geb : Datum) (l : List Nat) :
+    korridorDienstzeitMonate geb - 6 * l.length ≤ korridorErforderlicheMonate geb l ∧
+    korridorErforderlicheMonate geb l ≤ korridorDienstzeitMonate geb ∧ korridorErforderlicheMonate geb l ≤ 504 := by
   have := summe_begrenzt l
+  have h := (korridor_stufen_zwischen geb).2.2.2
   unfold korridorErforderlicheMonate
   omega
 
-/-- § 15c Abs 1 BDG („Korridorpension“): Prüfung der Erklärung (Alter 63, 504 Monate abzüglich Kindererziehung). -/
+/-- § 15c Abs 1 BDG („Korridorpension“) mit § 243a: Prüfung der Erklärung (Alter und Dienstzeit nach der Tabelle, bei Geburten ab 1. 4. 1965 63 Jahre, ab 1. 10. 1966
+    504 Monate, abzüglich Kindererziehung). Wirksamkeit vor dem 1. 1. 2026: frühere Fassung, nicht modelliert. -/
 def korridorpension (geb : Datum) (gesamtdienstzeit abgabe : Nat) (gewuenscht : Option Nat)
     (kindererziehungJeKind : List Nat) : Fruehpension :=
   let w := wirksamMonat abgabe gewuenscht true
-  if 12 < w - abgabe then .erklaerungZuFrueh
-  else if w < fruehestensMonat geb 63 then .alterNochNichtErreicht
-  else if gesamtdienstzeit < korridorErforderlicheMonate kindererziehungJeKind then
-    .gesamtdienstzeitFehlt (korridorErforderlicheMonate kindererziehungJeKind - gesamtdienstzeit)
+  if w < monatsindex ⟨2026, 1, 1⟩ then .fruehereFassung
+  else if 12 < w - abgabe then .erklaerungZuFrueh
+  else if w < fruehestensMonatMonate geb (korridorAlterMonate geb) then .alterNochNichtErreicht
+  else if gesamtdienstzeit < korridorErforderlicheMonate geb kindererziehungJeKind then
+    .gesamtdienstzeitFehlt (korridorErforderlicheMonate geb kindererziehungJeKind - gesamtdienstzeit)
   else .wirksam w
 
-/-- Befund: Der früheste Termin der Korridorpension (63) liegt 24 Monate vor dem Übertritt nach § 13 (65), der der
+/-- Befund: Der früheste Termin der Korridorpension liegt bei Geburt ab 1. 4. 1965 (63 Jahre) 24 Monate vor dem Übertritt nach § 13 (65), der der
     Schwerarbeitspension (60) 60 Monate davor; Beispiele für verschiedene Geburtstage (nicht 29. Februar). -/
 theorem korridor_zwei_jahre_vor_65 :
-    fruehestensMonat ⟨1962, 6, 1⟩ 63 + 24 = fruehestensMonat ⟨1962, 6, 1⟩ 65 ∧
-    fruehestensMonat ⟨1962, 5, 15⟩ 63 + 24 = fruehestensMonat ⟨1962, 5, 15⟩ 65 ∧
-    fruehestensMonat ⟨1962, 12, 31⟩ 63 + 24 = fruehestensMonat ⟨1962, 12, 31⟩ 65 ∧
+    fruehestensMonatMonate ⟨1965, 6, 1⟩ (korridorAlterMonate ⟨1965, 6, 1⟩) + 24 = fruehestensMonat ⟨1965, 6, 1⟩ 65 ∧
+    fruehestensMonatMonate ⟨1966, 5, 15⟩ (korridorAlterMonate ⟨1966, 5, 15⟩) + 24 = fruehestensMonat ⟨1966, 5, 15⟩ 65 ∧
+    fruehestensMonatMonate ⟨1967, 12, 31⟩ (korridorAlterMonate ⟨1967, 12, 31⟩) + 24 = fruehestensMonat ⟨1967, 12, 31⟩ 65 ∧
     fruehestensMonat ⟨1962, 5, 15⟩ 60 + 60 = fruehestensMonat ⟨1962, 5, 15⟩ 65 ∧
     fruehestensMonat ⟨1962, 1, 1⟩ 60 + 60 = fruehestensMonat ⟨1962, 1, 1⟩ 65 := by
   decide
 
-/-- Beispiele (Geburt 15. 5. 1964: 63. Lebensjahr im Mai 2027; Abgabe im Februar 2027, Monatsindex für 2027-02):
-    Korridorpension mit 504 Monaten wirksam mit Ablauf Mai 2027 (dritter Monat nach Abgabe). Mit 497 Monaten fehlen 7; mit einem Kind
-    und 6 Monaten Kindererziehung genügen 498. Zu früh: Abgabe im Jänner 2027 mit Wunschmonat April 2027 lässt Alter 63 noch nicht
-    erreicht (Mai 2027 ist der Vollendungsmonat). Eine Erklärung 13 Monate vor dem Wunschtermin ist zu früh. -/
+/-- Beispiele (Geburt 15. 5. 1964: nach der Tabelle 62 Jahre und 4 Monate, also Vollendung im September 2026, und 484 Monate Dienstzeit; Abgabe im Juni 2026):
+    Korridorpension mit 484 Monaten wirksam mit Ablauf September 2026 (dritter Monat nach Abgabe). Mit 483 Monaten fehlt einer; mit einem Kind
+    und 6 Monaten Kindererziehung genügen 478. Zu früh: Abgabe im Mai 2026 lässt das Alter noch nicht erreicht (Wirksamkeit August 2026, Vollendungsmonat
+    ist September). Eine Erklärung 14 Monate vor dem Wunschtermin ist zu früh; eine Wirksamkeit vor 2026 ist nicht modelliert. Geburt 31. 12. 1963: 62 Jahre
+    (Dezember 2025) und 480 Monate; Geburt 10. 3. 1967: 63 Jahre und 504 Monate. -/
 example :
-    let feb := monatsindex ⟨2027, 2, 1⟩
-    let mai := monatsindex ⟨2027, 5, 1⟩
-    korridorpension ⟨1964, 5, 15⟩ 504 feb none [] = .wirksam mai ∧
-    korridorpension ⟨1964, 5, 15⟩ 497 feb none [] = .gesamtdienstzeitFehlt 7 ∧
-    korridorpension ⟨1964, 5, 15⟩ 498 feb none [6] = .wirksam mai ∧
-    korridorpension ⟨1964, 5, 15⟩ 504 (monatsindex ⟨2027, 1, 1⟩) (some (monatsindex ⟨2027, 4, 1⟩)) [] = .alterNochNichtErreicht ∧
-    korridorpension ⟨1964, 5, 15⟩ 504 feb (some (monatsindex ⟨2028, 3, 1⟩)) [] = .erklaerungZuFrueh := by
+    let jun := monatsindex ⟨2026, 6, 1⟩
+    let sep := monatsindex ⟨2026, 9, 1⟩
+    korridorpension ⟨1964, 5, 15⟩ 484 jun none [] = .wirksam sep ∧
+    korridorpension ⟨1964, 5, 15⟩ 483 jun none [] = .gesamtdienstzeitFehlt 1 ∧
+    korridorpension ⟨1964, 5, 15⟩ 478 jun none [6] = .wirksam sep ∧
+    korridorpension ⟨1964, 5, 15⟩ 484 (monatsindex ⟨2026, 5, 1⟩) none [] = .alterNochNichtErreicht ∧
+    korridorpension ⟨1964, 5, 15⟩ 484 jun (some (monatsindex ⟨2027, 8, 1⟩)) [] = .erklaerungZuFrueh ∧
+    korridorpension ⟨1964, 5, 15⟩ 484 (monatsindex ⟨2025, 6, 1⟩) none [] = .fruehereFassung ∧
+    korridorpension ⟨1963, 12, 31⟩ 480 (monatsindex ⟨2025, 10, 1⟩) none [] = .wirksam (monatsindex ⟨2026, 1, 1⟩) ∧
+    korridorpension ⟨1967, 3, 10⟩ 504 (monatsindex ⟨2029, 12, 1⟩) none [] = .wirksam (monatsindex ⟨2030, 3, 1⟩) ∧
+    korridorpension ⟨1967, 3, 10⟩ 503 (monatsindex ⟨2029, 12, 1⟩) none [] = .gesamtdienstzeitFehlt 1 := by
   decide
 
 /-- Beispiele der Schwerarbeitspension (alle Ausgänge): Geburt 15. 5. 1966, Vollendung des 60. Lebensjahres im Mai 2026;
