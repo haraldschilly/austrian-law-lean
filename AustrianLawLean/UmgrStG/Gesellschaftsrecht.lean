@@ -41,6 +41,20 @@ Gesellschafterbeschlüsse, nicht die Mehrheit).
   auf den Hauptgesellschafter gemäß § 2 UmwG) unterscheidet sich im Wesentlichen nur dadurch von der Verschmelzung durch Aufnahme (§ 220 AktG),
   dass die aufnehmende Gesellschaft keine Kapitalgesellschaft sein muss […].“ (Gekürzt; der Rechtssatz stützt, dass § 220 AktG auch für die
   Umwandlung nach § 2 UmwG gilt, wie § 2 Abs 3 UmwG es anordnet.)
+* **OGH RS0116194 (5 Ob 137/01k, 18. 12. 2001; ECLI:AT:OGH0002:2001:RS0116194; Entscheidungstext `JJT_20011218_OGH0002_0050OB00137_01K0000_000`):**
+  „Das bedeutet, dass für rückzurechnende materiellrechtliche Fristen des Privatrechts die Zivilkomputationsregeln der §§ 902 bis 904 ABGB gelten.“
+  Zu § 221a Abs 2 Z 3 AktG (Sechs-Monats-Frist, vom Vertragsabschluss zurückgerechnet) wendet der Entscheidungstext § 902 Abs 2 ABGB „spiegelbildlich“
+  an: Der Stichtag 28. 2. war „nicht älter als sechs Monate“ gegenüber dem 31. 8.; fehlt der entsprechende Tag, gilt der letzte Tag des Monats. Das
+  stützt die Monatsrechnung von `spaetesteAnmeldung` (Lesart bleibt, denn die Entscheidung betrifft § 221a, nicht § 220 Abs 3 AktG).
+* **OGH 1 Ob 9/03k, 25. 3. 2003 (RS0117587, RS0117588; ECLI:AT:OGH0002:2003:RS0117588; Entscheidungstext `JJT_20030325_OGH0002_0010OB00009_03K0000_000`):**
+  Zur Rückrechnung einer Frist, deren letzter Tag auf einen Samstag, Sonn- oder Feiertag fällt, sagt der OGH, es bedürfe „keiner Auseinandersetzung mit der im
+  bürgerlichen Recht strittigen Frage, was bei der Fristrückrechnung zu gelten habe, wenn der letzte Tag der Frist auf einen Samstag, Sonn- oder gesetzlichen
+  Feiertag […] fällt“ (verwiesen wird auf Binder in Schwimann, ABGB² § 903 Rz 12, und Reischauer in Rummel, ABGB³ § 902 Rz 8). Das war im Verwaltungsrecht
+  (§ 6 Abs 3 AufG) nach der VwGH-Rechtsprechung zu lösen; für das Privatrecht ist die Frage damit als strittig bezeugt, nicht entschieden. (Die Aussage „strittig“ steht im Entscheidungstext, nicht in den Rechtssätzen RS0117587 und RS0117588; diese beiden sind nur die Fundstelle der Entscheidung im RIS.)
+* **Issue #146 (teilweise):** Eine Entscheidung zur Verschiebung des Fristendes der Neun-Monats-Frist des § 220 Abs 3 AktG auf den nächsten Werktag (§ 903 Satz 3 ABGB:
+  „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle,
+  vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“, `NOR12018627`) fand sich nicht (Abfragen: `ris.py judikatur "ABGB §903"`, `"AktG §220"`, Volltextsuchen
+  zu Neunmonatsfrist, Stichtag, Sonntag, Feiertag, Rückrechnung; Durchsicht von 6 Ob 111/02w, 6 Ob 124/97x, 6 Ob 21/14b: kein Wort zu Wochenende oder Feiertag).
 
 ## Befunde
 
@@ -55,7 +69,7 @@ Gesellschafterbeschlüsse, nicht die Mehrheit).
 
 **Annahmen:** Zeiten sind ganze Tage. Der Stichtag „höchstens neun Monate vor der Anmeldung“ wird so gerechnet, dass die späteste Anmeldung auf den
 Tag fällt, der dem Stichtag im neunten folgenden Monat entspricht (fehlt der Tag, auf den letzten Tag des Monats; Lesart ohne Rechtsprechungsfund, in
-Anlehnung an § 902 Abs 2 ABGB; ohne Verschiebung, wenn das Fristende auf einen Samstag, Sonntag oder Feiertag fällt: ob § 903 ABGB hier greift, ist offen, anders als bei der steuerlichen Frist des § 13 UmgrStG nach § 108 BAO). „Abgegebene Stimmen“ sind die Stimmen für und gegen den Beschluss (Enthaltungen zählen nicht; Lesart). Die Beträge der
+Anlehnung an § 902 Abs 2 ABGB; ohne Verschiebung, wenn das Fristende auf einen Samstag, Sonntag oder Feiertag fällt: ob § 903 ABGB hier greift, ist offen (Issue #146, teilweise: nach OGH RS0116194 gelten für rückzurechnende materiellrechtliche Fristen §§ 902 bis 904 ABGB, und nach OGH 1 Ob 9/03k ist die Verschiebung bei Rückrechnung im bürgerlichen Recht strittig; eine Entscheidung zu § 220 Abs 3 AktG fehlt), anders als bei der steuerlichen Frist des § 13 UmgrStG nach § 108 BAO). „Abgegebene Stimmen“ sind die Stimmen für und gegen den Beschluss (Enthaltungen zählen nicht; Lesart). Die Beträge der
 Mehrheit sind Anzahl der Stimmen oder Nennbeträge, nicht Geld.
 
 ## Nicht modelliert
