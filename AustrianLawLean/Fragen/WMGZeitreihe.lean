@@ -35,9 +35,9 @@ theorem frage_paar_2024_nicht_weniger :
 open WMG.Zeitreihe in
 /-- **Frage:** Ich bin 30 und wohne mit anderen Erwachsenen in einer Wohngemeinschaft in Wien. Bekomme ich 2026 mindestens so
     viel Mindeststandard wie 2025?
-    **Antwort:** Nein, nach der Lesart des Modells weniger: Die Verordnung 2025 nennt die Wohngemeinschaft nicht; das Modell
-    nimmt für 2025 die Zeile der Alleinstehenden mit 1 209,01 Euro, weil nach § 7 Abs 2 Z 1 WMG jede Volljährige auch in der
-    Wohngemeinschaft eine eigene Bedarfsgemeinschaft bildet (Lesart, keine Entscheidung gefunden). 2026 gibt es für
+    **Antwort:** Nein, weniger: Die Verordnung 2025 nennt die Wohngemeinschaft nicht; es gilt die Zeile der Alleinstehenden mit
+    1 209,01 Euro, weil nach § 8 Abs 2 Z 1 lit a WMG Alleinstehende die Volljährigen einer Bedarfsgemeinschaft nach § 7 Abs 2 Z 1
+    sind und diese auch die Wohngemeinschaft umfasst. 2026 gibt es für
     Wohngemeinschaften eine eigene Zeile mit 860,92 Euro, also 348,09 Euro im Monat weniger. -/
 theorem frage_wg_2026_weniger :
     wert 2025 .wohngemeinschaft = some 120901 ∧ wert 2026 .wohngemeinschaft = some 86092 ∧

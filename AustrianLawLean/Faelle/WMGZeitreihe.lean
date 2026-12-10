@@ -26,7 +26,7 @@ Wie viel Mindeststandard hat sie im Dezember 2025 und im Dezember 2026?
   Cent je Person, Zahlenbeispiel), läge der Mindeststandard des Haushalts um 123 Euro im Monat höher; die Leistung wäre
   entsprechend höher. Die Verordnung 2026 nimmt 70 Prozent, wie das Sozialhilfe-Grundsatzgesetz für Personen in
   Haushaltsgemeinschaft (`hoechstsatz_2019_und_2026`: 2019 lag der Paarbetrag je Person um 44,27 Euro über dem Höchstsatz, 2026 nicht).
-* **Teil B (`wohngemeinschaft_2025_2026`):** Die Person bekommt nach der Lesart des Modells 2025 mit der Zeile der
+* **Teil B (`wohngemeinschaft_2025_2026`):** Die Person bekommt 2025 (§ 8 Abs 2 Z 1 lit a, § 7 Abs 2 Z 1 WMG) mit der Zeile der
   Alleinstehenden 1 209,01 Euro, 2026 mit der Zeile für Wohngemeinschaften 860,92 Euro, das sind 348,09 Euro weniger im
   Monat; ohne Einkommen sinkt ihre Monatsleistung um denselben Betrag.
 
@@ -42,7 +42,7 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht im impo
   Einkommens (hier als fester Betrag angenommen), Mietbeihilfe, Zuschläge, Sonderzahlungen, Kürzungen und das Verfahren.
 * Dass der Haushalt 2019 und 2026 derselbe wäre: Das Kind würde älter, das Einkommen würde sich ändern; der Fall hält alles außer
   dem Jahr fest.
-* Die Zeile der Wohngemeinschaft 2025 folgt dem Wortlaut des § 7 Abs 2 Z 1 WMG (Lesart); eine Entscheidung dazu wurde nicht gefunden.
+* Die Zeile der Wohngemeinschaft 2025 folgt dem Wortlaut des § 8 Abs 2 Z 1 lit a in Verbindung mit § 7 Abs 2 Z 1 WMG (Issue #173); eine Entscheidung dazu wurde nicht gefunden.
 * Die Wirkung der Aufhebung des Abs 3 der Verordnungen 2020 bis 2022 durch den VfGH (G 270/2022) und die Rückwirkung der
   Kundmachung (§ 8 Abs 6 WMG).
 
@@ -87,7 +87,7 @@ theorem hoechstsatz_2019_und_2026 :
     ueberHoechstsatz true .paar hoechstPaarPromille 2019 = some true ∧
     ueberHoechstsatz true .paar hoechstPaarPromille 2026 = some false := by decide
 
-/-- Teil B (nach der Lesart in `wert`): Die Person in der Wohngemeinschaft hat 2025 den Mindeststandard 1 209,01 Euro, 2026
+/-- Teil B (Zeile nach § 8 Abs 2 Z 1 lit a WMG, siehe `wert`): Die Person in der Wohngemeinschaft hat 2025 den Mindeststandard 1 209,01 Euro, 2026
     860,92 Euro; ohne Einkommen sinkt ihre Monatsleistung um 348,09 Euro. -/
 theorem wohngemeinschaft_2025_2026 :
     wert 2025 .wohngemeinschaft = some 120901 ∧ wert 2026 .wohngemeinschaft = some 86092 ∧

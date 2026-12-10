@@ -96,7 +96,8 @@ seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen), Online-Shop-AGB (FAGG, VGG 
 2026 mit 36 Monaten Gewährleistung bei Verbesserung, KSchG samt sechs OGH-Rechtssätzen) und Arbeitsverträge /
 Dienstzettel (AngG, ABGB § 1159 inkl. freie Dienstnehmer 2026, UrlG, AZG, AVRAG § 2 i. d. F. 2024 samt acht
 OGH-Rechtssätzen). Mehr auf der Seite
-[Prüfungen](pruefungen.html).
+[Prüfungen](pruefungen.html). Wie man den Mietvertrags-Check selbst laufen lässt, mit Eingabe, Befehl und
+vollständiger Ausgabe, zeigt die Seite [Ausprobieren](ausprobieren.html).
 
 ## Papers
 

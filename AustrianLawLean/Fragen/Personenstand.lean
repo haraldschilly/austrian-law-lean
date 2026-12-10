@@ -24,6 +24,15 @@ theorem frage_todesanzeige_montag :
     todesanzeigeRechtzeitig (werktagMoSa kalender2026) (tagNr 2026 12 4) (tagNr 2026 12 7) = false := by
   decide
 
+open PStG.Anzeige AVG.Fristen in
+/-- **Frage:** Unser Kind kam am Sonntag, 6. Dezember 2026, zur Welt. Die Geburt ist „spätestens eine Woche nach der Geburt“ anzuzeigen. Ist die Anzeige am Montag, 14. Dezember 2026, noch rechtzeitig?
+    **Antwort:** Ja, im Modell: Die Woche endet rechnerisch am Sonntag, 13. Dezember; fällt das Fristende auf einen Sonntag, Samstag oder Feiertag, verlängert sich die Frist auf den nächstfolgenden Werktag, hier den Montag, 14. Dezember
+    (Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, das der VwGH auf materiell-rechtliche Fristen des Verwaltungsrechts anwendet; zum PStG selbst gibt es keine Entscheidung). Am Dienstag, 15. Dezember, wäre es zu spät. -/
+theorem frage_geburtsanzeige_sonntag :
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 14) = true ∧
+    geburtsanzeigeRechtzeitig kalender2026 (tagNr 2026 12 6) (tagNr 2026 12 15) = false := by
+  decide
+
 open PStG.Anzeige in
 /-- **Frage:** Ich habe die Geburt meines Kindes nicht rechtzeitig angezeigt und soll dafür eine Geldstrafe zahlen. Kann sie 250 Euro betragen?
     **Antwort:** Nein, im Modell: Die Geldstrafe beträgt bis zu 218 Euro (§ 71 Abs 2 PStG); 218 Euro selbst sind zulässig, 218,01 Euro nicht. Ob und in welcher Höhe sie verhängt wird, entscheidet die Behörde. -/
@@ -49,7 +58,7 @@ theorem frage_zeugnis_sechs_monate :
 
 open PStG.Vornamen in
 /-- **Frage:** Unser Kind ist vor 41 Tagen geboren, wir haben noch keine Vornamen erklärt. Muss die Personenstandsbehörde das Pflegschaftsgericht verständigen?
-    **Antwort:** Ja, im Modell: Wurde innerhalb von 40 Tagen ab der Geburt keine Erklärung abgegeben, ist das Pflegschaftsgericht zu verständigen (§ 13 Abs 3 PStG). Am 40. Tag war noch abzuwarten. Das gilt nach der Zählung des Modells (Geburtstag zählt nicht mit); zählt er mit, wäre die Frist einen Tag früher abgelaufen (Lesart, `PStG.Vornamen`, Annahme 1). -/
+    **Antwort:** Ja, im Modell: Wurde innerhalb von 40 Tagen ab der Geburt keine Erklärung abgegeben, ist das Pflegschaftsgericht zu verständigen (§ 13 Abs 3 PStG). Am 40. Tag war noch abzuwarten. Das gilt nach der Zählung des Modells (Geburtstag zählt nicht mit); zählt er mit, wäre die Frist einen Tag früher abgelaufen (Lesart, `PStG.Vornamen`, Annahme 1). Fiel der 40. Tag auf einen Samstag, Sonntag oder Feiertag, läuft die Frist erst am nächsten Werktag ab (Art 5 Fristenübereinkommen; `PStG.Vornamen.vornamen_40_tage_wochenende`). -/
 theorem frage_vornamen_41_tage :
     vornamen { erklaerungen := 0, uebereinstimmend := true, vornamenGegeben := false, abs2Widerspruch := false, tageSeitGeburt := 41 } = .pflegschaftsgerichtVerstaendigen ∧
     vornamen { erklaerungen := 0, uebereinstimmend := true, vornamenGegeben := false, abs2Widerspruch := false, tageSeitGeburt := 40 } = .abwarten := by

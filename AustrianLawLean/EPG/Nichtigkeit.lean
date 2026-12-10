@@ -53,7 +53,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "EPG §19"` (beim Gericht `Justiz`): keine Treffer. Zu § 42 wurde nicht eigens
+Abgefragt: `ris.py judikatur "EPG §19"` und `"EPG §5"` (beim Gericht `Justiz`): keine Treffer. Zu § 42 wurde nicht eigens
 abgefragt (Folge des § 19, dort ohne Treffer).
 
 ## Befunde
@@ -92,8 +92,23 @@ die Verwandtenverbote stehen in Z 2, Z 3 gibt es nicht. Für Partnerschaften, di
 wurden, bleibt die Fassung vor dem EPaRÄG 2025 mit ihrer Z 3 anzuwenden (§ 45 Abs 5 Z 2, `NOR40270621`); der Verweis
 geht daher nur bei Partnerschaften ins Leere, die seit 1. August 2025 begründet wurden.
 
-**Materialien:** Nicht nachgelesen (ErläutRV zum EPaRÄG 2025, BGBl. I Nr. 46/2025). § 45 Abs 5 Z 1 nennt für
-die Novelle nur § 5 Abs 1 und § 19 Abs 3, nicht § 19 Abs 2.
+**Materialien:** ErläutRV 97 BlgNR 28. GP (Parlament, Regierungsvorlage zum EPaRÄG 2025), Besonderer Teil, zu
+§ 5 Abs. 1 EPG: „Die vorgeschlagene Z 1 entspricht unverändert der geltenden Z 2. Z 2 des Entwurfs entspricht der
+geltenden Z 3, ergänzt um das Verbot der Begründung der eingetragenen Partnerschaft zwischen Verwandten bis zum
+vierten Grad der Seitenlinie sowie zwischen Verwandten des Adoptivkinds bis zum vierten Grad der Seitenlinie und
+dem Adoptivelternteil“. Zu § 19 steht dort nur „Zu § 19 Abs. 3 EPG“ (Klagebefugnis der Staatsanwaltschaft bei
+fehlender Partnerschaftsfähigkeit); zu § 19 Abs. 2 Z 4 sagen die Erläuterungen nichts. Auch Art 2 des
+EPaRÄG 2025 (BGBl. I Nr. 46/2025) ändert § 19 nur in Abs. 3, und § 45 Abs 5 Z 1 nennt nur § 5 Abs 1 und
+§ 19 Abs 3. Der Ausschussbericht (AB 147 BlgNR 28. GP) wiederholt diese Erläuterungen unverändert. Der Verweis in § 19 Abs 2 Z 4 auf die alte Z 3 wurde nicht angepasst.
+Ein Berichtigungshinweis im BGBl. liegt nicht vor (Kundmachung BGBl. I Nr. 46/2025 vom 24. Juli 2025
+enthält nur die zwei Artikel). Parallele im Ehegesetz: § 25 EheG „Eine Ehe ist nichtig, wenn sie dem Verbot des § 6
+zuwider zwischen Blutsverwandten geschlossen ist“ (`NOR12024743`) verweist auf § 6 (Verwandtenverbot), nicht auf das
+Adoptionsverbot des § 10, dessen Verletzung dort nicht zur Nichtigkeit führt (§ 20 EheG, `NOR12024733`: „Eine Ehe ist nur in den Fällen nichtig, in denen dies in den §§ 21 bis 25 dieses Gesetzes bestimmt ist.“); das EPG kennt für beide Verbote nur
+den einen § 5 Abs 1 Z 2. Ob § 19 Abs 2 Z 4 EPG über Verwandte hinaus auch das Adoptionsverbot erfasst, ist damit
+weiter offen (Issue #166, teilweise geklärt: die Materialien zeigen, dass die Verweisziffer auf die frühere Z 3
+zurückgeht, die damals schon Verwandte in gerader Linie, Geschwister und Adoption in einer Ziffer zusammenfasste;
+eine ausdrückliche Aussage des Gesetzgebers oder eine Rechtsprechung zur Nichtigkeit fehlt). Ob
+ein Redaktionsversehen vorliegt, sagen die Materialien nicht („Redaktionsversehen“ nennen sie nur für § 45 Abs. 3 und 4).
 
 **Modell:** `Grund.verwandtschaft` meint das Verwandten- und Adoptionsverbot des geltenden § 5 Abs 1 Z 2 bzw.
 bei vor dem 1. August 2025 begründeten Partnerschaften des damaligen Z 3. Das ist eine Lesart, der Wortlaut

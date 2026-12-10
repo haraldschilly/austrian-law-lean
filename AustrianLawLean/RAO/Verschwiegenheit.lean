@@ -28,14 +28,25 @@ Abgefragt: `ris.py judikatur "RAO §9" --gericht Justiz --text` (10 Rechtssätze
 
 ## Befunde
 
-* Im **Strafverfahren** hängt das Recht der drei Berufe nur daran, dass das Wissen „in dieser Eigenschaft“ bekannt geworden ist; eine Entbindung durch die Partei kommt im Wortlaut von § 157 Abs 1 Z 2 StPO nicht vor (`strafverfahren_unabhaengig_von_entbindung`). Im **Zivilprozess** wirkt die Entbindung bei Notar und Wirtschaftstreuhänder (Z 3, `zivil_notar_entbindung`), beim Rechtsanwalt nach dem Wortlaut von Z 4 für das von der Partei Anvertraute nicht (`zivil_anwalt_anvertraut_trotz_entbindung`).
+* Im **Strafverfahren** hängt das Recht der drei Berufe nur daran, dass das Wissen „in dieser Eigenschaft“ bekannt geworden ist; eine Entbindung durch die Partei kommt im Wortlaut von § 157 Abs 1 Z 2 StPO nicht vor (`strafverfahren_unabhaengig_von_entbindung`). Im **Zivilprozess** wirkt die Entbindung bei Notar und Wirtschaftstreuhänder (Z 3, `zivil_notar_entbindung`), auch beim Rechtsanwalt: Z 4 wird nach OGH 4 Ob 228/04i von der Verschwiegenheitspflicht über Z 3 überlagert (`zivil_anwalt_entbindung`, `zivil_anwalt_anvertraut_ohne_entbindung`).
 * Eine **bösgläubige oder sonstige Weitergabe** wird von § 9 Abs 7 RAO nicht beurteilt: das Modell sagt dazu „nicht geregelt“, nicht „verletzt“ (`weitergabe_nur_gutglaeubig_geregelt`).
-* Sätze, die nur Definitionen entfalten (ausgewiesen): `strafverfahren_unabhaengig_von_entbindung`, `zivil_notar_entbindung`, `zivil_anwalt_anvertraut_trotz_entbindung`, `zivil_notar_ohne_z4`, `weitergabe_nur_gutglaeubig_geregelt`, `umgehung_geschuetzt`.
+* Sätze, die nur Definitionen entfalten (ausgewiesen): `strafverfahren_unabhaengig_von_entbindung`, `zivil_notar_entbindung`, `zivil_anwalt_entbindung`, `zivil_anwalt_anvertraut_ohne_entbindung`, `zivil_notar_ohne_z4`, `weitergabe_nur_gutglaeubig_geregelt`, `umgehung_geschuetzt`.
+
+## Spannungen
+
+### Der Wortlaut von Z 4 kennt keine Entbindung, der OGH wendet sie auch auf den Rechtsanwalt an
+**Art:** Höchstgericht
+
+**Wortlaut:** § 321 Abs 1 Z 3 ZPO „… insoferne er hievon nicht giltig entbunden wurde;“ (`NOR40192652`); Z 4 „in Ansehung desjenigen, was dem Zeugen in seiner Eigenschaft als Rechtsanwalt von seiner Partei anvertraut wurde;“ (ohne Entbindung)
+
+**Rechtsprechung:** OGH 4 Ob 228/04i, 21. 12. 2004: „Die Regelung des § 321 Abs 1 Z 4 ZPO (Rechtsanwälte) wird von der über § 321 Abs 1 Z 3 ZPO beachtlichen, im § 9 Abs 2 RAO statuierten Verschwiegenheitspflicht überlagert.“ Dazu: „Daher ist regelmäßig eine Entbindung von der Verschwiegenheitspflicht möglich und wirksam.“ (RS0122811)
+
+**Modell:** Es folgt dem OGH, nicht dem bloßen Wortlaut von Z 4. `zivil_anwalt_entbindung` zeigt, dass der Rechtsanwalt nach gültiger Entbindung kein Recht hat; ein reiner Wortlautleser käme zu `darfVerweigern`.
 
 ## Annahmen und Lesarten
 
 * **Tatsache unter der Pflicht** (`Wissen.unterPflicht`): Ob eine Tatsache von der Verschwiegenheitspflicht des Berufs erfasst ist (Rechtsanwalt: anvertraut oder sonst bekannt und im Interesse der Partei; Notar: Verhandlungen vor ihm; Wirtschaftstreuhänder: anvertraute Angelegenheiten), ist ein Parameter, keine Rechenregel.
-* **Zivilprozess, Rechtsanwalt, Z 4:** Der Wortlaut nennt keine Entbindung; das Modell folgt dem Wortlaut. Ob die Entbindung durch die Partei das Verweigerungsrecht dennoch beseitigt, ist eine Auslegungsfrage, die das Modell nicht entscheidet (**Issue-Kandidat**). Abgefragt: `ris.py judikatur "ZPO §321 Abs1 Z4" --gericht Justiz --text` (2 Rechtssätze). **OGH RS0040559** sagt nur, dass ein Anwalt, der im Auftrag von Vertragsparteien einen Vertrag verfasst, sich nicht auf eine fehlende Entbindung durch einen der Vertragspartner berufen kann, wenn er über Vereinbarungen anlässlich der Abfassung aussagen soll: Was in seiner Gegenwart zwischen den Parteien vereinbart wird, sei nicht von einem Vertragspartner „anvertraut“ (das betrifft den Parameter `anvertraut`, nicht die Wirkung einer Entbindung). **OGH RS0122810** nennt nur den Zweck der Z 3, 4 und 4a (Vertraulichkeit freier Berufe). Zur Wirkung einer Entbindung bei Z 4 fand sich kein Rechtssatz.
+* **Zivilprozess, Rechtsanwalt, Z 4 (Issue #162 gelöst):** Der Wortlaut von Z 4 nennt keine Entbindung, der von Z 3 schon. Der OGH liest Z 4 aber zusammen mit Z 3: **OGH 4 Ob 228/04i** (21. 12. 2004, `JJT_20041221_OGH0002_0040OB00228_04I0000_000`, Entscheidungsgründe, kein Rechtssatz): „Die Regelung des § 321 Abs 1 Z 4 ZPO (Rechtsanwälte) wird von der über § 321 Abs 1 Z 3 ZPO beachtlichen, im § 9 Abs 2 RAO statuierten Verschwiegenheitspflicht überlagert.“ Und: „Solange der Zeuge von seiner Verschwiegenheitspflicht nicht gültig entbunden wurde, trifft ihn die Pflicht zur Aussageverweigerung“ (RS0122553); dem gültig Entbundenen „trifft ... eine Pflicht zur Aussage“. Das Modell folgt dem OGH: Nach gültiger Entbindung hat auch der Rechtsanwalt kein Recht mehr (`zivil_anwalt_entbindung`); die Z 4 gilt nur ohne Entbindung (`zivil_anwalt_anvertraut_ohne_entbindung`). Der Fall selbst betraf die Klage auf Abgabe der Entbindungserklärung (auch des Rechtsanwalts); die Aussage zur Z 4 steht in den Gründen. Abgefragt: `ris.py judikatur "ZPO §321 Abs1 Z4" --gericht Justiz --text` (2 Rechtssätze), danach der Volltext von 4 Ob 228/04i. **OGH RS0040559** sagt nur, dass ein Anwalt, der im Auftrag von Vertragsparteien einen Vertrag verfasst, sich nicht auf eine fehlende Entbindung durch einen der Vertragspartner berufen kann, wenn er über Vereinbarungen anlässlich der Abfassung aussagen soll: Was in seiner Gegenwart zwischen den Parteien vereinbart wird, sei nicht von einem Vertragspartner „anvertraut“ (das betrifft den Parameter `anvertraut`, nicht die Wirkung einer Entbindung). **OGH RS0122810** nennt nur den Zweck der Z 3, 4 und 4a (Vertraulichkeit freier Berufe). Zur Wirkung einer Entbindung bei Z 4 fand sich kein Rechtssatz.
 * **Verwaltungs- und Abgabenverfahren:** Das Berufsgesetz verweist auf das Verfahrensgesetz; das Modell nennt dafür `richtetSichNachVerfahrensrecht`. Nur für den Wirtschaftstreuhänder im Abgabenverfahren vor den Finanzbehörden sagt § 80 Abs 3 WTBG 2017 selbst: dieselben Rechte wie ein Rechtsanwalt (`wieRechtsanwaltImAbgabenverfahren`).
 * Die Berufe der Patentanwälte, Verteidiger und anderer in § 157 StPO und § 321 ZPO Genannten sind nicht modelliert.
 
@@ -96,12 +107,12 @@ inductive Aussagerecht where
   deriving DecidableEq, Repr
 
 /-- § 157 Abs 1 Z 2 StPO, § 321 Abs 1 Z 3 und 4 ZPO, § 80 Abs 3 WTBG 2017: Recht des Berufsträgers, als Zeuge die Aussage zu verweigern.
-    Strafverfahren: wenn das Wissen in der Berufseigenschaft bekannt wurde. Zivilprozess: Rechtsanwalt für das von der Partei Anvertraute (Z 4), sonst für Tatsachen unter der Pflicht, wenn nicht entbunden (Z 3). -/
+    Strafverfahren: wenn das Wissen in der Berufseigenschaft bekannt wurde. Zivilprozess: Rechtsanwalt für das von der Partei Anvertraute (Z 4), sonst für Tatsachen unter der Pflicht (Z 3); beides nur, wenn nicht gültig entbunden: Z 4 wird nach OGH 4 Ob 228/04i von der Verschwiegenheitspflicht über Z 3 „überlagert“. -/
 def aussagerecht (b : Beruf) (v : Verfahren) (w : Wissen) : Aussagerecht :=
   match v with
   | .strafverfahren => if w.inBerufsEigenschaft then .darfVerweigern else .keinRechtAusDieserNorm
   | .zivilprozess =>
-      if (b == .rechtsanwalt && w.anvertraut) || (w.unterPflicht && !w.entbunden) then .darfVerweigern
+      if ((b == .rechtsanwalt && w.anvertraut) || w.unterPflicht) && !w.entbunden then .darfVerweigern
       else .keinRechtAusDieserNorm
   | .abgabenverfahren =>
       if b == .wirtschaftstreuhaender then .wieRechtsanwaltImAbgabenverfahren else .richtetSichNachVerfahrensrecht
@@ -117,9 +128,14 @@ theorem zivil_notar_entbindung (w : Wissen) :
     aussagerecht .notar .zivilprozess { w with entbunden := true } = .keinRechtAusDieserNorm := by
   simp [aussagerecht]
 
-/-- (ausgewiesen: entfaltet `aussagerecht`) Das einem Rechtsanwalt von seiner Partei Anvertraute darf er im Zivilprozess nach dem Wortlaut von Z 4 auch nach einer Entbindung verweigern (Lesart des Wortlauts). -/
-theorem zivil_anwalt_anvertraut_trotz_entbindung (w : Wissen) (h : w.anvertraut = true) :
-    aussagerecht .rechtsanwalt .zivilprozess { w with entbunden := true } = .darfVerweigern := by
+/-- (ausgewiesen: entfaltet `aussagerecht`; Rechtsprechung: OGH 4 Ob 228/04i, Z 4 wird von Z 3 und § 9 Abs 2 RAO überlagert) Nach gültiger Entbindung hat auch der Rechtsanwalt im Zivilprozess kein Recht aus Z 3 oder Z 4. -/
+theorem zivil_anwalt_entbindung (w : Wissen) :
+    aussagerecht .rechtsanwalt .zivilprozess { w with entbunden := true } = .keinRechtAusDieserNorm := by
+  simp [aussagerecht]
+
+/-- (ausgewiesen: entfaltet `aussagerecht`) Ohne Entbindung darf der Rechtsanwalt das von seiner Partei Anvertraute im Zivilprozess verweigern (Z 4). -/
+theorem zivil_anwalt_anvertraut_ohne_entbindung (w : Wissen) (h : w.anvertraut = true) :
+    aussagerecht .rechtsanwalt .zivilprozess { w with entbunden := false } = .darfVerweigern := by
   simp [aussagerecht, h]
 
 /-- (ausgewiesen: entfaltet `aussagerecht`) Der Notar hat im Zivilprozess für anvertraut gewordene Tatsachen kein Recht aus Z 4; die Z 4 gilt nur dem Rechtsanwalt. Ohne Pflicht nach Z 3 gibt es kein Recht aus dieser Norm. -/
@@ -176,7 +192,8 @@ theorem umgehung_geschuetzt : umgehung true false = .unzulaessig := by decide
 example :
     aussagerecht .rechtsanwalt .strafverfahren ⟨true, true, true, false⟩ = .darfVerweigern ∧
     aussagerecht .rechtsanwalt .strafverfahren ⟨false, false, false, false⟩ = .keinRechtAusDieserNorm ∧
-    aussagerecht .rechtsanwalt .zivilprozess ⟨true, true, true, true⟩ = .darfVerweigern ∧
+    aussagerecht .rechtsanwalt .zivilprozess ⟨true, true, true, false⟩ = .darfVerweigern ∧
+    aussagerecht .rechtsanwalt .zivilprozess ⟨true, true, true, true⟩ = .keinRechtAusDieserNorm ∧
     aussagerecht .notar .zivilprozess ⟨true, true, false, true⟩ = .keinRechtAusDieserNorm ∧
     aussagerecht .notar .zivilprozess ⟨true, true, false, false⟩ = .darfVerweigern ∧
     aussagerecht .rechtsanwalt .abgabenverfahren ⟨true, true, true, false⟩ = .richtetSichNachVerfahrensrecht ∧
