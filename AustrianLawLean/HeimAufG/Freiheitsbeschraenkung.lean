@@ -52,9 +52,9 @@ Abgefragt: `ris.py judikatur "HeimAufG §3" --gericht Justiz --text` (14 Treffer
 * **Zustimmung nur des entscheidungsfähigen Bewohners (`zustimmung_schliesst_beschraenkung_aus`):** Nach § 3 Abs 2 schließt nur die Zustimmung des entscheidungsfähigen Bewohners selbst den Begriff aus; die Zustimmung eines Vertreters genügt nicht („kann nur der Bewohner selbst erteilen“). Das Modell hat dafür genau einen Parameter, die Zustimmung des entscheidungsfähigen Bewohners.
 * **Wer anordnen darf, hängt von der Art der Maßnahme ab (`pflege_nur_dgkp_mit_betrauung`):** Für Maßnahmen im Rahmen der Pflege nur ein dazu betrauter Angehöriger des gehobenen Dienstes für Gesundheits- und Krankenpflege, nicht ein Arzt, nicht eine Heimhilfe, nicht der nicht einschlägig ausgebildete Einrichtungsleiter (RS0135232);
   für ärztlich vorbehaltene Maßnahmen ein Arzt; für die Behindertenhilfe die pädagogische Leitung und ihr Vertreter. Der Arzt ist in Z 2 nicht genannt; das Modell liest das als Wortlaut so, dass er für rein pflegerische Maßnahmen nicht anordnungsbefugt ist (Lesart; die Sätze sind insoweit nur ausgewiesen: Sie entfalten die Tabelle `anordnungsbefugt`).
-* **48 Stunden bis zum ärztlichen Dokument (`dokument_ab_48_stunden`):** Wird der Bewohner länger als 48 Stunden dauernd oder wiederholt über diesen Zeitraum hinaus beschränkt, muss der Leiter unverzüglich ein ärztliches Dokument einholen; genau 48 Stunden genügen nicht (`dokument_bei_genau_48_stunden`).
+* **48 Stunden bis zum ärztlichen Dokument (`dokument_ab_48_stunden`):** Wird der Bewohner länger als 48 Stunden dauernd oder über diesen Zeitraum hinaus wiederholt beschränkt, muss der Leiter unverzüglich ein ärztliches Dokument einholen; genau 48 Stunden genügen nicht (`dokument_bei_genau_48_stunden`). Die 48 Stunden laufen ab der erstmaligen Vornahme der Freiheitsbeschränkung, die Einzelmaßnahmen werden nicht zusammengezählt (`dokument_nicht_addiert`, Issue #130 gelöst, siehe Annahmen).
 
-**Annahmen und Lesarten:** „über diesen Zeitraum hinaus wiederholt“ wird so gelesen, dass die Beschränkungen wiederholt vorkommen und zusammen länger als 48 Stunden dauern (Parameter `wiederholt` und `gesamtStunden`); der Wortlaut sagt das nicht ausdrücklich (Issue-Kandidat). `ununterbrochenStunden` und `gesamtStunden` zählen ganze Stunden: 48 heißt genau 48 Stunden (Zwischenwerte hat das Modell nicht: alles über 48 Stunden zählt wie 49, alles unter 48 Stunden wie 47). Als Mittel der Freiheitsbeschränkung gelten mechanische, elektronische und
+**Issue #130 gelöst (Materialien): Zählung bei „über diesen Zeitraum hinaus wiederholt“.** Der Wortlaut sagt nicht, ob kurze Beschränkungen zusammengezählt werden. Der Bericht des Justizausschusses 608 BlgNR XXIV. GP (Abänderungsantrag zu § 5 Abs 2, die Fassung BGBl. I Nr. 18/2010) sagt es ausdrücklich: „Dabei kommt es nicht darauf an, ob die Einzelmaßnahmen zeitlich ‚addiert‘ 48 Stunden überschreiten, sondern ob seit der erstmaligen Vornahme der Freiheitsbeschränkung 48 Stunden vergangen sind.“ Und weiter: Ist die Maßnahme „auch in weiterer Folge – also hier in der Nacht von Montag auf Dienstag oder auch erst später – zu setzen, muss vom Einrichtungsleiter [...] ebenfalls unverzüglich ein ärztliches Dokument [...] eingeholt werden.“ Einen Bezugszeitraum (je Woche, je Monat) gibt es nach dieser Quelle nicht: Maßgeblich ist die Zeit seit der ersten Vornahme. Wann eine viel spätere Beschränkung als neue „erstmalige Vornahme“ zählt (etwa nach längerer Zeit ohne Beschränkung), sagen die Materialien nicht („oder auch erst später“); das Modell zählt stets ab der ersten Vornahme (Lesart). Das Modell hat dies übernommen (`aerztlichesDokumentNoetig`: Stunden seit der erstmaligen Vornahme und Parameter, ob der Bewohner danach weiter oder wieder beschränkt wird). Quelle sind Materialien, keine Rechtsprechung: eine OGH-Entscheidung zur Zählung wurde im RIS nicht gefunden (Abfrage `HeimAufG §5`, Justiz). Ob „länger als 48 Stunden“ bei der Zählung ab der ersten Vornahme genau 48 Stunden einschließt, sagen die Materialien („längstens bis Montagmorgen“) nicht genau; das Modell folgt dem Wortlaut (mehr als 48 Stunden). Die Stundenangaben zählen ganze Stunden: 48 heißt genau 48 Stunden (Zwischenwerte hat das Modell nicht: alles über 48 Stunden zählt wie 49, alles unter 48 Stunden wie 47). Als Mittel der Freiheitsbeschränkung gelten mechanische, elektronische und
 medikamentöse Maßnahmen sowie deren Androhung; weitere Mittel sind nicht modelliert. Welche Einrichtung als „andere Einrichtung“ mit mindestens drei Plätzen gilt, ist ein Zahlenparameter.
 
 ## Spannungen
@@ -350,20 +350,26 @@ theorem pflege_nur_dgkp_mit_betrauung (a : Anordnender) :
     anordnungsbefugt .pflege a = true ↔ a = .gehobenerDienstMitBetrauung := by
   cases a <;> simp [anordnungsbefugt]
 
-/-- § 5 Abs 2 Satz 1 HeimAufG: Muss der Leiter der Einrichtung ein ärztliches Dokument einholen? Länger als 48 Stunden dauernd (mehr als 48, genau 48 genügt nicht) oder wiederholt, und zusammen länger als 48 Stunden. -/
-def aerztlichesDokumentNoetig (ununterbrochenStunden : Nat) (wiederholt : Bool) (gesamtStunden : Nat) : Bool :=
-  decide (48 < ununterbrochenStunden) || (wiederholt && decide (48 < gesamtStunden))
+/-- § 5 Abs 2 Satz 1 HeimAufG: Muss der Leiter der Einrichtung ein ärztliches Dokument einholen? Der Bewohner wird „länger als 48 Stunden dauernd oder über diesen Zeitraum hinaus wiederholt“ beschränkt. Nach dem Bericht des Justizausschusses 608 BlgNR XXIV. GP zählt nicht die Summe der Einzelmaßnahmen, sondern ob seit der erstmaligen Vornahme der Freiheitsbeschränkung 48 Stunden vergangen sind (mehr als 48, genau 48 genügt nicht) und die Beschränkung danach andauert oder wieder vorgenommen wird (`weiterBeschraenkt`). -/
+def aerztlichesDokumentNoetig (stundenSeitErstmaligerVornahme : Nat) (weiterBeschraenkt : Bool) : Bool :=
+  decide (48 < stundenSeitErstmaligerVornahme) && weiterBeschraenkt
 
-/-- § 5 Abs 2: Bei mehr als 48 Stunden ununterbrochener Beschränkung ist das Dokument nötig; bei genau 48 nur bei wiederholten Beschränkungen mit mehr als 48 Stunden insgesamt. -/
-theorem dokument_ab_48_stunden (n : Nat) (h : 48 < n) (w : Bool) (g : Nat) : aerztlichesDokumentNoetig n w g = true := by
+/-- § 5 Abs 2: Sind seit der erstmaligen Vornahme mehr als 48 Stunden vergangen und wird der Bewohner weiter oder wieder beschränkt, ist das Dokument nötig. -/
+theorem dokument_ab_48_stunden (n : Nat) (h : 48 < n) : aerztlichesDokumentNoetig n true = true := by
   simp [aerztlichesDokumentNoetig, h]
 
-/-- Genau 48 Stunden ununterbrochen, nicht wiederholt: Das Dokument ist nach dem Wortlaut noch nicht nötig. -/
-theorem dokument_bei_genau_48_stunden : aerztlichesDokumentNoetig 48 false 48 = false := by
+/-- Genau 48 Stunden seit der erstmaligen Vornahme: Das Dokument ist nach dem Wortlaut noch nicht nötig. -/
+theorem dokument_bei_genau_48_stunden : aerztlichesDokumentNoetig 48 true = false := by
   decide
 
-/-- Bei 30 Stunden ununterbrochener Beschränkung braucht der Leiter nach dem Wortlaut kein Dokument (siehe Spannungen: Der Rechtssatz von 2008 spricht von 24 Stunden). -/
-theorem dokument_bei_30_stunden : aerztlichesDokumentNoetig 30 false 30 = false := by
+/-- Bei 30 Stunden seit der erstmaligen Vornahme braucht der Leiter nach dem Wortlaut kein Dokument (siehe Spannungen: Der Rechtssatz von 2008 spricht von 24 Stunden). -/
+theorem dokument_bei_30_stunden : aerztlichesDokumentNoetig 30 true = false := by
+  decide
+
+/-- Issue #130 (Justizausschuss 608 BlgNR XXIV. GP): Die Einzelmaßnahmen werden nicht zeitlich addiert. Dreimal 20 Stunden, nie länger als 48 Stunden am Stück: Liegt die dritte Beschränkung 72 Stunden nach der ersten (auch Monate später; Lesart, denn die Materialien sagen „oder auch erst später“ und nennen keine Grenze), ist das Dokument nötig; läge sie schon 40 Stunden nach der ersten, nicht. Ohne weitere Beschränkung nach Ablauf der 48 Stunden ist es nie nötig. -/
+theorem dokument_nicht_addiert :
+    aerztlichesDokumentNoetig 72 true = true ∧ aerztlichesDokumentNoetig 40 true = false ∧
+    aerztlichesDokumentNoetig 8760 true = true ∧ aerztlichesDokumentNoetig 72 false = false := by
   decide
 
 /-! ## Dokumentation (§ 6 Abs 1) -/
@@ -484,10 +490,10 @@ theorem anordnungsbefugt_beispiele :
     anordnungsbefugt .betreuungBehindertenhilfe .arzt = false := by
   decide
 
-/-- Das ärztliche Dokument: 49 Stunden ununterbrochen ja, 48 nein; wiederholt mit 50 Stunden zusammen ja, wiederholt mit 40 Stunden zusammen nein. -/
+/-- Das ärztliche Dokument: 49 Stunden seit der ersten Vornahme und weiter beschränkt ja, 48 nein; ohne weitere Beschränkung nein. -/
 theorem dokument_beispiele :
-    aerztlichesDokumentNoetig 49 false 49 = true ∧ aerztlichesDokumentNoetig 48 false 48 = false ∧
-    aerztlichesDokumentNoetig 20 true 50 = true ∧ aerztlichesDokumentNoetig 20 true 40 = false := by
+    aerztlichesDokumentNoetig 49 true = true ∧ aerztlichesDokumentNoetig 48 true = false ∧
+    aerztlichesDokumentNoetig 49 false = false := by
   decide
 
 /-- Alle Ausgänge der Dokumentation. -/

@@ -6980,5 +6980,30 @@
   "satzname": "fischereiabgabe_laender",
   "anmerkung": "Die Bemessungsgrundlage ist die Fischereiumlage; das Salzburger Landesrecht kennt keine Jagdabgabe (nicht gefunden).",
   "quelle": "Sbg. FischG 2002 § 50 (RIS LSB40011199)"
+ },
+ {
+  "name": "Gebühren für Schlachttier- und Fleischuntersuchung (LMSVG)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Landes(Gemeinde)abgabe kraft ausdrücklicher Anordnung (LMSVG § 64 Abs 2 Satz 1); die Gebühren fließen der Gebietskörperschaft zu, die den Aufwand der einhebenden Behörde trägt, oder der in § 24 Abs 3 genannten juristischen Person (§ 64 Abs 2 Satz 2)",
+  "grundlage": [
+   {
+    "kurz": "LMSVG",
+    "norm": "§ 64 Abs 1 und 2 (bis 31. 12. 2026)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240883/NOR40240883.html"
+   },
+   {
+    "kurz": "LMSVG",
+    "norm": "§ 64 Abs 1 und 2 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279513/NOR40279513.html"
+   }
+  ],
+  "satz": "Höhe nach Landesrecht (§ 64 Abs 3, Grundsatzbestimmung); für Betriebe mit mehr als 1000 Großvieheinheiten Säugetiere oder 150 000 Stück Geflügel jährlich, mehr als 250 Tonnen Wildfleisch oder (Zerlegungsbetriebe) mehr als 250 Tonnen Fleisch durch Verordnung des Bundesministers für Gesundheit (Abs 4), jährliche Valorisierung bei mehr als 2 % Indexerhöhung (Abs 6; Rundung bis 31. 12. 2026 auf 10 Cent, ab 1. 1. 2027 auf zwei Kommastellen) – Beträge nicht gelesen – Stand RIS 9. 12. 2026",
+  "module": [
+   "AustrianLawLean/LMSVG/Valorisierung.lean"
+  ],
+  "satzname": "bundestarif_schwelle",
+  "anmerkung": "Die Gebühren nach Abs 1 sind für die Schlachttier- und Fleischuntersuchung, die amtlichen Hygienekontrollen in Schlacht-, Zerlegungs- und Wildbearbeitungsbetrieben und die Rückstandskontrollen zu entrichten. Die Höhe der Landesgebühren und der Bundesverordnung nach Abs 4 sowie die kundgemachten valorisierten Beträge wurden nicht gelesen; das Modul rechnet nur die Schwelle für den Bundestarif und die Valorisierung mit Beispielbeträgen. Die Gebühren der Agentur nach §§ 62 und 66 LMSVG sind Gebühren nach Tarif (§ 57 AVG) und stehen hier nicht.",
+  "quelle": "LMSVG § 64 (RIS NOR40240883, NOR40279513)",
+  "land": "Bundesweit"
  }
 ]

@@ -71,7 +71,7 @@ Abgefragt: `ris.py judikatur "FM-GwG §16" --gericht Vwgh --text` (3 Treffer, al
   bis einschließlich 9. Juni 2027, außer Kraft ab 10. Juni 2027, im Modell), früher mit der rechtskräftigen Entscheidung des Gerichts über die Beschlagnahme.
 * **Ausgewiesen:** `meldepflicht_nur_bei_verdachtsgrund`, `sparbuch_identifiziert_keine_sperre`, `sparbuch_unter_schwelle_keine_sperre` und `unterlassen_wenn_moeglich` entfalten die Definitionen; die Aussage steckt in der Übersetzung des Wortlauts.
 
-**Annahmen:** „Bankarbeitstag“ erklärt das FM-GwG nicht; das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage an (`ESAEG.Erstattung.plusArbeitstage`; Lesart).
+**Annahmen:** „Bankarbeitstag“ erklärt das FM-GwG nicht; das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage an (`ESAEG.Erstattung.plusArbeitstage`; Lesart). Issue #141, teilweise: Das FM-GwG, das BWG (§ 76 Abs 6 und 7 verwenden den Begriff ebenfalls) und das KMG (§ 6) erklären „Bankarbeitstag“ nicht; keine Rechtsprechung dazu im RIS gefunden.
 „Nach Ablauf von sieben Kalendertagen ab dem Auszahlungsantrag“ ist so gerechnet, dass der Tag des Antrags nicht mitzählt und die Auszahlung am Tag nach dem siebenten Kalendertag
 frühestens möglich ist (Lesart; das FM-GwG ordnet keine Fristregel an, keine Rechtsprechung gefunden). „Seit ihrer Erlassung sechs Monate vergangen sind“: Die Frist endet mit dem Tag
 gleicher Zahl sechs Monate nach der Erlassung (`Grundlagen.Datum.plusMonate`; der Erlassungstag zählt nicht mit, wie bei den sieben Kalendertagen), die Anordnung ist am
