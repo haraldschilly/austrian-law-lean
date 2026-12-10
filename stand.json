@@ -39418,6 +39418,20 @@
       "kurz": "EPG",
       "gesetzesnummer": "20006586",
       "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40233249",
+      "historisch": [
+        "NOR40154956"
+      ],
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Issue #168: Verweis auf § 55 EheG); NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
       "nummer": "45",
       "dokumentnummer": "NOR40270621",
       "dateien": [
