@@ -39,6 +39,40 @@ def _bgbl_doc(teil: str, nr: str, datum: str, kurztitel: str, titel: str | None 
 
 
 class TestRisTools(unittest.TestCase):
+    def test_judikatur_params_suchworte(self):
+        p = ris.judikatur_params(None, "bewegliches System", "Justiz", 10)
+        self.assertEqual(p["Suchworte"], "bewegliches System")
+        self.assertNotIn("Norm", p)
+        p = ris.judikatur_params("ABGB §879", None, "Justiz", 10)
+        self.assertEqual(p["Norm"], "ABGB §879")
+        self.assertNotIn("Suchworte", p)
+        p = ris.judikatur_params("ABGB §879", "sittenwidrig", "Vwgh", 10)
+        self.assertEqual((p["Norm"], p["Suchworte"], p["Applikation"]), ("ABGB §879", "sittenwidrig", "Vwgh"))
+
+    def test_judikatur_suchworte_ohne_norm(self):
+        """`judikatur` ohne Norm, nur mit Suchworten: Abfrage ohne `Norm`, Kopfzeile nennt die Suchworte; ohne beides bricht das Werkzeug ab."""
+        import contextlib
+        import io
+        from unittest import mock
+
+        gesehen = {}
+
+        def falsche_abfrage(endpunkt, params):
+            gesehen.update(params, endpunkt=endpunkt)
+            return 0, []
+
+        out = io.StringIO()
+        with mock.patch.object(ris, "abfrage", falsche_abfrage), contextlib.redirect_stdout(out):
+            self.assertEqual(ris.main(["judikatur", "--suchworte", "bewegliches System", "--gericht", "Vwgh", "--anzahl", "20"]), 0)
+        self.assertEqual((gesehen["endpunkt"], gesehen["Applikation"], gesehen["DokumenteProSeite"]), ("Judikatur", "Vwgh", "Twenty"))
+        self.assertEqual(gesehen["Suchworte"], "bewegliches System")
+        self.assertNotIn("Norm", gesehen)
+        self.assertIn("Suchworte 'bewegliches System' (Vwgh)", out.getvalue())
+        self.assertNotIn("Norm '", out.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                ris.main(["judikatur"])
+
     def test_norm_nummer(self):
         self.assertEqual(ris.norm_nummer("§ 11a"), "11a")
         self.assertEqual(ris.norm_nummer("Art. 44"), "44")
