@@ -92,6 +92,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "EAG §11"` (Justiz, Verwaltungsgerichtshof, Bundesverwaltungsgericht), `"EAG §10"` (Verwaltungsgerichtshof),
 `"EAG §79"` (Verfassungsgerichtshof): kein Treffer. Keine Rechtsprechung zur Marktprämie; alles folgt dem Wortlaut.
 
+Issue #151, teilweise: Der Volltext der Bundesverwaltungsgericht-Suche „EAG-Förderabwicklungsstelle rückzuvergüten“ ergab einen Treffer
+(W147 2281859-1, 7. 6. 2024, zu § 72 EAG), der § 11 Abs 6 nicht behandelt. Die Materialien (ErläutRV 733 BlgNR XXVII. GP, Zu § 11,
+https://www.parlament.gv.at/dokument/XXVII/I/733/fname_933186.pdf, Seite 10; kein Höchstgericht, nur Auslegungshilfe) sagen zu Abs 6:
+„Für den Fall, dass der Referenzmarktwert den anzulegenden Wert signifikant übersteigt, soll bei größeren Anlagen eine teilweise
+Rückzahlung der Marktprämie vorgesehen werden, um Überförderungen zu vermeiden. Damit enthält das Marktprämienmodell Elemente eines
+Differenzkontrakts. Für kleinere Anlagen soll der anzulegende Wert in diesem Fall bei null angesetzt werden.“ Das beantwortet nicht, ob
+bei großen Anlagen zwischen null und 40 Prozent Überschreitung die negative Differenz stehen bleibt; der Ausschussbericht (982 d.B.,
+https://www.parlament.gv.at/dokument/XXVII/I/982/fname_986625.pdf) enthält zu § 11 nichts. Die Frage bleibt offen (`keineRegelBeiNegativ`).
+
 ## Befunde
 
 * **Die Marktprämie ist nach unten begrenzt, aber nur für kleine Anlagen (`klein_nie_rueckverguetung`):** Für Windkraft und
