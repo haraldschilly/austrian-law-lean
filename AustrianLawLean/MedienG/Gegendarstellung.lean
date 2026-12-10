@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. MedienG § 9 (`NOR40229346`), § 10
 (`NOR40229347`), § 11 (`NOR40229348`), § 13 (`NOR40258273`); ABGB § 902 (`NOR12018626`, siehe
-`Grundlagen/Lebensalter.lean`).
+`Grundlagen/Lebensalter.lean`), § 903 (`NOR12018627`, Fassung vom 9. Dezember 2026).
 
 Zitate:
 * **§ 9 Abs 1 MedienG:** „Jede durch eine Tatsachenmitteilung, die in einem periodischen Medium
@@ -61,6 +61,9 @@ Zitate:
   denjenigen Tag der letzten Woche oder des letzten Monats, welcher nach seiner Benennung oder Zahl
   dem Tage des Ereignisses entspricht, mit dem der Lauf der Frist beginnt, wenn aber dieser Tag in
   dem letzten Monat fehlt, auf den letzten Tag dieses Monats.“
+* **§ 903 Satz 3 ABGB:** „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte
+  letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich
+  gegenteiliger Vereinbarung, der nächstfolgende Werktag.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -69,16 +72,114 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage `ris.py judikatur "MedienG §9" --gericht Justiz` (23 Treffer, fünf gesichtet): Die
 Rechtssätze betreffen vor allem Verfahrens- und Menschenrechtsfragen (RS0124740 und RS0124838 zu
 §§ 6 bis 10 MedienG und Art 6 MRK, RS0119079 und RS0127376 zu § 9 Abs 3); keine davon ändert das
-einfache Prüfschema des Modells. Keine Rechtssatzzitate in diesem Modul.
+einfache Prüfschema des Modells.
+
+Zur Berechnung der Fristen (Issue #18; Abfragen `ris.py judikatur "MedienG §11"` und `"MedienG §8a"`,
+Volltextsuche in den Entscheidungstexten der Justiz, 9. Dezember 2026):
+
+* **OGH 20. 9. 1995, 13 Os 127/95 (13 Os 128/95)** (Entscheidungstext
+  JJT_19950920_OGH0002_0130OS00127_9500000_000, ECLI:AT:OGH0002:1995:0130OS00127.95.0920.000; daraus die
+  Rechtssätze RS0091901 und RS0074823) zur Sechsmonatsfrist für den selbständigen Entschädigungsantrag
+  (§ 8a Abs 2 MedienG, damals „binnen sechs Monaten nach Beginn der dem Anspruch zugrunde liegenden
+  Verbreitung“), nicht zu § 11: „Das Mediengesetz enthält jedoch keine Regelung, wie diese Frist zu
+  berechnen ist. Der Beginn einer Frist fällt (sowohl nach den materiellen und formellen Vorschriften des
+  Straf- bzw Zivilrechts, vgl § 68 StGB, § 6 Abs 1 StPO; § 902 Abs 1 und 2 ABGB, § 125 Abs 1 ZPO) auf den
+  dem fristauslösenden Ereignis nachfolgenden Tag.“ Und: „Fristen des materiellen Rechts enden nach dem
+  inhaltlich mit § 902 Abs 1 und 2 ABGB übereinstimmenden § 68 StGB grundsätzlich mit dem Ablauf ihres
+  letzten Tages, der Postenlauf wird dabei miteinbezogen“. Der Artikel war am 31. August 1993 erschienen,
+  der Antrag am 28. Februar 1994 zur Post gegeben und am 1. März 1994 eingelangt. Er hätte „innerhalb der
+  (spätestens, siehe das Vorbringen über den Verbreitungsbeginn S 18 und ON 7, am 1. September 1993 in
+  Gang gesetzten und mit Ablauf des 28.Februar 1994, des Postaufgabetages, verstrichenen) Ausschlußfrist
+  bereits beim zuständigen Landesgericht für Strafsachen Wien einlangen müssen, um rechtzeitig zu sein.“
+  Das Fristende 28. Februar 1994 war in keiner Instanz strittig; schon das Erstgericht meinte, die Frist
+  sei „durch die Postaufgabe des Entschädigungsantrages am letzten Tag der Frist gewahrt“. Gestritten
+  wurde nur über den Postenlauf. Die Regel für den fehlenden Tag nennt der OGH nicht. Dass der Beginn
+  am Folgetag das Ende nicht auf den Ersten des Folgemonats schiebt, ist ein Schluss des Modells aus dem
+  Ergebnis (nachgerechnet in `ogh_13_os_127_95`).
+  Der OGH unterscheidet: „Eine analoge Anwendung ist allerdings nur für die Berechnung des Ablaufes
+  verfahrensrechtlicher Fristen zulässig, nicht aber für solche des materiellen Rechtes“. Die
+  Sechswochenfristen des Gegendarstellungsverfahrens nennt er prozessual: „anders als bei der jeweils mit
+  sechs Wochen befristeten Ausübung der prozessualen Parteienrechte nach § 46 Abs 1 StPO und nach §§ 14,
+  16, 20 und 33 Abs 2 ff MedienG“.
+  **Anwendung** auf § 11 Abs 1 Z 10: Die Rechnung nach § 902 ABGB setzt voraus, dass die Zweimonatsfrist
+  wie § 8a Abs 2 eine materiellrechtliche Frist ist (Annahme 1). Eine Entscheidung, die das sagt oder das
+  Ende gerade dieser Frist bei fehlendem Tag nennt, wurde nicht gefunden (Volltextsuche „§ 11 Abs 1 Z 10
+  MedienG“: 12 Entscheidungstexte, keiner nennt ein Fristende bei fehlendem Tag; in den Erläuterungen zur
+  Regierungsvorlage des Mediengesetzes, 2 BlgNR XV. GP, „Zu den §§ 16 und 17“, fand sich zur Berechnung
+  nichts).
+
+Zum Fristende an einem Sonntag oder Feiertag (§ 903 Satz 3 ABGB):
+
+* **OGH RS0017537** (4 Ob 546/92 bis 9 ObA 149/15z, ECLI:AT:OGH0002:1992:RS0017537), Beisatz T1 (9 ObA
+  44/08y, 9 ObA 149/15z): „Nach einhelliger Rechtsprechung gilt § 903 dritter Satz ABGB, soferne
+  gesetzlich nicht anderes bestimmt ist, für alle materiellrechtlichen Fristen, somit auch für einseitige
+  Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“ Der Rechtssatz selbst verbindet
+  § 903 Satz 3 mit dem Fristenablauf-Hemmungsgesetz BGBl 1961/37 (Samstag, Karfreitag).
+* **OGH RS0017541** (1 Ob 783/33 bis 9 ObA 44/08y, ECLI:AT:OGH0002:1933:RS0017541): „Fällt der für die
+  Abgabe einer Erklärung bestimmte letzte Tag auf einen Sonntag oder Feiertag, so tritt an dessen Stelle
+  der nächstfolgende Werktag.“
+* **OLG Wien 13. 2. 1998, 19 Bs 472/97** (ECLI:AT:OLG0009:1998:0190BS00472.97.0213.000), beiläufig in
+  einer Aufsichtsbeschwerde über die Briefüberwachung eines Untersuchungshäftlings: „das darin enthaltene
+  Gegendarstellungsbegehren gemäß § 11 Abs 1 Z 10 MedienG spätestens am 7. September 1997 bei der
+  Zeitschrift […] einlangen hätte sollen, um einen Ausschluß der Veröffentlichungspflicht hintanzuhalten“,
+  und: „bis zum 7. September 1997 (einem Sonntag)“. Das OLG behandelt den Sonntag als letzten Tag, ohne
+  § 903 ABGB zu erörtern; den Tag der Veröffentlichung nennt es nicht.
+* Eine Entscheidung, die § 903 Satz 3 ABGB auf § 11 Abs 1 Z 10 anwendet oder ablehnt, wurde nicht gefunden
+  (Volltextsuche „Gegendarstellung 903 ABGB“ und „MedienG 903 ABGB“, 9. Dezember 2026).
+
+## Spannungen
+
+### Fristende am Sonntag: Der OGH wendet § 903 Satz 3 ABGB auf alle materiellrechtlichen Fristen an, das OLG Wien nennt für § 11 Abs 1 Z 10 MedienG einen Sonntag als letzten Tag
+**Art:** Gerichte
+
+**Wortlaut:** § 11 Abs 1 Z 10 MedienG: „binnen zwei Monaten nach Ablauf des Tages, an dem die
+Tatsachenmitteilung veröffentlicht oder abrufbar gemacht worden ist“ (`NOR40229348`). § 903 Satz 3 ABGB:
+„Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag
+oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der
+nächstfolgende Werktag.“ (`NOR12018627`)
+
+**Rechtsprechung:** OGH RS0017537, Beisatz T1 (ECLI:AT:OGH0002:1992:RS0017537): „Nach einhelliger
+Rechtsprechung gilt § 903 dritter Satz ABGB, soferne gesetzlich nicht anderes bestimmt ist, für alle
+materiellrechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer
+Rücktrittsfrist.“ OLG Wien 13. 2. 1998, 19 Bs 472/97 (ECLI:AT:OLG0009:1998:0190BS00472.97.0213.000),
+beiläufig: Das Begehren hätte „gemäß § 11 Abs 1 Z 10 MedienG spätestens am 7. September 1997“ einlangen
+sollen, „bis zum 7. September 1997 (einem Sonntag)“. Das OLG erörtert § 903 ABGB nicht; ob § 11 Abs 1 Z 10
+eine materiellrechtliche Frist ist, hat keine der Entscheidungen entschieden.
+
+**Modell:** Das Modell verschiebt nicht (Annahme 2, ausgewiesen), im Ergebnis wie 19 Bs 472/97. Der
+Unterschied am Beispiel: Nach einer Veröffentlichung am 31. Dezember 2026 endet die Frist am Sonntag,
+28. Februar 2027; ein Begehren, das am Montag, 1. März 2027 einlangt, ist im Modell verspätet, mit § 903
+Satz 3 ABGB rechtzeitig (`sonntag_annahme_entscheidet`).
+
+## Annahmen (Lesart)
+
+1. **Materiellrechtliche Frist (Anwendung):** Das Modell rechnet die Zweimonatsfrist wie eine
+   materiellrechtliche Frist: Beginn mit Ablauf des Tages der Veröffentlichung, Ende nach § 902 Abs 2 ABGB,
+   maßgeblich ist das Einlangen (`fristEnde`, `rechtzeitig`). So rechnet 13 Os 127/95 für § 8a Abs 2;
+   eine Entscheidung, die § 11 Abs 1 Z 10 so einordnet, wurde nicht gefunden.
+2. **Keine Verschiebung am Sonntag oder Feiertag (ausgewiesen):** `fristEnde` verschiebt ein Fristende an
+   einem Sonntag oder Feiertag nie auf den nächsten Werktag (ebenso wenig an einem Samstag oder Karfreitag
+   nach dem Fristenablauf-Hemmungsgesetz). Nach RS0017537 T1 gilt § 903 Satz 3 ABGB für alle
+   materiellrechtlichen Fristen; folgt man Annahme 1, rückte das Ende auf den nächsten Werktag. OLG Wien
+   19 Bs 472/97 rechnet beiläufig ohne Verschiebung (siehe Spannungen). Jedes Ergebnis „verspätet“
+   für ein Begehren, das am ersten Werktag nach einem solchen Fristende einlangt, gilt nur unter dieser
+   Annahme.
 
 ## Befunde
 
-* **Zwei Monate ab dem Tag nach der Veröffentlichung (`frist_ende_beispiele`):** Eine am 4. Dezember 2026
-  veröffentlichte Tatsachenmitteilung kann bis 4. Februar 2027 beanstandet werden; bei einer
-  Veröffentlichung am 31. Dezember 2026 endet die Frist am 28. Februar 2027 (§ 902 Abs 2 ABGB:
-  fehlt der Tag im letzten Monat, gilt der letzte Tag des Monats). Annahme: Dieses Fristende, die
-  Zählregel des ABGB (§ 902 Abs 2), gilt auch für § 11 Abs 1 Z 10 MedienG; das Mediengesetz regelt es selbst
-  nicht (nicht geprüft, ob ein Rechtssatz es anders sieht).
+* **Zwei Monate ab dem Tag nach der Veröffentlichung (`frist_ende_beispiele`, `frist_monatsende_grenze`):**
+  Eine am 4. Dezember 2026 veröffentlichte Tatsachenmitteilung kann bis 4. Februar 2027 beanstandet werden;
+  bei einer Veröffentlichung am 31. Dezember 2026 endet die Frist am 28. Februar 2027 (§ 902 Abs 2 ABGB:
+  fehlt der Tag im letzten Monat, gilt der letzte Tag des Monats). So rechnet der OGH für die
+  Sechsmonatsfrist des § 8a Abs 2 MedienG (13 Os 127/95, siehe oben; `ogh_13_os_127_95`); für § 11 Abs 1
+  Z 10 ist das Anwendung (Annahme 1). Die Lesart, nach der die Frist am 1. Jänner beginnt und am Tag
+  derselben Zahl endet, ergäbe den 1. März 2027; ihr folgt das Modell nicht.
+* **Sonntag entscheidet das Beispiel (`sonntag_annahme_entscheidet`):** Der 28. Februar 2027 ist ein
+  Sonntag. Ein Begehren, das am 28. Februar 2027 einlangt, ist rechtzeitig; eines vom 1. März 2027 ist im
+  Modell verspätet, aber nur unter Annahme 2. Mit § 903 Satz 3 ABGB rückte das Ende auf Montag,
+  1. März 2027, und das Begehren wäre rechtzeitig.
+* **Monatsrechnung (`fristEnde_eq_plusMonate`):** Für Monate 1 bis 12 ist `fristEnde` die allgemeine
+  Monatsrechnung `Grundlagen.Datum.plusMonate` für zwei Monate (für ungültige Monate gilt das nicht).
 * **Fristende nie vor der Veröffentlichung (`fristEnde_nicht_vorher`):** Das berechnete Fristende liegt
   für jedes Datum am oder nach dem Tag der Veröffentlichung.
 * **Meinung ist nicht gegendarstellungsfähig (`meinung_kein_anspruch`):** Wertungen und persönliche
@@ -98,6 +199,8 @@ einfache Prüfschema des Modells. Keine Rechtssatzzitate in diesem Modul.
   Wertung, was „Tatsachenmitteilung“ im Einzelfall ist (Parameter) und was „bloß allgemein betroffen“
   heißt, der Werktag (Feiertage, Samstage) und die Ausdehnung auf den nächsten Werktag, die Fristhemmung
   und das Verhältnis zu § 11 Abs 1 Satz 2 (Tag des Erscheinens auf der Nummer).
+* Die Verschiebung eines Fristendes an einem Sonntag, Feiertag, Samstag oder Karfreitag (Annahme 2) und
+  damit auch ein Kalender der Feiertage.
 * Welche Veröffentlichung bei „ständig abrufbar“ maßgebend ist (Datum der Abrufbarkeit), und
   die Einstellung des Verfahrens im Sinn des § 10 Abs 1 Z 1 bis 3 im Einzelnen.
 
@@ -166,7 +269,9 @@ inductive Anspruch where
 /-- § 11 Abs 1 Z 10 MedienG mit § 902 Abs 2 ABGB: Ende der Zweimonatsfrist. Die Frist beginnt mit
     Ablauf des Tages der Veröffentlichung (Tag der Veröffentlichung zählt nicht); sie endet an dem
     Tag im übernächsten Monat, der der Zahl nach dem Tag der Veröffentlichung entspricht, fehlt er,
-    am letzten Tag dieses Monats. -/
+    am letzten Tag dieses Monats. So rechnet OGH 13 Os 127/95 die Frist des § 8a Abs 2 MedienG
+    (Anwendung auf Z 10, Annahme 1). Ein Ende an einem Sonntag oder Feiertag wird nicht verschoben
+    (Annahme 2, ausgewiesen; mit § 903 Satz 3 ABGB rückte es auf den nächsten Werktag). -/
 def fristEnde (veroeffentlicht : Datum) : Datum :=
   let m := veroeffentlicht.monat + 2
   let j := if m > 12 then veroeffentlicht.jahr + 1 else veroeffentlicht.jahr
@@ -189,9 +294,60 @@ theorem frist_ende_beispiele :
     fristEnde ⟨2026, 3, 31⟩ = ⟨2026, 5, 31⟩ := by
   decide
 
+/-- Für Monate 1 bis 12 ist `fristEnde` die allgemeine Monatsrechnung mit Klemmregel
+    (`Grundlagen.Datum.plusMonate`, § 902 Abs 2 ABGB) für zwei Monate; mit derselben Rechnung ist
+    `ogh_13_os_127_95` nachgerechnet. -/
+theorem fristEnde_eq_plusMonate (d : Datum) (h1 : 1 ≤ d.monat) (h2 : d.monat ≤ 12) :
+    fristEnde d = Datum.plusMonate d 2 := by
+  obtain ⟨j, m, t⟩ := d
+  simp only at h1 h2
+  simp only [fristEnde, Datum.plusMonate]
+  by_cases h : m + 2 > 12
+  · have e1 : (m - 1 + 2) / 12 = 1 := by omega
+    have e2 : (m - 1 + 2) % 12 + 1 = m + 2 - 12 := by omega
+    simp [h, e1, e2]
+  · have e1 : (m - 1 + 2) / 12 = 0 := by omega
+    have e2 : (m - 1 + 2) % 12 + 1 = m + 2 := by omega
+    simp [h, e1, e2]
+
+/-- OGH 13 Os 127/95 nachgerechnet (Sechsmonatsfrist des § 8a Abs 2 MedienG): Der Artikel erschien am
+    31. August 1993, die Frist endete mit Ablauf des 28. Februar 1994 (der 31. fehlt im Februar), der
+    am 1. März 1994 eingelangte Antrag war verspätet. Die Gegenlesart (Beginn am Folgetag, 1. September
+    1993, Ende am Tag derselben Zahl) ergäbe den 1. März 1994, und der Antrag wäre rechtzeitig gewesen;
+    so hat der OGH nicht gerechnet. -/
+theorem ogh_13_os_127_95 :
+    Datum.plusMonate ⟨1993, 8, 31⟩ 6 = ⟨1994, 2, 28⟩ ∧
+    Datum.le ⟨1994, 3, 1⟩ (Datum.plusMonate ⟨1993, 8, 31⟩ 6) = false ∧
+    Datum.plusMonate (Datum.folgetag ⟨1993, 8, 31⟩) 6 = ⟨1994, 3, 1⟩ := by
+  decide
+
 /-- Frist gewahrt: Das Begehren ist spätestens am Fristende beim Medieninhaber eingelangt. -/
 def rechtzeitig (veroeffentlicht eingelangt : Datum) : Bool :=
   Datum.le eingelangt (fristEnde veroeffentlicht)
+
+/-- Fristende bei fehlendem Tag, beidseitig an der Grenze (§ 11 Abs 1 Z 10 MedienG, § 902 Abs 2 ABGB):
+    Veröffentlichung am 31. Dezember 2026, ein Begehren vom 28. Februar 2027 ist rechtzeitig, eines vom
+    1. März 2027 verspätet (nur unter Annahme 2: der 28. Februar 2027 ist ein Sonntag, siehe
+    `sonntag_annahme_entscheidet`). Die Gegenlesart (Beginn am 1. Jänner, Ende am Tag derselben Zahl) ergäbe den
+    1. März 2027; das Modell folgt ihr nicht (`ogh_13_os_127_95`). -/
+theorem frist_monatsende_grenze :
+    rechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = true ∧
+    rechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false ∧
+    Datum.plusMonate (Datum.folgetag ⟨2026, 12, 31⟩) 2 = ⟨2027, 3, 1⟩ := by
+  decide
+
+/-- Annahme 2 entscheidet das Beispiel (Spannung im Dateikopf): Nach einer Veröffentlichung am
+    31. Dezember 2026 fällt das Fristende auf einen Sonntag (`Grundlagen.Datum.wochentag` 6), der
+    nächste Tag ist Montag, 1. März 2027 (Wochentag 0). Im Modell (ohne Verschiebung) ist ein Begehren,
+    das am 1. März einlangt, verspätet; verschöbe § 903 Satz 3 ABGB das Ende auf diesen Werktag, läge es
+    noch innerhalb der Frist. -/
+theorem sonntag_annahme_entscheidet :
+    Datum.wochentag (fristEnde ⟨2026, 12, 31⟩) = 6 ∧
+    Datum.folgetag (fristEnde ⟨2026, 12, 31⟩) = ⟨2027, 3, 1⟩ ∧
+    Datum.wochentag ⟨2027, 3, 1⟩ = 0 ∧
+    rechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false ∧
+    Datum.le ⟨2027, 3, 1⟩ (Datum.folgetag (fristEnde ⟨2026, 12, 31⟩)) = true := by
+  decide
 
 /-- Prüfung des Anspruchs nach § 9 und § 11. `gruende` sind die vorliegenden Ausschlussgründe
     (Parameter; Z 10 wird aus den Daten berechnet). -/

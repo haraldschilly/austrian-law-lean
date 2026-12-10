@@ -21,7 +21,7 @@ Tagesbetreuung führen? Und ab wann wird Jonas zur Studienberechtigungsprüfung 
 
 ## Was der Fall zeigt
 
-* **Übertritt aus der Mittelschule (`mia_uebertritt`):** Mit „Gut“ in allen leistungsdifferenzierten Fächern gibt es keine Prüfung (*Lesart:* Der Wortlaut setzt für das höhere und das niedrigere Leistungsniveau dieselbe Schwelle an; das Modell rechnet mit der Note allein und lässt das Leistungsniveau außer Acht, der Fall nennt es nicht). Mia verfehlt „Gut“ nur in Mathematik, ist aber auch in Französisch zu prüfen, weil es noch nicht besucht wurde
+* **Übertritt aus der Mittelschule (`mia_uebertritt`):** Mit „Gut“ in allen leistungsdifferenzierten Fächern gibt es keine Prüfung (*Lesart:* Der Wortlaut setzt für das höhere und das niedrigere Leistungsniveau dieselbe Schwelle an; das Modell rechnet mit der Note allein und lässt das Leistungsniveau außer Acht, der Fall nennt es nicht; Issue #189, teilweise: ErläutRV 373 BlgNR XXVI. GP, Zu Z 31, liest den Wortlaut ebenso, eine Entscheidung gibt es nicht). Mia verfehlt „Gut“ nur in Mathematik, ist aber auch in Französisch zu prüfen, weil es noch nicht besucht wurde
   (§ 40 Abs 2 und 3 SchOG). Mit „Gut“ in Mathematik und besuchtem Französisch wäre Mia berechtigt.
 * **Aufnahme in die 1. Klasse (`noah_aufnahme`):** Mit „Befriedigend“ in Mathematik gibt es die Aufnahme ohne Prüfung nur mit der Feststellung der Schulkonferenz (§ 40 Abs 1); ohne sie die Aufnahmsprüfung.
 * **Ablehnung (`ablehnung`):** Die Aufnahme darf nur aus den Gründen des § 4 Abs 2 abgelehnt werden: Aufnahmsbedingungen nicht erfüllt, Schulsprengel nicht angehörig oder Überfüllung bei einer Schule ohne Sprengel. Hier ist es die Überfüllung; hätte die

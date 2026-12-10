@@ -55,6 +55,24 @@ theorem frage_ekhg_tier :
     pruefe ⟨.kraftfahrzeug, true, .verletzung, 130⟩ ⟨false, true, false, false, false⟩ = .haftet := by
   decide
 
+open EKHG.Haftung in
+/-- **Frage:** Ein Hund läuft auf die Straße. Ich verreiße mein Auto jäh zur Seite, um ihm
+    auszuweichen, und pralle gegen eine Mauer; meine Beifahrerin wird verletzt. Ich habe alle gebotene
+    Sorgfalt beachtet, das Auto war in Ordnung. Muss ich als Halter nach dem EKHG Ersatz leisten?
+    **Antwort:** Ja, der Beifahrerin gegenüber. Das jähe Verreißen aus der gewöhnlichen Bahn ist die
+    außergewöhnliche Betriebsgefahr nach § 9 Abs 2 EKHG, der Haftungsausschluss greift trotz der
+    Sorgfalt nicht (Anwendung der Materialien zur Stammfassung und von OGH 2 Ob 224/65 und 2 Ob 25/78;
+    der OGH entscheidet nach dem Einzelfall, RS0058840). Hätte ich den Hund gestreift, wäre die Haftung
+    dem Eigentümer gegenüber, der Ersatz für den Hund verlangt, bei beachteter Sorgfalt ausgeschlossen
+    (OGH 2 Ob 252/03b). Hätte ich nur gebremst und angehalten, entscheidet der Einzelfall; das Modell
+    gibt keine Antwort. -/
+theorem frage_ekhg_ausweichen :
+    pruefeAbwehr ⟨.kraftfahrzeug, true, .verletzung, 130⟩ true .jaehVerrissen .anderer = some .haftet ∧
+    pruefeAbwehr ⟨.kraftfahrzeug, true, .sache, 130⟩ true .jaehVerrissen .eigentuemerDesTieres
+      = some .ausgeschlossen ∧
+    pruefeAbwehr ⟨.kraftfahrzeug, true, .verletzung, 130⟩ true .sonstiger .anderer = none := by
+  decide
+
 open ABGB.HaftungDritte in
 /-- **Frage:** Ich bin auf einem öffentlichen Radweg in ein Schlagloch gefahren, das die Gemeinde
     leicht fahrlässig übersehen hat. Haftet die Gemeinde?

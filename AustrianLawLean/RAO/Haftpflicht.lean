@@ -23,13 +23,14 @@ Abgefragt: `ris.py judikatur "RAO §21a" --gericht Justiz --text` (5 Rechtssätz
 ## Befunde
 
 * Die Mindestversicherungssumme ist für Gesellschaften in Kapitalform sechsmal so hoch wie für den Einzelanwalt (`mindestsumme_kapitalform_sechsfach`): 2 400 000 Euro gegen 400 000 Euro je Versicherungsfall.
-* Die persönliche Haftung der Gesellschafter nach Abs 4 Satz 2 ist im Wortlaut nur „in Höhe des fehlenden Versicherungsschutzes“ geregelt. Als **Lesart** (Issue-Kandidat) rechnet das Modell die Höhe als den Teil des Schadens, der bis zur Mindestsumme gedeckt sein müsste und nicht gedeckt ist (`persoenlicheHaftung`). Dann ist sie nie höher als die Mindestsumme (`haftung_hoechstens_mindestsumme`), fällt mit jeder höheren Versicherungssumme (`haftung_fallend_in_summe`) und ist null, wenn die Mindestsumme versichert ist (`keine_haftung_bei_ausreichender_summe`).
+* Die persönliche Haftung der Gesellschafter nach Abs 4 Satz 2 ist im Wortlaut nur „in Höhe des fehlenden Versicherungsschutzes“ geregelt. Als **Lesart** (Issue #161, teilweise: Materialien, siehe unten) rechnet das Modell die Höhe als den Teil des Schadens, der bis zur Mindestsumme gedeckt sein müsste und nicht gedeckt ist (`persoenlicheHaftung`). Dann ist sie nie höher als die Mindestsumme (`haftung_hoechstens_mindestsumme`), fällt mit jeder höheren Versicherungssumme (`haftung_fallend_in_summe`) und ist null, wenn die Mindestsumme versichert ist (`keine_haftung_bei_ausreichender_summe`).
 * Sätze, die nur die Definition entfalten (ausgewiesen): `genuegt_iff`, `untersagung_nur_nach_aufforderung`, `ruhen_befreit`.
 
 ## Annahmen und Lesarten
 
 * Beträge in Cent (Euro mal 100). Die Fassung ist die vom 1. August 2026; die Zahlen 400 000 und 2 400 000 stehen im Wortlaut.
 * **Lesart zur Höhe der persönlichen Haftung** (Abs 4 Satz 2), siehe Befunde: Die Rechtsprechung dazu wurde im RIS nicht gefunden (abgefragt: `RAO §21a`, 5 Rechtssätze, keiner zu Abs 4).
+  **Materialien (Issue #161, teilweise):** Die Regierungsvorlage zur Einführung der Rechtsanwalts-GmbH (1638 der Beilagen XX. GP, BGBl. I Nr. 71/1999, Erläuterungen zu § 21a Abs 4, gelesen unter parlament.gv.at/dokument/XX/I/1638/fnameorig_140566.html) sagt: „Wird die Berufshaftpflichtversicherung von der GmbH nicht oder nicht in dem vorgeschriebenen Umfang unterhalten und wird aus diesem Grund der Schaden eines Klienten nicht von der Berufshaftpflichtversicherung abgedeckt, sollen neben der Gesellschaft auch die geschäftsführenden Gesellschafter persönlich in Höhe des fehlenden Versicherungsschutzes haften, und zwar unabhängig davon, ob ihnen ein Verschulden vorzuwerfen ist oder nicht.“ Das stützt den Ansatz beim ungedeckten Schadensteil („aus diesem Grund“ nicht abgedeckt), entscheidet aber nicht, ob die Haftung bei einem Schaden über der Mindestsumme bei dieser gedeckelt ist (das Modell deckelt, Lesart); die Materialien binden nicht. Sie sprechen von den „geschäftsführenden“ Gesellschaftern, der Gesetzeswortlaut von den „Rechtsanwalts-Gesellschaftern“ (nicht modelliert). Eine Entscheidung des OGH oder anderer Höchstgerichte zu Abs 4 Satz 2 fand sich auch im RIS-Volltext nicht (Suche „fehlenden Versicherungsschutzes“: nur ein Rechtssatz von 1982 ohne Bezug).
 * Die Untersagung nach Abs 2 verlangt die Aufforderung durch den Ausschuss und das Fehlen des Nachweises; „bis zur Erbringung des Nachweises“ ist nicht als Zeitraum modelliert.
 
 ## Nicht modelliert
@@ -72,7 +73,7 @@ inductive Folge where
 def folge (ruht aufrechterhalten aufgefordert : Bool) : Folge :=
   if !ruht && !aufrechterhalten && aufgefordert then .ausuebungUntersagen else .keine
 
-/-- § 21a Abs 4 Satz 2 RAO (**Lesart**): Persönliche Haftung der Rechtsanwalts-Gesellschafter in Cent bei einem Schaden `schadenCent`, wenn nur `summeCent` versichert ist: der Teil des Schadens, der bis zur Mindestsumme gedeckt sein müsste und nicht gedeckt ist.
+/-- § 21a Abs 4 Satz 2 RAO (**Lesart**, Issue #161, teilweise: Materialien stützen den ungedeckten Schadensteil, nicht die Obergrenze): Persönliche Haftung der Rechtsanwalts-Gesellschafter in Cent bei einem Schaden `schadenCent`, wenn nur `summeCent` versichert ist: der Teil des Schadens, der bis zur Mindestsumme gedeckt sein müsste und nicht gedeckt ist.
     Für den Einzelanwalt und die Partnerschaft nach Abs 3 gibt es diese Haftung nicht. -/
 def persoenlicheHaftung (f : Kanzleiform) (summeCent schadenCent : Nat) : Nat :=
   match f with

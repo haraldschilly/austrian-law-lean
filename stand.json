@@ -395,7 +395,10 @@
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
     {
@@ -5208,6 +5211,28 @@
       ]
     },
     {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12024733",
+      "dateien": [
+        "AustrianLawLean/EPG/Nichtigkeit.lean"
+      ],
+      "notiz": "Nichtigkeitsgründe abschließend (§§ 21 bis 25), nur als Parallele zu § 19 EPG zitiert (Issue #166)"
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12024743",
+      "dateien": [
+        "AustrianLawLean/EPG/Nichtigkeit.lean"
+      ],
+      "notiz": "Nichtigkeit wegen Verwandtschaft (Verweis nur auf § 6), nur als Parallele zu § 19 Abs 2 Z 4 EPG zitiert (Issue #166)"
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
@@ -6469,7 +6494,11 @@
       "dateien": [
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/Faelle/Insolvenzantrag.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40045370"
+      ],
+      "notiz": "Stammfassung NOR40045370 (Zwangsausgleich und Ausgleich statt Sanierungsplan) zum Vergleich zitiert, weil die Erläuterungen (124 BlgNR XXII. GP) zu ihr geschrieben sind."
     },
     {
       "kurz": "GrEStG 1987",
@@ -9442,9 +9471,43 @@
       "nummer": "5",
       "dokumentnummer": "NOR12010626",
       "dateien": [
-        "AustrianLawLean/WaffG/Waffenverbot.lean"
+        "AustrianLawLean/WaffG/Waffenverbot.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12010622",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Verwaltungsrechts, durch Gesetz festgesetzt); Issue #181"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12010625",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Wochenfrist); Issue #181"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40232557",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "Erklärung der Republik Österreich (Ausschluss nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181"
     },
     {
       "kurz": "WaffG",
@@ -11373,10 +11436,14 @@
         "AustrianLawLean/WMG/Mindeststandards.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018)",
+      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018); Abs 2 Z 1 lit a in allen Fassungen 1.2.2018 bis 31.12.2025 gleichlautend (Issue #173)",
       "historisch": [
         "LWI40004560",
         "LWI40012415",
+        "LWI40012854",
+        "LWI40013897",
+        "LWI40014774",
+        "LWI40016392",
         "LWI40016850"
       ]
     },
@@ -30737,7 +30804,11 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Windkraft.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40024719"
+      ],
+      "notiz": "Vorgänger § 53b (Fassung 1. 6. 2023, LBG40024719) als Normgeschichte zitiert (Issue #122)."
     },
     {
       "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
@@ -31873,7 +31944,10 @@
         "AustrianLawLean/PG1965/Ruhegenuss.lean",
         "AustrianLawLean/Faelle/Beamtengehalt.lean"
       ],
-      "notiz": "Abs 3: Zahl der Beitragsmonate 2004 bis 2027 statt 480; Abs 5 und 6 (Beitragssatz) nur genannt"
+      "notiz": "Abs 3: Zahl der Beitragsmonate 2004 bis 2027 statt 480; Abs 5 und 6 (Beitragssatz) nur genannt",
+      "historisch": [
+        "NOR40048559"
+      ]
     },
     {
       "kurz": "PG 1965",
@@ -32632,6 +32706,18 @@
         "AustrianLawLean/Raumordnung/Befristung.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LBG40027590",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 13a: rückwirkende marktpreisabhängige Erhöhung zulässig, soweit angemessen (Issue #122)"
     },
     {
       "kurz": "K-ROG 2021",
@@ -33686,7 +33772,8 @@
       "dateien": [
         "AustrianLawLean/ForstG/Strafen.lean",
         "AustrianLawLean/Fragen/WasserWald.lean",
-        "AustrianLawLean/Faelle/WasserWald.lean"
+        "AustrianLawLean/Faelle/WasserWald.lean",
+        "AustrianLawLean/ForstG/Betreten.lean"
       ],
       "notiz": "Fassung seit 17.11.2023: Strafen Abs 1 (7 270 / 3 630 / 360 Euro), Abs 3 (150 / 730 / 3 630 Euro), Pilze über 2 kg pro Tag"
     },
@@ -33713,7 +33800,12 @@
         "AustrianLawLean/Faelle/WasserWald.lean"
       ],
       "notiz": "Fassung seit 31.7.2026: Fließgewässeruferschutzbereich (Donau, Inn, Salzach 200 m, sonst 50 m)",
-      "land": "Oberösterreich"
+      "land": "Oberösterreich",
+      "historisch": [
+        "LOO40002248",
+        "LOO40015160",
+        "LOO40019958"
+      ]
     },
     {
       "kurz": "Oö. NSchG 2001",
@@ -34539,6 +34631,30 @@
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
       "notiz": "Inkrafttreten: Änderungen und Außerkrafttreten zum 1.1.2027 (BGBl. I Nr. 27/2026)"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "10003020",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204657",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "KMG (alt, BGBl. Nr. 625/1991), Fassung 21. 7. 2018 bis 20. 7. 2019; Vorgängerrecht, nur zitiert (Issue #144)",
+      "ausser_kraft": "2019-07-20"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "10003020",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40204658",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "KMG (alt, BGBl. Nr. 625/1991), Fassung 21. 7. 2018 bis 20. 7. 2019 (Abs 8a vereinfachter Prospekt); Vorgängerrecht, nur zitiert (Issue #144)",
+      "ausser_kraft": "2019-07-20"
     },
     {
       "kurz": "WAG",
@@ -35713,6 +35829,10 @@
       "dokumentnummer": "NOR40280179",
       "dateien": [
         "AustrianLawLean/LFG/Gebiete.lean"
+      ],
+      "historisch": [
+        "NOR12157754",
+        "NOR40074827"
       ]
     },
     {
@@ -36605,7 +36725,11 @@
         "AustrianLawLean/PartG/Valorisierung.lean",
         "AustrianLawLean/PartG/Wahlwerbung.lean"
       ],
-      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen"
+      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen",
+      "historisch": [
+        "NOR40215550",
+        "NOR40245730"
+      ]
     },
     {
       "kurz": "PartG",
@@ -36743,7 +36867,11 @@
       "dateien": [
         "AustrianLawLean/PartG/Valorisierung.lean"
       ],
-      "notiz": "Valorisierung der Beträge"
+      "notiz": "Valorisierung der Beträge",
+      "historisch": [
+        "NOR40213794",
+        "NOR40215557"
+      ]
     },
     {
       "kurz": "PartG",
@@ -37157,7 +37285,10 @@
         "AustrianLawLean/ApothekenG/Hausapotheke.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
-      "notiz": "Hausapothekenbewilligung: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung drei Jahre nach Rechtskraft"
+      "notiz": "Hausapothekenbewilligung: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung drei Jahre nach Rechtskraft",
+      "historisch": [
+        "NOR40076137"
+      ]
     },
     {
       "kurz": "ApoG",
@@ -38051,6 +38182,17 @@
         "AustrianLawLean/StVG/Arbeitsverguetung.lean"
       ],
       "notiz": "Verordnung BGBl. II Nr. 340/2025, in Kraft seit 1.1.2026: 8,15 bis 12,22 Euro; nur als Wortlaut zitiert, das Modell rechnet mit § 52 Abs 1 StVG"
+    },
+    {
+      "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
+      "gesetzesnummer": "20013082",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40274978",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Promulgationsklausel (Grundlage § 52 Abs 1 und 2 StVG idF BGBl. I Nr. 31/2025), nur zitiert (Issue #164)"
     },
     {
       "kurz": "BKUVG",
@@ -39508,6 +39650,20 @@
       "notiz": "nur Abs 5 zitiert (Inkrafttreten des EPaRÄG 2025)"
     },
     {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40233249",
+      "historisch": [
+        "NOR40154956"
+      ],
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 27 zitiert (Issue #165); NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut"
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
@@ -40338,7 +40494,10 @@
         "AustrianLawLean/Landesverfassung/Untersuchung.lean"
       ],
       "land": "Tirol",
-      "notiz": "Antrag mit zehn Unterschriften, Beschluss mit Zustimmung von mindestens zehn Abgeordneten (Lesart Art 23 Abs 8; geltend seit 1. 9. 2026)"
+      "notiz": "Antrag mit zehn Unterschriften, Beschluss mit Zustimmung von mindestens zehn Abgeordneten (Lesart Art 23 Abs 8; geltend seit 1. 9. 2026)",
+      "historisch": [
+        "LTI12006384"
+      ]
     },
     {
       "kurz": "Vlbg. LV",
@@ -40951,13 +41110,14 @@
       "nummer": "7",
       "dokumentnummer": "LWI40017902",
       "historisch": [
+        "LWI40012414",
         "LWI40016849"
       ],
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025"
+      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025; Fassung LWI40012414 (1.2.2018 bis 30.4.2020) für die Wohngemeinschaft ebenso (Issue #173)"
     },
     {
       "kurz": "SH-GG",
@@ -41336,6 +41496,17 @@
         "AustrianLawLean/LAG/Kuendigung.lean"
       ],
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40268877",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Abschnitt 9 gilt nicht für Arbeitsverhältnisse nach § 111); Issue #174"
     },
     {
       "kurz": "PStG 2013",
@@ -42143,6 +42314,17 @@
         "AustrianLawLean/SchOG/Fassung2027.lean",
         "AustrianLawLean/SchOG/Grundsatz.lean"
       ]
+    },
+    {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40197604",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert (Verfassungsbestimmung: §§ 8a, 8b, 8e, 14, 21, 21h, 27, 33, 51 unmittelbar anzuwendendes Bundesrecht; Issue #188)"
     },
     {
       "kurz": "LMSVG",
@@ -44211,6 +44393,137 @@
       "notiz": "Abs 1 und 2 zitiert"
     },
     {
+      "kurz": "VBO 1995",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LWI40000984",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Wochenfrist endet mit Ablauf eines Samstags (Parallelnorm zu § 33 VBG, Issue #125)"
+    },
+    {
+      "kurz": "W-BedG",
+      "gesetzesnummer": "20000547",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "LWI40012009",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Ablauf einer Woche ab Zugang (Parallelnorm zu § 33 VBG, Issue #125)"
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40015981",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 1: Wortlaut wie § 33 VBG (Issue #125)"
+    },
+    {
+      "kurz": "EAG-Investitionszuschüsseverordnung-Strom",
+      "gesetzesnummer": "20012195",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40275221",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "Abs 1 (Abschlag 25 %) und Abs 9 (Reihenfolge Zu- und Abschläge), nur zitiert (Issue #152)"
+    },
+    {
+      "kurz": "EAG-Investitionszuschüsseverordnung-Strom",
+      "gesetzesnummer": "20012195",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40269248",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "Abs 1a (Deckel 30 %) und Abs 2 (höhere Deckel bei Zuschlag), nur zitiert (Issue #152)"
+    },
+    {
+      "kurz": "Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter",
+      "gesetzesnummer": "10002940",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40094890",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3 (Verjährung), nur als Wortlautparallele zu § 160 Abs 1 NO zitiert (Issue #160)"
+    },
+    {
+      "kurz": "Tiroler Landtag Geschäftsordnung 2015",
+      "gesetzesnummer": "20000605",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LTI40055411",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Abs 1 (Beschlusserfordernisse, Vorbehalt „soweit verfassungsgesetzlich nichts anderes bestimmt ist“), nur zitiert (Issue #169)"
+    },
+    {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LNO40011445",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Art. VIII Übergangsbestimmungen zur 19. Novelle, Fassung 1.1.2015 bis 30.6.2021 (aufgehoben durch LGBl. Nr. 51/2021); Abs 2 als Beispiel eines Ausführungsgesetzes zitiert (Stichtag 1.1.2003, Issue #174)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40041369",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 9.5.2019 bis 30.6.2021; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, „3 % des Jahresentgeltes“, Issue #175)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40220757",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Grundsatzbestimmung, Fassung 23.10.2019 bis 31.12.2019; nur Abs 17 Z 2 zitiert (Übergang Abfertigung alt, Issue #174); LAG 1984 durch LAG 2021 abgelöst",
+      "ausser_kraft": "2019-12-31"
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40212567",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 16.1.2019 bis 31.12.2019; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, Normgeschichte zu § 111 Abs 3 LAG 2021, Issue #175)",
+      "ausser_kraft": "2019-12-31"
+    },
+    {
       "kurz": "Oö. KAG 1997",
       "land": "Oberösterreich",
       "gesetzesnummer": "10000568",
@@ -45710,6 +46023,24 @@
     },
     {
       "gesichtet": [],
+      "norm": "MedienG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ],
+      "notiz": "Fristende § 11 Abs 1 Z 10 (Issue #18): keine Entscheidung zum Fristende bei fehlendem Tag gefunden; OLG Wien 19 Bs 472/97 nennt beiläufig einen Sonntag als letzten Tag"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §8a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ],
+      "notiz": "OGH 13 Os 127/95 (RS0074823): Fristberechnung im MedienG, Fristende 28. 2. 1994 bei Erscheinen 31. 8. 1993"
+    },
+    {
+      "gesichtet": [],
       "norm": "ECG §5",
       "gericht": "Justiz",
       "dateien": [
@@ -45818,6 +46149,15 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
       ]
     },
     {
@@ -47890,7 +48230,8 @@
       "norm": "ABGB §903",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
     {

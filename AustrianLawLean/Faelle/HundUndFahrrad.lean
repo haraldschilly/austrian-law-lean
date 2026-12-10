@@ -14,9 +14,9 @@ Verdienstentgang, 3 000 Euro Schmerzengeld, das er verlangt; erwerbsunfähig wir
 kann nicht beweisen, dass das Gartentor geschlossen war. Das Gericht sieht bei Leon ein Mitverschulden
 von einem Viertel. Der Unfall geschah im Monat 0; Leon kannte Schaden und Halterin sofort.
 
-Variante A: Rex läuft stattdessen auf die Fahrbahn. Karl weicht mit seinem Pkw aus, prallt gegen eine
-Mauer, und seine Beifahrerin Mia wird verletzt (9 000 Euro Heilungskosten). Karl hat alle gebotene
-Sorgfalt beachtet, das Fahrzeug war in Ordnung. Wäre Karl zu schnell gewesen, wäre es anders.
+Variante A: Rex läuft stattdessen auf die Fahrbahn. Karl verreißt seinen Pkw jäh zur Seite, um Rex
+auszuweichen, prallt gegen eine Mauer, und seine Beifahrerin Mia wird verletzt (9 000 Euro
+Heilungskosten). Karl hat alle gebotene Sorgfalt beachtet, das Fahrzeug war in Ordnung.
 
 Variante B: Statt vom Hund stürzt Leon in ein Schlagloch auf dem öffentlichen Radweg; die Gemeinde
 hat das leicht fahrlässig übersehen.
@@ -34,20 +34,30 @@ einem Schlagloch?
   Ohne Verlangen nach Schmerzengeld wären es 9 800 Euro Summe und 7 350 Euro Ersatz.
 * **Verjährung:** Leon kann bis zum Monat 36 klagen; im Monat 37 ist verjährt
   (`leon_verjaehrung`).
-* **Gefährdungshaftung und Tierverhalten:** Variante A: Hat Karl alle Sorgfalt beachtet, die Technik
-  war in Ordnung und gab es keine außergewöhnliche Betriebsgefahr, so haftet der Halter nach § 9
-  Abs 2 EKHG nicht; Mia kann sich an Berta halten (§ 1320 ABGB). Hat Karl nicht alle Sorgfalt
-  beachtet, haftet er nach dem EKHG (`variante_a_ekhg`). Ob das Ausweichmanöver eine außergewöhnliche
-  Betriebsgefahr war, ist Parameter, weil es nur an den Umständen des Einzelfalls hängt (RS0058444).
-  Rechtsprechung (Anhaltspunkte, **Analogie**, keine Entscheidung zum Anprall an eine Mauer): OGH
-  2 Ob 252/03b (Mitfahrerin auf dem Motorrad, auf die Fahrbahn laufendes Wildschwein): Der Lenker
-  hatte „ein Ausweichen versucht“, die Kollision aber nicht mehr vermeiden können; der OGH bejahte die
-  außergewöhnliche Betriebsgefahr („In beiden Fällen verwirklicht sich für die Mitfahrerin die
-  außergewöhnliche Betriebsgefahr eines mit (zulässiger) hoher Geschwindigkeit fahrenden einspurigen
-  Kraftfahrzeuges“); ebenso 2 Ob 25/78 (Hase, scharfes Gegenlenken). Dagegen verneinte 2 Ob 112/11a
-  die Betriebsgefahr beim Pkw, der ohne Schleudern ein Reh anfuhr („in keine, eine außergewöhnliche
-  Betriebsgefahr auslösende Fahrsituation“ geraten). Bei einem Pkw, der ausweicht und gegen eine
-  Mauer prallt, spricht das eher für „außergewöhnlich“, entschieden ist es nicht.
+* **Gefährdungshaftung und Tierverhalten:** Variante A: Karl hat alle Sorgfalt beachtet und die
+  Technik war in Ordnung, trotzdem haftet er Mia gegenüber als Halter nach dem EKHG
+  (`variante_a_ekhg`, allgemein `EKHG.Haftung.verreissen_haftet_trotz_sorgfalt`): Das jähe Verreißen
+  aus der gewöhnlichen Bahn, das Mia unmittelbar verletzt hat, ist die außergewöhnliche
+  Betriebsgefahr, und deshalb greift der Ausschluss nach § 9 Abs 2 EKHG nicht. Materialien und OGH
+  sprechen dafür; das Ergebnis ist ihre **Anwendung** auf den Sachverhalt, denn der OGH entscheidet
+  auch das Verreißen nach dem Einzelfall (RS0058840 [T6]). Die Materialien zur Stammfassung
+  (ErläutRV 470 BlgNR VIII. GP, S. 11) nennen einen Kraftfahrer, der einem gestürzten Fußgänger
+  ausweicht, „sein Fahrzeug jäh zur Seite verreißt“ und einen anderen Menschen überfährt: „Hier ist
+  das, erst durch die Eigentümlichkeit des gefährlichen Betriebes ermöglichte jähe Verreißen aus der
+  gewöhnlichen Bahn, die außergewöhnliche Betriebsgefahr, die unmittelbar den Schaden zugefügt hat.“
+  Beim Tier ließ der OGH den Ausschluss in 2 Ob 224/65 nicht gelten (eine Reflexhandlung nach einem
+  Insektenstich ins Auge des Lenkers, „Verreißen des Fahrzeuges nach rechts und […] Anprall des Wagens
+  an den neben der Straße befindlichen Fahrleitungsmast“, ein Insasse getötet) und bejahte die
+  außergewöhnliche Betriebsgefahr in 2 Ob 25/78 (Hase, scharfes Gegenlenken) und 2 Ob 252/03b
+  (Mitfahrerin auf dem Motorrad, Wildschwein, Ausweichen versucht, Sturz). Gegenprobe im selben Satz:
+  Ohne außergewöhnliche Betriebsgefahr wäre die Haftung bei beachteter Sorgfalt ausgeschlossen, ohne
+  Sorgfalt haftete Karl ebenso. Hätte Karl Rex dabei gestreift und verlangte Berta als Eigentümerin
+  Ersatz für den Hund, wäre die Haftung ihr gegenüber bei beachteter Sorgfalt ausgeschlossen
+  (2 Ob 252/03b). Mia kann sich daneben an Berta halten (§ 1320 ABGB). Hätte Karl nur gebremst und
+  angehalten, entschiede der Einzelfall; das Modell gibt dann keine Antwort. In 2 Ob 112/11a (ein Pkw
+  kam nach dem Kontakt mit einem Reh ohne Verreißen, Ausbrechen oder Schleudern zum Stillstand, das Reh
+  prallte gegen den Gegenverkehr) war die Verneinung durch die Vorinstanzen „keine
+  korrekturbedürftige Fehlbeurteilung dieses ungewöhnlichen Einzelfalls“ (RS0058467 [T17]).
 * **Wegehalter:** Variante B: Bei leichter Fahrlässigkeit haftet die Gemeinde als Wegehalter nach
   § 1319a ABGB nicht; erst bei grober Fahrlässigkeit (`variante_b_wegehalter`).
 
@@ -71,10 +81,11 @@ Modulen: ABGB § 1293 (`NOR12019035`), § 1294 (`NOR12019036`), § 1295 (`NOR120
   EKHG), Sozialversicherungsregress.
 * § 3 EKHG (beförderte Personen): Annahme in Variante A, dass Mia mit Karls Willen mitfährt und nicht
   beim Betrieb tätig ist; sonst gälte das EKHG ihr gegenüber nicht.
-* **Offen (Issue #13, teilweise beantwortet):** Ob das Ausweichen vor dem Tier mit Anprall an die Mauer
-  eine „außergewöhnliche Betriebsgefahr“ (§ 9 Abs 2 EKHG, RS0058461) ist. Das Ergebnis „ausgeschlossen“
-  in Variante A hängt ganz an diesem Parameter; die oben genannten Entscheidungen betreffen
-  Kollisionen mit dem Tier, nicht den Anprall an ein Hindernis nach dem Ausweichen.
+* Ob Karl ausweichen durfte, ist eine Frage der Sorgfalt; der Sachverhalt nimmt an, dass er alle
+  gebotene Sorgfalt beachtet hat. Für kleine Tiere kann ein Ausweichmanöver unverhältnismäßig sein;
+  „Ein Hund wurde dagegen in 2 Ob 212/78 nicht als ein Kleintier, sondern als erheblich größeres, nicht
+  unbeträchtliches Hindernis gesehen“ (OGH 2 Ob 229/11g). Wie Karl und Berta Mias Schaden im
+  Innenverhältnis teilen, ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -113,17 +124,29 @@ theorem leon_verjaehrung :
     verjaehrt ⟨0, some 0, false⟩ 36 = false ∧ verjaehrt ⟨0, some 0, false⟩ 37 = true := by
   decide
 
-/-- Variante A: Karls Pkw (Bauart 160 km/h) verunglückt beim Betrieb, Mia wird verletzt. Hat Karl alle
-    Sorgfalt beachtet, das Verhalten des Tieres den Unfall verursacht, die Technik funktioniert und
-    keine außergewöhnliche Betriebsgefahr vorliegt, ist die Haftung nach § 9 Abs 2 EKHG
-    ausgeschlossen. Fehlte die Sorgfalt, haftet Karl als Halter; ist die Betriebsgefahr
-    außergewöhnlich, haftet er ebenso. Mias Heilungskosten von 9 000 Euro bleiben weit unter der Grenze von § 15 EKHG: Ersatz voll bei
-    Anteil 0, die Hälfte bei unbestimmbarem Mitverschulden (nur als Rechenbeispiel). -/
+/-- Variante A: Karl verreißt seinen Pkw jäh zur Seite, um Rex auszuweichen, und prallt gegen die
+    Mauer. -/
+def karlsAbwehr : EKHG.Haftung.Abwehrverlauf := .jaehVerrissen
+
+/-- Variante A: Karls Pkw (Bauart 160 km/h) verunglückt beim Betrieb, Mia wird verletzt; sie ist weder
+    Eigentümerin des Hundes noch hat sie die Gefahr ausgelöst. Das jähe Verreißen ist die
+    außergewöhnliche Betriebsgefahr (§ 9 Abs 2 EKHG; Anwendung von ErläutRV 470 BlgNR VIII. GP, S. 11,
+    OGH 2 Ob 224/65 und 2 Ob 25/78): Karl haftet als Halter, obwohl er alle Sorgfalt beachtet hat, das
+    Verhalten des Tieres den Unfall verursacht hat und die Technik funktionierte. Gegenprobe: Ohne
+    außergewöhnliche Betriebsgefahr wäre die Haftung ausgeschlossen; fehlte die Sorgfalt, haftete Karl
+    ebenso; Berta als Eigentümerin gegenüber, für einen verletzten Rex, wäre sie bei Sorgfalt
+    ausgeschlossen (OGH 2 Ob 252/03b). Mias Heilungskosten von 9 000 Euro bleiben weit unter der Grenze
+    von § 15 EKHG: Ersatz voll bei Anteil 0, die Hälfte bei unbestimmbarem Mitverschulden (nur als
+    Rechenbeispiel). Daneben haftet Berta (§ 1320 ABGB). -/
 theorem variante_a_ekhg :
     let unfall : EKHG.Haftung.Unfall := ⟨.kraftfahrzeug, true, .verletzung, 160⟩
+    EKHG.Haftung.ausserordentlicheBetriebsgefahrBei karlsAbwehr = some true ∧
+    EKHG.Haftung.pruefeAbwehr unfall true karlsAbwehr .anderer = some .haftet ∧
+    EKHG.Haftung.pruefeAbwehr { unfall with schaden := .sache } true karlsAbwehr
+      .eigentuemerDesTieres = some .ausgeschlossen ∧
+    EKHG.Haftung.pruefe unfall ⟨false, true, true, true, false⟩ = .haftet ∧
     EKHG.Haftung.pruefe unfall ⟨false, true, true, false, false⟩ = .ausgeschlossen ∧
     EKHG.Haftung.pruefe unfall ⟨false, true, false, false, false⟩ = .haftet ∧
-    EKHG.Haftung.pruefe unfall ⟨false, true, true, true, false⟩ = .haftet ∧
     EKHG.Haftung.haftender .kraftfahrzeug = .halter ∧
     EKHG.Haftung.ersatzKapital 900000 none = 450000 ∧
     EKHG.Haftung.ersatzKapital 900000 (some (0, 1)) = 900000 ∧

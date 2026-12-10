@@ -47,6 +47,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur` zu `"NVG §52"`, `"NVG §55"`, `"NVG §56"`, `"NVG §57"` und `"NVG §58"` beim Obersten Gerichtshof und beim Verwaltungsgerichtshof: keine Treffer. Damit gibt es keinen Praxisfall.
 
+**Materialien (Issue #158, teilweise):** Der Initiativantrag 1970/A XXVII. GP (eingebracht am 13. 10. 2021, Begründung zu Z 4, § 55 Abs 1 NVG 2020; parlament.gv.at, Dokument XXVII/A/1970) spricht von Aktiven, die „vor dem 1. September 2027 ihre Pension antreten“, für die „das 65. Lebensjahr als Regelpensionsalter gelten würde“. Zum Stichtag genau am 1. September 2027 sagt die Begründung nichts; die Erläuterungen zur Regierungsvorlage 329 d.B. XXVI. GP und die Unterlagen zu BGBl. I Nr. 50/2026 (Ausschussbericht 517 d.B. XXVIII. GP) enthalten dazu ebenfalls nichts. Der Wortlaut „Stichtag nach“ und „vor“ bleibt unverändert (BGBl. I Nr. 209/2021, § 112 NVG: Abs 1 Satz 3 rückwirkend ab 1. 1. 2020). Rechtsprechung (OGH, VwGH, VfGH, Norm „NVG 2020 §55“): keine Treffer. Die Lücke bleibt im Modell offen.
+
 ## Befunde
 
 * **Das Wort „nach dem 1. September 2027“ lässt den 1. September 2027 selbst offen (`regelalter_stichtag_1_9_2027`):** § 55 Abs 1 regelt Stichtage „nach“ und „vor“ dem 1. September 2027; ein Stichtag genau an diesem Tag fällt in keinen der beiden Sätze. Da ein Stichtag ein Monatserster sein muss (§ 43 Abs 2), ist das nicht nur theoretisch. Das Modell sagt dazu `luecke` und rechnet nichts.
