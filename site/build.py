@@ -73,11 +73,13 @@ SEITEN = [
     ("site/praxisfaelle.md", "praxisfaelle.html", "Praxisfälle"),
     ("site/steuern.md", "steuern.html", "Steuern und Abgaben"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
+    ("site/ausprobieren.md", "ausprobieren.html", "Ausprobieren"),
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
-                          "praxisfaelle.html", "steuern.html", "pruefungen.html", "plan.html", "verwandte.html")
+                          "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
+                          "verwandte.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -1102,6 +1104,77 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
 """
 
 
+# --- Ausprobieren: der Mietvertrags-Check mit Eingabe, Befehl und echter Ausgabe ---------------------------
+
+AUSPROBIEREN_MODUL = ROOT / "AustrianLawLean" / "Pruefungen" / "Mietvertragscheck.lean"
+AUSPROBIEREN_BEISPIEL = ROOT / "site" / "beispiele" / "MeinVertrag.lean"
+AUSPROBIEREN_DEFS = ("zinsAltbauWien", "beispielVertrag", "musterVertrag")
+
+
+def code_block(text: str, sprache: str) -> str:
+    zaun = "~~~~" if "```" in text else "```"
+    return f"{zaun}{sprache}\n{text.rstrip()}\n{zaun}"
+
+
+def lean_defs(datei: Path, namen: tuple[str, ...]) -> str:
+    """Die Definitionen `namen` aus einer Lean-Datei, jede samt ihrem Docstring, bis zur nächsten Leerzeile."""
+    zeilen = datei.read_text(encoding="utf-8").splitlines()
+    bloecke = []
+    for name in namen:
+        start = next((i for i, z in enumerate(zeilen) if re.match(rf"def {re.escape(name)}\b", z)), None)
+        if start is None:
+            raise SystemExit(f"Ausprobieren: `def {name}` fehlt in {datei}")
+        anfang = start
+        if anfang > 0 and zeilen[anfang - 1].rstrip().endswith("-/"):
+            while anfang > 0 and not zeilen[anfang].lstrip().startswith("/--"):
+                anfang -= 1
+        ende = start
+        while ende < len(zeilen) and zeilen[ende].strip():
+            ende += 1
+        bloecke.append("\n".join(zeilen[anfang:ende]))
+    return "\n\n".join(bloecke)
+
+
+def lean_evals(datei: Path) -> str:
+    """Die `#eval`-Befehle einer Lean-Datei samt Fortsetzungszeilen."""
+    zeilen = datei.read_text(encoding="utf-8").splitlines()
+    aus, drin = [], False
+    for z in zeilen:
+        if z.startswith("#eval"):
+            drin = True
+        elif not z.startswith(" "):
+            drin = False
+        if drin:
+            aus.append(z)
+    return "\n".join(aus)
+
+
+def ausprobieren_ersetzen(text: str, ausgaben: Path | None) -> str:
+    """Füllt die Platzhalter von site/ausprobieren.md. `ausgaben` enthält `mietvertragscheck.txt` und
+    `meinvertrag.txt`, die Ausgaben von `lake env lean` auf den beiden Dateien (in der CI erzeugt)."""
+    if "<!-- AUSPROBIEREN_" not in text:
+        return text
+    text = text.replace("<!-- AUSPROBIEREN_LEAN -->", code_block(lean_defs(AUSPROBIEREN_MODUL, AUSPROBIEREN_DEFS), "lean"))
+    text = text.replace("<!-- AUSPROBIEREN_EVAL -->", code_block(lean_evals(AUSPROBIEREN_MODUL), "lean"))
+    text = text.replace("<!-- AUSPROBIEREN_MEIN_QUELLE -->",
+                        code_block(AUSPROBIEREN_BEISPIEL.read_text(encoding="utf-8"), "lean"))
+    if ausgaben is None:
+        hinweis = ("*Die Ausgabe erzeugt Lean beim Bau der Webseite (`site/build.py --ausprobieren`); "
+                   "in diesem Bau fehlt sie.*")
+        return re.sub(r"<!-- AUSPROBIEREN_[A-Z_0-9]+ -->", hinweis, text)
+    mv = (ausgaben / "mietvertragscheck.txt").read_text(encoding="utf-8")
+    teile = re.split(r"(?m)^(?=PRÜFBERICHT:)", mv)
+    formular, berichte = teile[0], teile[1:]
+    if not formular.startswith("MIETVERTRAG") or len(berichte) != 3:
+        raise SystemExit("Ausprobieren: unerwartete Ausgabe des Mietvertrags-Checks "
+                         f"({len(berichte)} Berichte statt 3)")
+    text = text.replace("<!-- AUSPROBIEREN_FORMULAR -->", code_block(formular, "text"))
+    for i, b in enumerate(berichte, 1):
+        text = text.replace(f"<!-- AUSPROBIEREN_BERICHT_{i} -->", code_block(b, "text"))
+    mein = (ausgaben / "meinvertrag.txt").read_text(encoding="utf-8")
+    return text.replace("<!-- AUSPROBIEREN_MEIN_AUSGABE -->", code_block(mein, "text"))
+
+
 def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
     (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
@@ -1119,6 +1192,9 @@ def main() -> None:
     p.add_argument("ausgabe", type=Path)
     p.add_argument("--api-docs", type=Path, default=None)
     p.add_argument("--leanviz", type=Path, default=None)
+    p.add_argument("--ausprobieren", type=Path, default=None,
+                   help="Verzeichnis mit den Ausgaben von `lake env lean` für die Seite „Ausprobieren“ "
+                        "(mietvertragscheck.txt, meinvertrag.txt)")
     p.add_argument("--api-index", type=Path, default=None,
                    help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
     a = p.parse_args()
@@ -1172,6 +1248,7 @@ def main() -> None:
         text = text.replace("<!-- STEUERN -->", steuern_tabellen)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
+        text = ausprobieren_ersetzen(text, a.ausprobieren)
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)

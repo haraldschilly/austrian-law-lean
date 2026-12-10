@@ -41,7 +41,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "LFG §171" --gericht Vwgh` und `"LFG §24j"` (Vwgh, Justiz): 0 Treffer. Keine Rechtsprechung zu UAS-Gebieten, zur Sicherheitszone oder zum Flugverbot nach § 171 bei Drohnen gefunden.
+Abgefragt: `ris.py judikatur "LFG §171" --gericht Vwgh` und `"LFG §24j"` (Vwgh, Justiz): 0 Treffer. Keine Rechtsprechung zu UAS-Gebieten, zur Sicherheitszone oder zum Flugverbot nach § 171 bei Drohnen gefunden. Zur Frage des Issue #147 (Reichweite von „in für die militärische Nutzung reservierten
+Lufträumen“ in § 171 Abs 1) ebenfalls nichts: Volltextsuche in Vwgh, Vfgh, Justiz, Lvwg ohne Treffer; BVwG 2. 3. 2020, W271 2200910-1 (`BVWGT_20200302_W271_2200910_1_00`) gibt § 171 Abs 1 nur im Wortlaut wieder und
+prüft Weisungen eines Fluglotsen, nicht die Organe des öffentlichen Sicherheitsdienstes. Materialien siehe Annahmen.
 
 ## Annahmen (Lesart)
 
@@ -52,7 +54,13 @@ Abgefragt: `ris.py judikatur "LFG §171" --gericht Vwgh` und `"LFG §24j"` (Vwgh
 * **Wer in § 171 Abs 1 nur im militärisch reservierten Luftraum verbieten darf.** Der Satz lautet: „…, in für die militärische Nutzung reservierten Lufträumen (§ 121) den in Betracht
   kommenden militärischen Dienststellen und den Organen des öffentlichen Sicherheitsdienstes, die Durchführung von Flügen zu verbieten.“ Die Wendung „in für die militärische Nutzung
   reservierten Lufträumen“ kann sich nach der Wortstellung nur auf die Dienststellen oder auf beide Gruppen beziehen (kein Komma vor „und“). Das Modell bezieht sie nur auf die militärischen
-  Dienststellen; die Organe des öffentlichen Sicherheitsdienstes dürfen danach überall verbieten (**Lesart**, keine Rechtsprechung gefunden; Kandidat für ein Issue).
+  Dienststellen; die Organe des öffentlichen Sicherheitsdienstes dürfen danach überall verbieten (**Lesart**, keine Rechtsprechung gefunden).
+  **Issue #147, teilweise (Materialien, keine Rechtsprechung):** Die Fassung bis 30. Juni 2008 (Fassung vom 1. 6. 2007, `NOR40074827`; die ältere Fassung 1. 9. 1997 bis 23. 2. 2006, `NOR12157754`, hat denselben Wortlaut dieser Stelle mit Komma) lautete: „…, in Ausnahmebereichen (§ 121) den in Betracht kommenden
+  militärischen Dienststellen, und den Organen des öffentlichen Sicherheitsdienstes, die Durchführung von Flügen zu verbieten.“ Dort stand ein Komma vor „und“, der Sicherheitsdienst war also nicht
+  auf Ausnahmebereiche beschränkt. BGBl. I Nr. 83/2008 (Inkrafttreten 1. Juli 2008) ersetzte nur die Wortfolge bis einschließlich „militärischen Dienststellen,“ (Regierungsvorlage 537 der
+  Beilagen XXIII. GP, Gesetzestext Z 75); das Komma entfiel dabei. Die Erläuterungen zu Z 70, 72, 75 und 76 (§ 171 Abs 1 und 4) sagen nur: „Diese Bestimmungen (insbesondere die Zitierungen)
+  sollen an die geänderten §§ 119 ff angepasst werden.“ Von einer Einschränkung der Organe des öffentlichen Sicherheitsdienstes ist dort nicht die Rede. Das stützt die Lesart (Materialien binden
+  nicht; die Wortstellung der geltenden Fassung entscheidet das nicht). Offen bleibt, wie ein Gericht die geltende Wortstellung ohne Komma auslegt.
 * **„insbesondere“ in § 171 Abs 1.** Die Aufzählung ist beispielhaft. Das Modell kennt deshalb nur die Fälle Regelbeispiel erfüllt oder kein gelesenes Regelbeispiel erfüllt; Letzteres heißt **nicht**, dass keine Gefährdung
   vorliegt.
 
@@ -61,7 +69,7 @@ Abgefragt: `ris.py judikatur "LFG §171" --gericht Vwgh` und `"LFG §24j"` (Vwgh
 * `gebiet_je_zweck`: Je Zweck genau eine Behörde: Luftsicherheit der Bundesminister für Mobilität, öffentliche Ordnung die Landespolizeidirektion, Landesverteidigung der Bundesminister für Landesverteidigung, anderes Wirkungsgebiet das jeweilige Bundesministerium.
 * `keine_gebiete_vor_oktober_2026`: Vor dem 1. Oktober 2026 gibt das Modell weder eine Behörde für UAS-Gebiete noch eine Zustimmungspflicht in Sicherheitszonen (Fassung nicht modelliert).
 * `modellflugplatz_nur_mit_genehmigung`: Als Modellflugplatz darf eine Fläche nur ausgewiesen werden, wenn eine ortspolizeiliche Genehmigung oder eine Ausweisung im Flächenwidmungsplan besteht.
-* `militaer_nur_im_reservierten_luftraum`: Militärische Dienststellen dürfen Flüge nur in für die militärische Nutzung reservierten Lufträumen verbieten; die anderen genannten Organe überall (nach der **Lesart** der Annahmen auch die Organe des öffentlichen Sicherheitsdienstes, damit die Polizei bei Drohnen; ob die Einschränkung auch für sie gilt, ist offen).
+* `militaer_nur_im_reservierten_luftraum`: Militärische Dienststellen dürfen Flüge nur in für die militärische Nutzung reservierten Lufträumen verbieten; die anderen genannten Organe überall (nach der **Lesart** der Annahmen auch die Organe des öffentlichen Sicherheitsdienstes, damit die Polizei bei Drohnen; ob die Einschränkung auch für sie gilt, ist offen; Issue #147, teilweise: die Materialien 2008 nennen keine Änderung, siehe Annahmen).
 * `uspace_informationsdienst`: Bei der Ausweisung eines U-Space-Luftraums ist die Austro Control GmbH exklusiver Anbieter der Informationsdienste, es sei denn, die Verordnung bestimmt Abweichendes.
 
 ## Nicht modelliert

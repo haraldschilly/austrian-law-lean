@@ -98,6 +98,13 @@ steht; Folgerungen sind als **Anwendung** gekennzeichnet.
   einheitlichen Rechtsverhältnis kommt eine kompetenzrechtliche Aufteilung in einen unter das
   allgemeine Zuständigkeitsrecht fallenden und einen unter den Verbrauchergerichtsstand zu
   subsumierenden Teil nicht in Betracht“.
+* **EuGH C-570/21, 8. 6. 2023** (Klausel-RL 93/13/EWG, Kreditvertrag mit doppeltem Zweck; Wortlaut und
+  Folgerungen bei der Spannung zur Verbraucherrechte-RL): Verbraucher auch bei teils beruflichem Zweck, wenn dieser „nicht überwiegt“;
+  Gruber (Gerichtsstand) nicht übertragbar (Rn 51).
+* **OGH 9 Ob 20/26w, 18. 3. 2026** (Verbandsklage, Strombezugsverträge von Prosumern; im Rechtssatz RS0065380 geführt):
+  Rn 13: „Maßgeblich ist letztlich, dass sich eine selbständige wirtschaftliche Tätigkeit in Bezug auf das konkrete Rechtsgeschäft als
+  unternehmerisch darstellt“ (RS0065309). Es geht um die Unternehmereigenschaft der Kunden (§ 1 Abs 2 KSchG), nicht um die
+  Zuordnung eines Geschäfts mit gemischtem Zweck; zu Gruber oder zur Gänze schweigt die Entscheidung.
 * **OGH RS0129424** (zu § 932 Abs 2 ABGB; 9 Ob 64/13x, 7 Ob 94/14w, 3 Ob 213/15t, 1 Ob 209/16s,
   5 Ob 118/21w, 3 Ob 200/25w, 9 Ob 9/26b): Die „richtlinienkonforme Auslegung des § 932 Abs 2 ABGB ist auf Verträge zwischen
   Unternehmern und Verbrauchern (§ 1 KschG) beschränkt“ („gespaltene Auslegung“: das ist etwas anderes
@@ -169,8 +176,22 @@ steht keine Mischklausel): „[...] und ist der gewerbliche Zweck im Gesamtzusam
 digitalen Leistungen sagt Erwägungsgrund 22 RL (EU) 2019/771 (ebenso Erwägungsgrund 17 RL (EU) 2019/770),
 es solle den Mitgliedstaaten „nach wie vor freistehen, festzulegen, ob und unter welchen Bedingungen
 diese Person auch als Verbraucher betrachtet werden sollte“. § 1 Abs 1 VGG (`NOR40237862`) verweist für
-Waren auf „Verbrauchern (§ 1 KSchG)“. Eine Entscheidung des EuGH zur Dual-Use-Frage beim Warenkauf wurde
-nicht gesucht und ist nicht bekannt.
+Waren auf „Verbrauchern (§ 1 KSchG)“. **Issue #111, teilweise:** Zur Klausel-RL 93/13/EWG hat der EuGH
+entschieden (C-570/21, 8. 6. 2023, Kreditvertrag; EUR-Lex, deutsche Fassung, am 9. 12. 2026 gelesen,
+Celex `62021CJ0570`), Art 2 Buchst b RL 93/13 sei so auszulegen, dass eine Person unter den Verbraucherbegriff fällt,
+die einen Vertrag abgeschlossen hat, „der teilweise für eine mit ihrer gewerblichen oder beruflichen
+Tätigkeit zusammenhängende Verwendung und teilweise für eine nicht mit dieser Tätigkeit zusammenhängende
+Verwendung bestimmt ist, wenn der gewerbliche oder berufliche Zweck derart gering ist, dass er im
+Gesamtzusammenhang dieses Vertrags nicht überwiegt“ (Tenor Nr 1). Rn 51: Die „enge Auslegung des Begriffs
+des Verbrauchers, die im Urteil Gruber zur Bestimmung des Anwendungsbereichs der [...] abweichenden
+Zuständigkeitsvorschriften [...] vorgenommen wurde“, könne „nicht entsprechend auf den Begriff des
+Verbrauchers im Sinne von Art. 2 Buchst. b der Richtlinie 93/13 erstreckt werden“. Rn 44 beruft sich dafür auf
+Erwägungsgrund 17 der RL 2011/83. Das betrifft die Klausel-RL, nicht § 1 KSchG und nicht den Warenkauf; ob und wie der
+OGH das auf § 1 Abs 1 KSchG (etwa § 6 KSchG als Umsetzung der RL 93/13) überträgt, ist offen: In den
+RIS-Abfragen (Rechtssätze zu KSchG § 1, UGB § 344, RS0065326, RS0115515, RS0065380; Entscheidungen bis Dezember 2026) und per
+Websuche wurde keine OGH-Entscheidung gefunden, die C-570/21 zitiert (keine Vollständigkeitsgarantie,
+die RIS-Schnittstelle durchsucht keine Entscheidungstexte). Zu 9 Ob 20/26w (18. 3. 2026, Strombezugsverträge von
+Prosumern) siehe Rechtsprechung: keine Aussage zum gemischten Zweck.
 
 **Modell:** Das Modell nimmt die Wertung (`Wertung`, `Lesart`) als Parameter und setzt kein Unionsrecht
 voraus. `ueberwiegen_gegen_vernachlaessigbar` zeigt, dass die Lesarten bei einem Anteil zwischen Grenze und
@@ -218,8 +239,9 @@ der Hälfte auseinandergehen; welche das Unionsrecht verlangt, ist nicht entschi
 * Die Rechtsfolgen (Verbrauchergerichtsstand, Gewährleistung, Klauselkontrolle, Rücktrittsrechte): Das
   Modul sagt nur, ob das Geschäft als Verbrauchergeschäft gilt. Die Fälle mit unterschiedlichen
   Rechtsfolgen je Teil (Aufspaltung) sind nur als Ergebniskonstruktor abgebildet.
-* Ob die Verbrauchereigenschaft nach dem Recht der Union einheitlich zu bestimmen ist (offene Frage, keine
-  Entscheidung des EuGH zum Warenkauf gesucht).
+* Ob die Verbrauchereigenschaft nach dem Recht der Union einheitlich zu bestimmen ist (offene Frage; der EuGH
+  hat nur für die Klausel-RL 93/13 entschieden, C-570/21, siehe Spannungen; für den Warenkauf ist keine
+  Entscheidung des EuGH bekannt).
 
 Keine Rechtsauskunft. Siehe README.
 -/

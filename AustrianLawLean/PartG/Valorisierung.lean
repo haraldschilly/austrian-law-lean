@@ -52,7 +52,7 @@ den Rechtsgrund selbst (Verbraucherpreisindex 2015, Jahresdurchschnitt 2022: 8,5
 ## Nicht modelliert
 
 * Die Rechnung selbst (Index des Vorjahres, Aufrundung auf den nächsthöheren 5-Euro-Betrag); modelliert ist nur das Ergebnis, die verlautbarten Beträge.
-* Die Beträge, die § 14 Abs 2 nennt, aber die Verlautbarung nicht führt: § 2 Z 5b lit h (Einzelzuwendungen bis 150 Euro, siehe `PartG.Spenden.keineSpendeBagatell`); sie rechnen mit dem Wortlaut.
+* Die Beträge, die § 14 Abs 2 nennt, aber die Verlautbarung nicht führt: § 2 Z 5b lit h (Einzelzuwendungen bis 150 Euro, siehe `PartG.Spenden.keineSpendeBagatell`); sie rechnen mit dem Wortlaut. Der Verweis „§ 2 Z 5“ in § 14 Abs 2 stammt aus der Zeit, als dort ein Betrag von 100 Euro stand (BGBl. I Nr. 55/2019); siehe Issue #153 (teilweise) in `PartG.Spenden`.
 * Beträge ab 2027 und vor 2023 (die Rechtslage bis Ende 2022 war eine andere, siehe oben); die Verlautbarung vor 2022 erfolgte durch den Rechnungshof und liegt nicht vor. § 14 Abs 1 (Verfassungsbestimmung, Fördermittel nach § 3, Index 2010): nicht verlautbart gefunden, siehe `PartG.Foerderung`.
 
 Keine Rechtsauskunft. Siehe README.

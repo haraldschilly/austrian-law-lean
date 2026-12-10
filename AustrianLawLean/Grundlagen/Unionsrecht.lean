@@ -162,6 +162,14 @@ EuGH-Wortlaut aus EUR-Lex (siehe oben); was darüber hinausgeht, ist als Modella
   2003/88/EG entgegensteht“. Die Wörter „Charta“, „unmittelbar“ und „richtlinienkonform“ kommen im Entscheidungstext nicht vor;
   welchen Weg der OGH wählt (unmittelbare Wirkung der Charta unter Privaten oder richtlinienkonforme Auslegung), sagt der Text
   nicht. Der Gerichtshof selbst (C-684/16) ordnet beide Wege ein (siehe oben und Spannungen).
+* **OGH 8 ObS 1/25t** (30. 9. 2025, `ECLI:AT:OGH0002:2025:008OBS00001.25T.0930.000`, Entscheidungstext, Rz 24 f) und **8 ObS 1/26v**
+  (20. 5. 2026, `ECLI:AT:OGH0002:2026:008OBS00001.26V.0520.000`, Rz 5; beide zum IESG, also nicht unter Privaten):
+  Beide wiederholen RS0134421 und sprechen von einem „Vorrang des Unionsrechts“, der „nur so weit“ reiche, „wie Art 7 Abs 1
+  Arbeitszeit-RL einen bezahlten Mindestjahresurlaub von vier Wochen vorsieht“ (8 ObS 1/25t Rz 25). Art 31 Abs 2 GRC nennt 8 ObS 1/25t
+  Rz 24 nur als Wiedergabe von C-518/20 Rn 24 f und C-120/21 Rn 32 f („ausdrücklich verankert“); 8 ObS 1/26v nennt nur Art 7 Abs 1.
+  Auch diese Texte sagen nicht, ob der Vorrang über die Charta, die unmittelbare Wirkung der Richtlinie oder konforme Auslegung läuft
+  („Anwendungsvorrang“ steht in 8 ObS 1/25t nur in der Wiedergabe des Klagevorbringens). **Issue #113, teilweise:** Der Weg bleibt offen;
+  die Folgeentscheidungen belegen nur, dass der OGH bei Art 7 Abs 1 und „Vorrang des Unionsrechts“ bleibt.
 
 ## Spannungen
 
@@ -231,7 +239,7 @@ unbedingt und hinreichend genau, Staat) als einzige Bedingungen. Der Wortlaut de
   OGH nicht prüft); das Ergebnis von 8 ObA 23/23z (kein Verlust des unionsrechtlich gesicherten Urlaubs ohne Hinweis) trägt
   im Modell nur die konforme Auslegung oder die Charta. Der EuGH selbst (C-120/21, Tenor) nennt Art 7 RL 2003/88 und Art 31 Abs 2
   GRC gemeinsam; der OGH stützt sich in Rz 15 auf Art 7 Abs 1 der Richtlinie und sagt nicht, auf welchem Weg dieser unter Privaten
-  wirkt. Das Modell beschreibt daher einen möglichen Weg, nicht die Begründung des OGH.
+  wirkt. Das Modell beschreibt daher einen möglichen Weg, nicht die Begründung des OGH. (Issue #113, teilweise: auch 8 ObS 1/25t und 8 ObS 1/26v nennen den Weg nicht, siehe Rechtsprechung.)
 
 **Annahmen:** (1) `hinreichend` (unbedingt und hinreichend genau) ist ein Parameter je Bestimmung, auch bei Verordnungen (Annahme:
 „gilt unmittelbar“ im Wortlaut des Art 288 Abs 2 heißt nicht, dass jede Bestimmung ohne Durchführungsakt anwendbar ist; das ist

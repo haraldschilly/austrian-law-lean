@@ -61,7 +61,7 @@ open EPG.Aufteilung in
     dringend braucht?
     **Antwort:** Nein, im Modell: § 25 Abs 2 EPG nennt nur die Vereinbarung und das Angewiesensein des anderen
     Teils; die dritte Ausnahme des § 82 Abs 2 EheG (berücksichtigungswürdiger Bedarf eines gemeinsamen Kindes) steht im
-    EPG nicht. Ob § 43 Abs 1 Z 27 EPG die Lücke schließt, ist offen und nicht modelliert. Ist der andere Teil auf
+    EPG nicht. Ob § 43 Abs 1 Z 27 EPG die Lücke schließt, ist offen und nicht modelliert (die Erläuterungen nennen § 82 EheG als „relevant“, eine Entscheidung gibt es nicht). Ist der andere Teil auf
     die Wohnung angewiesen, wird sie dagegen aufgeteilt. -/
 theorem frage_kind_wohnung :
     let w : EheG.Aufteilung.Sache :=

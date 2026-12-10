@@ -13,9 +13,12 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG)
 * § 111a (Abfertigung bei Teilpension, seit 1. Jänner 2026) ist nicht modelliert (siehe „Nicht modelliert“).
 
 Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`). § 111 Abs 1 verweist allerdings für den Anwendungsbereich auf die „Ausführungsbestimmung zu § 31 des Landarbeitsgesetzes 1984“, also auf das
-frühere Landesrecht (Annahme 1); dieses selbst ist nicht modelliert.
+frühere Landesrecht (Annahme 1). **Issue #174 gelöst:** „anwendbar war“ heißt nicht „Beginn bis 31. 12. 2019“, sondern Beginn vor dem Stichtag des jeweiligen Landesausführungsgesetzes (für NÖ: vor dem 1. 1. 2003); wer danach, aber vor 2020 begann, hatte schon die Mitarbeitervorsorge, und § 111 greift nicht. Das Landesrecht selbst ist nicht modelliert; der Stichtag ist Parameter `landesStichtag` von `system`.
 
 Zitate:
+* **§ 86 Abs 1 LAG (`NOR40268877`, Abschnitt 9):** „Abschnitt 9 gilt für Arbeitsverhältnisse, die nicht unter § 111 fallen.“ (§ 111 und die Mitarbeitervorsorge teilen die Arbeitsverhältnisse also lückenlos auf.)
+* **§ 285 Abs 17 Z 2 LAG 1984 (Grundsatzbestimmung, `NOR40220757`, Fassung 31. 12. 2019):** Die Ausführungsgesetze der Länder haben vorzusehen, „dass … die Ausführungsbestimmungen zu § 31 auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn nach dem In-Kraft-Treten des Ausführungsgesetzes liegt, nicht mehr anzuwenden sind, jedoch weiterhin auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn vor diesem Zeitpunkt liegt.“ Z 3 hält die Ausführungsbestimmungen zu § 31 bei Wiedereinstellung, Fortsetzung mit Anrechnung von Vordienstzeiten und Konzernwechsel aufrecht (das ist der spätere § 111 Abs 2 LAG 2021).
+* **Beispiel eines Ausführungsgesetzes:** NÖ Landarbeitsordnung 1973, Art. VIII Übergangsbestimmungen zur 19. Novelle (`LNO40011445`, Fassung 31. 12. 2019), Abs 2: „Die Bestimmungen des § 30 sind auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn nach dem 31. Dezember 2002 liegt, nicht mehr anzuwenden, jedoch weiterhin auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn vor dem 1. Jänner 2003 liegt.“
 * **§ 111 Abs 1 LAG:** „Die Abs. 2 bis 9 sind auf Arbeitsverhältnisse anzuwenden, auf die bis zum Ablauf des 31. Dezember 2019 die jeweilige Ausführungsbestimmung zu § 31 des
   Landarbeitsgesetzes 1984 anwendbar war, solange kein Übertritt nach § 96 erfolgt ist.“
 * **§ 111 Abs 3 LAG:** „War die Arbeitnehmerin bzw. der Arbeitnehmer durch eine bestimmte Zeit ununterbrochen bei derselben Arbeitgeberin bzw. demselben Arbeitgeber oder in demselben Betrieb
@@ -48,10 +51,17 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
   Arbeitnehmers ist auch die Lehrzeit zu berücksichtigen.“ Das betrifft die Vorgängerbestimmung; ob und wie die Lehrzeit bei § 111 Abs 3 LAG 2021 zählt, ist hier nicht modelliert
   (Analogie; die vollen Arbeitsjahre sind Eingabe).
 
+**Issue #177, teilweise (Fristberechnung, § 902 und § 903 ABGB):** Weder § 111 Abs 7 Z 4 („spätestens drei Monate nach der Geburt“) noch § 95 Abs 2 („binnen sechs Monaten nach Beendigung“) sagt, wie die Frist zu rechnen ist; § 902 Abs 1 und 2 ABGB (`NOR12018626`) gilt für „eine durch Vertrag oder Gesetz bestimmte Frist“. Eine Entscheidung über die Berechnung einer Frist „nach der Geburt“ zu § 111 Abs 7 Z 4 LAG, zu § 31 LAG 1984 oder zur Parallelnorm § 23a Abs 3 AngG fand sich im RIS nicht (Abfragen `AngG §23a Abs3`, `ABGB §902`, `ABGB §903`). Die folgenden Rechtssätze betreffen die allgemeinen Regeln; ihre Übertragung auf die LAG-Fristen ist Analogie bzw. Lesart:
+* **OGH RS0017517** (`ECLI:AT:OGH0002:1977:RS0017517`, 2 Ob 213/77): „Beginnt die Verjährungsfrist - wie hier - am Unfallstag, dem 4.11.1973 zu laufen, dann wurde die am 4.11.1976 eingelangte Klage gemäß der Vorschrift des § 902 Abs 2 ABGB am letzten Tage der gemäß § 1489 ABGB anzuwendenden Verjährungsfrist und daher noch rechtzeitig bei Gericht eingebracht.“ Das ist der Tag gleicher Benennung für eine nach Jahren bestimmte Frist; zum fehlenden Tag im Zielmonat steht nur der Wortlaut des § 902 Abs 2 („auf den letzten Tag dieses Monats“).
+* **OGH RS0028133** (`ECLI:AT:OGH0002:1975:RS0028133`, 4 Ob 18/75, Norm „AngG §20“): „Gemäß § 902 ABGB ist der letzte Tag für die Erklärung der Kündigung bei einer Kündigungsfrist von sechs Wochen jener Wochentag, der seiner Benennung dem Wochentag entspricht, auf den der Kündigungstermin fällt.“ (Kündigungsfrist des AngG, nicht Abfertigungsfrist.)
+* **OGH RS0017537** (`ECLI:AT:OGH0002:1992:RS0017537`, 4 Ob 546/92, 1 Ob 37/93, 9 ObA 44/08y, 9 ObA 149/15z): „§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).“ Im Arbeitsrecht: **OGH 9 ObA 149/15z, 21. 12. 2015** (`ECLI:AT:OGH0002:2015:009OBA00149.15Z.1221.000`, `JJT_20151221_OGH0002_009OBA00149_15Z0000_000`): „Diese Regelung gilt, sofern gesetzlich nicht anderes bestimmt ist, für alle materiell-rechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie die Setzung einer Rücktrittsfrist“. Fällt der letzte Tag einer Erklärungsfrist auf einen Sonntag oder anerkannten Feiertag, gilt nach § 903 Satz 3 ABGB (`NOR12018627`) der nächstfolgende Werktag (ein Samstag ist im Wortlaut nicht genannt).
+Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erklärungen mit gesetzlicher Frist; das Modell rechnet sie nach § 902 Abs 2 (`Datum.plusMonate`). Dass gerade Abs 7 Z 4 oder § 95 Abs 2 LAG so zu rechnen sind, hat der OGH nach den Abfragen nicht entschieden (Analogie); § 903 Satz 3 ist im Modell nicht abgebildet (siehe „Nicht modelliert“).
+
 ## Befunde
 
-* **Zwei Systeme (`system_grenzen`):** Abs 3 bis 10 gelten nur für Arbeitsverhältnisse, die bis zum Ablauf des 31. 12. 2019 unter das alte Recht fielen, solange kein Übertritt nach § 96 erfolgt ist
-  (Lesart: Beginn bis 31. 12. 2019; Annahme 1). Wer erst 2020 beginnt (ohne Wiedereinstellungsfälle des Abs 2), fällt in die betriebliche Mitarbeitervorsorge (§§ 93 ff).
+* **Zwei Systeme (`system_grenzen`):** Abs 3 bis 10 gelten nur für Arbeitsverhältnisse, auf die bis zum Ablauf des 31. 12. 2019 die Ausführungsbestimmung zu § 31 LAG 1984 anwendbar war, solange kein Übertritt nach § 96 erfolgt ist.
+  Das sind nach § 285 Abs 17 Z 2 LAG 1984 nur Arbeitsverhältnisse mit Beginn **vor** dem Stichtag des Landesausführungsgesetzes (NÖ: 1. 1. 2003), nicht alle bis Ende 2019 begonnenen. Wer danach beginnt (ohne Abs 2), fällt in die betriebliche Mitarbeitervorsorge (§§ 93 ff, § 86 Abs 1).
+  Grenzfall der Frage: Beginn am 15. 5. 2003 bei Stichtag 1. 1. 2003 (NÖ) heißt Mitarbeitervorsorge; erst bei einem späteren Landesstichtag wäre das Verhältnis noch alt.
 * **Staffel in Prozent des Jahresentgelts (`prozent_staffel`):** nach 3 vollen Arbeitsjahren 12 %, 100 % nach 25 (12 + 22 mal 4), dann gleich bis zum 40.; die Stufe ab dem 40. Arbeitsjahr ist als
   Lesart gelesen (Annahme 2).
 * **Wer selbst kündigt, verliert den Anspruch, außer ein Fall des Abs 7 liegt vor (`anspruch_ausgaenge`):** Abs 5 schließt drei Beendigungen aus; Abs 7 lässt den Anspruch in fünf Fällen
@@ -68,15 +78,22 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
 
 ## Annahmen und Lesarten
 
-1. **Altes System („anwendbar war“):** gelesen als Beginn des Arbeitsverhältnisses bis zum 31. 12. 2019. Die Fälle des Abs 2 (Wiedereinstellung, Konzernwechsel) sind Parameter `abs2Fall`.
+1. **Altes System („anwendbar war“):** gelesen als vertraglich vereinbarter Beginn des Arbeitsverhältnisses vor dem Stichtag des Landesausführungsgesetzes zu § 285 Abs 17 LAG 1984 (Issue #174 gelöst, Quellen im Kopf; der Stichtag ist Parameter, NÖ: 1. 1. 2003; die Stichtage der übrigen Länder sind hier nicht geprüft). Die Fälle des Abs 2 (Wiedereinstellung, Konzernwechsel) sind Parameter `abs2Fall`.
 2. **40. Arbeitsjahr:** „Vom vollen 40. Arbeitsjahr an erhöht sich die Abfertigung für jedes weitere volle Arbeitsjahr um 3%“ wird so gelesen, dass das 40. Arbeitsjahr die Ausgangsstufe ist
-   (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue-Kandidat).
+   (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue #175).
+   **Issue #175, teilweise (Normgeschichte):** Der Satz steht mit „Dienstjahr“ schon in § 31 Abs 1 LAG 1984 (`NOR40212567`, Fassung
+   bis 31. 12. 2019): „Vom vollen 40. Dienstjahr an erhöht sich die Abfertigung für jedes weitere volle Dienstjahr um 3 vH.“ Das
+   Ausführungsgesetz in NÖ (§ 30 Abs 1 NÖ Landarbeitsordnung 1973, `LNO40041369`, bis 30. 6. 2021) nennt die Bezugsgröße: „um 3 % des
+   Jahresentgeltes“; das stützt, dass die 3 Prozentpunkte des Jahresentgelts sind (wie im Modell), entscheidet aber nicht, ob
+   schon das 40. Jahr sie bringt. Rechtsprechung zur 40-Jahres-Stufe fand sich auch zum Vorgängerrecht nicht (RIS Justiz, Norm
+   „LAG §31“ und Volltext „40. Dienstjahr“).
 3. Das Mindestausmaß wird in Cent aufgerundet („Mindestausmaß“); das Jahresentgelt (Barlohn plus Naturalbezüge nach Abs 4) ist Parameter.
 4. Der erste Tag der Raten ist der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Lesart: „drittfolgend“ = Monat der Auflösung plus drei).
-5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`).
+5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`; Ereignistag ist die Beendigung). **Issue #177, teilweise:** Die allgemeine Regel stützen OGH RS0017517 und, für Erklärungsfristen im Arbeitsrecht, § 903 Satz 3 ABGB nach OGH 9 ObA 149/15z (siehe Rechtsprechung); eine Entscheidung gerade zu § 95 Abs 2 oder § 111 Abs 7 Z 4 LAG fand sich nicht (Analogie). Für „spätestens drei Monate nach der Geburt“ gälte dieselbe Rechnung (`frist_nach_geburt`: Geburt 31. 5. 2027, Ende 31. 8. 2027; Geburt 30. 11. 2026, Ende 28. 2. 2027); Abs 7 Z 4 selbst ist nicht modelliert (nur `abs7Fall`).
 
 ## Nicht modelliert
 
+* § 903 Satz 3 ABGB (fällt das Fristende auf einen Sonntag oder anerkannten Feiertag, gilt der nächste Werktag; Issue #177): `verfuegungsfristEnde` rechnet ohne diese Verschiebung und nennt dann ein um Tage zu frühes Ende; Kalender und Feiertage sind nicht modelliert.
 * § 111a (Abfertigung bei Teilpension), Teilzeit und geringfügige Beschäftigung (Abs 9), das Jahresentgelt im Einzelnen (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
   Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
   Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
@@ -98,14 +115,16 @@ inductive System where
   | mitarbeitervorsorge
   deriving DecidableEq, Repr
 
-/-- § 111 Abs 1, 2 und § 96: Abfertigung alt gilt für Arbeitsverhältnisse mit Beginn bis 31. 12. 2019 ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). -/
-def system (beginn : Datum) (uebertritt abs2Fall : Bool) : System :=
-  if (Datum.le beginn ⟨2019, 12, 31⟩ && !uebertritt) || abs2Fall then .abfertigungAlt else .mitarbeitervorsorge
+/-- § 111 Abs 1, 2 und § 96 mit § 285 Abs 17 Z 2 und 3 LAG 1984: Abfertigung alt gilt für Arbeitsverhältnisse mit (vertraglich vereinbartem) Beginn vor dem `landesStichtag` (erster Tag, ab dem im jeweiligen Land die Abfertigung neu gilt; NÖ: 1. 1. 2003) ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). Der Stichtag ist Parameter; ist er nach 2019, gilt trotzdem nur das, was bis 31. 12. 2019 anwendbar war. -/
+def system (beginn : Datum) (landesStichtag : Datum) (uebertritt abs2Fall : Bool) : System :=
+  if (Datum.le beginn ⟨2019, 12, 31⟩ && Datum.lt beginn landesStichtag && !uebertritt) || abs2Fall then .abfertigungAlt else .mitarbeitervorsorge
 
-/-- Befund (§ 111 Abs 1, beidseitig): Beginn am 31. 12. 2019 alt, am 1. 1. 2020 neu; Übertritt nach § 96 führt in die Mitarbeitervorsorge; Abs 2 holt ein Verhältnis ab 2020 zurück ins alte System. -/
+/-- Befund (§ 111 Abs 1, beidseitig; Issue #174): Mit Landesstichtag 1. 1. 2003 (NÖ): Beginn am 31. 12. 2002 alt, am 1. 1. 2003 und am 15. 5. 2003 Mitarbeitervorsorge; bei einem späteren Landesstichtag (1. 7. 2003) ist der 15. 5. 2003 noch alt; Übertritt nach § 96 führt in die Mitarbeitervorsorge; Abs 2 holt ein Verhältnis ab 2020 zurück ins alte System; ein Stichtag nach 2019 verlängert das alte System nicht über den 31. 12. 2019 hinaus. -/
 theorem system_grenzen :
-    system ⟨2019, 12, 31⟩ false false = .abfertigungAlt ∧ system ⟨2020, 1, 1⟩ false false = .mitarbeitervorsorge ∧
-    system ⟨2010, 5, 1⟩ true false = .mitarbeitervorsorge ∧ system ⟨2020, 1, 1⟩ false true = .abfertigungAlt := by decide
+    system ⟨2002, 12, 31⟩ ⟨2003, 1, 1⟩ false false = .abfertigungAlt ∧ system ⟨2003, 1, 1⟩ ⟨2003, 1, 1⟩ false false = .mitarbeitervorsorge ∧
+    system ⟨2003, 5, 15⟩ ⟨2003, 1, 1⟩ false false = .mitarbeitervorsorge ∧ system ⟨2003, 5, 15⟩ ⟨2003, 7, 1⟩ false false = .abfertigungAlt ∧
+    system ⟨2002, 5, 1⟩ ⟨2003, 1, 1⟩ true false = .mitarbeitervorsorge ∧ system ⟨2020, 1, 1⟩ ⟨2003, 1, 1⟩ false true = .abfertigungAlt ∧
+    system ⟨2020, 1, 1⟩ ⟨2021, 1, 1⟩ false false = .mitarbeitervorsorge := by decide
 
 /-- § 111 Abs 3 LAG: Mindestausmaß der Abfertigung in Prozent des Jahresentgelts nach `j` vollen Arbeitsjahren: 0 unter drei Jahren, 12 % nach drei, plus 4 Punkte je weiterem Jahr
     bis zum 25. (100 %), dann 100 bis zum 40., danach 3 Punkte je weiterem Jahr (Annahme 2). -/
@@ -283,5 +302,10 @@ theorem verfuegungsfrist_grenzen :
     weiterZuVeranlagen ⟨2027, 1, 31⟩ none ⟨2027, 7, 31⟩ = false ∧ weiterZuVeranlagen ⟨2027, 1, 31⟩ none ⟨2027, 8, 1⟩ = true ∧
     weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2028, 3, 31⟩) ⟨2028, 9, 30⟩ = false ∧ weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2028, 3, 31⟩) ⟨2028, 10, 1⟩ = true ∧
     weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2027, 1, 15⟩) ⟨2027, 8, 1⟩ = true := by decide +kernel
+
+/-- Befund (§ 111 Abs 7 Z 4, Lesart § 902 Abs 2 ABGB; Issue #177, beidseitig): „Spätestens drei Monate nach der Geburt“ endet am Tag gleicher Benennung: Geburt 31. 5. 2027 gibt 31. 8. 2027 (nicht 30. 8.); fehlt der Tag im Zielmonat, am letzten Tag des Monats (30. 11. 2026 gibt 28. 2. 2027); der Tag nach dem Ende liegt außerhalb. Ohne § 903 Satz 3 ABGB (Sonntag, Feiertag). -/
+theorem frist_nach_geburt :
+    (⟨2027, 5, 31⟩ : Datum).plusMonate 3 = ⟨2027, 8, 31⟩ ∧ (⟨2026, 11, 30⟩ : Datum).plusMonate 3 = ⟨2027, 2, 28⟩ ∧
+    Datum.le ⟨2027, 8, 31⟩ ((⟨2027, 5, 31⟩ : Datum).plusMonate 3) ∧ ¬ Datum.le ⟨2027, 9, 1⟩ ((⟨2027, 5, 31⟩ : Datum).plusMonate 3) := by decide +kernel
 
 end AustrianLawLean.LAG.Abfertigung

@@ -43,6 +43,8 @@ Abgefragt am 9. 12. 2026: VwGH und VfGH zu `SchOG §40 Abs2`, `SchOG §40 Abs3` 
 die beiden VwGH-Rechtssätze zu § 40 Abs 1 (2011/10/0173) stehen bei `SchOG.Zugang`. Zu Abs 2, 3 und § 55 Abs 1a ist keine
 Rechtsprechung gefunden worden.
 
+Materialien (keine Rechtsprechung): ErläutRV 373 BlgNR XXVI. GP (BGBl. I Nr. 101/2018), Zu Z 31 und Zu Z 34, siehe Annahme 1.
+
 ## Befunde
 
 * **Je Fach, nicht pauschal (`pruefung_nur_in_defizitfaechern`):** Wer in nur einem leistungsdifferenzierten Fach „Gut“
@@ -59,7 +61,7 @@ Rechtsprechung gefunden worden.
 
 **Annahmen:** (1) Der Wortlaut der Abs 2 und 3 setzt dieselbe Schwelle („nicht schlechter als mit Gut“) „gemäß dem höheren
 Leistungsniveau oder gemäß dem niedrigeren Leistungsniveau“; das Modell rechnet daher mit der Note allein, das
-Leistungsniveau ändert die Schwelle nicht. Ob das so gemeint ist, sagt keine Entscheidung (Issue-Kandidat). (2) Die
+Leistungsniveau ändert die Schwelle nicht. *Issue #189, teilweise:* Keine Entscheidung, aber die Materialien lesen den Wortlaut ebenso (ErläutRV 373 BlgNR XXVI. GP, Zu Z 31 (§ 40 Abs. 2 und 3), Seite 4: „… in allen leistungsdifferenzierten Pflichtgegenständen gemäß dem Leistungsniveau „Standard AHS“ oder gemäß dem Leistungsniveau „Standard“ nicht schlechter als mit „Gut“ beurteilt wurden“ (Abs 2) und „… gemäß dem höheren Leistungsniveau oder gemäß dem niedrigeren Leistungsniveau nicht schlechter als mit „Gut“ beurteilt wurden“ (Abs 3)). Anders als in § 55 Abs 1a, wo „Standard AHS“ jede Note genügt (`bms_niveau_grenze`), nennt § 40 die Schwelle „Gut“ für beide Niveaus. Materialien binden Gerichte nicht; eine Entscheidung von VwGH oder VfGH zu § 40 Abs 2 oder 3 gibt es nicht (null Treffer). (2) Die
 relevanten Fächer liefert der Aufrufer: Bei der 1. Klasse (Abs 2 Z 1) Deutsch, Mathematik und Lebende Fremdsprache, sonst alle
 leistungsdifferenzierten Pflichtgegenstände (6. bis 8. Schulstufe: Deutsch, Mathematik, Lebende Fremdsprache). (3) Ein
 „Standard AHS“-Beurteilung genügt nach dem Wortlaut unabhängig von der Note (§ 55 Abs 1a); dass der erfolgreiche Abschluss
