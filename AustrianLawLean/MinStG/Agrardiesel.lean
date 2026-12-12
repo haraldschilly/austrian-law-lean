@@ -138,7 +138,7 @@ theorem kuerzung_im_zeitraum :
 /-- Befund: 1 000 pauschalierte Liter geben 2025 sowohl 70 Euro nach § 7 MinStG als auch 165 Euro nach § 25 NEHG, zusammen 235
     Euro; das Modell schließt die beiden Maßnahmen nicht gegeneinander aus (siehe Befund oben). -/
 theorem beide_massnahmen_2025 :
-    verguetungCent true 1000 + (NEHG.Entlastung.entlastungCent 2025 1000 {}).getD 0 = 23500 := by
+    verguetungCent true 1000 + (NEHG.Entlastung.entlastungCent 2025 1000 NEHG.Entlastung.musterAntrag).getD 0 = 23500 := by
   decide
 
 /-- Die Kürzung hält die Obergrenze ein: Für ein beantragtes Gesamtvolumen im Zeitraum III ist der Gesamtbetrag nach der Kürzung

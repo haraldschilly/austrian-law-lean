@@ -447,11 +447,25 @@ inductive Ausgang where
     (`vorjahr` für das vorangegangene Kalenderjahr, `laufend` für die ersten drei Quartale, beide schon annualisiert, wie sie die
     AEA nach Abs 3 liefert; `vorjahr` positiv). § 10 Abs 2 (`NOR40262181`): „Überschreitet … 12,5 Prozent“: `laufend > 1,125 · vorjahr`, ganzzahlig
     `9 · vorjahr < 8 · laufend`; „Unterschreitet … -12,5 Prozent“: `laufend < 0,875 · vorjahr`, also `8 · laufend < 7 · vorjahr`.
-    Genau 12,5 Prozent in eine der beiden Richtungen löst nichts aus. -/
+    Genau 12,5 Prozent in eine der beiden Richtungen löst nichts aus. **Vorjahresindex 0** ist im Gesetz nicht geregelt (§ 10 Abs 2
+    rechnet mit einer »durchschnittlichen Veränderung« bezogen auf das vorangegangene Kalenderjahr, die bei 0 nicht erklärt ist); die Funktion
+    ist dort trotzdem total: Jeder positive laufende Wert gilt als Überschreitung, `0/0` als unverändert (`ausgang_vorjahr_null`).
+    Festlegung des Modells außerhalb des Gesetzes, kein Befund. -/
 def ausgang (vorjahr laufend : Nat) : Ausgang :=
   if 9 * vorjahr < 8 * laufend then .halbiert
   else if 8 * laufend < 7 * vorjahr then .angehoben
   else .unveraendert
+
+/-- Außerhalb des Gesetzes (Vorjahresindex 0, kein Fall des § 10 Abs 2): jeder positive laufende Wert gilt als Überschreitung,
+    `0/0` als unverändert. Ausgewiesen: Festlegung des Modells, kein Befund. -/
+theorem ausgang_vorjahr_null (l : Nat) : ausgang 0 l = if 0 < l then .halbiert else .unveraendert := by
+  unfold ausgang
+  by_cases h : 0 < l
+  · have h1 : 9 * 0 < 8 * l := by omega
+    simp [h, h1]
+  · have h0 : l = 0 := by omega
+    subst h0
+    simp
 
 /-- § 10 Abs 2 Satz 2 bis 5: der Ausgabewert für das Jahr `jahr + 1` in Cent, wenn der Mechanismus im Jahr `jahr` mit `a`
     ausgeht: der Wert des Jahres `jahr` nach Abs 1 plus der halbe, ganze oder anderthalbfache Erhöhungsbetrag. **Lesart:** Der

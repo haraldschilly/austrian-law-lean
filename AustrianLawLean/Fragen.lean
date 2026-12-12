@@ -1056,10 +1056,10 @@ theorem verkehr_probezeit_0_2_promille :
     FSG), dazu eine Geldstrafe von 400 bis 6000 Euro (§ 99 Abs 2e StVO). Auf der Autobahn sind 41 km/h
     zu viel „nur“ § 99 Abs 2d StVO (200 bis 5000 Euro); entzogen wird erst ab mehr als 50 km/h. -/
 theorem verkehr_91_im_ortsgebiet :
-    StVO.Geschwindigkeit.entziehung .ortsgebiet 41 {} = .dauer (.fix 1) ∧
+    StVO.Geschwindigkeit.entziehung .ortsgebiet 41 StVO.Geschwindigkeit.gemessenErstmals = .dauer (.fix 1) ∧
     StVO.Geschwindigkeit.strafrahmen (StVO.Geschwindigkeit.strafstufe .ortsgebiet 41)
       = (400, 6000) ∧
-    StVO.Geschwindigkeit.entziehung .autobahn 41 {} = .keineBestimmteTatsache ∧
+    StVO.Geschwindigkeit.entziehung .autobahn 41 StVO.Geschwindigkeit.gemessenErstmals = .keineBestimmteTatsache ∧
     StVO.Geschwindigkeit.strafrahmen (StVO.Geschwindigkeit.strafstufe .autobahn 41)
       = (200, 5000) :=
   ⟨by decide, by decide, by decide, by decide⟩

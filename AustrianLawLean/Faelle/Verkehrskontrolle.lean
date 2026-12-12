@@ -89,8 +89,8 @@ theorem mara_alkohol_und_geschwindigkeit :
     ueberschreitung = 23 ∧
     Geschwindigkeit.strafstufe .ortsgebiet ueberschreitung = .abs3litA ∧
     Geschwindigkeit.strafrahmen .abs3litA = (0, 726) ∧
-    Geschwindigkeit.schwererVerstossProbezeit .ortsgebiet ueberschreitung {} = true ∧
-    Geschwindigkeit.entziehung .ortsgebiet ueberschreitung {} = .keineBestimmteTatsache := by
+    Geschwindigkeit.schwererVerstossProbezeit .ortsgebiet ueberschreitung Geschwindigkeit.gemessenErstmals = true ∧
+    Geschwindigkeit.entziehung .ortsgebiet ueberschreitung Geschwindigkeit.gemessenErstmals = .keineBestimmteTatsache := by
   decide
 
 /-- Maras Führerscheinregister: Vormerkung im Oktober 2025 (Monat 0); der 4. Dezember 2026 ist
@@ -138,7 +138,7 @@ theorem variante_0_9_promille_und_45_zu_schnell :
     Alkohol.sanktion mara (.atemluft 45) = .geldstrafe ⟨800, 3700⟩ ∧
     Geschwindigkeit.strafstufe .ortsgebiet 45 = .abs2e ∧
     Geschwindigkeit.strafrahmen .abs2e = (400, 6000) ∧
-    Geschwindigkeit.entziehung .ortsgebiet 45 { zugleichAlkoholdelikt := true }
+    Geschwindigkeit.entziehung .ortsgebiet 45 { Geschwindigkeit.gemessenErstmals with zugleichAlkoholdelikt := true }
       = .nachAlkoholregel ∧
     Alkohol.entziehungsdauer .abs1b {} { auchZ4bisZ6 := true } = .mindestens 3 ∧
     Alkohol.entziehungsdauer .abs1b {} {} = .fix 1 ∧

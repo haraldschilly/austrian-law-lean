@@ -138,19 +138,23 @@ def obergrenzeLandForst : Nat → Option Nat
 /-- Die Angaben zum Antrag auf Entlastung der Land- und Forstwirtschaft. -/
 structure Antrag where
   /-- § 25 Abs 1: Gasöl gemäß Anlage 1 oder Anlage 3. -/
-  gasoel : Bool := true
+  gasoel : Bool
   /-- § 25 Abs 1: verwendet in land- oder forstwirtschaftlichen Fahrzeugen, Maschinen und Geräten zum Antrieb unmittelbar im
       Zusammenhang mit der Haupttätigkeit. -/
-  landForstVerwendung : Bool := true
+  landForstVerwendung : Bool
   /-- § 25 Abs 2: der Antragsteller ist Betriebsinhaber eines land- oder forstwirtschaftlichen Betriebes. -/
-  betriebsinhaber : Bool := true
+  betriebsinhaber : Bool
   /-- § 24 Abs 4: Handelsteilnehmer, der den Energieträger nicht selbst verwendet. -/
-  handelsteilnehmerOhneEigenverbrauch : Bool := false
+  handelsteilnehmerOhneEigenverbrauch : Bool
   /-- § 24 Abs 5 Z 1: Unternehmen in Schwierigkeiten. -/
-  inSchwierigkeiten : Bool := false
+  inSchwierigkeiten : Bool
   /-- § 24 Abs 5 Z 2: Rückforderungsanordnung nicht befolgt. -/
-  rueckforderungOffen : Bool := false
+  rueckforderungOffen : Bool
   deriving DecidableEq, Repr
+
+/-- Musterantrag der Beispiele (Annahme des Beispiels): Gasöl in der Land- und Forstwirtschaft, Betriebsinhaber, kein Ausschluss
+    nach § 24 Abs 4 und 5. -/
+def musterAntrag : Antrag := ⟨true, true, true, false, false, false⟩
 
 /-- § 24 Abs 4 und 5, § 25 Abs 1 und 2: Entlastungsberechtigt, wenn Gasöl in der Land- oder Forstwirtschaft verwendet wird, der
     Antragsteller Betriebsinhaber ist und kein Ausschluss besteht. -/
@@ -181,22 +185,24 @@ theorem mehrbelastung_staffel :
     ist im RIS nicht gefunden, Stand 12. Dezember 2026). -/
 theorem mehrbelastung_2026_offen :
     mehrbelastung 2026 = none ∧ mehrbelastung 2027 = none ∧
-    entlastungCent 2026 1000 {} = none ∧ entlastungCent 2027 1000 {} = none := by
+    entlastungCent 2026 1000 musterAntrag = none ∧ entlastungCent 2027 1000 musterAntrag = none := by
   decide
 
 /-- Rechenbeispiel: 1 000 Liter Gasöl 2025 geben 165 Euro (16 500 Cent), 2024 135 Euro; 100 Liter 2023 9,75 Euro (975 Cent). -/
 theorem entlastung_beispiele :
-    entlastungCent 2025 1000 {} = some 16500 ∧ entlastungCent 2024 1000 {} = some 13500 ∧
-    entlastungCent 2023 100 {} = some 975 := by
+    entlastungCent 2025 1000 musterAntrag = some 16500 ∧ entlastungCent 2024 1000 musterAntrag = some 13500 ∧
+    entlastungCent 2023 100 musterAntrag = some 975 := by
   decide
 
 /-- Befund: Die Entlastung gibt es nur für Betriebsinhaber, die Gasöl in der Land- oder Forstwirtschaft einsetzen: Wer privat
     tankt, kein Gasöl verwendet, oder wessen Betrieb in Schwierigkeiten ist, hat keinen Anspruch. -/
 theorem entlastung_nur_betriebsinhaber :
-    berechtigt {} = true ∧ berechtigt { betriebsinhaber := false } = false ∧
-    berechtigt { landForstVerwendung := false } = false ∧ berechtigt { gasoel := false } = false ∧
-    berechtigt { handelsteilnehmerOhneEigenverbrauch := true } = false ∧
-    berechtigt { inSchwierigkeiten := true } = false ∧ berechtigt { rueckforderungOffen := true } = false := by
+    berechtigt musterAntrag = true ∧ berechtigt { musterAntrag with betriebsinhaber := false } = false ∧
+    berechtigt { musterAntrag with landForstVerwendung := false } = false ∧
+    berechtigt { musterAntrag with gasoel := false } = false ∧
+    berechtigt { musterAntrag with handelsteilnehmerOhneEigenverbrauch := true } = false ∧
+    berechtigt { musterAntrag with inSchwierigkeiten := true } = false ∧
+    berechtigt { musterAntrag with rueckforderungOffen := true } = false := by
   decide
 
 /-- Befund (Rechnung): Die Beträge 2023 bis 2025 sind Ausgabewert (Cent je Tonne) mal 3 durch 10 in Hundertstel Cent je Liter

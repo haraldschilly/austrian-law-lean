@@ -125,7 +125,8 @@ theorem lukas_strafe :
     StVO.Geschwindigkeit.strafstufe .ortsgebiet (66 - StVO.Geschwindigkeit.zulaessig .ortsgebiet)
       = .abs3litA ∧
     StVO.Geschwindigkeit.strafrahmen .abs3litA = (0, 726) ∧
-    StVO.Geschwindigkeit.entziehung .ortsgebiet (66 - StVO.Geschwindigkeit.zulaessig .ortsgebiet) {}
+    StVO.Geschwindigkeit.entziehung .ortsgebiet (66 - StVO.Geschwindigkeit.zulaessig .ortsgebiet)
+      StVO.Geschwindigkeit.gemessenErstmals
       = .keineBestimmteTatsache := by
   decide
 

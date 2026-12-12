@@ -296,15 +296,19 @@ theorem mehr_ueberschreitung_nie_mildere_stufe (s : Strassenart) (u₁ u₂ : Na
 /-- Umstände der Messung und Vorgeschichte. -/
 structure Umstaende where
   /-- § 7 Abs 3 Z 4, § 4 Abs 6 Z 2 FSG: mit einem technischen Hilfsmittel festgestellt. -/
-  technischGemessen : Bool := true
+  technischGemessen : Bool
   /-- § 26 Abs 3 Satz 2: frühere Übertretung nach § 7 Abs 3 Z 4 innerhalb von vier Jahren;
-      `some true`, wenn sie qualifiziert (Z 2) war. -/
-  fruehereZ4BinnenVierJahren : Option Bool := none
+      `none`, wenn es keine gab, `some true`, wenn sie qualifiziert (Z 2) war, sonst `some false`. -/
+  fruehereZ4BinnenVierJahren : Option Bool
   /-- § 26 Abs 2a Satz 2: frühere Übertretung nach § 7 Abs 3 Z 3 innerhalb von vier Jahren. -/
-  fruehereZ3BinnenVierJahren : Bool := false
+  fruehereZ3BinnenVierJahren : Bool
   /-- § 26 Abs 3: zugleich eine Übertretung nach § 26 Abs 1 oder 2 (Alkohol). -/
-  zugleichAlkoholdelikt : Bool := false
+  zugleichAlkoholdelikt : Bool
   deriving DecidableEq, Repr
+
+/-- Umstände der Beispiele (Annahme des Beispiels): technisch gemessen, keine frühere Übertretung nach § 7 Abs 3 Z 3 oder Z 4
+    binnen vier Jahren, kein zugleich begangenes Alkoholdelikt. -/
+def gemessenErstmals : Umstaende := ⟨true, none, false, false⟩
 
 /-- Ergebnis für die Lenkberechtigung. -/
 inductive Entziehung where
@@ -342,9 +346,9 @@ def schwererVerstossProbezeit (s : Strassenart) (ueberschreitung : Nat) (u : Ums
     ein Monat Entziehung; auf der Autobahn § 99 Abs 2d StVO ohne Entziehung. -/
 theorem autobahn_und_ortsgebiet_41_zu_schnell :
     zulaessig .ortsgebiet + 41 = 91 ∧ strafstufe .ortsgebiet 41 = .abs2e ∧
-    entziehung .ortsgebiet 41 {} = .dauer (.fix 1) ∧
+    entziehung .ortsgebiet 41 gemessenErstmals = .dauer (.fix 1) ∧
     zulaessig .autobahn + 41 = 171 ∧ strafstufe .autobahn 41 = .abs2d ∧
-    entziehung .autobahn 41 {} = .keineBestimmteTatsache := by
+    entziehung .autobahn 41 gemessenErstmals = .keineBestimmteTatsache := by
   decide
 
 /-- Befund: 21 km/h zu schnell im Ortsgebiet (71 statt 50) ist nur § 99 Abs 3 lit a StVO, in der
@@ -352,10 +356,10 @@ theorem autobahn_und_ortsgebiet_41_zu_schnell :
     wären 21 km/h keiner. -/
 theorem probefuehrerschein_21_im_ortsgebiet :
     strafstufe .ortsgebiet 21 = .abs3litA ∧ strafrahmen .abs3litA = (0, 726) ∧
-    schwererVerstossProbezeit .ortsgebiet 21 {} = true ∧
-    entziehung .ortsgebiet 21 {} = .keineBestimmteTatsache ∧
-    schwererVerstossProbezeit .autobahn 21 {} = false ∧
-    schwererVerstossProbezeit .autobahn 41 {} = true := by
+    schwererVerstossProbezeit .ortsgebiet 21 gemessenErstmals = true ∧
+    entziehung .ortsgebiet 21 gemessenErstmals = .keineBestimmteTatsache ∧
+    schwererVerstossProbezeit .autobahn 21 gemessenErstmals = false ∧
+    schwererVerstossProbezeit .autobahn 41 gemessenErstmals = true := by
   decide
 
 /-- Befund: Bis einschließlich 40 km/h im Ortsgebiet bzw. 50 km/h außerhalb gibt es aus der
@@ -374,11 +378,11 @@ theorem unter_schwelle_keine_entziehung (s : Strassenart) (ueberschreitung : Nat
     Bei 61 km/h zu schnell sind es mindestens drei Monate (§ 26 Abs 3 Z 2). -/
 theorem raser_81_im_ortsgebiet :
     strafstufe .ortsgebiet 81 = .abs2f ∧ strafrahmen .abs2f = (500, 7500) ∧
-    entziehung .ortsgebiet 81 {} = .dauer (.mindestens 6) ∧
-    entziehung .ortsgebiet 81 { technischGemessen := false } = .dauer (.mindestens 6) ∧
-    entziehung .ortsgebiet 61 {} = .dauer (.mindestens 3) ∧
-    entziehung .ortsgebiet 45 { fruehereZ4BinnenVierJahren := some false } = .dauer (.mindestens 3) ∧
-    entziehung .ortsgebiet 45 { fruehereZ4BinnenVierJahren := some true } = .dauer (.mindestens 6) := by
+    entziehung .ortsgebiet 81 gemessenErstmals = .dauer (.mindestens 6) ∧
+    entziehung .ortsgebiet 81 { gemessenErstmals with technischGemessen := false } = .dauer (.mindestens 6) ∧
+    entziehung .ortsgebiet 61 gemessenErstmals = .dauer (.mindestens 3) ∧
+    entziehung .ortsgebiet 45 { gemessenErstmals with fruehereZ4BinnenVierJahren := some false } = .dauer (.mindestens 3) ∧
+    entziehung .ortsgebiet 45 { gemessenErstmals with fruehereZ4BinnenVierJahren := some true } = .dauer (.mindestens 6) := by
   decide
 
 /-! ## Grenzen beidseitig
@@ -410,40 +414,40 @@ theorem strafstufe_grenzen_ausserhalb (s : Strassenart) (h : s.imOrtsgebiet = fa
     keine Umstände nach § 7 Abs 3 Z 3) erst ab 81 km/h; mit solchen Umständen auch darunter, siehe
     `anwendung_vwgh_2002_11_0135`. -/
 theorem entziehung_grenzen_ortsgebiet :
-    entziehung .ortsgebiet 40 {} = .keineBestimmteTatsache ∧
-    entziehung .ortsgebiet 41 {} = .dauer (.fix 1) ∧
-    entziehung .ortsgebiet 60 {} = .dauer (.fix 1) ∧
-    entziehung .ortsgebiet 61 {} = .dauer (.mindestens 3) ∧
-    entziehung .ortsgebiet 80 {} = .dauer (.mindestens 3) ∧
-    entziehung .ortsgebiet 81 {} = .dauer (.mindestens 6) ∧
-    entziehung .ortsgebiet 80 { technischGemessen := false } = .keineBestimmteTatsache ∧
-    entziehung .ortsgebiet 81 { technischGemessen := false } = .dauer (.mindestens 6) := by
+    entziehung .ortsgebiet 40 gemessenErstmals = .keineBestimmteTatsache ∧
+    entziehung .ortsgebiet 41 gemessenErstmals = .dauer (.fix 1) ∧
+    entziehung .ortsgebiet 60 gemessenErstmals = .dauer (.fix 1) ∧
+    entziehung .ortsgebiet 61 gemessenErstmals = .dauer (.mindestens 3) ∧
+    entziehung .ortsgebiet 80 gemessenErstmals = .dauer (.mindestens 3) ∧
+    entziehung .ortsgebiet 81 gemessenErstmals = .dauer (.mindestens 6) ∧
+    entziehung .ortsgebiet 80 { gemessenErstmals with technischGemessen := false } = .keineBestimmteTatsache ∧
+    entziehung .ortsgebiet 81 { gemessenErstmals with technischGemessen := false } = .dauer (.mindestens 6) := by
   decide
 
 /-- Dieselben Grenzen außerhalb des Ortsgebiets (Autobahn und übrige Freilandstraße): 50 und 51, 70 und 71,
     90 und 91 km/h; ohne technisches Hilfsmittel nach `entziehung` (Annahme 4) erst ab 91 km/h. -/
 theorem entziehung_grenzen_ausserhalb (s : Strassenart) (h : s.imOrtsgebiet = false) :
-    entziehung s 50 {} = .keineBestimmteTatsache ∧
-    entziehung s 51 {} = .dauer (.fix 1) ∧
-    entziehung s 70 {} = .dauer (.fix 1) ∧
-    entziehung s 71 {} = .dauer (.mindestens 3) ∧
-    entziehung s 90 {} = .dauer (.mindestens 3) ∧
-    entziehung s 91 {} = .dauer (.mindestens 6) ∧
-    entziehung s 90 { technischGemessen := false } = .keineBestimmteTatsache ∧
-    entziehung s 91 { technischGemessen := false } = .dauer (.mindestens 6) := by
+    entziehung s 50 gemessenErstmals = .keineBestimmteTatsache ∧
+    entziehung s 51 gemessenErstmals = .dauer (.fix 1) ∧
+    entziehung s 70 gemessenErstmals = .dauer (.fix 1) ∧
+    entziehung s 71 gemessenErstmals = .dauer (.mindestens 3) ∧
+    entziehung s 90 gemessenErstmals = .dauer (.mindestens 3) ∧
+    entziehung s 91 gemessenErstmals = .dauer (.mindestens 6) ∧
+    entziehung s 90 { gemessenErstmals with technischGemessen := false } = .keineBestimmteTatsache ∧
+    entziehung s 91 { gemessenErstmals with technischGemessen := false } = .dauer (.mindestens 6) := by
   cases s <;> simp [Strassenart.imOrtsgebiet] at h <;> decide
 
 /-- § 4 Abs 6 Z 2 FSG: schwerer Verstoß in der Probezeit ab 21 km/h im Ortsgebiet und ab 41 km/h auf
     Freilandstraßen (Autobahn nach Annahme 2 eingeschlossen); 20 und 40 km/h sind es noch nicht. Ohne
     technisches Hilfsmittel nie. -/
 theorem probezeit_grenzen :
-    schwererVerstossProbezeit .ortsgebiet 20 {} = false ∧
-    schwererVerstossProbezeit .ortsgebiet 21 {} = true ∧
-    schwererVerstossProbezeit .freilandstrasse 40 {} = false ∧
-    schwererVerstossProbezeit .freilandstrasse 41 {} = true ∧
-    schwererVerstossProbezeit .autobahn 40 {} = false ∧
-    schwererVerstossProbezeit .autobahn 41 {} = true ∧
-    schwererVerstossProbezeit .ortsgebiet 100 { technischGemessen := false } = false := by
+    schwererVerstossProbezeit .ortsgebiet 20 gemessenErstmals = false ∧
+    schwererVerstossProbezeit .ortsgebiet 21 gemessenErstmals = true ∧
+    schwererVerstossProbezeit .freilandstrasse 40 gemessenErstmals = false ∧
+    schwererVerstossProbezeit .freilandstrasse 41 gemessenErstmals = true ∧
+    schwererVerstossProbezeit .autobahn 40 gemessenErstmals = false ∧
+    schwererVerstossProbezeit .autobahn 41 gemessenErstmals = true ∧
+    schwererVerstossProbezeit .ortsgebiet 100 { gemessenErstmals with technischGemessen := false } = false := by
   decide
 
 /-! ## Die Strafstufen für jede Überschreitung -/
@@ -518,11 +522,11 @@ theorem z3_immer_abs2f (s : Strassenart) (u : Nat) (h : schwelleZ3 s < u) : stra
     wenn § 99 Abs 2f StVO gilt und die „jedenfalls“-Schwelle der Z 3 lit a nicht überschritten ist; mindestens
     sechs Monate (§ 26 Abs 2a) genau oberhalb dieser Schwelle. -/
 theorem erstmalig_dauer_gdw (s : Strassenart) (u : Nat) :
-    (entziehung s u {} = .dauer (.fix 1) ↔ strafstufe s u = .abs2e) ∧
-    (entziehung s u {} = .dauer (.mindestens 3) ↔ strafstufe s u = .abs2f ∧ u ≤ schwelleZ3 s) ∧
-    (entziehung s u {} = .dauer (.mindestens 6) ↔ schwelleZ3 s < u) := by
+    (entziehung s u gemessenErstmals = .dauer (.fix 1) ↔ strafstufe s u = .abs2e) ∧
+    (entziehung s u gemessenErstmals = .dauer (.mindestens 3) ↔ strafstufe s u = .abs2f ∧ u ≤ schwelleZ3 s) ∧
+    (entziehung s u gemessenErstmals = .dauer (.mindestens 6) ↔ schwelleZ3 s < u) := by
   cases s <;>
-  simp only [entziehung, strafstufe, schwelle2e, schwelle2f, schwelleZ3, Strassenart.imOrtsgebiet] <;>
+  simp only [entziehung, gemessenErstmals, strafstufe, schwelle2e, schwelle2f, schwelleZ3, Strassenart.imOrtsgebiet] <;>
   simp only [↓reduceIte, Bool.false_eq_true] <;> (repeat' split) <;> simp_all <;> omega
 
 /-! ## Mehr Tempo, mehr Vorgeschichte, nie kürzer -/
@@ -581,9 +585,9 @@ theorem schneller_nie_kuerzer (s : Strassenart) (u₁ u₂ : Nat) (umst : Umstae
     Der Satz `schneller_nie_kuerzer` lässt sich daher für diese Vorgeschichte im Modell nicht aussprechen; das
     sagt nichts darüber, ob die Behörde dann kürzer entziehen dürfte. -/
 theorem wiederholung_z3_grenze_des_modells :
-    ausgesprocheneMonate (entziehung .ortsgebiet 61 { fruehereZ3BinnenVierJahren := true }) 0 = some 3 ∧
-    entziehung .ortsgebiet 81 { fruehereZ3BinnenVierJahren := true } = .dauer .nichtIn26Geregelt ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 81 { fruehereZ3BinnenVierJahren := true }) 0 = none := by
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { gemessenErstmals with fruehereZ3BinnenVierJahren := true }) 0 = some 3 ∧
+    entziehung .ortsgebiet 81 { gemessenErstmals with fruehereZ3BinnenVierJahren := true } = .dauer .nichtIn26Geregelt ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 81 { gemessenErstmals with fruehereZ3BinnenVierJahren := true }) 0 = none := by
   decide
 
 /-- **Satz (Vorgeschichte, nie kürzer, unter Annahme 4):** Eine frühere Übertretung nach § 7 Abs 3 Z 4 FSG binnen vier Jahren
@@ -592,14 +596,14 @@ theorem wiederholung_z3_grenze_des_modells :
     frühere Übertretung nach Z 3. -/
 theorem vorgeschichte_nie_kuerzer (s : Strassenart) (u p : Nat) (t : Bool) :
     ∃ a b c,
-      ausgesprocheneMonate (entziehung s u { technischGemessen := t }) p = some a ∧
+      ausgesprocheneMonate (entziehung s u { gemessenErstmals with technischGemessen := t }) p = some a ∧
       ausgesprocheneMonate (entziehung s u
-        { technischGemessen := t, fruehereZ4BinnenVierJahren := some false }) p = some b ∧
+        { gemessenErstmals with technischGemessen := t, fruehereZ4BinnenVierJahren := some false }) p = some b ∧
       ausgesprocheneMonate (entziehung s u
-        { technischGemessen := t, fruehereZ4BinnenVierJahren := some true }) p = some c ∧
+        { gemessenErstmals with technischGemessen := t, fruehereZ4BinnenVierJahren := some true }) p = some c ∧
       a ≤ b ∧ b ≤ c := by
   refine ⟨_, _, _, monate_eq _ _ _ p rfl rfl, monate_eq _ _ _ p rfl rfl, monate_eq _ _ _ p rfl rfl, ?_⟩
-  cases t <;> simp only [stufenMonate] <;> (repeat' split) <;> simp_all <;> omega
+  cases t <;> simp only [stufenMonate] <;> (repeat' split) <;> simp_all [gemessenErstmals] <;> omega
 
 /-- **Satz (Messung, unter Annahme 4):** Eine Messung mit technischem Hilfsmittel macht die ausgesprochene Entziehung nie kürzer als
     ohne; für jede Straßenart, Überschreitung, Vorgeschichte nach Z 4 und Prognose, ohne Alkoholdelikt und ohne
@@ -607,9 +611,9 @@ theorem vorgeschichte_nie_kuerzer (s : Strassenart) (u p : Nat) (t : Bool) :
 theorem messung_nie_kuerzer (s : Strassenart) (u p : Nat) (f : Option Bool) :
     ∃ a b,
       ausgesprocheneMonate (entziehung s u
-        { technischGemessen := false, fruehereZ4BinnenVierJahren := f }) p = some a ∧
+        { gemessenErstmals with technischGemessen := false, fruehereZ4BinnenVierJahren := f }) p = some a ∧
       ausgesprocheneMonate (entziehung s u
-        { technischGemessen := true, fruehereZ4BinnenVierJahren := f }) p = some b ∧
+        { gemessenErstmals with technischGemessen := true, fruehereZ4BinnenVierJahren := f }) p = some b ∧
       a ≤ b := by
   refine ⟨_, _, monate_eq _ _ _ p rfl rfl, monate_eq _ _ _ p rfl rfl, ?_⟩
   cases f with
@@ -622,21 +626,21 @@ theorem messung_nie_kuerzer (s : Strassenart) (u p : Nat) (f : Option Bool) :
     sechs Monaten hinaus), 35 km/h keine. Mit qualifizierter Vorgeschichte nach Z 4 sind es bei 45 km/h mindestens sechs
     Monate (§ 26 Abs 3 Satz 2), mit der Prognose acht; ohne technische Messung bleibt es bei 61 km/h ohne Entziehung. -/
 theorem prognose_beispiel :
-    ausgesprocheneMonate (entziehung .ortsgebiet 35 { technischGemessen := true }) 8 = some 0 ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 45 { technischGemessen := true }) 8 = some 1 ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 61 { technischGemessen := true }) 8 = some 8 ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 81 { technischGemessen := true }) 8 = some 8 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 35 { gemessenErstmals with technischGemessen := true }) 8 = some 0 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 45 { gemessenErstmals with technischGemessen := true }) 8 = some 1 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { gemessenErstmals with technischGemessen := true }) 8 = some 8 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 81 { gemessenErstmals with technischGemessen := true }) 8 = some 8 ∧
     ausgesprocheneMonate (entziehung .ortsgebiet 45
-      { technischGemessen := true, fruehereZ4BinnenVierJahren := some true }) 8 = some 8 ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 61 { technischGemessen := false }) 8 = some 0 := by
+      { gemessenErstmals with technischGemessen := true, fruehereZ4BinnenVierJahren := some true }) 8 = some 8 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { gemessenErstmals with technischGemessen := false }) 8 = some 0 := by
   decide
 
 /-- Nicht-Leerheit (Review PR #879, zwei überlebende Mutanten): Ohne Überschreitung ist der Strafrahmen leer
     (0, 0); trifft die Geschwindigkeit mit einem Alkoholdelikt zusammen, kennt das Modell die Dauer nicht (`none`),
     für jede Prognose, denn § 26 Abs 1 und 2 FSG sind dort nicht modelliert (`StVO/Alkohol.lean`). -/
 example : strafrahmen .keineUeberschreitung = (0, 0) ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 61 { zugleichAlkoholdelikt := true }) 0 = none ∧
-    ausgesprocheneMonate (entziehung .ortsgebiet 61 { zugleichAlkoholdelikt := true }) 8 = none := by
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { gemessenErstmals with zugleichAlkoholdelikt := true }) 0 = none ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { gemessenErstmals with zugleichAlkoholdelikt := true }) 8 = none := by
   decide
 
 /-! ## Besonders gefährliche Verhältnisse unterhalb der „jedenfalls“-Schwelle (§ 7 Abs 3 Z 3 FSG)
@@ -784,9 +788,9 @@ theorem entziehungMitWertung_offen_gdw (s : Strassenart) (u : Nat) (umst : Umsta
 
 /-- Beispiel: 50 km/h zu schnell im Ortsgebiet, technisch gemessen, erstmalig: Bei offener Wertung ist das Ergebnis nicht
     entschieden; `ja` (mindestens sechs Monate) und `nein` (ein Monat) sind die beiden verschiedenen Entscheidungen. -/
-example : entziehungMitWertung .ortsgebiet 50 {} .offen = .offen (.dauer (.fix 1)) (.dauer (.mindestens 6)) ∧
-    entziehungMitWertung .ortsgebiet 50 {} .ja = .fest (.dauer (.mindestens 6)) ∧
-    entziehungMitWertung .ortsgebiet 50 {} .nein = .fest (.dauer (.fix 1)) := by decide
+example : entziehungMitWertung .ortsgebiet 50 gemessenErstmals .offen = .offen (.dauer (.fix 1)) (.dauer (.mindestens 6)) ∧
+    entziehungMitWertung .ortsgebiet 50 gemessenErstmals .ja = .fest (.dauer (.mindestens 6)) ∧
+    entziehungMitWertung .ortsgebiet 50 gemessenErstmals .nein = .fest (.dauer (.fix 1)) := by decide
 
 /-- **Rechtsprechungssatz (VwGH 2005/11/0023):** „Die Überschreitung der zulässigen Höchstgeschwindigkeit erfüllt
     daher - für sich allein - noch nicht den Tatbestand“ des § 7 Abs 3 Z 3 FSG; es kommt auf die Umstände an.
@@ -797,20 +801,22 @@ example : entziehungMitWertung .ortsgebiet 50 {} .offen = .offen (.dauer (.fix 1
     km/h (außerhalb) offen, gleich wie gemessen wurde; die Geschwindigkeit allein entscheidet es nicht. -/
 theorem geschwindigkeit_allein_entscheidet_nicht (s : Strassenart) (u : Nat) (t : Bool)
     (_hu : 0 < u) (h : u ≤ schwelleZ3 s) :
-    entziehungMitWertung s u { technischGemessen := t } .offen =
-      .offen (entziehung s u { technischGemessen := t }) (.dauer (.mindestens 6)) := by
+    entziehungMitWertung s u { gemessenErstmals with technischGemessen := t } .offen =
+      .offen (entziehung s u { gemessenErstmals with technischGemessen := t }) (.dauer (.mindestens 6)) := by
   have hz : ¬ schwelleZ3 s < u := by omega
-  have hne : entziehung s u { technischGemessen := t } ≠ .dauer (.mindestens 6) := by
+  have hne : entziehung s u { gemessenErstmals with technischGemessen := t } ≠ .dauer (.mindestens 6) := by
     intro he
-    have h6 : ausgesprocheneMonate (entziehung s u { technischGemessen := t }) 0 = some 6 := by
+    have h6 : ausgesprocheneMonate (entziehung s u { gemessenErstmals with technischGemessen := t }) 0 = some 6 := by
       rw [he]; rfl
     rw [monate_eq s u _ 0 rfl rfl] at h6
     have h3 : schwelle2e s < schwelle2f s ∧ schwelle2f s < schwelleZ3 s := by
       cases s <;> simp [schwelle2e, schwelle2f, schwelleZ3, Strassenart.imOrtsgebiet]
     revert h6
     simp only [stufenMonate, Option.some.injEq]
-    cases t <;> (repeat' split) <;> simp_all <;> omega
-  simp only [entziehungMitWertung, hz, ↓reduceIte, entziehungZ3, Bool.false_eq_true]
+    cases t <;> (repeat' split) <;> simp_all [gemessenErstmals] <;> omega
+  have hZ3 : entziehungZ3 { gemessenErstmals with technischGemessen := t } = .dauer (.mindestens 6) := by
+    simp [entziehungZ3, gemessenErstmals]
+  simp only [entziehungMitWertung, hz, ↓reduceIte, hZ3]
   simp [hne]
 
 /-- Anwendung von VwGH 2002/11/0135 (23. März 2004; am Tag der Entscheidung hatte Z 3 noch keine „jedenfalls“-Schwelle, siehe Dateikopf): Im Ortsgebiet „rund
@@ -819,11 +825,11 @@ theorem geschwindigkeit_allein_entscheidet_nicht (s : Strassenart) (u : Nat) (t 
     Wertung `ja` mindestens sechs Monate (§ 26 Abs 2a), mit `nein` und technischer Messung ein Monat (§ 26 Abs 3
     Z 1), ohne technische Messung keine Entziehung aus der Geschwindigkeit; offen bleibt beides. -/
 theorem anwendung_vwgh_2002_11_0135 :
-    entziehungMitWertung .ortsgebiet 50 {} .ja = .fest (.dauer (.mindestens 6)) ∧
-    entziehungMitWertung .ortsgebiet 50 { technischGemessen := false } .ja = .fest (.dauer (.mindestens 6)) ∧
-    entziehungMitWertung .ortsgebiet 50 {} .nein = .fest (.dauer (.fix 1)) ∧
-    entziehungMitWertung .ortsgebiet 50 { technischGemessen := false } .nein = .fest .keineBestimmteTatsache ∧
-    entziehungMitWertung .ortsgebiet 50 {} .offen = .offen (.dauer (.fix 1)) (.dauer (.mindestens 6)) := by
+    entziehungMitWertung .ortsgebiet 50 gemessenErstmals .ja = .fest (.dauer (.mindestens 6)) ∧
+    entziehungMitWertung .ortsgebiet 50 { gemessenErstmals with technischGemessen := false } .ja = .fest (.dauer (.mindestens 6)) ∧
+    entziehungMitWertung .ortsgebiet 50 gemessenErstmals .nein = .fest (.dauer (.fix 1)) ∧
+    entziehungMitWertung .ortsgebiet 50 { gemessenErstmals with technischGemessen := false } .nein = .fest .keineBestimmteTatsache ∧
+    entziehungMitWertung .ortsgebiet 50 gemessenErstmals .offen = .offen (.dauer (.fix 1)) (.dauer (.mindestens 6)) := by
   decide
 
 /-- Anwendung von VwGH 2005/11/0023 (23. Jänner 2007): 53 km/h zu schnell, durch Nachfahren mit geeichtem
@@ -834,16 +840,16 @@ theorem anwendung_vwgh_2002_11_0135 :
     ein Monat, im Ortsgebiet wie außerhalb (die Rechtssatzfassung nennt die Straßenart nicht). Mit einer früheren Übertretung nach Z 3 binnen vier Jahren
     bleibt es bei der Wertung `nein` beim Monat, mit Alkoholdelikt gilt die Alkoholregel. -/
 theorem anwendung_vwgh_2005_11_0023 (s : Strassenart) :
-    entziehungMitWertung s 53 {} .nein = .fest (.dauer (.fix 1)) ∧
-    entziehungMitWertung s 53 { fruehereZ3BinnenVierJahren := true } .nein = .fest (.dauer (.fix 1)) ∧
-    entziehungMitWertung s 53 { zugleichAlkoholdelikt := true } .offen = .fest .nachAlkoholregel := by
+    entziehungMitWertung s 53 gemessenErstmals .nein = .fest (.dauer (.fix 1)) ∧
+    entziehungMitWertung s 53 { gemessenErstmals with fruehereZ3BinnenVierJahren := true } .nein = .fest (.dauer (.fix 1)) ∧
+    entziehungMitWertung s 53 { gemessenErstmals with zugleichAlkoholdelikt := true } .offen = .fest .nachAlkoholregel := by
   cases s <;> decide
 
 /-- Nicht-Leerheit: `ErgebnisMitWertung.offen` mit Alkoholdelikt, wenn die Geschwindigkeit allein keine bestimmte
     Tatsache ist (Ortsgebiet, 30 km/h zu schnell): ohne Z 3 keine Entziehung aus der Geschwindigkeit, mit Z 3 die
     Alkoholregel. -/
 example :
-    entziehungMitWertung .ortsgebiet 30 { zugleichAlkoholdelikt := true } .offen =
+    entziehungMitWertung .ortsgebiet 30 { gemessenErstmals with zugleichAlkoholdelikt := true } .offen =
       .offen .keineBestimmteTatsache .nachAlkoholregel := by
   decide
 

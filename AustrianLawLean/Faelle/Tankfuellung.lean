@@ -133,8 +133,10 @@ theorem zeitpunkt_im_fall :
     ist berechtigt, ein Privatverbraucher nicht. -/
 theorem michael_landwirt :
     MinStG.Agrardiesel.zeitraum 2026 6 = none ∧ NEHG.Entlastung.mehrbelastung 2026 = none ∧
-    MinStG.Agrardiesel.verguetungCent true 1000 = 7000 ∧ NEHG.Entlastung.entlastungCent 2025 1000 {} = some 16500 ∧
-    NEHG.Entlastung.berechtigt {} = true ∧ NEHG.Entlastung.berechtigt { betriebsinhaber := false } = false := by
+    MinStG.Agrardiesel.verguetungCent true 1000 = 7000 ∧
+    NEHG.Entlastung.entlastungCent 2025 1000 NEHG.Entlastung.musterAntrag = some 16500 ∧
+    NEHG.Entlastung.berechtigt NEHG.Entlastung.musterAntrag = true ∧
+    NEHG.Entlastung.berechtigt { NEHG.Entlastung.musterAntrag with betriebsinhaber := false } = false := by
   decide
 
 end AustrianLawLean.Faelle.Tankfuellung

@@ -46,7 +46,7 @@ open AustrianLawLean.StVO.Geschwindigkeit AustrianLawLean.FSG.Entziehung
 
 /-- Die Umstände der Tat vom 2. November 2024: technisch gemessen, eine frühere gleichartige, nicht qualifizierte Übertretung binnen vier Jahren, kein Alkoholdelikt. -/
 def umstaende : Umstaende :=
-  { technischGemessen := true, fruehereZ4BinnenVierJahren := some false }
+  { gemessenErstmals with technischGemessen := true, fruehereZ4BinnenVierJahren := some false }
 
 /-- Die Überschreitung in km/h auf der Freilandstraße mit 100 km/h (Lasermessung). -/
 def ueberschreitung : Nat := 54
@@ -60,7 +60,7 @@ theorem entziehung_wie_entschieden :
 /-- **Frage:** Wäre die Entziehung bei einer Prognose von null Monaten bei drei Monaten geblieben, und wäre sie bei erstmaliger Übertretung gleicher Höhe ein Monat fix gewesen? **Antwort:** Ja, bei Prognose null Monate drei Monate (die Mindestdauer wird jedenfalls ausgesprochen), bei erstmaliger Übertretung ohne Qualifikation ein Monat fix (Gegenstück zur Entscheidung Ra 2025/11/0054, dort ist die Wiederholung der Grund der Mindestdauer von drei Monaten). -/
 theorem entziehung_gegenstueck :
     ausgesprocheneDauer (EntziehungsDauer.mindestens 3) 0 = some 3 ∧
-    entziehung .freilandstrasse ueberschreitung { technischGemessen := true } =
+    entziehung .freilandstrasse ueberschreitung { gemessenErstmals with technischGemessen := true } =
       Entziehung.dauer (EntziehungsDauer.fix 1) := by
   decide
 
