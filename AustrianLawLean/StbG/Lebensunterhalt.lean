@@ -122,7 +122,20 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
   Einkommens der Durchschnitt der letzten drei Jahre zum Entscheidungszeitpunkt heranzuziehen“ (VwGH
   2010/01/0057, 19. 10. 2011, ECLI:AT:VWGH:2011:2010010057.X01). Eine Entscheidung nach 2013, die trotz
   erreichten Durchschnitts auf einzelne Monate abstellt, fand sich unter den Rechtssätzen nicht (Suchwort
-  „durchgehend“: sieben Treffer mit derselben Formel). Das Modell folgt dem Wortlaut und Ra 2017/01/0127 („durchschnittlichen
+  „durchgehend“: sieben Treffer mit derselben Formel). Für die Rechnung mit dem Durchschnitt sprechen zwei Belege, beide eher schwach (der erste ist mehrdeutig und stammt aus derselben Entscheidung wie „durchgehend“, der zweite ist eine Instanzentscheidung): (1) Dieselbe VwGH-Entscheidung Ra 2019/01/0085
+  (Beschluss vom 4. 4. 2019, ECLI:AT:VWGH:2019:RA2019010085.L04, siehe oben) nennt in seinem Rechtssatz zu den kumulativen Voraussetzungen
+  „die den Ausgleichszulagenrichtsätzen entsprechende durchschnittliche Höhe der Einkünfte“, also in derselben Entscheidung, aus
+  der auch der „durchgehend“-Rechtssatz (L03) stammt. (2) LVwG Wien VGW-152/022/13561/2020, 12. 4. 2021
+  (ECLI:AT:LVWGWI:2021:VGW.152.022.13561.2020; kein Höchstgericht; die Revision wurde für nicht zulässig erklärt), das sich für die
+  beiden kumulativen Voraussetzungen auf VwGH 12. 12. 2019, Ro 2019/01/0010 beruft, rechnet mit einer Summe: »Bringt man die
+  Aufwendungen in Abzug zu den Einkünften, verblieben dem Beschwerdeführer im geltend gemachten Zeitraum EUR 34.956,76 zur
+  Bestreitung des Lebensunterhaltes. Gemäß § 10 Abs. 5 zweiter Satz ist diesem Betrag die Summe der Richtsätze gemäß § 293 ASVG jener
+  36 Monate gegenüberzustellen« und »Die Summe der dem Beschwerdeführer in den maßgeblichen Monaten zur Verfügung stehenden
+  Einkünfte übersteigt also die Summe der maßgeblichen Richtsätze.« Ein Summenvergleich über 36 Monate ist ein Durchschnittsvergleich;
+  die Entscheidung prüft nicht, ob jeder einzelne Monat den Richtsatz erreicht. Gegenprobe am 12. 12. 2026: `ris.py judikatur
+  "StbG 1985 §10 Abs5" --suchworte "einzelnen Monaten" --gericht Vwgh` und mit »einzelnen Monaten unterschritten«: je 0 Treffer
+  (eine Negativsuche über Suchworte; sie beweist nicht, dass es keine solche Entscheidung gibt). Gefunden ist keine
+  VwGH-Entscheidung, die bei erreichtem Durchschnitt auf einzelne Monate abstellt. Das Modell folgt dem Wortlaut und Ra 2017/01/0127 („durchschnittlichen
   Einkommens“); die strengere **Lesart** „jeder Monat“ (nicht der Wortlaut eines Rechtssatzes) ist zum
   Vergleich `jederMonatErreicht` (`jeder_monat_dann_durchschnitt`, `durchschnitt_ohne_jeden_monat`).
 * **Unterhalt im gemeinsamen Haushalt** (VwGH 2006/01/0888, X02, wie oben): „ist bei einem gemeinsamen
@@ -228,10 +241,18 @@ Sozialhilfeleistungen der Gebietskörperschaften in Anspruch genommen wurden.“
 (ECLI:AT:VWGH:2017:RA2017010127.L03): „die "einkommensstärksten" Monate … für die Ermittlung des durchschnittlichen
 Einkommens“.
 
+**Weitere Belege für den Durchschnitt:** VwGH Ra 2019/01/0085 (ECLI:AT:VWGH:2019:RA2019010085.L04), Rechtssatz zu den kumulativen
+Voraussetzungen: „die den Ausgleichszulagenrichtsätzen entsprechende durchschnittliche Höhe der Einkünfte“, also in derselben
+Entscheidung wie der „durchgehend“-Rechtssatz. LVwG Wien VGW-152/022/13561/2020, 12. 4. 2021
+(ECLI:AT:LVWGWI:2021:VGW.152.022.13561.2020; kein Höchstgericht), das sich für die kumulativen Voraussetzungen auf VwGH Ro 2019/01/0010 beruft:
+»Die Summe der dem Beschwerdeführer in den maßgeblichen Monaten zur Verfügung stehenden Einkünfte übersteigt also die Summe der
+maßgeblichen Richtsätze.«
+
 **Modell:** Das Modell folgt dem Wortlaut („im Durchschnitt“, `schwelleErreichtMit`) und liest „durchgehend“ als
 Aussage über den Sozialhilfebezug (Lesart). Die strengere Lesart ist `jederMonatErreicht`; bei 18 Monaten mit 1 600 und
 18 mit 1 000 Euro gehen beide auseinander (`durchschnitt_ohne_jeden_monat`). Eine Entscheidung, die nach 2013 trotz
-erreichten Durchschnitts auf einzelne Monate abstellt, wurde unter den Rechtssätzen nicht gefunden.
+erreichten Durchschnitts auf einzelne Monate abstellt, wurde unter den Rechtssätzen nicht gefunden; auch die Suchworte »einzelnen
+Monaten« (zu `StbG 1985 §10 Abs5`, VwGH) ergaben keinen Treffer.
 
 ## Nicht modelliert
 

@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # Wiener Mindestsicherung: Fünf-Euro-Schwelle, Mietbeihilfe und Gesamtleistung (§§ 4, 9, 10 WMG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Wiener Mindestsicherungsgesetz (WMG, Gesetzesnummer
-20000246) § 4 (`LWI40012397`), § 9 (`LWI40017912`); § 10 (`LWI40017624`) ist in `WMG.Anrechnung` zitiert. Frühere Fassungen
+20000246) § 4 (`LWI40012397`), § 9 (`LWI40017912`); § 10 (`LWI40017624`) ist in `WMG.Anrechnung` zitiert. Für den Fall, dass das Einkommen den Mindeststandard genau
+erreicht, kommt das Wiener Wohnbeihilfegesetz (Gesetzesnummer 20000697, im Modell `WWBG`, in den Materialien „WrWbG“) § 4 (`LWI40017898`)
+hinzu. Frühere Fassungen
 des § 9 zum Vergleich: `LWI40004561` (Stichtag 1. Oktober 2015) und `LWI40012416` (Stichtage 1. Jänner 2019, 1. Jänner 2022,
 1. Juni 2023 und 1. Jänner 2024, jedes Mal dieses Dokument). Die Mindeststandards, die Anrechnung des Einkommens und die Höhe
 der Mietbeihilfe stehen in `WMG.Mindeststandards`, `WMG.Anrechnung` und `WMG.Mietbeihilfe`; dieses Modul setzt sie zusammen.
@@ -18,6 +20,23 @@ Zitate:
   wird an die anspruchsberechtigten Personen als Bedarfsgemeinschaft in Form einer monatlichen Geldleistung (Mietbeihilfe)
   zuerkannt, wenn dieser nachweislich weder durch eigene Mittel noch durch Leistungen Dritter gedeckt werden kann. (2)
   Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“
+* **§ 4 Abs 1 und Abs 2 Z 1 WWBG** (`LWI40017898`), als Gegenstück: „Wohnbeihilfe darf nur gewährt werden, wenn das Einkommen der
+  Haushaltsgemeinschaft den Betrag gemäß Abs. 2 und 3 (Mindesthaushaltseinkommen) erreicht oder übersteigt“; „(2) Das erforderliche
+  Mindesthaushaltseinkommen beträgt 1. 100 vH des nach § 8 Abs. 2 Z 1 Wiener Mindestsicherungsgesetz festgelegten Mindeststandards,
+  wenn die Haushaltsgemeinschaft aus einer volljährigen Person besteht“. Bei einer alleinstehenden Person scheitert die Wohnbeihilfe
+  bei einem Einkommen in Höhe des Mindeststandards also nicht am Mindesthaushaltseinkommen (`einkommenZuNiedrig` in
+  `WWBG.Wohnbeihilfe`).
+* **Erläuterungen zu § 4 WrWbG** (Wiener Landtag, Beilage Nr. 20/2023, LG-739114-2023; Entwurfsfassung, im RIS-Text des geltenden
+  Gesetzes ist der Wortlaut des Abs 1 leicht anders gefasst, nicht gelesen ist, ob die Erläuterungen zur beschlossenen Fassung
+  geändert wurden): »Um sicherzustellen, dass künftig Mieterinnen und Mieter entweder nur Leistungen nach dem Wiener
+  Mindestsicherungsgesetz oder nur Wohnbeihilfe nach dem Wiener Wohnbeihilfegesetz – WrWbG beziehen, ist die Festlegung eines
+  Mindesthaushaltseinkommens, welches sich an den in § 8 Abs. 2 des Wiener Mindestsicherungsgesetzes festgelegten Mindeststandards
+  orientiert und diese sogenannten WMS-Richtsätze erreichen bzw. übersteigen muss, erforderlich. Dadurch werden zukünftig
+  Ausgleichszulagenbezieherinnen oder Ausgleichszulagenbezieher, die ein Einkommen genau in Höhe des Mindeststandards beziehen,
+  statt einer Mietbeihilfe nach dem Wiener Mindestsicherungsgesetz eine Wohnbeihilfe beziehen.« Das ist ein Beleg für die Lesart bei
+  Gleichheit; zu § 9 Abs 2 WMG selbst haben die Materialien keine Aussage (die Erläuterungen zur WMG-Novelle sind nicht gefunden).
+  Vorsicht: „angerechnetes Einkommen“ (§ 10 WMG) und „Haushaltseinkommen“ (§ 7 WWBG) sind verschieden definiert; die Gleichheit
+  `e = ms` ist nur für dieselbe Zahl dasselbe.
 * **§ 9 Abs 2 WMG in den früheren Fassungen (`LWI40004561`, `LWI40012416`), Anfang:** „(2) Die Mietbeihilfe ist, bei durch
   unbedenkliche Urkunden nachgewiesenen tatsächlich höheren Kosten der Abdeckung des Wohnbedarfs, bis zur Höhe der Bruttomiete
   zuzuerkennen und wird wie folgt berechnet:“. Einen Satz über die Anspruchsberechtigung enthalten diese Fassungen nicht; mit
@@ -46,8 +65,10 @@ Euro mit Mietbeihilfe (`offen_gdw`) ist keine Entscheidung gefunden. Die Entsche
   dem BF für Juli 2025 keine Leistung zur Deckung des Lebensunterhalts und Wohnbedarfs zu. Dementsprechend besteht auch kein
   Anspruch auf Mietbeihilfe (§ 9 Abs. 2 WMG).“ Das Modell folgt dem Wortlaut des § 9 Abs 2 so, wie ihn diese Entscheidung für
   ein Einkommen über dem Mindeststandard anwendet (`ueber_mindeststandard_nichts`); dass dasselbe gilt, wenn das Einkommen den
-  Mindeststandard genau erreicht, ist eine **Anwendung** (die Leistung nach § 8 Abs 1 ist dann null), keine Aussage des
-  Gerichts.
+  Mindeststandard genau erreicht, ist keine Aussage des Gerichts. Es folgt aus dem Wortlaut (die Leistung nach § 8 Abs 1 ist dann
+  null) und wird von § 4 Abs 1 WWBG („erreicht oder übersteigt“) mit den Erläuterungen (Beilage Nr. 20/2023: Bezieher eines Einkommens
+  »genau in Höhe des Mindeststandards« sollen »statt einer Mietbeihilfe« Wohnbeihilfe beziehen) gestützt; eine Entscheidung
+  dazu ist nicht gefunden.
 * **LVwG Wien VGW-141/002/11919/2015, 27. Jänner 2016** (`ECLI:AT:LVWGWI:2016:VGW.141.002.11919.2015`), zur Fassung
   `LWI40004561`: Mit dem angefochtenen Bescheid wurde „die zuletzt mit Bescheid vom 10.3.2014 [richtig: 6.3.2014], Zahl MA 40 –
   SH/2014/181851-001, zuerkannte Leistung mit 30.9.2015 eingestellt und II.) dem BF für den über den Grundbetrag zur Deckung
@@ -70,8 +91,14 @@ erhalten.“ Die früheren Fassungen (`LWI40004561`, `LWI40012416`) hatten keine
 „EUR 197,63“ erhöht. LVwG Wien VGW-141/086/2746/2026, 3. April 2026 (heutige Fassung, Einkommen über dem Mindeststandard): „Da
 das Einkommen den Richtsatz übersteigt, […] Dementsprechend besteht auch kein Anspruch auf Mietbeihilfe (§ 9 Abs. 2 WMG).“
 
+**Materialien:** Wiener Landtag, Beilage Nr. 20/2023, Erläuterungen zu § 4 WrWbG (Entwurf): Ausgleichszulagenbezieher, »die ein
+Einkommen genau in Höhe des Mindeststandards beziehen«, sollen »statt einer Mietbeihilfe nach dem Wiener Mindestsicherungsgesetz eine
+Wohnbeihilfe beziehen«; dazu § 4 Abs 1 WWBG (`LWI40017898`): Wohnbeihilfe nur, wenn das Einkommen das Mindesthaushaltseinkommen
+„erreicht oder übersteigt“, Abs 2 Z 1: 100 vH des Mindeststandards bei einer volljährigen Person.
+
 **Modell:** Das Modell folgt dem heutigen Wortlaut: Wer keine Leistung nach § 8 Abs 1 bekommt, bekommt keine Mietbeihilfe
-(`ueber_mindeststandard_nichts`; für ein Einkommen genau in Höhe des Mindeststandards eine Anwendung). Der Sprung, den das
+(`ueber_mindeststandard_nichts`; für ein Einkommen genau in Höhe des Mindeststandards gestützt auf § 4 Abs 1 WWBG und die
+Erläuterungen, nicht auf eine Entscheidung zu § 9 Abs 2 WMG). Der Sprung, den das
 erzeugt, steht in `sprung_mietbeihilfe` (fünf Euro mehr Einkommen kosten die ganze Mietbeihilfe).
 
 ## Befunde
@@ -86,7 +113,7 @@ erzeugt, steht in `sprung_mietbeihilfe` (fünf Euro mehr Einkommen kosten die ga
 * **Fünf Euro mehr Einkommen können die ganze Mietbeihilfe kosten (`sprung_mietbeihilfe`):** Bei einem Einkommen fünf Euro unter
   dem Mindeststandard gibt es fünf Euro und die volle Mietbeihilfe, beim Einkommen in Höhe des Mindeststandards nichts (nach dem
   Wortlaut des § 9 Abs 2; das LVwG Wien hat das am 3. April 2026 für ein Einkommen deutlich über dem Mindeststandard so
-  entschieden, für ein Einkommen genau in Höhe des Mindeststandards ist es eine Anwendung). Für eine alleinstehende Person 2026
+  entschieden, für ein Einkommen genau in Höhe des Mindeststandards gestützt auf § 4 Abs 1 WWBG und die Erläuterungen dazu, siehe Kopf). Für eine alleinstehende Person 2026
   mit einer Restmiete über der Obergrenze (Mietbeihilfe 360,31 Euro) sind das 365,31 Euro gegen null (`sprung_alleinstehend_2026`); bei entschiedener Wertung `summeZaehlt` und gleicher
   Mietbeihilfe (Annahme 2) sinkt das Gesamteinkommen nie um mehr als die Mietbeihilfe und 4,99 Euro
   (`gesamt_mit_mietbeihilfe_sinkt_hoechstens`).
@@ -198,7 +225,7 @@ instance : Verfeinerbar Ergebnis := Verfeinerbar.flach .offen
     der nach § 9 Abs 3 ermittelten Mietbeihilfe `mb`, alles in Cent je Monat. In dieser Reihenfolge:
 
     1. `ms ≤ e`: keine Leistung nach § 8 Abs 1, also nach dem Wortlaut des § 9 Abs 2 keine Mietbeihilfe (so das LVwG Wien 2026
-       für ein Einkommen über dem Mindeststandard; bei `ms = e` eine Anwendung, siehe Kopf).
+       für ein Einkommen über dem Mindeststandard; bei `ms = e` gestützt auf § 4 Abs 1 WWBG und die Erläuterungen, siehe Kopf).
     2. `e + 500 ≤ ms`: die Leistung nach § 8 Abs 1 erreicht allein fünf Euro; dazu die Mietbeihilfe.
     3. Die Summe `ms - e + mb` liegt unter fünf Euro: nichts (§ 4 Abs 2, nach jeder Lesart).
     4. Sonst (Leistung nach § 8 Abs 1 unter fünf Euro, mit Mietbeihilfe mindestens fünf) entscheidet die Wertung
@@ -221,7 +248,7 @@ def Ergebnis.betrag : Ergebnis → Option Nat
 
 /-- Erreicht das Einkommen den Mindeststandard, gibt es nichts, auch keine Mietbeihilfe, gleich wie hoch Miete und
     Mietbeihilfe sind (Wortlaut des § 9 Abs 2; so das LVwG Wien 2026 für ein Einkommen über dem Mindeststandard, bei Gleichheit
-    eine Anwendung). Ausgewiesen: folgt aus dem ersten Zweig von `ergebnis`; die Aussage ist die Lesart des § 9 Abs 2 im
+    gestützt auf § 4 Abs 1 WWBG „erreicht oder übersteigt“ und die Erläuterungen dazu, siehe Kopf). Ausgewiesen: folgt aus dem ersten Zweig von `ergebnis`; die Aussage ist die Lesart des § 9 Abs 2 im
     Modell, kein Befund über das Recht. -/
 theorem ueber_mindeststandard_nichts (ms e mb : Nat) (w : Wertung) (h : ms ≤ e) : ergebnis ms e mb w = .keineLeistung := by
   simp [ergebnis, h]
@@ -267,7 +294,7 @@ theorem offen_gdw (ms e mb : Nat) (w : Wertung) :
     es fünf Euro und die volle Mietbeihilfe, beim Einkommen `ms` nichts, für jeden Wert der Wertung `summeZaehlt`. Zusammen mit
     dem Einkommen sind das `ms + mb` gegen `ms`. Die Null beim Einkommen `ms` ist die Lesart des Modells zu § 9 Abs 2 (erster
     Zweig von `ergebnis`, ausgewiesen): Sie folgt dem Wortlaut; das LVwG Wien hat am 3. April 2026 so für ein Einkommen über dem
-    Mindeststandard entschieden, für ein Einkommen genau in Höhe des Mindeststandards ist sie eine Anwendung. Nach den früheren
+    Mindeststandard entschieden, für ein Einkommen genau in Höhe des Mindeststandards stützt sie § 4 Abs 1 WWBG mit den Erläuterungen (siehe Kopf). Nach den früheren
     Fassungen des § 9 gab es dort Mietbeihilfe (siehe `## Spannungen`). -/
 theorem sprung_mietbeihilfe (ms mb : Nat) (w : Wertung) (h : 500 ≤ ms) :
     (ergebnis ms (ms - 500) mb w).betrag = some (500 + mb) ∧ (ergebnis ms ms mb w).betrag = some 0 := by

@@ -117,6 +117,16 @@ Entscheidung gefunden; alle Treffer betreffen ältere Fassungen. Zu § 132 Abs 3
   Monaten, nur ein Zeitraum von zwei Monaten für die Absolvierung der Begutachtung zur Verfügung“.
   Daraus folgt die Lesart des Modells (Annahme 3): Maßgeblich ist die am Tag der Begutachtung geltende
   Fassung (`materialien_juni`).
+* Ebenda, S. 15, zu § 132 Abs 37 Z 2 („Zu Z 42 (§ 132 Abs. 37)“): »Weiters wird klargestellt, dass bis zur Anbringung der nach den
+  neuen Fristen gelochten Begutachtungsplakette am Fahrzeug, die auf der Lochmarkierung der alten Begutachtungsplakette
+  ersichtliche Begutachtungsfrist weiter gilt. Erfolgt somit vor Ablauf der auf der alten Begutachtungsplakette ersichtlichen
+  Begutachtungsfrist keine Begutachtung oder kein Austausch der Plakette, dann liegt bei weiterer Verwendung des Fahrzeuges eine
+  Übertretung des § 36 lit. e KFG vor«. Z 2 steht damit im Zusammenhang der Austauschplakette (Z 1): Bis zum Tausch gilt die
+  gelochte Frist, die längeren neuen Intervalle wirken erst mit dem Tausch. Von der Nachfrist ist in diesem Absatz nicht die Rede.
+  Der VwGH spricht in Ra 2016/02/0045 (siehe Rechtsprechung) von der „Begutachtungsfrist (samt Nachfrist)“ und unterscheidet in
+  dieser Wendung Frist und Nachfrist; ob „Begutachtungsfrist“ in Z 2 die alte Nachfrist mitmeint, sagen weder Wortlaut noch
+  Materialien. Das Modell folgt dem Wortlaut der Z 3, die den Jänner nicht nennt (siehe Befund `jaenner_2027`); das ist eine
+  **Lesart**, keine Entscheidung. Rechtsprechung zu § 132 Abs 37 gibt es erst ab dem 19. Mai 2027.
 * Ebenda, S. 15, zur Austauschplakette: Die folgenden Termine sind „einmal, zweimal oder dreimal im
   Zweijahresabstand und danach jährlich zu absolvieren, wobei jedenfalls im zehnten Jahr nach der
   Erstzulassung und danach jährlich eine Begutachtung zu erfolgen hat und sich der Zeitraum zwischen
@@ -166,7 +176,13 @@ Entscheidung gefunden; alle Treffer betreffen ältere Fassungen. Zu § 132 Abs 3
   ein Jahr mehr, als wenn man die neue Z 3 nach der Zahl der Begutachtungen weiterzählte; sonst dasselbe.
 * **Stichtag Jänner 2027 (`jaenner_2027`, `jaenner_2027_genau`, Anwendung):** Z 3 nennt den Jänner nicht.
   Ein Pkw mit Stichtag Jänner 2027 verliert genau die Tage vom 19. bis 31. Mai 2027, die nach der alten
-  Fassung noch fristgerecht gewesen wären. Für jeden Stichtag bis Dezember 2026 ändert sich nichts
+  Fassung noch fristgerecht gewesen wären. Rechnung: Nach altem Recht liefe das Fenster vom 1. Dezember 2026 bis 31. Mai 2027 (vorausgehender Monat bis
+  Ablauf des vierten Monats danach); er hat davon den 1. Dezember 2026 bis 18. Mai 2027, gut fünfeinhalb Monate, und verliert 13 Tage
+  (19. bis 31. Mai). Beim Stichtag Februar wären ohne Z 3 die sechs Wochen vom 19. Mai bis 30. Juni weggefallen, beim Juni
+  (Beispiel der Materialien) sind es nur zwei statt sechs Monate. Die Materialien nennen als Maßstab eine „angemessene
+  Gesamtfrist“, keine volle Wahrung der alten Frist; dass der Jänner fehlt, ist daher erklärbar und nicht notwendig ein
+  Redaktionsversehen. Ob das so gewollt ist, sagen die Materialien nicht (**Lesart**
+  des Wortlauts; eine analoge Anwendung der Z 3 auf den Jänner ist nicht belegt). Für jeden Stichtag bis Dezember 2026 ändert sich nichts
   (`stichtag_2026_unberuehrt`).
 * **Das Beispiel der Materialien (`materialien_juni`):** Ohne Übergangsregel hätte ein Pkw mit Stichtag
   Juni 2027 nur Mai und Juni; mit § 132 Abs 37 Z 3 vom 1. Mai bis 31. Oktober 2027.
@@ -189,11 +205,17 @@ nächsten Begutachtung als die Lochung. (5) Die Verlängerung „bis inklusive N
 Stichtag; davor gilt das Fenster der neuen Fassung. (6) **Lesart:** Die Verlängerung „bis inklusive November
 2027“ (§ 132 Abs 37 Z 3 Satz 2) gilt für alle Fahrzeuge, auch nach Z 1 und Z 2, die nie eine Nachfrist
 hatten; das Modell folgt damit dem Wortlaut („Fahrzeuge“), die Materialien begründen die Übergangsregel aber
-nur mit dem Wegfall der Nachfrist (Beispiel Stichtag Juni). Ob sie Lkw erfasst, ist offen; `fristgerecht2027`
-sagt dort trotzdem `ja`.
+nur mit dem Wegfall der Nachfrist (Beispiel Stichtag Juni). Für Lkw ist das die **Lesart (Wortlaut)**, nicht „offen“:
+`fristgerecht2027` sagt dort `ja`. Dafür spricht auch ein Argument aus dem Verwaltungsstrafrecht (Argument des Modells, keine
+belegte Lehrmeinung oder Entscheidung, keine Fundstelle gesucht): Eine Reduktion auf Fahrzeuge mit früherer Nachfrist erweiterte
+den Tatbestand des § 36 lit e KFG (keine „den Vorschriften entsprechende Begutachtungsplakette“) zulasten des Zulassungsbesitzers
+über den Wortlaut hinaus, was bei Strafnormen (Bestimmtheit, Art 7 EMRK) heikel wäre. Ein Beleg gegen die Wortlautlesart ist nicht
+gefunden.
 (7) **Lesart:** „für die Begutachtung im Jahr 2027“ (§ 132 Abs 37 Z 3) heißt im Modell: der Stichtag liegt im Jahr
 2027. Wörtlich könnte es auch jede Begutachtung im Kalenderjahr 2027 meinen, also auch eine vorgezogene für einen
-Stichtag im Februar bis Juli 2028 (dann gälten für sie bis Ende 2027 die alten Fristen, bei Pkw nur ein Monat vorher);
+Stichtag im Februar bis Juli 2028 (dann gälten für sie bis Ende 2027 die alten Fristen, je nach `LesartZ3` anstelle der neuen
+(bei Pkw dann nur ein Monat vorher) oder neben ihnen; wo beide Lesarten auseinandergehen, müsste `fristgerecht2027` `offen`
+sagen, etwa für Stichtag Februar 2028 am 1. Oktober 2027);
 dagegen spricht, dass die Verlängerung „bis inklusive November 2027“ für Stichtage 2028 sinnlos wäre und die
 Materialien nur Stichtage 2027 nennen (Beispiel Juni). Eine Entscheidung dazu gibt es nicht
 (`stichtag_2028_frueh`).
@@ -935,8 +957,10 @@ theorem grenzen_der_uebergangsregel :
 
 /-- Annahme 7 (Lesart): Ein Pkw mit Stichtag Februar 2028 darf nach dem Modell schon am 1. Oktober 2027 begutachtet werden
     (vier Monate vorher, neue Fassung), am 30. September noch nicht, in beiden Lesarten des Satzes 1. Läse man „Begutachtung im Jahr 2027“ wörtlich
-    als jede Begutachtung im Kalenderjahr 2027, gälten dafür noch die alten Fristen (nur ein Monat vorher) und das
-    Ergebnis wäre `nein`; das Modell führt diese Lesart nicht. Ein Stichtag im Jänner 2028 am 1. Dezember 2027 ist
+    als jede Begutachtung im Kalenderjahr 2027, gälten dafür noch die alten Fristen (Satz 1): Das Ergebnis wäre unter
+    `LesartZ3.ersetzend` `nein` (nur ein Monat vorher), unter `LesartZ3.zusaetzlich` `ja` (alte und neue Fristen gälten
+    nebeneinander; vier Monate vorher bleiben erlaubt), `fristgerecht2027` hieße dort also `offen`, nicht `nein`; das Modell führt
+    diese Lesart nicht. Ein Stichtag im Jänner 2028 am 1. Dezember 2027 ist
     ebenso `ja`, im Juni 2028 am 1. Dezember 2027 (sechs Monate vorher) `nein`. -/
 theorem stichtag_2028_frueh :
     fristgerecht2027 .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .ja ∧

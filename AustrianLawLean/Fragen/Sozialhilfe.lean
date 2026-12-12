@@ -79,7 +79,10 @@ open WMG.Mindeststandards WMG.Gesamtleistung in
     Wortlaut des § 9 Abs 2 WMG (`LWI40017912`: „Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“)
     auch keine Mietbeihilfe. Das Landesverwaltungsgericht Wien hat am 3. April 2026 so für ein Einkommen über dem
     Mindeststandard entschieden (VGW-141/086/2746/2026); für ein Einkommen genau in Höhe des Mindeststandards, wie hier, ist das
-    eine Anwendung des Wortlauts, und ein Höchstgericht hat es nicht entschieden. Zusammen mit dem
+    keine Entscheidung, und ein Höchstgericht hat es nicht entschieden; es folgt aus dem Wortlaut und wird von § 4 Abs 1 WWBG
+    („erreicht oder übersteigt“) mit den Erläuterungen dazu gestützt: Wer ein Einkommen genau in Höhe des Mindeststandards
+    hat, soll statt der Mietbeihilfe Wohnbeihilfe beziehen. Dafür kommt Wohnbeihilfe in Frage (§ 4 Abs 1 WWBG; ob
+    sie zusteht, hängt vom Haushaltseinkommen nach § 7 WWBG ab, das anders definiert ist als das angerechnete Einkommen). Zusammen mit dem
     Einkommen sind das 1 229,89 statt 1 590,20 Euro. -/
 theorem frage_wien_mietbeihilfe_weg :
     WMG.Mietbeihilfe.mietbeihilfe true 70000 1 1 (grundbetrag2026 .alleinstehend)
