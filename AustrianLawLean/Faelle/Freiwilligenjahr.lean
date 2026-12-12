@@ -80,7 +80,7 @@ theorem fall_teilnahme :
 open ASVG.Pflichtversicherung in
 /-- **Taschengeld:** 551,10 Euro sind zulässig, mit 275,55 Euro Eigenmitteln ist eine Zuwendung möglich. -/
 theorem fall_taschengeld :
-    FreiwG.Dienste.taschengeldZulaessig .sozialjahr .inland grenze2026 55110 = true ∧
+    FreiwG.Dienste.taschengeldZulaessig .sozialjahr .inland false grenze2026 55110 = true ∧
     FreiwG.Traeger.zuwendungMoeglich grenze2026 55110 27555 = true := by decide
 
 /-- **Freistellung und Freifahrt:** 21 Tage; Freifahrt im Sozialjahr. -/

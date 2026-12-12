@@ -55,9 +55,15 @@ Zitate:
 * **Widerruf nach § 8 Abs 5 Z 4:** „bei mindestens zwei verschiedenen Einsatzstellen die Beschäftigung von zumindest
   drei der … Teilnehmenden“ liest das Modell als insgesamt mindestens drei Feststellungen, verteilt auf mindestens zwei
   Einsatzstellen (**Lesart**; möglich wäre auch: bei jeder von zwei Stellen mindestens drei, die strengere Lesart).
+* **Gemeinnützigkeit als Wertung:** Dass der Träger gemeinnützig und nicht auf Gewinn orientiert ist (§ 8 Abs 1 Satz 1),
+  ist ein Rechtsbegriff (naheliegender Maßstab: §§ 34 ff BAO; das FreiwG verweist nicht ausdrücklich darauf) und wird
+  deshalb als `Wertung` (`Antrag.gemeinnuetzig`) geführt, getrennt von der Tatsache, dass es eine juristische Person
+  privaten Rechts mit Sitz im Inland ist (`Antrag.juristischePersonInland`, als festgestellt eingegeben). Ist die
+  Gemeinnützigkeit offen und sind alle Tatsachen und Wertungen sonst erfüllt, ist die Anerkennung `offen`, nie `ja`;
+  fehlt eine Tatsache, ist sie `nein`.
 * **Gebundene Anerkennung:** „sind … anzuerkennen“ und „ist … zu widerrufen“ lassen der Behörde kein Ermessen, wenn die
   Voraussetzungen vorliegen; das Modell gibt deshalb `ja`, `nein` oder `offen` (offen, solange eine Wertung des Abs 1
-  Z 1 nicht entschieden ist).
+  (Gemeinnützigkeit, Z 1, Streuung) nicht entschieden ist).
 
 ## Rechtsprechung
 
@@ -71,7 +77,7 @@ für die Folgen in anderen Gesetzen: BVwG W213 2194699-1 (siehe `ZDG.Freiwillige
   Antragsteller sie als geeignet und unabhängig angibt; das prüft das Modell nicht) in drei Bereichen und 150
   Stunden Betreuung für Sozial- und Umweltschutzjahr, acht Einsatzstellen für Gedenk-, Friedens- und Sozialdienst;
   jede Zahl ist beidseitig gesichert. Fehlt eine Zahl, ist die Anerkennung ausgeschlossen, gleich wie die Wertungen
-  des Abs 1 Z 1 ausfallen (`zahl_fehlt_dann_nein`).
+  des Abs 1 ausfallen (`zahl_fehlt_dann_nein`).
 * **Widerruf bei drei Feststellungen an zwei Stellen (`widerruf_z4_grenzen`).** Zwei festgestellte Arbeitsverhältnisse
   genügen nie, drei an derselben Einsatzstelle auch nicht (`widerruf_z4_allgemein`). Sinkt die Zahl der Einsatzstellen unter die Mindestzahl,
   ist der Widerruf nach Z 2 zwingend (`widerruf_wenn_einsatzstellen_fehlen`).
@@ -101,9 +107,11 @@ open Grundlagen.Wertung FreiwG.Dienste
 structure Antrag where
   /-- Für welchen Dienst die Anerkennung beantragt wird. -/
   dienst : Dienst
-  /-- Gemeinnützige, nicht auf Gewinn orientierte juristische Person privaten Rechts mit Sitz im Inland (Abs 1
-      Satz 1). -/
-  rechtsform : Bool
+  /-- Abs 1 Satz 1: juristische Person privaten Rechts mit Sitz im Inland (Tatsache). -/
+  juristischePersonInland : Bool
+  /-- Abs 1 Satz 1: »gemeinnützig, nicht auf Gewinn orientiert« (Wertung, Pflichtfeld; ein Rechtsbegriff, als
+      Maßstab liegen die §§ 34 ff BAO nahe, das FreiwG verweist aber nicht ausdrücklich darauf). -/
+  gemeinnuetzig : Wertung
   /-- Z 1 lit a: ausreichende Finanzmittel (Wertung). -/
   finanzmittel : Wertung := .offen
   /-- Z 1 lit b: Stunden des Programms zur pädagogischen Betreuung und Begleitung. -/
@@ -129,24 +137,26 @@ def mindestEinsatzstellen (d : Dienst) : Nat := if d.abschnitt4 then 8 else 15
 def zahlenErfuellt (d : Dienst) (einsatzstellen bereiche : Nat) : Bool :=
   mindestEinsatzstellen d ≤ einsatzstellen && (d.abschnitt4 || 3 ≤ bereiche)
 
-/-- Die Tatsachen des § 8 Abs 1: Rechtsform, 150 Stunden, Qualitätssicherungskonzept und die Zahlen. -/
+/-- Die Tatsachen des § 8 Abs 1: juristische Person mit Sitz im Inland, 150 Stunden, Qualitätssicherungskonzept und die Zahlen. -/
 def Antrag.tatsachen (a : Antrag) : Bool :=
-  a.rechtsform && 150 ≤ a.betreuungsstunden && a.qualitaetssicherungskonzept &&
+  a.juristischePersonInland && 150 ≤ a.betreuungsstunden && a.qualitaetssicherungskonzept &&
     zahlenErfuellt a.dienst a.einsatzstellen a.einsatzbereiche
 
 /-- Die Wertung der Streuung zählt nur für die Abschnitte 2 und 3. -/
 def Antrag.streuungW (a : Antrag) : Wertung := if a.dienst.abschnitt4 then .ja else a.streuung
 
 /-- § 8 Abs 1 (mit § 24 und § 27 Z 8): Ist der Antragsteller als Träger anzuerkennen? Kleene-`und` aus Tatsachen und
-    Wertungen. -/
+    Wertungen (auch die Gemeinnützigkeit ist eine). Fehlt eine Tatsache, ist das Ergebnis `nein`, auch bei offener
+    Gemeinnützigkeit; sind alle Tatsachen erfüllt und eine Wertung offen, bleibt es `offen`, nie „anerkannt“. -/
 def Antrag.anerkennung (a : Antrag) : Wertung :=
   Wertung.und (Wertung.ofBool a.tatsachen)
-    (Wertung.und a.finanzmittel (Wertung.und a.personal (Wertung.und a.erfahrung a.streuungW)))
+    (Wertung.und a.gemeinnuetzig
+      (Wertung.und a.finanzmittel (Wertung.und a.personal (Wertung.und a.erfahrung a.streuungW))))
 
 /-- Musterantrag für ein Freiwilliges Sozialjahr mit genau den Mindestzahlen und entschiedenen Wertungen (Annahme
     des Beispiels). -/
 def musterFSJ : Antrag :=
-  { dienst := .sozialjahr, rechtsform := true, finanzmittel := .ja, betreuungsstunden := 150,
+  { dienst := .sozialjahr, juristischePersonInland := true, gemeinnuetzig := .ja, finanzmittel := .ja, betreuungsstunden := 150,
     qualitaetssicherungskonzept := true, personal := .ja, erfahrung := .ja, einsatzstellen := 15,
     einsatzbereiche := 3, streuung := .ja }
 
@@ -163,8 +173,15 @@ theorem anerkennung_grenzen :
   decide
 
 /-- Nicht-Leerheit des Offen-Ausgangs: Mit allen Zahlen, aber nicht entschiedenen Finanzmitteln bleibt die
-    Anerkennung offen. -/
-example : { musterFSJ with finanzmittel := .offen }.anerkennung = .offen := by decide
+    Anerkennung offen; ebenso bei offener Gemeinnützigkeit, sonst alles erfüllt (nie „anerkannt“). Eine
+    verneinte Gemeinnützigkeit gibt `nein`; fehlt eine Tatsache (etwa der Sitz im Inland), ist es `nein`, auch bei
+    offener Gemeinnützigkeit. -/
+example :
+    { musterFSJ with finanzmittel := .offen }.anerkennung = .offen ∧
+    { musterFSJ with gemeinnuetzig := .offen }.anerkennung = .offen ∧
+    { musterFSJ with gemeinnuetzig := .nein }.anerkennung = .nein ∧
+    { musterFSJ with gemeinnuetzig := .offen, juristischePersonInland := false }.anerkennung = .nein ∧
+    { musterFSJ with gemeinnuetzig := .offen, einsatzstellen := 14 }.anerkennung = .nein := by decide
 
 /-- **Satz (feststehend schlägt offen; ausgewiesen, folgt aus dem Kleene-`und` der Definition):** Fehlt eine
     Tatsache des § 8 Abs 1 (etwa eine Einsatzstelle unter der
@@ -182,18 +199,30 @@ theorem abschnitt4_milder (n b : Nat) (d d' : Dienst) (hd : d.abschnitt4 = false
   simp at this ⊢
   omega
 
-/-- **Satz (Monotonie):** Entscheidet man offene Wertungen des Antrags, bleibt ein bestimmtes Ergebnis gleich. -/
-theorem anerkennung_monoton (a : Antrag) (f p e s : Wertung) (hf : Wertung.Verfeinert a.finanzmittel f)
+/-- **Satz (Monotonie):** Entscheidet man offene Wertungen des Antrags (Gemeinnützigkeit, Finanzmittel, Personal,
+    Erfahrung, Streuung), bleibt ein bestimmtes Ergebnis gleich. -/
+theorem anerkennung_monoton (a : Antrag) (g f p e s : Wertung) (hg : Wertung.Verfeinert a.gemeinnuetzig g)
+    (hf : Wertung.Verfeinert a.finanzmittel f)
     (hp : Wertung.Verfeinert a.personal p) (he : Wertung.Verfeinert a.erfahrung e)
     (hs : Wertung.Verfeinert a.streuung s) :
     Wertung.Verfeinert a.anerkennung
-      { a with finanzmittel := f, personal := p, erfahrung := e, streuung := s }.anerkennung := by
+      { a with gemeinnuetzig := g, finanzmittel := f, personal := p, erfahrung := e, streuung := s }.anerkennung := by
   have hs' : Wertung.Verfeinert a.streuungW { a with streuung := s }.streuungW := by
     unfold Antrag.streuungW; split
     · exact Wertung.verfeinert_refl _
     · exact hs
   exact Wertung.und_mono (Wertung.verfeinert_refl _)
-    (Wertung.und_mono hf (Wertung.und_mono hp (Wertung.und_mono he hs')))
+    (Wertung.und_mono hg (Wertung.und_mono hf (Wertung.und_mono hp (Wertung.und_mono he hs'))))
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (Monotonie, Schnittstelle):** Als Funktion der Gemeinnützigkeit (Rechtsbegriff, Wertung) ist
+    `Antrag.anerkennung` monoton im Sinn von `Grundlagen.WertungSchnittstelle.Monoton`: Wird sie entschieden, ändert
+    sich ein schon bestimmtes Ergebnis nicht (Verknüpfung über `und_monoton`). -/
+theorem anerkennung_gemeinnuetzig_monoton (a : Antrag) :
+    Monoton (fun g : Wertung => ({ a with gemeinnuetzig := g } : Antrag).anerkennung) :=
+  fun _ _ h =>
+    und_monoton (_, _) (_, _)
+      ⟨Wertung.verfeinert_refl _, und_monoton (_, _) (_, _) ⟨h, Wertung.verfeinert_refl _⟩⟩
 
 /-! ## Widerruf (§ 8 Abs 5) -/
 
@@ -265,7 +294,7 @@ def zuwendungMoeglich (grenze betrag eigenmittel : Nat) : Bool :=
 /-- **Satz:** Eine Zuwendung ist nur bei einem zulässigen Taschengeld von genau 100 % möglich. -/
 theorem zuwendung_nur_bei_vollem_taschengeld (grenze betrag eigen : Nat)
     (h : zuwendungMoeglich grenze betrag eigen = true) :
-    betrag = grenze ∧ taschengeldZulaessig .sozialjahr .inland grenze betrag = true := by
+    betrag = grenze ∧ taschengeldZulaessig .sozialjahr .inland false grenze betrag = true := by
   simp only [zuwendungMoeglich, Bool.and_eq_true, beq_iff_eq] at h
   obtain ⟨rfl, -⟩ := h
   refine ⟨rfl, ?_⟩
@@ -300,20 +329,19 @@ example :
          stellen := 2 } : Widerrufslage).widerruf ∧
     widerrufZ4 2 5 = false :=
   ⟨abschnitt4_milder 15 3 .sozialjahr .gedenkdienst rfl rfl (by decide),
-   anerkennung_monoton { musterFSJ with finanzmittel := .offen } .ja .ja .ja .ja (by decide) (by decide) (by decide)
-     (by decide),
+   anerkennung_monoton { musterFSJ with finanzmittel := .offen } .ja .ja .ja .ja .ja (by decide) (by decide)
+     (by decide) (by decide) (by decide),
    widerruf_wenn_einsatzstellen_fehlen _ (by decide),
    widerruf_monoton { antrag := false, heute := musterFSJ, festgestellt := 2, stellen := 2 } .nein (by decide),
    widerruf_z4_allgemein.1 2 5 (by decide)⟩
 
-/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Fehlt die Rechtsform (gemeinnützig, juristische Person mit
-    Sitz im Inland) oder das Qualitätssicherungskonzept, ist die Anerkennung ausgeschlossen, auch wenn alles andere
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Fehlt die juristische Person mit Sitz im Inland oder das Qualitätssicherungskonzept, ist die Anerkennung ausgeschlossen, auch wenn alles andere
     erfüllt ist; ebenso für einen Dienst nach Abschnitt 4. -/
 example :
-    { musterFSJ with rechtsform := false }.anerkennung = .nein ∧
+    { musterFSJ with juristischePersonInland := false }.anerkennung = .nein ∧
     { musterFSJ with qualitaetssicherungskonzept := false }.anerkennung = .nein ∧
     { musterFSJ with
-      dienst := .sozialdienst, einsatzstellen := 8, einsatzbereiche := 0, rechtsform := false }.anerkennung = .nein ∧
+      dienst := .sozialdienst, einsatzstellen := 8, einsatzbereiche := 0, juristischePersonInland := false }.anerkennung = .nein ∧
     { musterFSJ with
       dienst := .friedensdienst, einsatzstellen := 8, einsatzbereiche := 0, betreuungsstunden := 149 }.anerkennung =
         .nein ∧

@@ -40,10 +40,20 @@ Zitat:
 * **Nachweis nach Abs 2 nach zehn Monaten:** Wer zehn Monate durchgehend Dienst geleistet hat, hat die Tätigkeit „von
   der in Abs. 1 genannten Art und Mindestdauer ausgeübt“, auch wenn die vereinbarte Dauer länger war und der Dienst
   danach endete; das Modell prüft nur die zurückgelegten Monate.
-* **Gedenkdienst im Inland:** Z 1 nennt „Gedenkdienst, Friedens- oder Sozialdienst im Ausland“. Das Modell liest „im
-  Ausland“ nur beim Friedens- und Sozialdienst und lässt jeden Gedenkdienst nach dem FreiwG genügen, auch einen an
-  einer inländischen Gedenkstätte (§ 27 Z 1 und 3 FreiwG) (**Lesart**, wie in `FLAG.Freiwilligendienst` zu lit l; keine
-  Entscheidung dazu gefunden). Der Friedens- und Sozialdienst findet nach § 27 Z 1 FreiwG („der Friedens- und
+* **Gedenkdienst im Inland (Lesart des Modells, keine Entscheidung):** Z 1 nennt „Gedenkdienst, Friedens- oder
+  Sozialdienst im Ausland“. Das Modell liest „im Ausland“ nur beim Friedens- und Sozialdienst und lässt jeden Gedenkdienst
+  nach dem FreiwG genügen, auch einen an einer inländischen Gedenkstätte (§ 27 Z 1 und 3 FreiwG). Der Wortlaut ist
+  doppeldeutig, eine Entscheidung dazu wurde nicht gefunden. Die Gründe sind dieselben wie bei lit l FLAG (siehe
+  `FLAG.Freiwilligendienst`, dort mit den Fundstellen): (1) „Gedenkdienst, Friedens- und Sozialdienst im Ausland“ ist
+  die Überschrift des Abschnitts 4 FreiwG (`NOR40176578`; § 12c sagt „Friedens- oder Sozialdienst“, der Wortlaut
+  deckt sich also nicht ganz), und dieser Abschnitt regelt nach § 27 Z 1 ausdrücklich auch den Gedenkdienst im Inland,
+  die Überschrift ist also ein Name; (2) § 25 FreiwG (`NOR40176578`) trennt „des Gedenkdienstes sowie des
+  Friedens- und Sozialdienstes im Ausland“; (3) Abschnitt 4 mit dem Gedenkdienst im Inland (§ 27 Z 1) steht seit
+  BGBl. I Nr. 17/2012 im FreiwG (Fassung vom 31. 12. 2012, `NOR40137458`: „der Gedenkdienst findet an Einsatzstellen im
+  In- und Ausland statt“). Für § 12c ZDG gibt es kein so
+  starkes Argument wie § 25 FreiwG; die Norm verweist aber auf Träger, die „nach dem Freiwilligengesetz […]
+  anerkannt“ sind, also auf denselben Abschnitt. Die enge Lesart (der Gedenkdienst im Inland ersetzt den Zivildienst
+  nicht) ist eine mögliche andere Auslegung, die das Modell nicht abbildet. Der Friedens- und Sozialdienst findet nach § 27 Z 1 FreiwG („der Friedens- und
   Sozialdienst an Einsatzstellen im Ausland“, `NOR40254799`) stets im Ausland statt; die Fortsetzung im Inland nach einem Notstand
   (§ 27 Z 2) ändert die Vereinbarung über einen Auslandsdienst nicht. Das Modell prüft deshalb den Einsatzort nicht.
 

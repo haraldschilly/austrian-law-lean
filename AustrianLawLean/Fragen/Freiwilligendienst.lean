@@ -36,9 +36,9 @@ open FreiwG.Dienste ASVG.Pflichtversicherung in
 /-- **Frage:** Mein Träger zahlt mir 2026 im Freiwilligen Sozialjahr 400 Euro Taschengeld im Monat. Ist das genug?
     **Antwort:** Nein. Der Träger muss mindestens 75 % des Monatsbetrags nach § 5 Abs 2 ASVG zahlen (§ 8 Abs 4 Z 6 FreiwG), 2026 also mindestens 413,33 Euro (75 % von 551,10 Euro), höchstens 551,10 Euro. Nur bei einer Einsatzstelle im Ausland (Abschnitt 4) genügen 10 %. -/
 theorem frage_taschengeld_400 :
-    taschengeldZulaessig .sozialjahr .inland grenze2026 40000 = false ∧
-    taschengeldZulaessig .sozialjahr .inland grenze2026 41333 = true ∧
-    taschengeldZulaessig .gedenkdienst .ausland grenze2026 40000 = true := by decide
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 40000 = false ∧
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 41333 = true ∧
+    taschengeldZulaessig .gedenkdienst .ausland false grenze2026 40000 = true := by decide
 
 open FLAG.Freiwilligendienst FreiwG.Dienste in
 /-- **Frage:** Unsere Tochter ist 20 und macht ein Freiwilliges Umweltschutzjahr. Gibt es dafür Familienbeihilfe?

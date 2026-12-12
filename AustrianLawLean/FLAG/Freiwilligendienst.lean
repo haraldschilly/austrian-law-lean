@@ -20,12 +20,36 @@ Zitat:
 
 * **Alter** in vollendeten Lebensjahren im Anspruchsmonat, volljährig ab 18 (wie `FLAG.Familienbeihilfe`); in welchem
   Monat der Anspruch mit dem 24. Geburtstag endet (§ 10 Abs 2 FLAG), ist hier nicht modelliert.
-* **Gedenkdienst im Inland:** lit l sub cc nennt „Gedenkdienst, Friedens- und Sozialdienst im Ausland nach Abschnitt 4“.
-  Das Modell liest das als Verweis auf alle Dienste des Abschnitts 4, auch den Gedenkdienst im Inland (§ 27 Z 1
-  FreiwG); ob „im Ausland“ auch den Gedenkdienst einschränkt, ist dem Wortlaut nicht eindeutig zu entnehmen
-  (**Lesart**, keine Entscheidung gefunden). Friedens- und Sozialdienst finden nach § 27 Z 1 FreiwG (`NOR40254799`) ohnehin nur an
-  Einsatzstellen im Ausland statt (im Inland nur als Fortsetzung nach einem Notstand, § 27 Z 2); `taetigkeitLitL`
-  nimmt deshalb jeden Dienst des Abschnitts 4 ohne Einsatzort.
+* **Gedenkdienst im Inland (Lesart des Modells, keine Entscheidung):** lit l sublit cc nennt „Gedenkdienst, Friedens- und
+  Sozialdienst im Ausland nach Abschnitt 4 des Freiwilligengesetzes“. Das Modell liest „im Ausland“ nicht als
+  Einschränkung des Gedenkdienstes und lässt jeden Dienst des Abschnitts 4 genügen (`taetigkeitLitL`), auch einen
+  Gedenkdienst an einer inländischen Einsatzstelle (§ 27 Z 1 FreiwG). Der Wortlaut ist doppeldeutig (ob „im Ausland“
+  auch den Gedenkdienst erfasst); eine Entscheidung dazu wurde nicht gefunden (Rechtsprechung siehe unten; BFG nicht
+  abfragbar). Drei Gründe stützen die weite Lesart, zwingend sind sie nicht:
+  1. *Name des Abschnitts:* Die Wendung ist wörtlich die Überschrift des Abschnitts 4 FreiwG („Abschnitt 4 Gedenkdienst,
+     Friedens- und Sozialdienst im Ausland“, `NOR40176578`), und lit l verweist „nach Abschnitt 4“ darauf. Derselbe
+     Abschnitt regelt nach § 27 Z 1 FreiwG (`NOR40254799`) ausdrücklich den Gedenkdienst im Inland: „Der Gedenkdienst
+     findet an Einsatzstellen im Aus- und Inland statt, der Friedens- und Sozialdienst an Einsatzstellen im Ausland.“
+     Die Überschrift ist also ein Name, keine Ortsangabe.
+  2. *§ 25 FreiwG* (`NOR40176578`): „Dieser Abschnitt regelt zivilrechtliche Aspekte des Gedenkdienstes sowie des
+     Friedens- und Sozialdienstes im Ausland […], insbesondere für die Zwecke der Sozialversicherung und der
+     Familienbeihilfe.“ Das „sowie“ trennt den Gedenkdienst von „Friedens- und Sozialdienstes im Ausland“, und die
+     Familienbeihilfe ist als Zweck des Abschnitts genannt.
+  3. *Gleichzeitigkeit:* lit l und Abschnitt 4 stammen aus demselben Bundesgesetz (BGBl. I Nr. 17/2012; Regierungsvorlage
+     1634 BlgNR XXIV. GP, Art 1 und Art 2). Schon in der Fassung vom 31. 12. 2012 hatte lit l den heutigen Wortlaut der sublit cc
+     (`NOR40136851`; die Fassung vom 1. 4. 2012 kennt weder Gedenkdienst noch Freiwilligengesetz) und § 27 Z 1 FreiwG sagte
+     „der Gedenkdienst findet an Einsatzstellen im In- und Ausland statt“ (`NOR40137458`).
+     Die Erläuterungen zu Art 2 sagen: »Da es sich bei der Absolvierung des Freiwilligen Sozialjahres, des Freiwilligen
+     Umweltschutzjahres, sowie des Gedenkdienstes und des Friedens- und Sozialdienstes im Ausland aber um keine
+     Berufsausbildung im Sinne des Familienlastenausgleichsgesetz 1967 handelt, wird eine Sonderregelung geschaffen,
+     um die Gewährung der Familienbeihilfe sicherzustellen.« Der Gedenkdienst hat dort ein eigenes „des“, „im Ausland“
+     hängt also eher nur am zweiten Glied; eine Absicht, den Inlands-Gedenkdienst auszunehmen, ist nirgends erkennbar.
+     Dagegen spricht schwach, dass die Erläuterungen zu Abschnitt 4 von Abweichungen wegen des »Auslandsbezuges« sprechen.
+
+  Friedens- und Sozialdienst finden nach § 27 Z 1 FreiwG ohnehin nur an Einsatzstellen im Ausland statt (im Inland nur als
+  Fortsetzung nach einem Notstand, § 27 Z 2); `taetigkeitLitL` nimmt deshalb jeden Dienst des Abschnitts 4 ohne
+  Einsatzort. Die enge Lesart (kein Grund nach lit l für den Gedenkdienst im Inland) bleibt eine mögliche andere
+  Auslegung, die das Modell nicht abbildet.
 
 ## Rechtsprechung
 

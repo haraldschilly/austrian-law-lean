@@ -6012,7 +6012,11 @@
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
         "AustrianLawLean/FLAG/Kalender.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40136851"
+      ],
+      "notiz": "NOR40136851: Fassung vom 31.12.2012 (lit l schon mit dem Verweis auf BGBl. I Nr. 17/2012), zitiert in FLAG/Freiwilligendienst.lean"
     },
     {
       "kurz": "FLAG 1967",
@@ -50749,6 +50753,18 @@
       "kurz": "FreiwG",
       "gesetzesnummer": "20007753",
       "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40176578",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean",
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean"
+      ],
+      "notiz": "Regelungsgegenstand des Abschnitts 4; zitiert für die Lesart zum Gedenkdienst im Inland (kein Modell)"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
       "nummer": "26",
       "dokumentnummer": "NOR40254778",
       "dateien": [
@@ -50766,7 +50782,11 @@
         "AustrianLawLean/FreiwG/Traeger.lean",
         "AustrianLawLean/ZDG/Freiwilligendienst.lean",
         "AustrianLawLean/FLAG/Freiwilligendienst.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40137458"
+      ],
+      "notiz": "NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean"
     },
     {
       "kurz": "FreiwG",

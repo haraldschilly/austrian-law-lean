@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.ASVG.Pflichtversicherung
 
 /-!
@@ -65,6 +66,13 @@ ihn aus `ASVG.Pflichtversicherung.grenze2026` (dort die Fundstellen und die Lesa
   den Cent abrunden darf, sagt das Gesetz nicht; das Modell erlaubt es nicht.
 * **Inland für den Gedenkdienst:** Für einen Gedenkdienst an einer inländischen Einsatzstelle gilt die
   Untergrenze von 75 % (§ 27 Z 7 weicht nur für Einsatzstellen im Ausland ab).
+* **Notstandsfortsetzung im Inland (§ 27 Z 2, **Lesart**):** Für einen Friedens- oder Sozialdienst, der nach einem
+  Elementarereignis, Unglücksfall oder Notstand im Inland fortgesetzt wird, gilt für das Taschengeld des Trägers wie
+  im Inland sonst die Spanne von mindestens 75 % bis höchstens 100 % (§ 27 Einleitungssatz: Abschnitt 2 gilt
+  sinngemäß, also § 8 Abs 4 Z 6; die Einsatzstelle liegt nicht mehr im Ausland, Z 7 greift nicht; Z 2 selbst sagt zum
+  Taschengeld nichts). Das Modell kennt den Fall als Parameter `notstandFortsetzung`; dass er vorliegt, ist eine
+  Tatsache, die der Aufrufer feststellt (er gilt nur für eine Einsatzstelle im Inland, das Modell prüft die Kombination
+  mit `Ort.ausland` nicht).
 
 ## Rechtsprechung
 
@@ -90,6 +98,9 @@ Höchstgerichtliche Rechtsprechung zum FreiwG wurde nicht gefunden. Gelesen und 
 * **Taschengeld 2026 zwischen 413,33 und 551,10 Euro im Inland, ab 55,11 Euro im Ausland
   (`taschengeld_grenzen_2026`).** Die Untergrenze im Inland und im Ausland und die Obergrenze sind beidseitig auf den
   Cent gesichert; 10 % gelten nur für Dienste nach Abschnitt 4 an Einsatzstellen im Ausland.
+* **Taschengeld beim im Inland fortgesetzten Friedens- oder Sozialdienst (§ 27 Z 2; `taschengeld_notstand_inland`).**
+  Das Modell sagte früher für diesen im Gesetz geregelten Fall „unzulässig“ (es konnte ihn nicht ausdrücken); mit dem
+  Parameter `notstandFortsetzung` gelten 75 bis 100 %, wie im Inland sonst (berichtigt, #889).
 * **Die Novelle 2023 hat die Untergrenze von 50 % auf 75 % gehoben (`neu_strenger_als_alt`,
   `fuenfzig_prozent_nicht_mehr_genug`).** Jedes heute im Inland zulässige Taschengeld war es schon vorher; 275,55 Euro (50 %
   von 551,10 Euro) genügten nach der alten Fassung und genügen nach der neuen nicht mehr. Die alte Fassung nahm den
@@ -165,8 +176,12 @@ def besondereForm : Taetigkeit → Bool
 
 /-! ## Freiwilliges Engagement (§ 2 Abs 2) -/
 
-/-- Die fünf Merkmale des § 2 Abs 2. Die Merkmale Z 1 bis 3 und 5 sind Tatsachen, der Zweck (Z 4) ist eine
-    Wertung. -/
+/-- Die fünf Merkmale des § 2 Abs 2. Z 1 bis 3 sind Tatsachen. Der Zweck (Z 4) und die Erwerbsabsicht (Z 5, eine innere
+    Tatsache, die eine Würdigung der Umstände braucht) sind Wertungen; `erwerbsabsicht` ist Pflichtfeld, damit ein
+    Beispiel sie ausdrücklich setzt. „Aufgrund eines Arbeitsverhältnisses oder im Rahmen einer Berufsausbildung“
+    (Z 5) bleibt eine festgestellte Tatsache: Streng genommen ist auch „Arbeitsverhältnis“ ein Rechtsbegriff
+    (Abgrenzung zum freien Dienstvertrag), das Modell nimmt die Einordnung als festgestellt entgegen, sonst würde jedes
+    `Bool` zur Wertung. -/
 structure Engagement where
   /-- Z 1: freiwillige Leistungen für andere. -/
   freiwilligFuerAndere : Bool
@@ -176,32 +191,44 @@ structure Engagement where
   unentgeltlich : Bool
   /-- Z 4: Zweck der Förderung der Allgemeinheit oder vorwiegend soziale Motive (Wertung). -/
   zweckAllgemeinheit : Wertung := .offen
-  /-- Z 5: in Erwerbsabsicht, aufgrund eines Arbeitsverhältnisses oder im Rahmen einer Berufsausbildung. -/
-  erwerbArbeitOderAusbildung : Bool
+  /-- Z 5: in Erwerbsabsicht (Wertung, Pflichtfeld). -/
+  erwerbsabsicht : Wertung
+  /-- Z 5: aufgrund eines Arbeitsverhältnisses oder im Rahmen einer Berufsausbildung (festgestellt). -/
+  arbeitsverhaeltnisOderBerufsausbildung : Bool
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2 Satz 1: Liegt freiwilliges Engagement vor? Fehlt eine der Tatsachen (Z 1 bis 3, 5), ist das Ergebnis
-    `nein`, auch wenn der Zweck offen ist (Kleene-`und`). -/
+/-- § 2 Abs 2 Satz 1: Liegt freiwilliges Engagement vor? Fehlt eine der Tatsachen (Z 1 bis 3, Arbeitsverhältnis oder
+    Berufsausbildung nach Z 5), ist das Ergebnis `nein`, auch wenn Zweck oder Erwerbsabsicht offen sind (Kleene-`und`).
+    Sind alle Tatsachen erfüllt, bleibt das Ergebnis `offen`, solange der Zweck oder die Erwerbsabsicht offen ist: nie
+    `ja` aus einer offenen Wertung. -/
 def Engagement.liegtVor (e : Engagement) : Wertung :=
   Wertung.und (Wertung.ofBool (e.freiwilligFuerAndere && e.organisatorischerRahmen && e.unentgeltlich &&
-    !e.erwerbArbeitOderAusbildung)) e.zweckAllgemeinheit
+    !e.arbeitsverhaeltnisOderBerufsausbildung))
+    (Wertung.und (Wertung.nicht e.erwerbsabsicht) e.zweckAllgemeinheit)
 
 /-- Ein Ehrenamt in einer Hochschülervertretung, wie es BVwG W227 2259454-1 zugrunde lag: alle Tatsachen erfüllt,
-    den Zweck nimmt das Beispiel als gegeben an (Annahme des Beispiels, nicht der Entscheidung). -/
+    den Zweck nimmt das Beispiel als gegeben an und verneint die Erwerbsabsicht (Annahmen des Beispiels, nicht der
+    Entscheidung). -/
 def ehrenamtBeispiel : Engagement :=
   { freiwilligFuerAndere := true, organisatorischerRahmen := true, unentgeltlich := true,
-    zweckAllgemeinheit := .ja, erwerbArbeitOderAusbildung := false }
+    zweckAllgemeinheit := .ja, erwerbsabsicht := .nein, arbeitsverhaeltnisOderBerufsausbildung := false }
 
 /-- Beispiele zu § 2 Abs 2: Das Ehrenamt ist Engagement; mit Entgelt nicht, auch bei offenem Zweck; bei offenem
-    Zweck und erfüllten Tatsachen bleibt es offen. -/
+    Zweck und erfüllten Tatsachen bleibt es offen; ebenso bei offener Erwerbsabsicht (nie `ja`); steht ein
+    Arbeitsverhältnis fest, ist es `nein`, auch bei offener Erwerbsabsicht; wird die Erwerbsabsicht bejaht, ist es
+    `nein`. -/
 example :
     ehrenamtBeispiel.liegtVor = .ja ∧
     { ehrenamtBeispiel with unentgeltlich := false, zweckAllgemeinheit := .offen }.liegtVor = .nein ∧
-    { ehrenamtBeispiel with zweckAllgemeinheit := .offen }.liegtVor = .offen := by decide
+    { ehrenamtBeispiel with zweckAllgemeinheit := .offen }.liegtVor = .offen ∧
+    { ehrenamtBeispiel with erwerbsabsicht := .offen }.liegtVor = .offen ∧
+    { ehrenamtBeispiel with erwerbsabsicht := .offen, zweckAllgemeinheit := .offen }.liegtVor = .offen ∧
+    { ehrenamtBeispiel with erwerbsabsicht := .offen, arbeitsverhaeltnisOderBerufsausbildung := true }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with erwerbsabsicht := .ja }.liegtVor = .nein := by decide
 
 /-- **Satz (feststehend schlägt offen, § 2 Abs 2; ausgewiesen, folgt aus dem Kleene-`und` der Definition):** Ist ein
     Entgelt vereinbart, liegt kein freiwilliges Engagement
-    vor, gleich wie der Zweck gewertet wird. -/
+    vor, gleich wie Zweck und Erwerbsabsicht gewertet werden. -/
 theorem entgelt_schliesst_aus (e : Engagement) (h : e.unentgeltlich = false) : e.liegtVor = .nein := by
   unfold Engagement.liegtVor
   rw [h]; simp [Wertung.ofBool, Wertung.und]
@@ -210,7 +237,19 @@ theorem entgelt_schliesst_aus (e : Engagement) (h : e.unentgeltlich = false) : e
     (die Wertung des Zwecks geht monoton ein). -/
 theorem liegtVor_monoton (e : Engagement) (w : Wertung) (h : Wertung.Verfeinert e.zweckAllgemeinheit w) :
     Wertung.Verfeinert e.liegtVor { e with zweckAllgemeinheit := w }.liegtVor :=
-  Wertung.und_mono (Wertung.verfeinert_refl _) h
+  Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h)
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (Monotonie, Schnittstelle):** Als Funktion der beiden Wertungen (Erwerbsabsicht, Zweck) ist
+    `Engagement.liegtVor` monoton im Sinn von `Grundlagen.WertungSchnittstelle.Monoton`: Wird eine der Wertungen
+    entschieden, ändert sich ein schon bestimmtes Ergebnis nicht. Die Erwerbsabsicht geht über `nicht` ein
+    (`nicht_monoton`), die Verknüpfungen sind `und_monoton`. -/
+theorem liegtVor_monoton_schnittstelle (e : Engagement) :
+    Monoton (fun p : Wertung × Wertung =>
+      ({ e with erwerbsabsicht := p.1, zweckAllgemeinheit := p.2 } : Engagement).liegtVor) :=
+  fun _ _ h =>
+    und_monoton (_, _) (_, _)
+      ⟨Wertung.verfeinert_refl _, und_monoton (_, _) (_, _) ⟨nicht_monoton _ _ h.1, h.2⟩⟩
 
 /-- **Satz (ausgewiesen, entfaltet `besondereForm`; Quelle BVwG W227 2259454-1):** Sonstiges Engagement ist keine
     besondere Form nach § 1 Abs 2 Z 2, auch wenn es alle Merkmale des § 2 Abs 2 erfüllt. Die Annahme wird im Beweis
@@ -303,11 +342,16 @@ example : freifahrt .gedenkdienst .inland false = true ∧ freifahrt .gedenkdien
 def untergrenzeProzent (d : Dienst) (o : Ort) : Nat :=
   if d.abschnitt4 && o == .ausland then 10 else 75
 
-/-- § 8 Abs 4 Z 6 und § 27 Z 7: Liegt ein monatliches Taschengeld (Cent) zwischen der Untergrenze und 100 % des
+/-- § 8 Abs 4 Z 6, § 27 Z 2 und Z 7: Liegt ein monatliches Taschengeld (Cent) zwischen der Untergrenze und 100 % des
     Monatsbetrags `grenze` (Cent)? Ganzzahlig: `prozent · grenze ≤ 100 · betrag` und `betrag ≤ grenze`. An einem nach
-    `ortZulaessig` unzulässigen Ort (etwa ein Sozialjahr im Ausland) nie. -/
-def taschengeldZulaessig (d : Dienst) (o : Ort) (grenze betrag : Nat) : Bool :=
-  ortZulaessig d o false && untergrenzeProzent d o * grenze ≤ 100 * betrag && betrag ≤ grenze
+    `ortZulaessig` unzulässigen Ort (etwa ein Sozialjahr im Ausland) nie. `notstandFortsetzung` ist wie bei `freifahrt`
+    der Fall des § 27 Z 2: Ein Friedens- oder Sozialdienst, der nach einem Elementarereignis, Unglücksfall oder
+    Notstand im Inland fortgesetzt wird, ist an einem zulässigen Ort (Z 2: die Teilnehmenden „sind … einzusetzen“);
+    seine Einsatzstelle liegt im Inland, daher gilt die Untergrenze von 75 % (§ 8 Abs 4 Z 6 sinngemäß nach dem
+    Einleitungssatz des § 27; Z 7 weicht nur für Einsatzstellen im Ausland ab). Ohne Notstandsfortsetzung (`false`) gelten
+    §§ 7, 24 und 27 Z 1 allein. -/
+def taschengeldZulaessig (d : Dienst) (o : Ort) (notstandFortsetzung : Bool) (grenze betrag : Nat) : Bool :=
+  ortZulaessig d o notstandFortsetzung && untergrenzeProzent d o * grenze ≤ 100 * betrag && betrag ≤ grenze
 
 /-- § 8 Abs 4 Z 6 in der Fassung vom 31. August 2023 (historisch): mindestens 50 % und höchstens 100 %. Für
     Einsatzstellen im Ausland galt damals ebenfalls § 27 (hier nicht verglichen). -/
@@ -320,21 +364,21 @@ open ASVG.Pflichtversicherung in
     viel. Im Gedenkdienst im Ausland genügen 55,11 Euro, 55,10 Euro nicht; im Inland gelten auch für ihn 75 %. Ein
     Sozialjahr im Ausland ist unzulässig, jedes Taschengeld dafür auch. -/
 theorem taschengeld_grenzen_2026 :
-    taschengeldZulaessig .sozialjahr .inland grenze2026 41333 = true ∧
-    taschengeldZulaessig .sozialjahr .inland grenze2026 41332 = false ∧
-    taschengeldZulaessig .sozialjahr .inland grenze2026 55110 = true ∧
-    taschengeldZulaessig .sozialjahr .inland grenze2026 55111 = false ∧
-    taschengeldZulaessig .gedenkdienst .ausland grenze2026 5511 = true ∧
-    taschengeldZulaessig .gedenkdienst .ausland grenze2026 5510 = false ∧
-    taschengeldZulaessig .gedenkdienst .inland grenze2026 5511 = false ∧
-    taschengeldZulaessig .sozialjahr .ausland grenze2026 55110 = false := by
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 41333 = true ∧
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 41332 = false ∧
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 55110 = true ∧
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 55111 = false ∧
+    taschengeldZulaessig .gedenkdienst .ausland false grenze2026 5511 = true ∧
+    taschengeldZulaessig .gedenkdienst .ausland false grenze2026 5510 = false ∧
+    taschengeldZulaessig .gedenkdienst .inland false grenze2026 5511 = false ∧
+    taschengeldZulaessig .sozialjahr .ausland false grenze2026 55110 = false := by
   decide
 
 /-- **Satz (Novelle 2023 strenger, im Inland):** Jedes Taschengeld, das nach der geltenden Fassung im Inland zulässig
     ist, war es auch nach der Fassung bis 31. August 2023 (am selben Monatsbetrag). Einsatzstellen im Ausland sind nicht
     verglichen. -/
 theorem neu_strenger_als_alt (d : Dienst) (grenze betrag : Nat)
-    (h : taschengeldZulaessig d .inland grenze betrag = true) :
+    (h : taschengeldZulaessig d .inland false grenze betrag = true) :
     taschengeldZulaessigBis2023 grenze betrag = true := by
   cases d <;>
   simp only [taschengeldZulaessig, ortZulaessig, untergrenzeProzent, Dienst.abschnitt4, taschengeldZulaessigBis2023,
@@ -349,22 +393,44 @@ open ASVG.Pflichtversicherung in
 /-- **Satz (Vorher/Nachher):** 275,55 Euro (50 % von 551,10 Euro) genügten bis 31. August 2023, heute nicht mehr. -/
 theorem fuenfzig_prozent_nicht_mehr_genug :
     taschengeldZulaessigBis2023 grenze2026 27555 = true ∧
-    taschengeldZulaessig .sozialjahr .inland grenze2026 27555 = false := by
+    taschengeldZulaessig .sozialjahr .inland false grenze2026 27555 = false := by
   decide
 
 /-- **Satz (Ausland weiter):** Was für einen Dienst nach Abschnitt 4 im Inland zulässig ist, ist es auch im Ausland;
     die Obergrenze ist gleich. -/
 theorem inland_zulaessig_dann_ausland (d : Dienst) (hd : d.abschnitt4 = true) (grenze betrag : Nat)
-    (h : taschengeldZulaessig d .inland grenze betrag = true) :
-    taschengeldZulaessig d .ausland grenze betrag = true := by
+    (h : taschengeldZulaessig d .inland false grenze betrag = true) :
+    taschengeldZulaessig d .ausland false grenze betrag = true := by
   cases d <;> simp [Dienst.abschnitt4] at hd <;>
   simp only [taschengeldZulaessig, ortZulaessig, untergrenzeProzent, Dienst.abschnitt4, Bool.and_eq_true,
     decide_eq_true_eq] at h ⊢ <;> simp at h ⊢ <;> omega
 
 open ASVG.Pflichtversicherung in
 /-- Anwendung von `inland_zulaessig_dann_ausland`: 413,33 Euro im Gedenkdienst sind im In- und im Ausland zulässig. -/
-example : taschengeldZulaessig .gedenkdienst .ausland grenze2026 41333 = true :=
+example : taschengeldZulaessig .gedenkdienst .ausland false grenze2026 41333 = true :=
   inland_zulaessig_dann_ausland .gedenkdienst rfl grenze2026 41333 (by decide)
+
+/-- **Satz (Notstandsfortsetzung im Inland, § 27 Z 2):** Ein im Inland fortgesetzter Friedens- oder Sozialdienst hat
+    dasselbe zulässige Taschengeld wie ein Dienst im Inland sonst (75 bis 100 %), etwa ein Freiwilliges Sozialjahr; ohne
+    Fortsetzung ist ein Taschengeld für diesen Dienst im Inland nie zulässig (der Ort ist unzulässig). -/
+theorem taschengeld_notstand_inland (d : Dienst) (hd : d = .friedensdienst ∨ d = .sozialdienst) (grenze betrag : Nat) :
+    taschengeldZulaessig d .inland true grenze betrag = taschengeldZulaessig .sozialjahr .inland false grenze betrag ∧
+    taschengeldZulaessig d .inland false grenze betrag = false := by
+  rcases hd with rfl | rfl <;>
+  simp [taschengeldZulaessig, ortZulaessig, untergrenzeProzent, Dienst.abschnitt4]
+
+open ASVG.Pflichtversicherung in
+/-- **Beispiel (§ 27 Z 2, #889):** Ein Sozialdienst, der nach einem Notstand im Inland fortgesetzt wird, hat 2026 ein
+    zulässiges Taschengeld zwischen 413,33 und 551,10 Euro; 413,32 Euro sind zu wenig. Ohne Notstand ist ein Sozialdienst
+    im Inland nicht zulässig, jedes Taschengeld dafür auch (früher sagte das Modell das auch für den Notstandsfall). -/
+example :
+    taschengeldZulaessig .sozialdienst .inland true grenze2026 55110 = true ∧
+    taschengeldZulaessig .sozialdienst .inland true grenze2026 41333 = true ∧
+    taschengeldZulaessig .sozialdienst .inland true grenze2026 41332 = false ∧
+    taschengeldZulaessig .sozialdienst .inland true grenze2026 55111 = false ∧
+    taschengeldZulaessig .friedensdienst .inland true grenze2026 41333 = true ∧
+    taschengeldZulaessig .friedensdienst .inland true grenze2026 41332 = false ∧
+    taschengeldZulaessig .sozialdienst .inland false grenze2026 55110 = false := by decide
 
 open ASVG.Pflichtversicherung in
 /-- Ergänzung aus dem Review von PR #885 (Mutationstest): Friedens- und Sozialdienst an einer Einsatzstelle im Ausland
@@ -373,10 +439,10 @@ open ASVG.Pflichtversicherung in
     nein); `untergrenzeProzent` gibt 75 % für Dienste im Inland und im Sozialjahr auch ausdrücklich im Ausland (dort
     ist es wegen `ortZulaessig` nie erreichbar). -/
 example :
-    taschengeldZulaessig .friedensdienst .ausland grenze2026 5511 = true ∧
-    taschengeldZulaessig .friedensdienst .ausland grenze2026 5510 = false ∧
-    taschengeldZulaessig .sozialdienst .ausland grenze2026 5511 = true ∧
-    taschengeldZulaessig .sozialdienst .ausland grenze2026 5510 = false ∧
+    taschengeldZulaessig .friedensdienst .ausland false grenze2026 5511 = true ∧
+    taschengeldZulaessig .friedensdienst .ausland false grenze2026 5510 = false ∧
+    taschengeldZulaessig .sozialdienst .ausland false grenze2026 5511 = true ∧
+    taschengeldZulaessig .sozialdienst .ausland false grenze2026 5510 = false ∧
     ortZulaessig .friedensdienst .ausland false = true ∧ ortZulaessig .sozialdienst .ausland false = true ∧
     taschengeldZulaessigBis2023 grenze2026 27555 = true ∧ taschengeldZulaessigBis2023 grenze2026 27554 = false ∧
     taschengeldZulaessigBis2023 grenze2026 55110 = true ∧ taschengeldZulaessigBis2023 grenze2026 55111 = false ∧
@@ -390,7 +456,8 @@ example :
     { ehrenamtBeispiel with freiwilligFuerAndere := false }.liegtVor = .nein ∧
     { ehrenamtBeispiel with organisatorischerRahmen := false }.liegtVor = .nein ∧
     { ehrenamtBeispiel with unentgeltlich := false }.liegtVor = .nein ∧
-    { ehrenamtBeispiel with erwerbArbeitOderAusbildung := true }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with arbeitsverhaeltnisOderBerufsausbildung := true }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with erwerbsabsicht := .ja }.liegtVor = .nein ∧
     { ehrenamtBeispiel with zweckAllgemeinheit := .nein }.liegtVor = .nein := by
   decide
 
