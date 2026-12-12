@@ -165,6 +165,7 @@ import AustrianLawLean.ABGB.Obsorge
 import AustrianLawLean.ABGB.Unterhalt
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.EheG.Scheidung
+import AustrianLawLean.EheG.Wiederverheiratung
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Kalender
 import AustrianLawLean.Faelle.EinKindKommt
@@ -173,6 +174,11 @@ import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.Fragen.Familienzeitbonus
+import AustrianLawLean.TEG.Verschollenheit
+import AustrianLawLean.TEG.Todeszeitpunkt
+import AustrianLawLean.TEG.Verfahren
+import AustrianLawLean.Fragen.Todeserklaerung
+import AustrianLawLean.Faelle.Verschollen
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.EO.Existenzminimum

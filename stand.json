@@ -49227,6 +49227,36 @@
       "notiz": "Nichtigkeit bei mangelnder Ehefähigkeit (Abs 1)"
     },
     {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12024779",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12024781",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40112790",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
@@ -50066,6 +50096,26 @@
         "AustrianLawLean/ABGB/Verzug.lean"
       ],
       "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "536",
+      "dokumentnummer": "NOR40172820",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "538",
+      "dokumentnummer": "NOR40172823",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
     },
     {
       "kurz": "TNG 2011",
@@ -51136,6 +51186,210 @@
         "AustrianLawLean/BPGG/Anpassung.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2027; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2027"
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12025190",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12025191",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12025192",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean",
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12025193",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ],
+      "notiz": "Abs 4 nur gekürzt zitiert"
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12025194",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12025195",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12025196",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12025197",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12025198",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12025199",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12025200",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12025201",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40046955",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR12025202"
+      ],
+      "notiz": "Fassung bis 31. 12. 2004 (NOR12025202) zum Verweis des § 21 Abs 2 und § 23 Abs 2 auf § 13 Abs 2 zitiert"
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40046956",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 lit b und Abs 4 zitiert; Fassung bis 31. 12. 2004 (NOR12025207) nur erwähnt",
+      "historisch": [
+        "NOR12025207"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12025208",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12025210",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12025212",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12025213",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TEG",
+      "gesetzesnummer": "10001905",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40046957",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
     }
   ],
   "judikatur": [
@@ -62139,6 +62393,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "EheG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "BVG über die Rechte von Kindern Art1",
       "gericht": "Vfgh",
       "dateien": [
@@ -62770,6 +63032,79 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Verschollenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean",
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TEG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
     }
   ],
