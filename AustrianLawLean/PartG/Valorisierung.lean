@@ -11,10 +11,10 @@ Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 Die Beträge im Gesetzestext sind Ausgangswerte. § 4 und § 6 tragen den Hinweis „siehe dazu § 14 Valorisierungsregel“, und § 14 Abs 2
 ordnet an, dass sie sich jährlich mit dem Verbraucherpreisindex ändern. Die geltenden Euro-Beträge stehen deshalb nicht im
 RIS-Text des Gesetzes, sondern in der Verlautbarung von Statistik Austria (§ 14 Abs 2 Satz 2: „von der Bundesanstalt Statistik Österreich unverzüglich zu
-verlautbaren“). Dieses Modul überträgt die Tabelle dieser Verlautbarung („Valorisierung nach dem Parteiengesetz“, Statistik Austria,
+verlautbaren“). Dieses Modul überträgt die Tabelle dieser Verlautbarung (»Valorisierung nach dem Parteiengesetz«, Statistik Austria,
 Datei vom 13. Februar 2026 (PDF-Datum), abgerufen am 9. Dezember 2026 unter
-`https://www.rechnungshof.gv.at/rh/home/home_1/home_6/Valorisierte_Betraege_Parteiengesetz_2012_2026.pdf`) Zeile für Zeile; kein Betrag ist
-selbst hochgerechnet. Sie ist keine RIS-Quelle; eine Kundmachung im Bundesgesetzblatt dazu wurde nicht gefunden (Websuche vom 9. 12. 2026).
+`https://www.rechnungshof.gv.at/rh/home/home_1/home_6/Valorisierte_Betraege_Parteiengesetz_2012_2026.pdf`) Zeile für Zeile; kein Betrag von `betraege`
+ist selbst hochgerechnet (die Rechnung des § 14 Abs 2 steht unten als Gegenprobe, `fortschreiben`). Die Tabelle ist keine RIS-Quelle; eine Kundmachung im Bundesgesetzblatt dazu wurde nicht gefunden (Websuche vom 9. 12. 2026).
 
 Zitate:
 * **§ 14 Abs 2 PartG:** „Die Beträge in § 2 Z 5, § 4, § 6 Abs. 1a, 2, 5 und 6 sowie § 7 Abs. 1 und 2 vermindern oder erhöhen sich jährlich in jenem Maß,
@@ -42,14 +42,14 @@ den Rechtsgrund selbst (Verbraucherpreisindex 2015, Jahresdurchschnitt 2022: 8,5
   Index (§ 14 Abs 2: „vermindern oder erhöhen“) ist in der Tabelle nicht vorgekommen.
 * **Aufrundung auf 5 Euro ab 2023 (`ab_2023_durch_fuenf_euro_teilbar`):** Alle Werte ab 2023 sind durch 5 Euro teilbar, wie § 14 Abs 2 verlangt. Die Werte für 2022 (793 520,91 Euro, 15 870,42 Euro,
   7 935,21 Euro) sind es nicht: Sie sind die Ausgangswerte der Rechnung, nicht aufgerundet.
-* **Die Zeile „Erstmaliges Antreten einer politischen Partei (zusätzlich)“ ist der Zuschlag je Landtagswahl:** 2022 verlautbart sind 211 600 Euro, das ist der Betrag von 200 000 Euro in § 6 Abs 1a Satz 3 (Landtagswahl, in dem die
+* **Die Zeile »Erstmaliges Antreten einer politischen Partei (zusätzlich)« ist der Zuschlag je Landtagswahl:** 2022 verlautbart sind 211 600 Euro, das ist der Betrag von 200 000 Euro in § 6 Abs 1a Satz 3 (Landtagswahl, in dem die
   Partei noch nicht vertreten ist) mal 1,058; das erste Antreten einer neuen wahlwerbenden Partei (Satz 2) verdoppelt dagegen die Grenze und hat keinen eigenen Betrag. Das Modell führt den Betrag als `landtagZuschlag`.
 * **Für 2022 liefert `betraege` nichts (`betraege_2022_unbekannt`):** Die Tabelle von Statistik Austria führt für 2022 nur die Zeilen zu § 4 Abs 1, § 6 Abs 1a und Abs 5. Die Schwellen von § 6 Abs 2 und Abs 6 (150 und 500 Euro)
   stehen erst seit BGBl. I Nr. 125/2022 im Gesetz (in Kraft 1. 1. 2023, § 16 Abs 11); bis Ende 2022 galten andere Regeln (RIS, Fassung 31. 12. 2022: § 6 Abs 4: Ausweis über 2 500 Euro; Abs 6 Z 6: alle ausländischen Spender verboten; Z 8 und 9: Schwelle 500 Euro). `betraege2022` bleibt als Abschrift der
   Tabelle stehen, seine Schwellenfelder sind für 2022 nicht das geltende Recht.
 * **Für 2027 gibt es noch keinen verlautbarten Betrag (`betraege_2027_unbekannt`):** Er hängt vom Jahresdurchschnitt 2026 des Verbraucherpreisindex ab, den Statistik Austria erst im Jänner 2027 meldet. Das Modell liefert dafür `none`, nicht den Wert von 2026.
-* **Die Rechnung des § 14 Abs 2 trägt die Tabelle bis auf einen Betrag (`rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`):** Mit der Lesart „Vorjahresbetrag mal verlautbarter Index, einmal auf 5 Euro aufgerundet“ (`fortschreiben`) ergeben sich 2024 bis 2026 alle dreizehn Beträge der Tabelle als Gleichheit der Zeile aus dem verlautbarten Vorjahr; 2023 ergeben sich von den fünf Beträgen, die die Tabelle auch für 2022 führt, alle bis auf die Spendenobergrenze je Partei: Die Rechnung gibt 860 975 Euro, verlautbart sind 860 970 Euro (Quelle: dasselbe PDF von Statistik Austria). Die acht Schwellen sind 2023 nicht valorisiert (sie stehen erst seit 1. 1. 2023 im Gesetz). Die Abweichung hängt an der Lesart: Vom Betrag 2022 ohne Cent (793 520 Euro) aus ergibt die Rechnung alle fünf Beträge 2023 wie verlautbart (`rechnung_2023_ohne_cent`); ein anderer Index allein erklärt sie nicht (Wahlwerbung und Spendenobergrenze verlangen Faktoren über und unter etwa 1,0849998). Das Modell nennt die Abweichung und übernimmt den verlautbarten Betrag.
-  Allgemein bewiesen (für jeden Betrag und jeden Index): Teilbarkeit durch 5 Euro, kleinster erreichender Betrag, Monotonie in Betrag und Index, kein Sinken, wenn der Index nicht fällt (Faktor ab 1000 Promille) (`aufrunden5_*`, `fortschreiben_*`, verbunden durch `fortschreiben_eq_aufrunden5`); der Wortlaut „nächsthöheren“ ist als „der Betrag selbst, wenn er schon teilbar ist“ gelesen (Lesart, von der Tabelle gestützt, aber nur zusammen mit der Lesart der Veränderung auf eine Dezimalstelle: `aufrunden5_genau_teilbar_beispiel`, `strikt_widerspricht_tabelle`).
+* **Die Rechnung des § 14 Abs 2 trägt die Tabelle bis auf einen Betrag (`rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`):** Mit der Lesart »Vorjahresbetrag mal verlautbarter Index, einmal auf 5 Euro aufgerundet« (`fortschreiben`) ergeben sich 2024 bis 2026 alle dreizehn Beträge der Tabelle als Gleichheit der Zeile aus dem verlautbarten Vorjahr; 2023 ergeben sich von den fünf Beträgen, die die Tabelle auch für 2022 führt, alle bis auf die Spendenobergrenze je Partei: Die Rechnung gibt 860 975 Euro, verlautbart sind 860 970 Euro (Quelle: dasselbe PDF von Statistik Austria). Die acht Schwellen sind 2023 nicht valorisiert (sie stehen erst seit 1. 1. 2023 im Gesetz). Die Abweichung hängt an der Lesart: Vom Betrag 2022 ohne Cent (793 520 Euro) aus ergibt die Rechnung alle fünf Beträge 2023 wie verlautbart (`rechnung_2023_ohne_cent`); ein anderer Index allein erklärt sie nicht (Wahlwerbung und Spendenobergrenze verlangen Faktoren über und unter etwa 1,0849998). Das Modell nennt die Abweichung und übernimmt den verlautbarten Betrag.
+  Allgemein bewiesen (für jeden Betrag und jeden Index): Teilbarkeit durch 5 Euro, kleinster erreichender Betrag, Monotonie in Betrag und Index, kein Sinken, wenn der Index nicht fällt (Faktor ab 1000 Promille) (`aufrunden5_*`, `fortschreiben_*`, verbunden durch `fortschreiben_eq_aufrunden5`); der Wortlaut „nächsthöheren“ ist als »der Betrag selbst, wenn er schon teilbar ist« gelesen (Lesart, von der Tabelle gestützt, aber nur zusammen mit der Lesart der Veränderung auf eine Dezimalstelle: `aufrunden5_genau_teilbar_beispiel`, `strikt_widerspricht_tabelle`).
 
 ## Nicht modelliert
 
@@ -197,7 +197,9 @@ def betraege2026 : Betraege where
   inseratSchwelle := 288000
 
 /-- Die für ein Kalenderjahr geltenden verlautbarten Beträge: 2023 bis 2026 aus der Tabelle von Statistik Austria; `none` für alle anderen Jahre (2022 und früher galt für die Schwellen
-    anderes Recht, siehe `betraege2022`; für 2027 und später ist die Verlautbarung noch nicht ergangen). `none` heißt „nicht bekannt“, nie „kein Betrag“. -/
+    anderes Recht, siehe `betraege2022`; für 2027 und später ist die Verlautbarung noch nicht ergangen). `none` heißt „nicht bekannt“, nie „kein Betrag“.
+    **Hinweis:** Die Beträge sind die verlautbarten, nicht die gerechneten; für die Spendenobergrenze je Partei 2023 gibt die Rechnung des § 14 Abs 2
+    5 Euro mehr (860 975 statt 860 970 Euro, `spendengrenze_2023_abweichung`). -/
 def betraege : Nat → Option Betraege
   | 2023 => some betraege2023
   | 2024 => some betraege2024
@@ -219,6 +221,57 @@ def durchFuenfEuro (a : Betraege) : Bool :=
     a.landtagZuschlag % 500 = 0 ∧ a.meldeschwelle % 500 = 0 ∧ a.plzSchwelle % 500 = 0 ∧ a.spenderJahr % 500 = 0 ∧
     a.auslandSchwelle % 500 = 0 ∧ a.barSchwelle % 500 = 0 ∧ a.anonymSchwelle % 500 = 0 ∧
     a.weiterleitungSchwelle % 500 = 0 ∧ a.sponsoringSchwelle % 500 = 0 ∧ a.inseratSchwelle % 500 = 0)
+
+/-- Review-Ergänzung (Mutationstest): Die Beträge des Gesetzestexts (§ 4 Abs 1: 7 Millionen und 15 000 Euro; § 6 Abs 1a: 750 000 und 200 000 Euro;
+    § 6 Abs 2: 150 und 500 Euro; § 6 Abs 5: 7 500 Euro; § 6 Abs 6 Z 6 bis 9: 500, 500, 150, 150 Euro; § 7 Abs 1: 7 500 Euro, Abs 2: 2 500 Euro, RIS-Fassung
+    vom 12. 12. 2026) stehen hier einzeln fest; `alle_ueber_wortlaut` und `gesamtgrenze_2026_ueber_wortlaut` vergleichen sie nur mit `≤` und `<`. -/
+theorem wortlaut_betraege :
+    wortlaut = ⟨700000000, 1500000, 75000000, 20000000, 15000, 50000, 750000, 50000, 50000, 15000, 15000, 750000, 250000⟩ := by
+  decide
+
+/-- Review-Ergänzung (Mutationstest): Die Zeilen der Tabelle von Statistik Austria für 2022 (Tabelle, Stand 13. 2. 2026): 7 406 195 Euro, 15 870,42 Euro,
+    793 520,91 Euro, 211 600 Euro und 7 935,21 Euro; die Rundung auf 5 Euro in `rechnung_reproduziert_tabelle` verschluckt Abweichungen von einem Cent. -/
+theorem betraege2022_zeilen :
+    betraege2022.wahlwerbungHoechst = 740619500 ∧ betraege2022.freibetragWahlwerber = 1587042 ∧
+    betraege2022.spendenGesamt = 79352091 ∧ betraege2022.landtagZuschlag = 21160000 ∧ betraege2022.spenderJahr = 793521 := by
+  decide
+
+/-- Review-Ergänzung (Mutationstest): `kleinerGleich` ist reflexiv und verlangt alle dreizehn Beträge: Ist ein einziger Betrag größer
+    (hier je Feld auf das Doppelte des Betrags 2026 gesetzt), gilt es nicht mehr. -/
+theorem kleinerGleich_alle_felder :
+    kleinerGleich betraege2026 betraege2026 = true ∧
+kleinerGleich betraege2026 { betraege2026 with wahlwerbungHoechst := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with freibetragWahlwerber := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with spendenGesamt := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with landtagZuschlag := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with meldeschwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with plzSchwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with spenderJahr := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with auslandSchwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with barSchwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with anonymSchwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with weiterleitungSchwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with sponsoringSchwelle := 0 } = false ∧
+    kleinerGleich betraege2026 { betraege2026 with inseratSchwelle := 0 } = false := by
+  decide
+
+/-- Review-Ergänzung (Mutationstest): `durchFuenfEuro` verlangt die Teilbarkeit aller dreizehn Beträge: Ein einziger Betrag mit 1 Cent
+    zu viel genügt für `false`. -/
+theorem durchFuenfEuro_alle_felder :
+durchFuenfEuro { betraege2026 with wahlwerbungHoechst := betraege2026.wahlwerbungHoechst + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with freibetragWahlwerber := betraege2026.freibetragWahlwerber + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with spendenGesamt := betraege2026.spendenGesamt + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with landtagZuschlag := betraege2026.landtagZuschlag + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with meldeschwelle := betraege2026.meldeschwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with plzSchwelle := betraege2026.plzSchwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with spenderJahr := betraege2026.spenderJahr + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with auslandSchwelle := betraege2026.auslandSchwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with barSchwelle := betraege2026.barSchwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with anonymSchwelle := betraege2026.anonymSchwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with weiterleitungSchwelle := betraege2026.weiterleitungSchwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with sponsoringSchwelle := betraege2026.sponsoringSchwelle + 1 } = false ∧
+    durchFuenfEuro { betraege2026 with inseratSchwelle := betraege2026.inseratSchwelle + 1 } = false := by
+  decide
 
 /-- Jeder verlautbarte Betrag der Jahre 2022 bis 2026 ist mindestens so groß wie der Betrag im Gesetzestext. -/
 theorem alle_ueber_wortlaut :
@@ -257,7 +310,7 @@ theorem betraege_2022_unbekannt : betraege 2022 = none ∧ betraege 2023 = some 
 /-- Aufrundung auf den nächsthöheren 5-Euro-Betrag (500 Cent), § 14 Abs 2 Satz 1 PartG „auf den nächsthöheren € 5,- Betrag aufzurunden“.
     **Lesart:** Ein Betrag, der schon durch 5 Euro teilbar ist, bleibt unverändert. Der Wortlaut sagt dazu nichts; die Tabelle von
     Statistik Austria stützt diese Lesart: Sponsoring 2024 (7 500 Euro mal 1,078 sind genau 8 085 Euro), Inserat 2024 (2 695 Euro) und Landtagszuschlag 2025 (254 925 Euro)
-    stehen ohne weitere Aufrundung in der Tabelle (`aufrunden5_genau_teilbar_beispiel`); eine strikte Lesart „stets zum nächsten höheren Betrag“ widerspräche ihr
+    stehen ohne weitere Aufrundung in der Tabelle (`aufrunden5_genau_teilbar_beispiel`); eine strikte Lesart »stets zum nächsten höheren Betrag« widerspräche ihr
     (`strikt_widerspricht_tabelle`). Die Stütze trägt nur zusammen mit der Lesart der Veränderung auf eine Dezimalstelle (`fortschreiben`): Mit einem aus
     Indexständen gerechneten Faktor gingen diese Produkte kaum je genau auf, und beide Lesarten gäben dasselbe. -/
 def aufrunden5 (cent : Nat) : Nat := (cent + 499) / 500 * 500
@@ -265,7 +318,7 @@ def aufrunden5 (cent : Nat) : Nat := (cent + 499) / 500 * 500
 /-- Fortschreibung eines Betrags (in Cent) mit dem Faktor der Veränderung des Verbraucherpreisindex in Promille (§ 14 Abs 2 Satz 1 PartG: Betrag des Vorjahres
     mal Index, aufgerundet auf 5 Euro): `1000` heißt unverändert, `1085` eine Erhöhung um 8,5 %. **Lesart:** Die Veränderung ist die auf eine Dezimalstelle
     verlautbarte (8,5 % und so fort, siehe Dateikopf), und der Betrag des Vorjahres ist der verlautbarte, bereits aufgerundete Betrag;
-    gerundet wird einmal, am Ende, ohne Zwischenrundung auf Cent. Die Tabelle stützt die Lesart „vom verlautbarten Vorjahresbetrag aus“: Eine
+    gerundet wird einmal, am Ende, ohne Zwischenrundung auf Cent. Die Tabelle stützt die Lesart »vom verlautbarten Vorjahresbetrag aus«: Eine
     ungerundete Kette ab 2022 träfe sie nicht (`kette_ungerundet_trifft_nicht`). -/
 def fortschreiben (vorjahr promille : Nat) : Nat := (vorjahr * promille + 499999) / 500000 * 500
 
@@ -409,6 +462,14 @@ example : fortschreiben betraege2025.spenderJahr 1035 = aufrunden5 989978 :=
 /-- Die strikte Lesart von „nächsthöheren“: stets zum nächsten höheren durch 5 Euro teilbaren Betrag, auch wenn das Produkt schon teilbar ist.
     Nur zum Vergleich, nicht die Rechnung des Modells. -/
 def fortschreibenStrikt (vorjahr promille : Nat) : Nat := vorjahr * promille / 500000 * 500 + 500
+
+/-- Review-Ergänzung (Mutationstest): Die strikte Lesart weicht von `fortschreiben` genau dann ab (um genau 5 Euro), wenn das Produkt aus Vorjahresbetrag und Index schon
+    durch 5 Euro teilbar ist; sonst sind beide gleich. Das ist der ganze Unterschied der zwei Lesarten von „nächsthöheren“. -/
+theorem strikt_unterschied (v p : Nat) :
+    fortschreibenStrikt v p = fortschreiben v p + (if v * p % 500000 = 0 then 500 else 0) := by
+  unfold fortschreibenStrikt fortschreiben
+  generalize v * p = n
+  split <;> omega
 
 /-- Die strikte Lesart trifft die Tabelle an den drei Feldern nicht, deren Produkt genau aufgeht (Sponsoring und Inserat 2024, Landtagszuschlag 2025):
     sie gäbe 8 090, 2 700 und 254 930 Euro statt der verlautbarten 8 085, 2 695 und 254 925 Euro. -/

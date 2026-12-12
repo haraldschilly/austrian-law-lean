@@ -279,6 +279,35 @@ theorem einmal_runden_anders :
     einmalGerundet grundbetraege.s7 = 221490 ∧ betraege2026.s7 = 221480 := by
   decide
 
+/-- Review-Ergänzung (Mutationstest): `einmalGerundet` ist die Rundung `runden10` des auf Tausendstelcent abgerundeten Produkts mit dem
+    Faktor `1018 · 1015 · 1018 · 1058 · 1097 · 1046 · 1027 / 1000 ^ 6` (ein Faktor je Jahr in Tausendsteln, sechs Divisionen durch 1000
+    für Tausendstelcent; der Rest unter einem Tausendstelcent ändert die Rundung nicht). Damit liegt die Rundungsgrenze (5 Cent) der
+    Gegenprobe fest, nicht nur ihre sieben Werte. -/
+theorem einmalGerundet_eq (c : Nat) :
+    einmalGerundet c = runden10 (c * (1018 * 1015 * 1018 * 1058 * 1097 * 1046 * 1027) / 1000 ^ 6) := by
+  unfold einmalGerundet runden10
+  omega
+
+/-- Review-Ergänzung (Mutationstest): Die Grundbeträge stehen wörtlich in § 5 Abs 1 BPGG (157,30; 290,00; 451,80; 677,60; 920,30;
+    1 285,20 und 1 688,90 Euro, Stand `NOR40215950`). Die Anmerkungen 2020 pinnen sie nicht (eine Abweichung von einem Cent
+    ändert nach Faktor und Rundung keine Zahl), deshalb hier einzeln. -/
+example : grundbetraege.s1 = 15730 ∧ grundbetraege.s2 = 29000 ∧ grundbetraege.s3 = 45180 ∧ grundbetraege.s4 = 67760 ∧
+    grundbetraege.s5 = 92030 ∧ grundbetraege.s6 = 128520 ∧ grundbetraege.s7 = 168890 := by decide
+
+/-- Review-Ergänzung (Mutationstest): Die Treppe verlangt jede der sieben Ungleichungen; fehlt je eine (gleiche Beträge in den Stufen 1 und 2, 2 und 3, ... oder
+    Stufe 1 mit 0 Cent), ist es keine. -/
+example :
+    ¬ Treppe { s1 := 0, s2 := 100, s3 := 200, s4 := 300, s5 := 400, s6 := 500, s7 := 600 } ∧
+    ¬ Treppe { s1 := 100, s2 := 105, s3 := 200, s4 := 300, s5 := 400, s6 := 500, s7 := 600 } ∧
+    ¬ Treppe { s1 := 100, s2 := 200, s3 := 205, s4 := 300, s5 := 400, s6 := 500, s7 := 600 } ∧
+    ¬ Treppe { s1 := 100, s2 := 200, s3 := 300, s4 := 305, s5 := 400, s6 := 500, s7 := 600 } ∧
+    ¬ Treppe { s1 := 100, s2 := 200, s3 := 300, s4 := 400, s5 := 405, s6 := 500, s7 := 600 } ∧
+    ¬ Treppe { s1 := 100, s2 := 200, s3 := 300, s4 := 400, s5 := 500, s6 := 505, s7 := 600 } ∧
+    ¬ Treppe { s1 := 100, s2 := 200, s3 := 300, s4 := 400, s5 := 500, s6 := 600, s7 := 605 } ∧
+    Treppe { s1 := 100, s2 := 200, s3 := 300, s4 := 400, s5 := 500, s6 := 600, s7 := 700 } := by
+  unfold Treppe
+  decide
+
 /-- Befund: Der Betrag der Stufe 7 bestimmt den Faktor 2026. Unter allen Faktoren in Tausendsteln führt nur
     1,027 von 2 156,60 Euro (2025) zu 2 214,80 Euro (2026). -/
 theorem faktor_2026_eindeutig (f : Nat) : anpassen f 215660 = 221480 ↔ f = 1027 := by

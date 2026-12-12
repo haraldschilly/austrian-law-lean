@@ -95,44 +95,44 @@ Fixwerte der Hilfe, keiner den geltenden Abs 4: zum Zuschlag für Kinder nach Ab
 `ris.py judikatur "EinstV §1 Abs6" --gericht Justiz` (keine Treffer).
 
 * **RS0113680** (OGH, 10 ObS 356/99x u. a., ECLI:AT:OGH0002:2000:RS0113680): Die Mindesteinstufungen
-  „schließen somit - sowie nach der bisherigen Rechtslage - nicht aus, dass aufgrund der funktionsbezogenen
-  Beurteilung ein höheres Pflegegeld zu leisten ist“; nach den Materialien ist „eine Addition der bei dieser
+  »schließen somit - sowie nach der bisherigen Rechtslage - nicht aus, dass aufgrund der funktionsbezogenen
+  Beurteilung ein höheres Pflegegeld zu leisten ist«; nach den Materialien ist »eine Addition der bei dieser
   funktionellen Beurteilung ermittelten Stundenwerte mit den der Mindesteinstufung zugrunde liegenden
-  Zeitwerten nicht zulässig“. Der Rechtssatz nennt als Normen „BPGG §4a“ und „BPGG §4a idF BGBl I 1998/111“
+  Zeitwerten nicht zulässig«. Der Rechtssatz nennt als Normen »BPGG §4a« und »BPGG §4a idF BGBl I 1998/111«
   (Entscheidungen 2000 bis 2006); das Verbot der Addition gibt er als Inhalt der Gesetzesmaterialien wieder. Das Modell überträgt ihn auf die
   geltende Fassung, deren Abs 7 denselben Kern trägt (Lesart). Rechtsprechungssatz `keine_addition`: Es gilt die höhere der beiden Stufen,
   nicht die Summe; der Satz vergleicht mit einer Gegenprobe (`additionGegenprobe`), die addiert.
 * **RS0113661** (OGH, 10 ObS 61/00v, 10 ObS 185/00d, ECLI:AT:OGH0002:2000:RS0113661; Normen BPGG § 4a Abs 5 und WrEinstV,
-  ergangen zum Wiener Pflegegeldgesetz): „Einem Blinden gebührt nur dann ein höheres Pflegegeld als das der Stufe 4, wenn bei ihm
+  ergangen zum Wiener Pflegegeldgesetz): »Einem Blinden gebührt nur dann ein höheres Pflegegeld als das der Stufe 4, wenn bei ihm
   aufgrund funktionsbezogener Beurteilung ein Pflegebedarf im Sinne der §§ 1 ff WrEinstV von durchschnittlich mehr als 180 Stunden
   monatlich besteht und auch die für eine Einstufung in die Pflegegeldstufen 5 bis 7 gemäß § 4 WPGG jeweils vorgesehenen weiteren
-  Voraussetzungen erfüllt sind.“ Er stützt, übertragen auf das BPGG, `keine_addition` (150 Stunden bleiben Stufe 4) und
+  Voraussetzungen erfüllt sind.« Er stützt, übertragen auf das BPGG, `keine_addition` (150 Stunden bleiben Stufe 4) und
   `hoehere_einstufung_gebuehrt` (190 Stunden mit außergewöhnlichem Pflegeaufwand: Stufe 5).
 * **RS0113004** (OGH, 10 ObS 121/99p, zuletzt 10 ObS 45/26d vom 30. Juni 2026,
-  ECLI:AT:OGH0002:1999:RS0113004; Normen unter anderem BPGG § 4a Abs 4 bis 6): „Bei Kindern vor der
+  ECLI:AT:OGH0002:1999:RS0113004; Normen unter anderem BPGG § 4a Abs 4 bis 6): »Bei Kindern vor der
   Vollendung des dritten Lebensjahres - sowohl nach den Bestimmungen des BPGG wie auch nach denen des
   WPGG - kommt es immer nur auf die Feststellung des konkreten Pflegebedarfes an, nicht aber auf eine
   sogleich zur Einstufung führende Diagnose. Eine verfassungskonforme Auslegung kann nur zu dem Ergebnis
   führen, dass eine diagnosebezogene Einstufung sowohl nach § 7 WrEinstV als auch nach § 4a Abs 4 bis 6 WPGG
-  jedenfalls die Vollendung des dritten Lebensjahres des Kindes voraussetzt.“ Der zweite Satz nennt das WPGG;
-  der Rechtssatz ist aber auch zu BPGG § 4a Abs 4 bis 6 indiziert, und sein erster Satz gilt „sowohl nach den
-  Bestimmungen des BPGG wie auch nach denen des WPGG“. Rechtsprechungssatz `kind_unter_drei` (siehe Spannungen).
-* **RS0126109** (OGH, 10 ObS 99/10x, zuletzt 10 ObS 70/26f, ECLI:AT:OGH0002:2010:RS0126109): „Die in § 4
+  jedenfalls die Vollendung des dritten Lebensjahres des Kindes voraussetzt.« Der zweite Satz nennt das WPGG;
+  der Rechtssatz ist aber auch zu BPGG § 4a Abs 4 bis 6 indiziert, und sein erster Satz gilt »sowohl nach den
+  Bestimmungen des BPGG wie auch nach denen des WPGG«. Rechtsprechungssatz `kind_unter_drei` (siehe Spannungen).
+* **RS0126109** (OGH, 10 ObS 99/10x, zuletzt 10 ObS 70/26f, ECLI:AT:OGH0002:2010:RS0126109): »Die in § 4
   Abs 6 BPGG aufgezählten Verhaltensstörungen müssen im Ergebnis (und nicht jede einzelne für sich) eine
-  ‚schwere Verhaltensstörung‘ zur Folge haben.“ Deshalb ist die Voraussetzung des Zuschlags ab 15 eine
+  ‚schwere Verhaltensstörung‘ zur Folge haben.« Deshalb ist die Voraussetzung des Zuschlags ab 15 eine
   einzige Wertung (`Fall.verhaltensstoerung`), keine Liste von Einzelmerkmalen.
 * **RS0109574** (OGH, 10 ObS 447/97a u. a., ECLI:AT:OGH0002:1998:RS0109574): Auch wenn der Aufwand die Fixwerte für die
-  Hilfe wesentlich übersteigt, „sind diese verbindlichen Pauschalwerte zugrunde zu legen; ein allfälliger
-  höherer Aufwand bleibt unabgegolten“. Quelle für
+  Hilfe wesentlich übersteigt, »sind diese verbindlichen Pauschalwerte zugrunde zu legen; ein allfälliger
+  höherer Aufwand bleibt unabgegolten«. Quelle für
   `hilfeMinuten` (fixe zehn Stunden, unabhängig vom tatsächlichen Aufwand).
 * Für die Wertungen des § 4a: **RS0115589** (kein überwiegendes Angewiesensein, wenn der Rollstuhl nur
-  außerhalb des Hauses oder für größere Entfernungen nötig ist), **RS0114271** („Die Aufzählung der
-  Diagnosen in § 4a Abs 1 BPGG ist grundsätzlich analogiefähig.“), **RS0107432** (zu § 8 Z 3 EinstV alter Fassung: ein
-  deutlicher Ausfall der oberen Extremitäten ist anzunehmen, „wenn dem Betroffenen ein selbständiger Transfer
-  in und aus dem Rollstuhl nicht mehr möglich ist“) und **RS0126397** (zu § 4a Abs 3 BPGG, nur die
-  Gegenrichtung: ein deutlicher Ausfall „liegt jedenfalls dann nicht vor, wenn dem Betroffenen der
+  außerhalb des Hauses oder für größere Entfernungen nötig ist), **RS0114271** (»Die Aufzählung der
+  Diagnosen in § 4a Abs 1 BPGG ist grundsätzlich analogiefähig.«), **RS0107432** (zu § 8 Z 3 EinstV alter Fassung: ein
+  deutlicher Ausfall der oberen Extremitäten ist anzunehmen, »wenn dem Betroffenen ein selbständiger Transfer
+  in und aus dem Rollstuhl nicht mehr möglich ist«) und **RS0126397** (zu § 4a Abs 3 BPGG, nur die
+  Gegenrichtung: ein deutlicher Ausfall »liegt jedenfalls dann nicht vor, wenn dem Betroffenen der
   selbständige Transfer in und aus dem Rollstuhl im Regelfall möglich ist und er nur beim gelegentlichen
-  Auftreten von Spasmen fremder Hilfe beim Transfer bedarf“). Das Modell entscheidet diese Wertungen nicht (`Mindestbefund.rollstuhl`,
+  Auftreten von Spasmen fremder Hilfe beim Transfer bedarf«). Das Modell entscheidet diese Wertungen nicht (`Mindestbefund.rollstuhl`,
   `Mindestbefund.obereExtremitaeten`).
 
 ## Spannungen
@@ -144,10 +144,10 @@ Fixwerte der Hilfe, keiner den geltenden Abs 4: zum Zuschlag für Kinder nach Ab
 Stufe 4 anzunehmen.“ Abs 4 bis 6 nennen kein Mindestalter; nur Abs 1 verlangt, dass die Person „das 14.
 Lebensjahr vollendet“ hat (`NOR40019285`).
 
-**Rechtsprechung:** OGH RS0113004 (10 ObS 121/99p, zuletzt 10 ObS 45/26d, 30. Juni 2026): „Bei Kindern vor
+**Rechtsprechung:** OGH RS0113004 (10 ObS 121/99p, zuletzt 10 ObS 45/26d, 30. Juni 2026): »Bei Kindern vor
 der Vollendung des dritten Lebensjahres - sowohl nach den Bestimmungen des BPGG wie auch nach denen des
 WPGG - kommt es immer nur auf die Feststellung des konkreten Pflegebedarfes an, nicht aber auf eine sogleich
-zur Einstufung führende Diagnose.“
+zur Einstufung führende Diagnose.«
 
 **Modell:** Das Modell folgt der Rechtsprechung: Die Mindesteinstufung nach Abs 4 bis 6 gilt erst ab dem
 vollendeten dritten Lebensjahr (`sehNrAb3`). `kind_unter_drei` zeigt den Unterschied an einem blinden
@@ -576,6 +576,30 @@ theorem visus_grenzen :
     blind ⟨100, 1000⟩ .roehrenfoermig = true ∧ blind ⟨101, 1000⟩ .roehrenfoermig = false := by
   decide
 
+/-- Review-Ergänzung (Mutationstest): Die Grenzen der Blindheit in der Lesart der Dezimalzahl auch mit einem Nachbarwert von einem Hunderttausendstel
+    (0,02001; 0,03001; 0,06001 sind nicht blind, 0,02; 0,03; 0,06 sind es), damit ein Nenner 99 statt 100 nicht unbemerkt bleibt; und die Grenzen der Brüche
+    in Klammern (`blindBruch`: 1/60, 2/60, 4/60, 6/60) auf beiden Seiten. -/
+theorem blind_grenzen_fein :
+    blind ⟨2001, 100000⟩ .ohneEinschraenkung = false ∧ blind ⟨2000, 100000⟩ .ohneEinschraenkung = true ∧
+    blind ⟨3001, 100000⟩ .quadrantenanopsie = false ∧ blind ⟨3000, 100000⟩ .quadrantenanopsie = true ∧
+    blind ⟨6001, 100000⟩ .hemianopsie = false ∧ blind ⟨6000, 100000⟩ .hemianopsie = true ∧
+    blindBruch ⟨1, 60⟩ .ohneEinschraenkung = true ∧ blindBruch ⟨1, 59⟩ .ohneEinschraenkung = false ∧
+    blindBruch ⟨2, 60⟩ .quadrantenanopsie = true ∧ blindBruch ⟨3, 60⟩ .quadrantenanopsie = false ∧
+    blindBruch ⟨2, 59⟩ .quadrantenanopsie = false ∧
+    blindBruch ⟨4, 60⟩ .hemianopsie = true ∧ blindBruch ⟨5, 60⟩ .hemianopsie = false ∧
+    blindBruch ⟨4, 59⟩ .hemianopsie = false ∧
+    blindBruch ⟨6, 60⟩ .roehrenfoermig = true ∧ blindBruch ⟨7, 60⟩ .roehrenfoermig = false := by
+  decide
+
+/-- Review-Ergänzung (Mutationstest): `sehNrBruch` (die Gegenprobe mit den Brüchen) gibt taubblind 5, blind 4, hochgradig sehbehindert 3, sonst 0;
+    `keinBefund` ist wirklich ohne Befund (Visus 1/1, keine Inkontinenz, kein Gesichtsfeldausfall, Gehör erhalten, beide Wertungen `nein`). -/
+theorem sehNrBruch_stufen :
+    sehNrBruch { blinderBefund with taub := true } = 5 ∧ sehNrBruch blinderBefund = 4 ∧
+    sehNrBruch { keinBefund with visus := ⟨1, 20⟩ } = 3 ∧ sehNrBruch keinBefund = 0 ∧
+    keinBefund.visus = ⟨1, 1⟩ ∧ keinBefund.inkontinenz = false ∧ keinBefund.taub = false ∧
+    keinBefund.gesichtsfeld = .ohneEinschraenkung ∧ keinBefund.rollstuhl = .nein ∧ keinBefund.obereExtremitaeten = .nein := by
+  decide
+
 /-- Befund: Wer nach § 4a Abs 5 blind ist, ist auch nach Abs 4 hochgradig sehbehindert, für jeden Visus und
     jedes Gesichtsfeld. -/
 theorem blind_dann_sehbehindert (v : Visus) (g : Gesichtsfeld) (h : blind v g = true) :
@@ -853,7 +877,7 @@ def einstufenNach (f : Fall) (p : Wertung × Wertung × Wertung) : Ergebnis :=
 /-- **Satz (Schnittstelle, `einstufen`):** Für jeden Fall ist die Einstufung monoton in den drei Wertungen: Wer eine offene
     Wertung entscheidet, erhält eine feste Stufe im genannten Bereich oder einen engeren Bereich, und eine feste Stufe bleibt
     fest. Das ist `im_bereich` und `fest_bleibt` in der gemeinsamen Sprache von `Grundlagen.WertungSchnittstelle`. Der Bereich
-    nennt die Stufen bei „alle offenen Wertungen nein“ und „alle ja“; dass jede Stufe dazwischen erreicht wird, sagt der Satz
+    nennt die Stufen bei »alle offenen Wertungen nein« und »alle ja«; dass jede Stufe dazwischen erreicht wird, sagt der Satz
     nicht. -/
 theorem einstufen_monoton (f : Fall) : Monoton (einstufenNach f) := by
   intro p q hpq
@@ -915,7 +939,7 @@ private theorem ausNr_inj {a b : Nat} (ha : a ≤ 7) (hb : b ≤ 7) (h : ausNr a
   omega
 
 /-- **Satz (Schnittstelle, `einstufen`):** Der Offen-Ausgang ist exakt: Ist die Einstufung offen, ergeben die Entscheidungen
-    „alle offenen Wertungen nein“ und „alle ja“ zwei verschiedene feste Stufen, die niedrigste und die höchste des Bereichs. Mit
+    »alle offenen Wertungen nein« und »alle ja« zwei verschiedene feste Stufen, die niedrigste und die höchste des Bereichs. Mit
     `einstufen_monoton` und `ergebnis_maximal` folgt aus `WertungSchnittstelle.offen_gdw`: offen genau dann, wenn zwei
     Entscheidungen der Wertungen verschieden ausgehen. -/
 theorem einstufen_exakt (f : Fall) : Exakt (einstufenNach f) := by

@@ -166,4 +166,9 @@ theorem schwellen_geordnet :
       b.meldeschwelle ≤ b.plzSchwelle := by
   decide
 
+/-- Review-Ergänzung (Mutationstest, Lücke in `PartG.Meldung`): Die Meldepflicht für Geldspenden zwischen Stichtag und Wahltag gilt erst über 2 500 Euro
+    (§ 6 Abs 3 PartG) und nur für Geldspenden: 2 500 Euro genau sind nicht meldepflichtig, 2 500,01 Euro schon, eine Sachspende nie. -/
+example : wahlkampfMeldepflichtig true 250000 = false ∧ wahlkampfMeldepflichtig true 250001 = true ∧
+    wahlkampfMeldepflichtig false 250001 = false := by decide
+
 end AustrianLawLean.PartG.MeldungFristen
