@@ -118,6 +118,11 @@ Monats, dann ein Monat), `lesarten_erster_maerz` (Stufe ab 3 und Altersgrenze 24
   Vom Geburtsmonat bis dahin sind es nach `amGeburtstag` für jedes Kind 289 Kalendermonate; nach
   `mitAblaufVortag` für ein am Ersten geborenes Kind 288. Das ist nur die Altersgrenze; die übrigen
   Voraussetzungen (Berufsausbildung, Studienzeit, Leistungsnachweis) stehen in `FLAG.Familienbeihilfe.anspruch`.
+* **Der Stichtag der Altersgrenzen von `FLAG.Familienbeihilfe.anspruch` (`anspruchImMonat_wie_lebensalter_vormonatsende`,
+  Issue #886):** `anspruchImMonat` rechnet den Anspruch im Monat aus dem Geburtsdatum. Nach der Lesart `amGeburtstag` ist das
+  genau `anspruch` mit dem Lebensalter am letzten Tag des Vormonats als `Kind.alter`; nach `mitAblaufVortag` mit dem am
+  Monatsersten (`anspruchImMonat_wie_lebensalter_monatserster`). Für Geburtstage am 2. bis 31. eines Monats sind beide
+  Stichtage dasselbe Alter, bei Geburt am Monatsersten nicht (`anspruchImMonat_erster_maerz`).
 
 ## Nicht modelliert
 
@@ -414,12 +419,155 @@ example :
     vollendungsmonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 = monatVon ⟨2002, 3, 1⟩ + 287 := by
   decide
 
-/-- Hinweis zum Bezugszeitpunkt von `FLAG.Familienbeihilfe.Kind.alter` (Review PR #883): Das Feld nennt keinen Stichtag, und
-    `monatsbetrag` und `anspruch` brauchen verschiedene. Für den Betrag zählt das Lebensalter am letzten Tag des Monats
-    (`grundbetrag_wie_lebensalter_am_monatsende`), für die Altersgrenze des § 2 Abs 1 lit b dagegen das am Monatsersten: Eine
-    Studentin, geboren am 15. Mai 2002, ist am 1. Mai 2026 23, am 31. Mai 2026 24 Jahre alt. Mit dem Alter am Monatsende meldet
-    `anspruch` für Mai 2026 `zuAlt`, obwohl die Altersgrenze den Anspruch für Mai 2026 noch zulässt (`altersgrenzeImMonat`);
-    mit dem Alter am Monatsersten stimmt es, der Betrag 200,40 € ist in beiden Fällen derselbe (ab 19). -/
+/-- § 2 Abs 1 lit a, b und h mit § 10 Abs 2 FLAG: der Anspruch im Monat `k` (`monatsnummer`) aus dem Geburtsdatum
+    statt aus dem Feld `FLAG.Familienbeihilfe.Kind.alter`. Die Altersgrenzen (18, 24, bei erheblicher Behinderung 25)
+    wirken bis zum Ablauf des Monats der Vollendung (`altersgrenzeImMonat`); sonst dieselbe Rechnung wie
+    `FLAG.Familienbeihilfe.anspruch`. Ein Kind im Monat seines 18. Geburtstags gilt noch als minderjährig (der
+    Anspruch nach lit a erlischt erst mit Ablauf des Monats, § 10 Abs 2): `anspruch` mit dem Alter am Ersten des
+    Monats meldet für ein an einem Monatsersten 18 gewordenes Kind ohne Berufsausbildung schon `keinGrundImModell`
+    (nach `amGeburtstag`; Beispiel nach `anspruchImMonat_erster_maerz`); für Kinder in Berufsausbildung ändert das nichts am Bestand des Anspruchs. -/
+def anspruchImMonat (r : Vollendung) (geb : Datum) (behindert : Bool) (k : Nat)
+    (ausbildung : Option Ausbildung) : Anspruch :=
+  if altersgrenzeImMonat r geb 18 k then .minderjaehrig
+  else match ausbildung with
+    | none => .keinGrundImModell
+    | some a =>
+      if behindert then (if altersgrenzeImMonat r geb 25 k then .behinderteBerufsausbildung else .zuAlt)
+      else if !altersgrenzeImMonat r geb 24 k then .zuAlt
+      else if a.studium && 1 < a.ueberschreitungSemester then .studienzeitUeberschritten
+      else if a.studium && !a.erstesStudienjahr && !a.leistungsnachweis then .leistungsnachweisFehlt
+      else .berufsausbildung
+
+/-- **Befund (Stichtag):** Nach der Lesart `amGeburtstag` ist `anspruchImMonat` für den Monat nach `(j, m)` genau
+    `FLAG.Familienbeihilfe.anspruch` mit dem Lebensalter am letzten Tag des Monats `(j, m)`, also am letzten Tag
+    des Vormonats des Anspruchsmonats, als `Kind.alter`; für jedes gültige Geburtsdatum, dessen Vormonat nicht vor
+    der Geburt endet. Das Lebensalter am Monatsersten dagegen stimmt bei Geburt am Monatsersten nicht
+    (`lesarten_erster_maerz`, `anspruchImMonat_erster_maerz`). Ausgewiesen: Rechnung aus `vollendet_bis_monat_iff`. -/
+theorem anspruchImMonat_wie_lebensalter_vormonatsende (geb : Datum) (hg : geb.gueltig = true) (j m : Nat)
+    (hm1 : 1 ≤ m) (hm2 : m ≤ 12) (hgeb : Datum.le geb ⟨j, m, tageImMonat j m⟩ = true) (behindert : Bool)
+    (ausbildung : Option Ausbildung) :
+    anspruchImMonat .amGeburtstag geb behindert (monatsnummer j m + 1) ausbildung
+      = anspruch ⟨lebensalter geb ⟨j, m, tageImMonat j m⟩, behindert⟩ ausbildung := by
+  have gr : ∀ n, altersgrenzeImMonat .amGeburtstag geb n (monatsnummer j m + 1)
+      = decide (lebensalter geb ⟨j, m, tageImMonat j m⟩ < n) := by
+    intro n
+    have h := vollendet_bis_monat_iff geb hg j m n hm1 hm2 hgeb
+    simp only [altersgrenzeImMonat]
+    generalize lebensalter geb ⟨j, m, tageImMonat j m⟩ = a at h
+    generalize vollendungsmonat .amGeburtstag geb n = v at h
+    by_cases hv : monatsnummer j m + 1 ≤ v <;> by_cases ha : a < n <;> simp only [hv, ha, decide_true, decide_false] <;> omega
+  simp only [anspruchImMonat, anspruch, gr]
+  generalize lebensalter geb ⟨j, m, tageImMonat j m⟩ = a
+  rcases ausbildung with _ | ⟨stud, ue, erst, nach⟩ <;> cases behindert <;>
+    by_cases h18 : a < 18 <;> by_cases h24 : a < 24 <;> by_cases h25 : a < 25 <;>
+    simp [h18, h24, h25] <;> omega
+
+/-- Hilfssatz: Ein Tag liegt genau dann nicht nach dem Ersten des Monats `(j, m)`, wenn sein Monat vor
+    `(j, m)` liegt oder er der Erste dieses Monats ist. -/
+theorem le_erster_iff (d : Datum) (hd1 : 1 ≤ d.monat) (hd2 : d.monat ≤ 12) (j m : Nat) (hm1 : 1 ≤ m)
+    (hm2 : m ≤ 12) :
+    Datum.le d ⟨j, m, 1⟩ = true ↔ monatVon d < monatsnummer j m ∨ (monatVon d = monatsnummer j m ∧ d.tag ≤ 1) := by
+  simp only [monatVon, monatsnummer, Datum.le, Bool.or_eq_true, decide_eq_true_eq, Bool.and_eq_true, beq_iff_eq]
+  omega
+
+/-- **Befund (Stichtag):** Nach der Lesart `mitAblaufVortag` ist `anspruchImMonat` für den Monat `(j, m)` genau
+    `FLAG.Familienbeihilfe.anspruch` mit dem Lebensalter am Ersten dieses Monats als `Kind.alter`; für jedes
+    gültige Geburtsdatum ab dem Jahr 1, das nicht nach dem Ersten des Monats liegt. Bei Geburt am Monatsersten ist
+    das ein anderes Alter als am letzten Tag des Vormonats (`anspruchImMonat_wie_lebensalter_vormonatsende`);
+    sonst dasselbe. Ausgewiesen: Rechnung aus `lebensalter_charakterisierung` und `vollendungsmonat_formel`. -/
+theorem anspruchImMonat_wie_lebensalter_monatserster (geb : Datum) (hg : geb.gueltig = true) (hj : 1 ≤ geb.jahr)
+    (j m : Nat) (hm1 : 1 ≤ m) (hm2 : m ≤ 12) (hgeb : Datum.le geb ⟨j, m, 1⟩ = true) (behindert : Bool)
+    (ausbildung : Option Ausbildung) :
+    anspruchImMonat .mitAblaufVortag geb behindert (monatsnummer j m) ausbildung
+      = anspruch ⟨lebensalter geb ⟨j, m, 1⟩, behindert⟩ ausbildung := by
+  have gr : ∀ n, altersgrenzeImMonat .mitAblaufVortag geb n (monatsnummer j m)
+      = decide (lebensalter geb ⟨j, m, 1⟩ < n) := by
+    intro n
+    have hgg := geburtstag_gueltig geb n hg
+    have h := lebensalter_charakterisierung geb ⟨j, m, 1⟩ n hg hgeb
+    simp only [vollendetAmAnfang] at h
+    rw [le_erster_iff _ (by simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hgg; exact hgg.1.1.1)
+      (by simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hgg; exact hgg.1.1.2) j m hm1 hm2] at h
+    have ht := geburtstag_tag_eins geb n hg
+    have hf := vollendungsmonat_formel .mitAblaufVortag geb n hg hj
+    have hm : monatVon (geburtstag geb n) = monatsnummer (geb.jahr + n) geb.monat := rfl
+    rw [hm] at h
+    generalize lebensalter geb ⟨j, m, 1⟩ = a at h
+    simp only [altersgrenzeImMonat]
+    rw [decide_eq_decide, hf]
+    simp only [vorverlegung, monatsnummer] at h ht ⊢
+    have hge : 1 ≤ (geburtstag geb n).tag := by
+      simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hgg; exact hgg.1.2
+    by_cases h1 : geb.tag = 1
+    · have h2 := ht.mpr h1
+      simp only [h1, ite_true]; omega
+    · have h2 : ¬ (geburtstag geb n).tag ≤ 1 := fun hh => h1 (ht.mp (by omega))
+      simp only [h1, ite_false]; omega
+  simp only [anspruchImMonat, anspruch, gr]
+  generalize lebensalter geb ⟨j, m, 1⟩ = a
+  rcases ausbildung with _ | ⟨stud, ue, erst, nach⟩ <;> cases behindert <;>
+    by_cases h18 : a < 18 <;> by_cases h24 : a < 24 <;> by_cases h25 : a < 25 <;>
+    simp [h18, h24, h25] <;> omega
+
+/-- Beispiel zu `anspruchImMonat`: Eine Studentin, geboren am 15. Mai 2002 (Berufsausbildung, nicht erheblich
+    behindert), hat für Mai 2026 Anspruch, für Juni 2026 nicht mehr (nach beiden Lesarten). Geboren am 1. März 2002
+    hat sie für März 2026 nach `amGeburtstag` noch Anspruch, nach `mitAblaufVortag` nicht mehr (`zuAlt`);
+    `FLAG.Familienbeihilfe.anspruch` mit dem Lebensalter am Monatsersten (24) meldet für sie `zuAlt`, obwohl die
+    Altersgrenze nach `amGeburtstag` den März noch zulässt; mit dem Lebensalter am letzten Tag des Februars (23)
+    stimmt es. -/
+theorem anspruchImMonat_erster_maerz :
+    anspruchImMonat .amGeburtstag ⟨2002, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 0, false, true⟩) = .berufsausbildung ∧
+    anspruchImMonat .amGeburtstag ⟨2002, 5, 15⟩ false (monatsnummer 2026 6) (some ⟨true, 0, false, true⟩) = .zuAlt ∧
+    anspruchImMonat .mitAblaufVortag ⟨2002, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 0, false, true⟩) = .berufsausbildung ∧
+    anspruchImMonat .mitAblaufVortag ⟨2002, 5, 15⟩ false (monatsnummer 2026 6) (some ⟨true, 0, false, true⟩) = .zuAlt ∧
+    anspruchImMonat .amGeburtstag ⟨2002, 3, 1⟩ false (monatsnummer 2026 3) (some ⟨true, 0, false, true⟩) = .berufsausbildung ∧
+    anspruchImMonat .mitAblaufVortag ⟨2002, 3, 1⟩ false (monatsnummer 2026 3) (some ⟨true, 0, false, true⟩) = .zuAlt ∧
+    anspruch ⟨lebensalter ⟨2002, 3, 1⟩ ⟨2026, 3, 1⟩, false⟩ (some ⟨true, 0, false, true⟩) = .zuAlt ∧
+    anspruch ⟨lebensalter ⟨2002, 3, 1⟩ ⟨2026, 2, 28⟩, false⟩ (some ⟨true, 0, false, true⟩) = .berufsausbildung := by
+  decide
+
+/-- Beispiel zu `anspruchImMonat`, die übrigen Zweige (nach `amGeburtstag`): Ein am 1. März 2008 geborenes Kind ohne
+    Berufsausbildung gilt für März 2026, den Monat des 18. Geburtstags, noch als minderjährig, für April 2026 nicht
+    mehr; `FLAG.Familienbeihilfe.anspruch` mit dem Lebensalter am Monatsersten (18) meldet schon für März
+    `keinGrundImModell`, ebenso `mitAblaufVortag`. Ein erheblich behindertes Kind in Berufsausbildung (geboren am
+    15. Mai 2001, 25 im Mai 2026) hat für Mai 2026 noch Anspruch (lit h), für Juni 2026 nicht mehr, auch bei
+    überschrittener Studienzeit (lit h schließt lit b Satz 2 bis letzten aus). Ein nicht behindertes Kind (geboren
+    am 15. Mai 2004, 22) im Studium: Überschreitung um zwei Semester `studienzeitUeberschritten`, um eines
+    `berufsausbildung`, ohne Leistungsnachweis im zweiten Studienjahr `leistungsnachweisFehlt`, im ersten Studienjahr
+    `berufsausbildung`; ohne Studium zählt die Überschreitung nicht. -/
+example :
+    anspruchImMonat .amGeburtstag ⟨2008, 3, 1⟩ false (monatsnummer 2026 3) none = .minderjaehrig ∧
+    anspruchImMonat .amGeburtstag ⟨2008, 3, 1⟩ false (monatsnummer 2026 4) none = .keinGrundImModell ∧
+    anspruchImMonat .mitAblaufVortag ⟨2008, 3, 1⟩ false (monatsnummer 2026 3) none = .keinGrundImModell ∧
+    anspruch ⟨lebensalter ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩, false⟩ none = .keinGrundImModell ∧
+    anspruchImMonat .amGeburtstag ⟨2001, 5, 15⟩ true (monatsnummer 2026 5) (some ⟨false, 0, false, false⟩)
+      = .behinderteBerufsausbildung ∧
+    anspruchImMonat .amGeburtstag ⟨2001, 5, 15⟩ true (monatsnummer 2026 6) (some ⟨false, 0, false, false⟩) = .zuAlt ∧
+    anspruchImMonat .amGeburtstag ⟨2001, 5, 15⟩ true (monatsnummer 2026 5) (some ⟨true, 2, false, false⟩)
+      = .behinderteBerufsausbildung ∧
+    anspruchImMonat .amGeburtstag ⟨2004, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 2, false, true⟩)
+      = .studienzeitUeberschritten ∧
+    anspruchImMonat .amGeburtstag ⟨2004, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 1, false, true⟩)
+      = .berufsausbildung ∧
+    anspruchImMonat .amGeburtstag ⟨2004, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 0, false, false⟩)
+      = .leistungsnachweisFehlt ∧
+    anspruchImMonat .amGeburtstag ⟨2004, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨true, 0, true, false⟩)
+      = .berufsausbildung ∧
+    anspruchImMonat .amGeburtstag ⟨2004, 5, 15⟩ false (monatsnummer 2026 5) (some ⟨false, 5, false, false⟩)
+      = .berufsausbildung ∧
+    anspruchImMonat .amGeburtstag ⟨2004, 5, 15⟩ false (monatsnummer 2026 5) none = .keinGrundImModell := by
+  decide
+
+/-- Hinweis zum Bezugszeitpunkt von `FLAG.Familienbeihilfe.Kind.alter` (Review PR #883, berichtigt nach Issue #886): Das Feld
+    nennt keinen Stichtag, und `monatsbetrag` und `anspruch` brauchen verschiedene. Für den Betrag zählt das Lebensalter am
+    letzten Tag des Monats (`grundbetrag_wie_lebensalter_am_monatsende`), für die Altersgrenze des § 2 Abs 1 lit b dagegen
+    nach der Lesart `amGeburtstag` das Lebensalter am letzten Tag des Vormonats, nach `mitAblaufVortag` das am Monatsersten
+    (`anspruchImMonat_wie_lebensalter_vormonatsende`, `anspruchImMonat_wie_lebensalter_monatserster`); für Geburtstage am 2. bis 31. eines Monats sind beide Tage dasselbe
+    Alter, bei Geburt am Monatsersten nicht (`lesarten_erster_maerz`). Eine Studentin, geboren am 15. Mai 2002, ist am
+    1. Mai 2026 23, am 31. Mai 2026 24 Jahre alt. Mit dem Alter am Monatsende meldet `anspruch` für Mai 2026 `zuAlt`,
+    obwohl die Altersgrenze den Anspruch für Mai 2026 noch zulässt (`altersgrenzeImMonat`); mit dem Alter am Monatsersten
+    (und am 30. April) stimmt es, der Betrag 200,40 € ist in beiden Fällen derselbe (ab 19). Wer das Geburtsdatum kennt,
+    nimmt `anspruchImMonat`. -/
 example :
     lebensalter ⟨2002, 5, 15⟩ ⟨2026, 5, 1⟩ = 23 ∧ lebensalter ⟨2002, 5, 15⟩ ⟨2026, 5, 31⟩ = 24 ∧
     anspruch ⟨23, false⟩ (some ⟨true, 0, false, true⟩) = .berufsausbildung ∧

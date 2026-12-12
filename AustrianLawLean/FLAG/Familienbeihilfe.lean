@@ -167,7 +167,10 @@ def augustzuschlagCent : Nat := 12140
 /-- Ein Kind, für das Familienbeihilfe gewährt wird. -/
 structure Kind where
   /-- Vollendete Lebensjahre. Das Feld nennt keinen Stichtag; für den Betrag (`grundbetragCent`) zählt das Lebensalter am letzten
-      Tag des Monats, für die Altersgrenzen von `anspruch` das am Monatsersten (Beispiel nach `FLAG.Kalender.altersgrenze_monate`). -/
+      Tag des Monats, für die Altersgrenzen von `anspruch` (§ 10 Abs 2: Anspruch bis Ablauf des Monats der Vollendung) nach der
+      Lesart `amGeburtstag` das Lebensalter am letzten Tag des Vormonats, nach `mitAblaufVortag` das am Monatsersten (für
+      Geburtstage am 2. bis 31. eines Monats gleich; Beispiel `FLAG.Kalender.lesarten_erster_maerz`). Mit dem Geburtsdatum rechnet
+      `FLAG.Kalender.anspruchImMonat`. -/
   alter : Nat
   erheblichBehindert : Bool := false
   deriving DecidableEq, Repr
