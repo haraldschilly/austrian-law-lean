@@ -279,6 +279,8 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.BPGG.Pflegegeld
+import AustrianLawLean.BPGG.Anpassung
+import AustrianLawLean.BPGG.Einstufung
 import AustrianLawLean.Faelle.Pflegegeld
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.ABGB.HaftungDritte
@@ -479,6 +481,7 @@ import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.Faelle.DaheimOderHeim
 import AustrianLawLean.Fragen.Pflege
+import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.KSchG.Heimvertrag
@@ -1104,8 +1107,10 @@ import AustrianLawLean.Faelle.Energiegemeinschaften
 import AustrianLawLean.Fragen.Energiegemeinschaften
 import AustrianLawLean.Faelle.Parteienfinanzierung
 import AustrianLawLean.Fragen.Parteienfinanzierung
+import AustrianLawLean.Fragen.ParteienMeldung
 import AustrianLawLean.PartG.Foerderung
 import AustrianLawLean.PartG.Meldung
+import AustrianLawLean.PartG.MeldungFristen
 import AustrianLawLean.PartG.Sanktionen
 import AustrianLawLean.PartG.Spenden
 import AustrianLawLean.PartG.Unvereinbarkeit

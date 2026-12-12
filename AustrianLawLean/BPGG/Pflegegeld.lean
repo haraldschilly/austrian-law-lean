@@ -50,14 +50,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 OGH, Abfrage `ris.py judikatur "BPGG §4" --gericht Justiz` (95 Treffer, die ersten zehn gesehen). Im
-Wortlaut des Rechtssatzes **RS0109571** (OGH, 10 ObS 447/97a u. a.) steht: „Abgesehen von den
+Wortlaut des Rechtssatzes **RS0109571** (OGH, 10 ObS 447/97a u. a.) steht: »Abgesehen von den
 ausdrücklichen Regelungen (§ 4 Abs 2 Stufe 6 WPGG; § 4 Abs 2 Stufe 6 BPGG, § 4 WrEinstV, § 4 EinstV) ist
 die für eine notwendige Beaufsichtigung erforderliche Zeit nicht bei der Ermittlung des
-Betreuungsaufwandes und Hilfsaufwandes einzubeziehen.“ Anwendung im Modell: Die Beaufsichtigung zählt
+Betreuungsaufwandes und Hilfsaufwandes einzubeziehen.« Anwendung im Modell: Die Beaufsichtigung zählt
 für die Stunden nicht mit; nur die Stufe 6 knüpft ausdrücklich an die dauernde Anwesenheit an
-(`Pflegebedarf.dauerndeAnwesenheit`). **RS0126109** (OGH, 10 ObS 99/10x u. a.): „Die in § 4 Abs 6 BPGG
+(`Pflegebedarf.dauerndeAnwesenheit`). **RS0126109** (OGH, 10 ObS 99/10x u. a.): »Die in § 4 Abs 6 BPGG
 aufgezählten Verhaltensstörungen müssen im Ergebnis (und nicht jede einzelne für sich) eine ‚schwere
-Verhaltensstörung‘ zur Folge haben.“ (Der Erschwerniszuschlag ist nicht modelliert.)
+Verhaltensstörung‘ zur Folge haben.« (Der Erschwerniszuschlag steht in `AustrianLawLean.BPGG.Einstufung`.)
 
 ## Befunde
 
@@ -84,8 +84,10 @@ Wortlaut der Verordnung und in der Anmerkung zu § 5 Abs 1; **für 2027 gibt es 
 ## Nicht modelliert
 
 * Der Personenkreis (§ 3 BPGG: Bezieher von Pensionen u. a.) und der gewöhnliche Aufenthalt.
-* Die Einstufungsverordnung (Richtwerte für Betreuung und Hilfe, Hilfsverrichtungen bis 50 Stunden), der
-  Erschwerniszuschlag für Kinder (§ 4 Abs 3 und 4) und für Demenz (§ 4 Abs 5 und 6).
+* Die Richtwerte der Einstufungsverordnung für die Betreuung; die Hilfe (§ 2 EinstV), den
+  Erschwerniszuschlag für Kinder (§ 4 Abs 3 und 4) und ab 15 (§ 4 Abs 5 und 6) und die Mindesteinstufung
+  (§ 4a) rechnet `AustrianLawLean.BPGG.Einstufung`, die jährliche Anpassung der Beträge (§ 5 Abs 2)
+  `AustrianLawLean.BPGG.Anpassung`.
 * Anrechnung anderer Leistungen (§ 7), Ruhen, Entziehung, Beginn und Ende (§ 9 Abs 1 bis 4), das
   Verfahren und die Entscheidungsträger. Das Taschengeld bei Heimaufenthalt (§ 13 BPGG).
 * Die Landespflegegeldgesetze.

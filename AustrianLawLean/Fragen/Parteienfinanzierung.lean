@@ -35,6 +35,28 @@ theorem frage_spendergrenze :
     abwicklung (pruefe betraege2026 {} false { betrag := 500000 } 1200000 10000000) = .rueckerstattenSonstRechnungshof := by
   decide
 
+open PartG.Valorisierung in
+/-- **Frage:** Die Grenze je Spender betrug 2025 laut Statistik Austria 9 565 Euro, 2026 sind es 9 900 Euro. Lässt sich das aus dem Index des Vorjahres (3,5 %) nachrechnen?
+    **Antwort:** Ja: 9 565 Euro mal 1,035 sind 9 899,775 Euro, aufgerundet auf den nächsten 5-Euro-Betrag 9 900 Euro (§ 14 Abs 2 Satz 1 PartG, in der Lesart von `fortschreiben`: Vorjahresbetrag mal Index, einmal aufgerundet).
+    Bei einem Rückgang des Index um 1,0 % gäbe die Rechnung 9 470 Euro, also weniger als im Vorjahr; ein Sinken ist nach § 14 Abs 2 („vermindern oder erhöhen“) möglich, ist in der Tabelle aber nie vorgekommen. -/
+theorem frage_spendergrenze_nachrechnen :
+    fortschreiben betraege2025.spenderJahr 1035 = 990000 ∧ fortschreiben betraege2025.spenderJahr 990 = 947000 ∧
+    fortschreiben betraege2025.spenderJahr 1035 = betraege2026.spenderJahr := by
+  decide
+
+open PartG.Valorisierung in
+/-- **Frage:** Stimmt die für 2023 verlautbarte Spendenobergrenze je Partei (860 970 Euro) mit der Rechnung in der Lesart des Modells überein?
+    **Antwort:** Nein, um 5 Euro nicht: Aus dem verlautbarten Betrag 2022 (793 520,91 Euro) und 8,5 % gibt die Rechnung in der Lesart von `fortschreiben`
+    (Vorjahresbetrag mit Cent, einmal auf 5 Euro aufgerundet) 860 975 Euro, verlautbart sind 860 970 Euro. Vom Betrag 2022 ohne Cent (793 520 Euro) aus
+    ergibt dieselbe Rechnung 860 970 Euro wie verlautbart (`rechnung_2023_ohne_cent`); ein anderer Index allein erklärt den Unterschied nicht
+    (`kein_gemeinsamer_faktor`). Welche Rechnung die Verlautbarung angestellt hat, sagt sie nicht; für 2026 stimmt jeder Betrag mit der Rechnung überein
+    (`fortgeschrieben`). -/
+theorem frage_spendenobergrenze_2023 :
+    fortschreiben betraege2022.spendenGesamt 1085 = 86097500 ∧ betraege2023.spendenGesamt = 86097000 ∧
+    fortschreiben 79352000 1085 = betraege2023.spendenGesamt ∧
+    fortgeschrieben betraege2025 1035 = betraege2026 := by
+  decide
+
 /-! ## Wahlkampf -/
 
 open PartG.Wahlwerbung PartG.Valorisierung in

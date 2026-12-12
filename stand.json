@@ -8680,6 +8680,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40168007",
       "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean",
         "AustrianLawLean/BPGG/Pflegegeld.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
@@ -8691,6 +8692,7 @@
       "nummer": "5",
       "dokumentnummer": "NOR40215950",
       "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean",
         "AustrianLawLean/BPGG/Pflegegeld.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
@@ -37933,7 +37935,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR40245733",
       "dateien": [
-        "AustrianLawLean/PartG/Meldung.lean"
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/MeldungFristen.lean"
       ],
       "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung"
     },
@@ -37969,7 +37972,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40245738",
       "dateien": [
-        "AustrianLawLean/PartG/Meldung.lean"
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/MeldungFristen.lean"
       ],
       "notiz": "Kontrolle der Berichte, Nachfrist, Veröffentlichung"
     },
@@ -42474,6 +42478,28 @@
       "kurz": "LAG 2021",
       "gesetzesnummer": "20011524",
       "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40255855",
+      "dateien": [
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 (Karenz bis zum Ablauf des 22. Lebensmonats) und Abs 5 (mindestens zwei Monate) zitiert, Abs 1a, 2 Z 1 und 8 im Kopf genannt, nur als Hintergrund; Voraussetzungen der Karenz nicht modelliert"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40255856",
+      "dateien": [
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 3 (Teilung, Mindestdauer eines Karenzteils) zitiert, nur als Hintergrund"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
       "nummer": "101",
       "dokumentnummer": "NOR40232720",
       "dateien": [
@@ -42688,28 +42714,6 @@
         "AustrianLawLean/LAG/Abfertigung.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Abschnitt 9 gilt nicht für Arbeitsverhältnisse nach § 111); Issue #174"
-    },
-    {
-      "kurz": "LAG 2021",
-      "gesetzesnummer": "20011524",
-      "art": "§",
-      "nummer": "35",
-      "dokumentnummer": "NOR40255855",
-      "dateien": [
-        "AustrianLawLean/LAG/UrlaubKarenz.lean"
-      ],
-      "notiz": "Abs 1 Satz 1 (Karenz bis zum Ablauf des 22. Lebensmonats) und Abs 5 (mindestens zwei Monate) zitiert, Abs 1a, 2 Z 1 und 8 im Kopf genannt, nur als Hintergrund; Voraussetzungen der Karenz nicht modelliert"
-    },
-    {
-      "kurz": "LAG 2021",
-      "gesetzesnummer": "20011524",
-      "art": "§",
-      "nummer": "36",
-      "dokumentnummer": "NOR40255856",
-      "dateien": [
-        "AustrianLawLean/LAG/UrlaubKarenz.lean"
-      ],
-      "notiz": "Abs 1 Satz 1 und 3 (Teilung, Mindestdauer eines Karenzteils) zitiert, nur als Hintergrund"
     },
     {
       "kurz": "PStG 2013",
@@ -49223,6 +49227,36 @@
       "notiz": "Nichtigkeit bei mangelnder Ehefähigkeit (Abs 1)"
     },
     {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12024779",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12024781",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40112790",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
@@ -49843,6 +49877,16 @@
       "notiz": "Abs 1: „Abschnitt V des III. Teiles des Staatsvertrages von Saint-Germain“ als Verfassungsgesetz; der Staatsvertrag von Wien ist dort nicht genannt"
     },
     {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40188239",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
       "kurz": "VoGrG",
       "gesetzesnummer": "10000602",
       "art": "§",
@@ -50052,6 +50096,26 @@
         "AustrianLawLean/ABGB/Verzug.lean"
       ],
       "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "536",
+      "dokumentnummer": "NOR40172820",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "538",
+      "dokumentnummer": "NOR40172823",
+      "dateien": [
+        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
     },
     {
       "kurz": "TNG 2011",
@@ -50740,16 +50804,6 @@
       "notiz": "Verordnung der Landesregierung LGBl. Nr. 85/2025, Höchstbeträge der Freizeitwohnsitzabgabe ab 1. 1. 2026 (309 bis 2.788 Euro); im Modell tirolMaxGeltend, nachgerechnet in tirol_vo_faktor."
     },
     {
-      "kurz": "B-VG",
-      "gesetzesnummer": "10000138",
-      "art": "Art",
-      "nummer": "23a",
-      "dokumentnummer": "NOR40188239",
-      "dateien": [
-        "AustrianLawLean/EuWO/Wahlrecht.lean"
-      ]
-    },
-    {
       "kurz": "EuWEG",
       "gesetzesnummer": "10001437",
       "art": "§",
@@ -50970,6 +51024,170 @@
       ]
     },
     {
+      "kurz": "BPGG",
+      "gesetzesnummer": "10008859",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40019285",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "BPGG",
+      "gesetzesnummer": "10008859",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40205189",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert (Rundung auf volle 10 Cent)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40248558",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 5 und 6 zitiert (Erschwerniszuschlag 50/75/45 Stunden)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40103104",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 2 und 3 zitiert (Hilfsverrichtungen, je zehn Stunden)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40253941",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 5 zitiert (§ 1 Abs 6 idF BGBl. II Nr. 426/2022 ab 1. 1. 2023)"
+    },
+    {
+      "kurz": "Kinder-EinstV",
+      "gesetzesnummer": "20009626",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186511",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "Kinder-EinstV",
+      "gesetzesnummer": "20009626",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40186518",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Erschwerniszuschlag für Kinder (50/75 Stunden)"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2020 (BGBl. II Nr. 308/2019)",
+      "gesetzesnummer": "20010783",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218744",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2020; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2020"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2021 (BGBl. II Nr. 481/2020)",
+      "gesetzesnummer": "20011328",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40227364",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2021; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2021"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2022 (BGBl. II Nr. 485/2021)",
+      "gesetzesnummer": "20011702",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40239062",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2022; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2022"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2023 (BGBl. II Nr. 371/2022)",
+      "gesetzesnummer": "20012034",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247433",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2023; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2023"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2024 (BGBl. II Nr. 309/2023)",
+      "gesetzesnummer": "20012380",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40256378",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2024; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2024"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2025 (BGBl. II Nr. 291/2024)",
+      "gesetzesnummer": "20012718",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40265962",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2025; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2025"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2026 (BGBl. II Nr. 226/2025)",
+      "gesetzesnummer": "20012989",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272341",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2026; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2026"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2027 (BGBl. II Nr. 308/2026)",
+      "gesetzesnummer": "20013319",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281407",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2027; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2027"
+    },
+    {
       "kurz": "TEG",
       "gesetzesnummer": "10001905",
       "art": "§",
@@ -51172,56 +51390,6 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "536",
-      "dokumentnummer": "NOR40172820",
-      "dateien": [
-        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
-      ]
-    },
-    {
-      "kurz": "EheG",
-      "gesetzesnummer": "10001871",
-      "art": "§",
-      "nummer": "43",
-      "dokumentnummer": "NOR12024779",
-      "dateien": [
-        "AustrianLawLean/EheG/Wiederverheiratung.lean"
-      ]
-    },
-    {
-      "kurz": "EheG",
-      "gesetzesnummer": "10001871",
-      "art": "§",
-      "nummer": "44",
-      "dokumentnummer": "NOR12024781",
-      "dateien": [
-        "AustrianLawLean/EheG/Wiederverheiratung.lean"
-      ]
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "538",
-      "dokumentnummer": "NOR40172823",
-      "dateien": [
-        "AustrianLawLean/TEG/Todeszeitpunkt.lean"
-      ]
-    },
-    {
-      "kurz": "EheG",
-      "gesetzesnummer": "10001871",
-      "art": "§",
-      "nummer": "24",
-      "dokumentnummer": "NOR40112790",
-      "dateien": [
-        "AustrianLawLean/EheG/Wiederverheiratung.lean"
-      ]
     }
   ],
   "judikatur": [
@@ -62225,6 +62393,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "EheG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EheG/Wiederverheiratung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "BVG über die Rechte von Kindern Art1",
       "gericht": "Vfgh",
       "dateien": [
@@ -62828,6 +63004,38 @@
     },
     {
       "gesichtet": [],
+      "norm": "BPGG §4a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §4 Abs4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §4 Abs6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "TEG §1",
       "gericht": "Justiz",
       "dateien": [
@@ -62889,14 +63097,6 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/TEG/Verfahren.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "EheG §43",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/EheG/Wiederverheiratung.lean"
       ]
     },
     {
