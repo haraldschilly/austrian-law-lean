@@ -1948,6 +1948,7 @@ FRAGEN_GRUPPE = {
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean
     "Firmenkrise": 5,  # AustrianLawLean/Fragen/Firmenkrise.lean
     "VersicherungPraemie": 4,  # AustrianLawLean/Fragen/VersicherungPraemie.lean
+    "VersicherungSchaden": 4,  # AustrianLawLean/Fragen/VersicherungSchaden.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean

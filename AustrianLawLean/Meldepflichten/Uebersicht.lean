@@ -28,6 +28,8 @@ import AustrianLawLean.BAO.Schenkungsmeldung
 import AustrianLawLean.BAO.Anzeigen
 import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.VersVG.Anzeige
+import AustrianLawLean.VersVG.Doppelversicherung
+import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
 
 /-!
@@ -300,6 +302,20 @@ theorem fund_schenkung :
 
 /-- Schadensfall: unverzüglich anzeigen (VersVG § 33 Abs 1). -/
 theorem fund_schaden : VersVG.Anzeige.anzeigeFrist = .unverzueglich := by decide
+
+/-- Zweite Versicherung für dasselbe: unverzüglich melden, mit Namen und Versicherungssumme des anderen (VersVG § 58). -/
+theorem fund_doppelversicherung :
+    VersVG.Doppelversicherung.richtigGemeldet true true true = true ∧
+    VersVG.Doppelversicherung.richtigGemeldet false true true = false ∧
+    VersVG.Doppelversicherung.richtigGemeldet true false true = false ∧
+    VersVG.Doppelversicherung.richtigGemeldet true true false = false := by decide
+
+/-- Verkauf einer versicherten Sache: unverzüglich melden. War die Meldung am 14. September fällig, ist der Schutz bei einem
+    Schaden bis 14. Oktober sicher, danach kann er verloren gehen (VersVG § 71 Abs 1). -/
+theorem fund_verkauf :
+    VersVG.Veraeusserung.leistung { VersVG.Veraeusserung.vergessen with einfluss := .eintritt, tag := ⟨2026, 10, 14⟩ } = some .voll ∧
+    VersVG.Veraeusserung.leistung { VersVG.Veraeusserung.vergessen with einfluss := .eintritt, tag := ⟨2026, 10, 15⟩ }
+      = some .nichts := by decide +kernel
 
 /-- Reisepass oder Personalausweis verloren oder gestohlen (PassG-DV § 3 Abs 2, § 15). -/
 theorem fund_passverlust :

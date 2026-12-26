@@ -106,7 +106,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VersVG/Obliegenheit.lean"
+        "AustrianLawLean/VersVG/Obliegenheit.lean",
+        "AustrianLawLean/VersVG/Rettung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
       ]
     },
     {
@@ -223,7 +225,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
+        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean",
+        "AustrianLawLean/VersVG/Versicherungswert.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
       ]
     },
     {
@@ -236,7 +240,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungDoppel.lean"
+        "AustrianLawLean/UGB/SeeversicherungDoppel.lean",
+        "AustrianLawLean/VersVG/Doppelversicherung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ],
+      "historisch": [
+        "NOR12026478"
       ]
     },
     {
@@ -267,7 +276,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean",
+        "AustrianLawLean/VersVG/Veraeusserung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
       ]
     },
     {
@@ -280,7 +291,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean",
+        "AustrianLawLean/VersVG/Veraeusserung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ],
+      "historisch": [
+        "NOR12026490"
       ]
     },
     {
@@ -1168,6 +1184,404 @@
       ],
       "notiz": "außer Kraft mit 30. 9. 2018 (§ 191c Abs 19), ohne Nachfolger",
       "ausser_kraft": "2018-09-30"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12026469",
+      "hash": "sha256:3c0f45139172d781fd54c3c8a01a1c1418a0f5aaf5a0d8f40883382a8f83e3a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12037683",
+      "hash": "sha256:7a4421bd926c9d76bf3e72c64a98dd182201e32837670bde62a37d3092421973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ],
+      "historisch": [
+        "NOR12026470"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12026476",
+      "hash": "sha256:3a82ee25b0bba3383f457ae906dc8f71c5b0667aef94dbf0940a3a35ae35f8d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12026474",
+      "hash": "sha256:cad8e38a6c82cc20632472dadd5db1a8d68e8ecd559f4cfb5758e0c29de853f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12026468",
+      "hash": "sha256:fc5f2ce468b79e38eaf153b493a70c566b3da2ee87a5b29756b7e54206d8650d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12026473",
+      "hash": "sha256:d8fcc28387031e6f3856efee4a5d53e7d6810ab3f85803e7517fa458e371e299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12026472",
+      "hash": "sha256:eb1222621c7b89e29cb479efe84d4cebed37d3c0aaf098bb1f5418813808f017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR12026471",
+      "hash": "sha256:92da44238766a5686e5a7b228aa2914f2d8e7f2544ca069cc4680ba0263c7317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12026479",
+      "hash": "sha256:eed3f16eb36bf72651bba8b2e4fc52eaf98b9afe3baa914c77cf9a44078c4c29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Doppelversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12026477",
+      "hash": "sha256:feb49290cc49261254a41c21f7bf03b4ee7fbdd179239dd43e86d953e68aef4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Doppelversicherung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "68a",
+      "dokumentnummer": "NOR12037687",
+      "hash": "sha256:0c81b325e6b3c9436312dede171f3975408418e81fa37bdde8faec9bef9e9504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Doppelversicherung.lean",
+        "AustrianLawLean/VersVG/Interessewegfall.lean"
+      ],
+      "historisch": [
+        "NOR12026488"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12026482",
+      "hash": "sha256:3b569539e9e8027598f541e5ee2da61adfc701a7e2be00460f4a2ebc6dfee2b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rettung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12026481",
+      "hash": "sha256:81e8e7d773431bcdb23e613b930f3c5262750a71dddea4ba1b7f238fe974f62c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rettung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12026485",
+      "hash": "sha256:ce560522605e53b9bcdea81280a4e8fb987873dfff8b455f26798aa38963bde9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schadensfeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12026484",
+      "hash": "sha256:5e51c509cf53343124d2e9896c11f8071889404a3f102142d0eb79ca537534bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schadensfeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12037685",
+      "hash": "sha256:ec3347e391f81ae84b95042d0e1b11f30a075c51c15e993abacfc6e8a9f87902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schadensfeststellung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ],
+      "historisch": [
+        "NOR12026483"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12026486",
+      "hash": "sha256:a55ffb664ea7bcece2c66abc89cf7377c4f82694df7fa20e439204440ca17dd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Regress.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR12037686",
+      "hash": "sha256:51c0bdc8eec64bbdd0e0ee767359304d335dee0d77547a7044e0de8237b24a4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Interessewegfall.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ],
+      "historisch": [
+        "NOR12026487"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12026493",
+      "hash": "sha256:93a02704b0deaec64864911dd155b113970b605c6394ffa3c0a82b748cc97559",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40138462",
+      "hash": "sha256:d22c6c7db19603d430343fa83e6928733589e7a869ef85fedc91b0853a0f180f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ],
+      "historisch": [
+        "NOR12026492"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12037689",
+      "hash": "sha256:cbcb9150692ae60c8b51a40bcd23f9f841cf4160129f15f965c72dba5685c246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ],
+      "historisch": [
+        "NOR12026491"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12026498",
+      "hash": "sha256:d14583b900e93ceb7f95c18a40559920d7c2e87d8585fb41b8c4b1face857ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40119968",
+      "hash": "sha256:2ec72a5ed9496dce66ab20807caf3ca613da57a7ab9596f3437c433a3dedafbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ],
+      "historisch": [
+        "NOR12026497"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12026499",
+      "hash": "sha256:a5579252bf2e4c8801c608f1d89a2408077e590169710072c92b390445515d4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12026494",
+      "hash": "sha256:dbe518a773770413fe1c35d4918c4f8474e079bb0a96417643e9b69b1dea8907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12026500",
+      "hash": "sha256:9388fa7693c01e21df16725c1424ceaea787c0c5c9020b60d5b2244375f65569",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR12026496",
+      "hash": "sha256:2fc909f0d2da47acb8b128db4d2d2f5635394be46a2bb2e5a91f6c9b48954acd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean",
+        "AustrianLawLean/Fragen/VersicherungSchaden.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40138463",
+      "hash": "sha256:1c896c7751f981dddfbaad556f4ded67271c9257c8c09b87e398ba1a42526273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ],
+      "historisch": [
+        "NOR12026495"
+      ]
     }
   ],
   "judikatur": [
@@ -1713,6 +2127,270 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §53",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §55",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §57",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungswert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §58",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Doppelversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §59",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Doppelversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §60",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Doppelversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rettung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rettung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rettung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schadensfeststellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schadensfeststellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §66",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schadensfeststellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Regress.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §68",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Interessewegfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §68a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Interessewegfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §69",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §70",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §71",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §72",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §73",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §74",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §75",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §77",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §78",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §80",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/FremdeRechnung.lean"
       ]
     }
   ]
