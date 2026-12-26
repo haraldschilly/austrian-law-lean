@@ -16,7 +16,7 @@ Rechtsgrundlage, Tabelle je Gruppe) und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
-* `<!-- BEITRAEGE -->`: angenommene Pull Requests je GitHub-Konto aus `site/mitarbeit.json`,
+* `<!-- BEITRAEGE -->`: Bestimmungen, Module und Pull Requests je GitHub-Konto (`site/mitarbeit.json`, Git-Geschichte),
 * `<!-- AUFGABEN -->`: freigegebene Issues und Ansagen aus demselben Stand,
 * `<!-- INHALT -->`: die Tabelle der Module aus `site/module.md`,
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
@@ -1825,6 +1825,7 @@ FRAGEN_GRUPPE = {
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
+    "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
@@ -3320,6 +3321,14 @@ def main() -> None:
     import beitraege
     mitarbeit = beitraege.stand_lesen()
 
+    def beitrag_zahlen() -> dict | None:
+        """Bestimmungen und Module je Konto aus der Git-Geschichte (rund 15 Sekunden); ohne sie zeigt die Seite nur die PRs."""
+        import beitrag_zaehlung
+        zahlen = beitrag_zaehlung.zaehlen(mitarbeit["beitraege"])
+        if zahlen is None:
+            print("Hall of Fame: keine vollständige Git-Geschichte, nur Pull Requests gezählt", file=sys.stderr)
+        return zahlen
+
     def nach_md(body: str) -> str:
         """Platzhalter, die erst im HTML ersetzt werden (Startseite)."""
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
@@ -3329,7 +3338,7 @@ def main() -> None:
                               lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
             body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
         if "<!-- BEITRAEGE -->" in body:
-            body = body.replace("<!-- BEITRAEGE -->", beitraege.uebersicht(mitarbeit))
+            body = body.replace("<!-- BEITRAEGE -->", beitraege.uebersicht(mitarbeit, beitrag_zahlen()))
         if "<!-- AUFGABEN -->" in body:
             body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body

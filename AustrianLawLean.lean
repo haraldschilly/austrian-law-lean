@@ -662,11 +662,15 @@ import AustrianLawLean.BAO.BegleitendeKontrolle153a
 import AustrianLawLean.BAO.Beistand158
 import AustrianLawLean.BAO.Bescheid91
 import AustrianLawLean.BAO.Beschwerde
+import AustrianLawLean.BAO.Beweise166
 import AustrianLawLean.BAO.Datenschutz48e
 import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.BAO.Erklaerung133
+import AustrianLawLean.BAO.Erklaerungspruefung161
 import AustrianLawLean.BAO.ErmessenUndZurechnung20
 import AustrianLawLean.BAO.Ermittlung113
+import AustrianLawLean.BAO.Festsetzung198
+import AustrianLawLean.BAO.Feststellungen185
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.BAO.Geheimhaltung48a
 import AustrianLawLean.BAO.GeltungUndEntstehung2
@@ -683,7 +687,9 @@ import AustrianLawLean.BAO.Ordnung130
 import AustrianLawLean.BAO.Pflichten120
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Satzung41
+import AustrianLawLean.BAO.Schaetzung184
 import AustrianLawLean.BAO.Schenkungsmeldung
+import AustrianLawLean.BAO.Selbstberechnet201
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.BAO.Strafen111
 import AustrianLawLean.BAO.Verjaehrung
@@ -692,6 +698,7 @@ import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.BAO.WohnsitzUndSitz26
 import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.BAO.Zeugen169
 import AustrianLawLean.BAO.Zustaendigkeit49
 import AustrianLawLean.BAO.Zustellung97
 import AustrianLawLean.Bauordnung
@@ -2160,6 +2167,7 @@ import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.Schadenersatz
+import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen

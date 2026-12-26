@@ -36,24 +36,42 @@ def zeit(wert: str) -> str:
     return datum.astimezone(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
 
 
-def uebersicht(daten: dict) -> str:
+def mehrzahl(n: int, eins: str, viele: str) -> str:
+    return f"{n:,}".replace(",", ".") + f" {eins if n == 1 else viele}"
+
+
+def uebersicht(daten: dict, zahlen: dict[str, dict[str, int]] | None = None) -> str:
+    """Liste der Konten, gereiht nach Bestimmungen (`tools/beitrag_zaehlung.py`); ohne diese Zahlen nach Pull Requests."""
+    zahlen = zahlen or {}
     datum = zeit(daten["stand"])
     konten = daten["beitraege"]
     nummern = [nr for prs in konten.values() for nr in prs]
     if not nummern or any(type(nr) is not int or nr <= 0 for nr in nummern) or len(set(nummern)) != len(nummern):
         raise ValueError("Fehlende, ungültige oder doppelte PR-Nummern")
-    liste = [f'<p class="beitrag-stand">{len(nummern)} angenommene Pull Requests · Stand {datum}</p>',
-             '<ol class="beitraege">']
-    for konto, prs in sorted(konten.items(), key=lambda eintrag: (-len(eintrag[1]), eintrag[0].lower())):
+    liste = [f'<p class="beitrag-stand">{mehrzahl(len(nummern), "angenommener Pull Request", "angenommene Pull Requests")}'
+             f' · Stand {datum}</p>', '<ol class="beitraege">']
+
+    def rang(eintrag: tuple[str, list[int]]) -> tuple:
+        z = zahlen.get(eintrag[0], {})
+        return -z.get("bestimmungen", 0), -z.get("module", 0), -len(eintrag[1]), eintrag[0].lower()
+
+    for konto, prs in sorted(konten.items(), key=rang):
         if not re.fullmatch(r"[a-zA-Z0-9-]+", konto) or not prs:
             raise ValueError(f"GitHub-Konto oder PR-Liste prüfen: {konto!r}")
         nr, titel = BEISPIELE.get(konto, (max(prs), "Beispiel ansehen"))
         if nr not in prs:
             raise ValueError(f"Beispiel #{nr} gehört nicht zu {konto}")
         suche = f"https://github.com/{REPO}/pulls?q=is%3Apr+is%3Amerged+author%3A{konto}"
+        z = zahlen.get(konto, {})
+        teile = [mehrzahl(z["bestimmungen"], "Bestimmung", "Bestimmungen")] if z.get("bestimmungen") else []
+        teile += [mehrzahl(z["module"], "Modul", "Module")] if z.get("module") else []
+        teile.append(f'<a href="{suche}">{mehrzahl(len(prs), "PR", "PRs")}</a>')
+        # die erste Zahl groß, der Rest klein darunter
+        teile[0] = re.sub(r"([\d.]+)( \w+(?:</a>)?)$", r"<b>\1</b>\2", teile[0])
+        rest = f'<small>{" · ".join(teile[1:])}</small>' if teile[1:] else ""
         liste.append(f'<li><div><a class="konto" href="https://github.com/{konto}">@{konto}</a>'
                      f'<a class="werk" href="https://github.com/{REPO}/pull/{nr}">{html.escape(titel)} · #{nr}</a></div>'
-                     f'<a class="anzahl" href="{suche}"><b>{len(prs)}</b> {"PR" if len(prs) == 1 else "PRs"}</a></li>')
+                     f'<div class="anzahl">{teile[0]}{rest}</div></li>')
     return "\n".join(liste + ["</ol>"])
 
 
