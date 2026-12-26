@@ -2167,7 +2167,8 @@
         "AustrianLawLean/FinStrG/Beweise.lean",
         "AustrianLawLean/FinStrG/Auskunft.lean",
         "AustrianLawLean/FinStrG/Zeugen.lean",
-        "AustrianLawLean/FinStrG/Beschwerde.lean"
+        "AustrianLawLean/FinStrG/Beschwerde.lean",
+        "AustrianLawLean/BAO/Aussenpruefung147.lean"
       ],
       "historisch": [
         "NOR12043129",

@@ -59,9 +59,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgWFG/Einkommen.lean",
         "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "notiz": "Vertiefung SbgWFG (Wohnbedarf, Einkommen, Einstellung, Errichtung), gelesen am 26. 12. 2026."
     },
     {
       "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
@@ -73,9 +75,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgWFG/Eigentum.lean",
         "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "notiz": "Vertiefung SbgWFG (Wohnbedarf, Einkommen, Einstellung, Errichtung), gelesen am 26. 12. 2026."
     },
     {
       "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
@@ -289,6 +293,7 @@
       "hash_stand": "2026-12-25",
       "land": "Salzburg",
       "dateien": [
+        "AustrianLawLean/SbgWFG/Einstellung.lean",
         "AustrianLawLean/SbgWFG/Wohnbeihilfe.lean"
       ],
       "notiz": "Vertiefung SbgWFG, gelesen am 25. 12. 2026."
@@ -304,6 +309,7 @@
       "hash_stand": "2026-12-25",
       "land": "Salzburg",
       "dateien": [
+        "AustrianLawLean/SbgWFG/Einstellung.lean",
         "AustrianLawLean/SbgWFG/Wohnbeihilfe.lean"
       ],
       "notiz": "Vertiefung SbgWFG, gelesen am 25. 12. 2026."
@@ -334,6 +340,7 @@
       "hash_stand": "2026-12-25",
       "land": "Salzburg",
       "dateien": [
+        "AustrianLawLean/SbgWFG/Einstellung.lean",
         "AustrianLawLean/SbgWFG/Vertrag.lean"
       ],
       "notiz": "Vertiefung SbgWFG, gelesen am 25. 12. 2026."
@@ -364,8 +371,9 @@
       "hash_stand": "2026-12-25",
       "land": "Salzburg",
       "dateien": [
-        "AustrianLawLean/SbgWFG/Vertrag.lean",
-        "AustrianLawLean/SbgWFG/Mietwohnung.lean"
+        "AustrianLawLean/SbgWFG/Eigentum.lean",
+        "AustrianLawLean/SbgWFG/Mietwohnung.lean",
+        "AustrianLawLean/SbgWFG/Vertrag.lean"
       ],
       "notiz": "Vertiefung SbgWFG, gelesen am 25. 12. 2026."
     },
@@ -383,6 +391,69 @@
         "AustrianLawLean/SbgWFG/Mietwohnung.lean"
       ],
       "notiz": "Vertiefung SbgWFG, gelesen am 25. 12. 2026."
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40028947",
+      "hash": "sha256:8f068040c9e0d7a5b1421bfd43aeed4c254d5d9cad6eeb484f48a6e3e1d5c33f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Wohnbedarf.lean"
+      ],
+      "notiz": "Vertiefung SbgWFG (Wohnbedarf, Einkommen, Einstellung, Errichtung), gelesen am 26. 12. 2026."
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40028951",
+      "hash": "sha256:ba5aea151a816b6ed2201358367279f81df5a1b7b116dedd29ad02c7553ea31f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Wohnbedarf.lean"
+      ],
+      "notiz": "Vertiefung SbgWFG (Wohnbedarf, Einkommen, Einstellung, Errichtung), gelesen am 26. 12. 2026."
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40030318",
+      "hash": "sha256:f14a312362b265869cba9065a12487775f780a98e5faca69cb7857dafe05cd0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Einkommen.lean"
+      ],
+      "notiz": "Vertiefung SbgWFG (Wohnbedarf, Einkommen, Einstellung, Errichtung), gelesen am 26. 12. 2026.",
+      "historisch": [
+        "LSB40028954"
+      ]
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40028961",
+      "hash": "sha256:49ec0dfb55a963a05aa3cf57edfb02f74e410f7f7fe75fd78422506778fa7ce2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Wohnbedarf.lean"
+      ],
+      "notiz": "Vertiefung SbgWFG (Wohnbedarf, Einkommen, Einstellung, Errichtung), gelesen am 26. 12. 2026."
     }
   ]
 }

@@ -732,8 +732,8 @@ table.sortierbar thead th { white-space: nowrap; }
 .beitraege li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; margin: 0; border-bottom: 1px solid var(--rule); }
 .beitraege .konto { display: block; width: fit-content; font-size: 1.25rem; font-weight: 650; overflow-wrap: anywhere; }
 .beitraege .werk { font-size: .96rem; color: var(--muted); }
-.beitraege .anzahl { font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
-.beitraege .anzahl:hover { text-decoration: underline; }
+.beitraege .anzahl { font-variant-numeric: tabular-nums; text-align: right; }
+.beitraege .anzahl small { display: block; color: var(--muted); }
 .beitraege .anzahl b { font-size: 1.55rem; }
 #schnellstart { scroll-margin-top: 1rem; }
 #auftrag-auswahl { margin-bottom: 1rem; }

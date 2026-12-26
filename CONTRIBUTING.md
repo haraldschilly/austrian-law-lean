@@ -49,6 +49,9 @@ Abfragefehler bleibt die bisherige Veröffentlichung bestehen. Der Zeitplan und 
 verzögern. Prüfe deshalb die Verfügbarkeit auf GitHub, auch wenn du eine Aufgabe direkt aus der
 [Aufgabenliste](https://lean-hat-recht.at/mitmachen.html#aufgabenliste) auswählst.
 
+Die Zahl der Bestimmungen und Module je Konto rechnet `tools/beitrag_zaehlung.py` bei jedem Bau aus der
+Git-Geschichte. In einem flachen Klon zeigt die Seite nur die Pull Requests.
+
 Der Workflow schreibt keine Commits. Für den lokalen Offline-Bau liegt ein Beispielstand in
 `site/mitarbeit.json`. Mit angemeldeter GitHub CLI aktualisiert `python3 tools/beitraege.py --aktualisieren`
 diese Datei lokal. Vor einer Übernahme ins Repository den Inhalt prüfen. Pro Konto lässt sich in

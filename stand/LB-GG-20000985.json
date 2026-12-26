@@ -1,0 +1,65 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000985",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LB-GG",
+      "gesetzesnummer": "20000985",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40017660",
+      "hash": "sha256:167c966c31022d5b91287f8e64cea2ff6b24951558073e290316cf54fe698331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "LB-GG",
+      "gesetzesnummer": "20000985",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40027971",
+      "hash": "sha256:63b47f649263fa5b452474d9d869105b9ec6a01351a68bc04f3c472a1baf1cd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "LB-GG",
+      "gesetzesnummer": "20000985",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40017683",
+      "hash": "sha256:93fa6bba682f5c67cae88bdb3965926d6208cc3ec338dbfd2081c1ec08e3ecf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "LB-GG",
+      "gesetzesnummer": "20000985",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40024246",
+      "hash": "sha256:d59265b0a2883d1ead07ae357e6c1a86d4ba9cd698761b43eb073f1041872634",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean"
+      ]
+    }
+  ]
+}

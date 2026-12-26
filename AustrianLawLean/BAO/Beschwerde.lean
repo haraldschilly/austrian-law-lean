@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.Bescheid91
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.VwGVG.Beschwerde
 
@@ -90,6 +91,8 @@ Abfrage: `ris.py judikatur "BAO §245 Abs1" --gericht Vwgh` (43 Treffer, die ers
   Ende mit dem Zeitpunkt, bis zu dem zuletzt verlängert werden sollte
   (`verlaengerung_gedeckelt_beispiel`).
 * **Ohne Mitteilung der angekündigten Begründung läuft keine Frist (`fristbeginn_ohne_begruendung`).**
+* **Befund:** Fehlt die Rechtsmittelbelehrung oder die Frist darin, oder erklärt der Bescheid ein Rechtsmittel zu Unrecht für unzulässig, beginnt die Beschwerdefrist nicht zu laufen
+  (`fristbeginn_ohne_belehrung`).
 * **Beschwerdevorentscheidung (`bve_beispiele`):** Der Antrag, keine Beschwerdevorentscheidung zu
   erlassen, genügt allein nicht: die Behörde muss auch binnen drei Monaten ab Einlangen vorlegen
   (§ 262 Abs 2 lit a und b, „und“). Ohne Vorlage in drei Monaten bleibt es bei der Pflicht zur
@@ -103,6 +106,7 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 
 ## Nicht modelliert
 
+* Der Fall, dass zu Recht kein Rechtsmittel zulässig ist (`fristbeginn` setzt eine zulässige Beschwerde voraus).
 * Inhalt der Beschwerde (§ 250), Mängelbehebung (§ 85, § 86a), Verzicht (§ 255), Zurücknahme (§ 256),
   Zurückweisung verspäteter Beschwerden (§ 260), aufschiebende Wirkung und Aussetzung der Einhebung
   (§§ 254, 212a, hier nur als Schalter in `BAO/Saeumnis.lean`), Beschwerdevorentscheidung
@@ -117,7 +121,7 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 245, 262, 264 BAO, VwGH Ra 2024/13/0082, Ra 2021/15/0068 | `bao_frist_nie_kuerzer_als_vwgvg`, `monat_mind_vier_wochen`, `hemmung_nie_verkuerzt`, `antrag_allein_genuegt_nicht`, `fristbeginn_ohne_begruendung`
+-- Modultabelle: §§ 245, 262, 264 BAO, VwGH Ra 2024/13/0082, Ra 2021/15/0068 | `bao_frist_nie_kuerzer_als_vwgvg`, `monat_mind_vier_wochen`, `hemmung_nie_verkuerzt`, `antrag_allein_genuegt_nicht`, `fristbeginn_ohne_begruendung`, `fristbeginn_ohne_belehrung`
 
 namespace AustrianLawLean.BAO.Beschwerde
 
@@ -131,23 +135,31 @@ open AustrianLawLean.BAO.Fristen
     Bekanntgabe der Begründung oder der Mitteilung, dass die Ankündigung als gegenstandslos zu
     betrachten ist (`begruendungBekanntgegeben` steht für beides), nicht vor der Bekanntgabe des
     Bescheids; solange beides fehlt, läuft keine Frist (`none`). Sonst beginnt sie mit der Bekanntgabe
-    des Bescheids (§ 109). -/
-def fristbeginn (bekanntgabe : Tag) (begruendungAngekuendigt : Bool) (begruendungBekanntgegeben : Option Tag) :
-    Option Tag :=
-  if begruendungAngekuendigt then
+    des Bescheids (§ 109). Nach § 93 Abs 4 läuft bei fehlerhafter Belehrung (`belehrung`,
+    `Bescheid91.fristLaeuftNicht`) ebenfalls keine Frist. -/
+def fristbeginn (bekanntgabe : Tag) (begruendungAngekuendigt : Bool) (begruendungBekanntgegeben : Option Tag)
+    (belehrung : Bescheid91.Angabe) : Option Tag :=
+  if Bescheid91.fristLaeuftNicht belehrung then none
+  else if begruendungAngekuendigt then
     match begruendungBekanntgegeben with
     | none => none
     | some t => some (max bekanntgabe t)
   else some bekanntgabe
 
 /-- Befund: Ist die Begründung angekündigt und noch nicht bekanntgegeben, läuft keine Frist. -/
-theorem fristbeginn_ohne_begruendung (b : Tag) : fristbeginn b true none = none := by
+theorem fristbeginn_ohne_begruendung (b : Tag) (a : Bescheid91.Angabe) : fristbeginn b true none a = none := by
   simp [fristbeginn]
 
+/-- Befund: Ohne richtige Belehrung läuft keine Frist, ob eine Begründung angekündigt ist oder nicht. -/
+theorem fristbeginn_ohne_belehrung (b : Tag) (angekuendigt : Bool) (t : Option Tag) (a : Bescheid91.Angabe)
+    (h : Bescheid91.fristLaeuftNicht a = true) : fristbeginn b angekuendigt t a = none := by
+  simp [fristbeginn, h]
+
 /-- Befund: Mit der Bekanntgabe der Begründung beginnt die Frist nie vor der des Bescheids. -/
-theorem fristbeginn_nie_vor_bescheid (b t s : Tag) (h : fristbeginn b true (some t) = some s) : b ≤ s := by
+theorem fristbeginn_nie_vor_bescheid (b t s : Tag) (a : Bescheid91.Angabe) (h : fristbeginn b true (some t) a = some s) :
+    b ≤ s := by
   simp [fristbeginn] at h
-  subst h
+  obtain ⟨_, rfl⟩ := h
   exact Nat.le_max_left _ _
 
 /-- Die Art des Antrags, der die Beschwerdefrist hemmt (§ 245 Abs 2 und 3). -/
@@ -350,10 +362,14 @@ theorem pruefe_beispiele :
     18. Dezember bekanntgegeben wird: Fristbeginn 18. Dezember, ein Monat endet am 18. Jänner 2027
     (Montag). Ohne Ankündigung: Fristbeginn 4. Dezember. -/
 theorem begruendung_beispiel :
-    fristbeginn (tagNr 2026 12 4) true (some (tagNr 2026 12 18)) = some (tagNr 2026 12 18) ∧
-    fristbeginn (tagNr 2026 12 4) false (some (tagNr 2026 12 18)) = some (tagNr 2026 12 4) ∧
-    (fristbeginn (tagNr 2026 12 4) true (some (tagNr 2026 12 18))).map (monatsfristEnde kalender2026 · none)
-      = some (tagNr 2027 1 18) := by
+    let ok : Bescheid91.Angabe := .belehrt true false
+    fristbeginn (tagNr 2026 12 4) true (some (tagNr 2026 12 18)) ok = some (tagNr 2026 12 18) ∧
+    fristbeginn (tagNr 2026 12 4) false (some (tagNr 2026 12 18)) ok = some (tagNr 2026 12 4) ∧
+    (fristbeginn (tagNr 2026 12 4) true (some (tagNr 2026 12 18)) ok).map (monatsfristEnde kalender2026 · none)
+      = some (tagNr 2027 1 18) ∧
+    fristbeginn (tagNr 2026 12 4) false none .keine = none ∧
+    fristbeginn (tagNr 2026 12 4) false none (.belehrt false false) = none ∧
+    fristbeginn (tagNr 2026 12 4) false none (.belehrt true true) = none := by
   decide
 
 /-! ## Beschwerdevorentscheidung (§ 262) -/

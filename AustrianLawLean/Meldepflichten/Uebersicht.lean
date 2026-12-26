@@ -29,6 +29,8 @@ import AustrianLawLean.BAO.Anzeigen
 import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.VersVG.Anzeige
 import AustrianLawLean.VersVG.Doppelversicherung
+import AustrianLawLean.VersVG.Feuer
+import AustrianLawLean.VersVG.Hagel
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
 
@@ -316,6 +318,18 @@ theorem fund_verkauf :
     VersVG.Veraeusserung.leistung { VersVG.Veraeusserung.vergessen with einfluss := .eintritt, tag := ⟨2026, 10, 14⟩ } = some .voll ∧
     VersVG.Veraeusserung.leistung { VersVG.Veraeusserung.vergessen with einfluss := .eintritt, tag := ⟨2026, 10, 15⟩ }
       = some .nichts := by decide +kernel
+
+/-- Brand am Montag, 5. Oktober: Absenden bis Donnerstag genügt, danach nur, wenn man früher nichts wusste (VersVG § 92 Abs 1). -/
+theorem fund_brand :
+    VersVG.Feuer.rechtzeitigGemeldet ⟨2026, 10, 5⟩ ⟨2026, 10, 8⟩ false = .ja ∧
+    VersVG.Feuer.rechtzeitigGemeldet ⟨2026, 10, 5⟩ ⟨2026, 10, 9⟩ false = .nein ∧
+    VersVG.Feuer.rechtzeitigGemeldet ⟨2026, 10, 5⟩ ⟨2026, 10, 9⟩ true = .ja := by decide +kernel
+
+/-- Hagel am Montag, 6. Juli: Absenden bis Freitag genügt, danach nur, wenn man früher nichts wusste (VersVG § 110). -/
+theorem fund_hagel :
+    VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 10⟩ false = .ja ∧
+    VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 13⟩ false = .nein ∧
+    VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 13⟩ true = .ja := by decide +kernel
 
 /-- Reisepass oder Personalausweis verloren oder gestohlen (PassG-DV § 3 Abs 2, § 15). -/
 theorem fund_passverlust :

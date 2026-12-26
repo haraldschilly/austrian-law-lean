@@ -72,10 +72,10 @@ dieselbe Entscheidung); `--gericht Vfgh`, `Justiz`, `Bvwg`: je 0 Treffer. Alle e
 
 ## Nicht modelliert
 
-* Der Antrag selbst (Voraussetzungen des Auskunftsbescheids nach Abs 1 bis 9), die Zuständigkeit (Abs 5), die Entscheidungsfrist (Abs 5a), die Bindungswirkung (Abs 7 bis 9).
+* Der Antrag, die Zuständigkeit, die Zielfrist und die Bindung (Abs 1 bis 9) stehen in `BAO.Ermittlung113`.
 * Die Festsetzung des Beitrags mit Abgabenbescheid nach § 198 Abs 1 BAO, Fälligkeit und Rechtsmittel; die Rundung (die Beträge sind ganze Euro).
 * Die Berechnung der Umsatzerlöse und die Bestimmung, ob eine Konzernabschlusspflicht nach § 244 iVm § 246 UGB oder nach vergleichbarem ausländischem Recht besteht.
-* Die Forschungsbestätigung und die multilaterale Risikobewertung (§§ 118a ff).
+* Die Forschungsbestätigung und die multilaterale Risikobewertung (§§ 118a ff) stehen ebenfalls in `BAO.Ermittlung113`.
 * Der Antrag mehrerer Parteien im Einzelnen (Gesamtschuld, Rückgriff): Das Modell rechnet nur den Betrag.
 
 Keine Rechtsauskunft. Siehe README.
@@ -95,7 +95,8 @@ inductive Fassung where
   | ab2027
   deriving DecidableEq, Repr
 
-/-- Die Fassung nach dem Tag des Einlangens des Antrags (Lesart 2). -/
+/-- Die Fassung nach dem Tag des Einlangens des Antrags (Lesart 2).
+    @key 10003940/p118/abs10/satz2 -/
 def fassung (einlangen : Datum) : Fassung :=
   if Datum.le ⟨2027, 1, 1⟩ einlangen then .ab2027 else .bis2026
 
@@ -126,7 +127,13 @@ structure Antragsteller where
   konzern : Bool
   deriving DecidableEq, Repr
 
-/-- Der Beitrag in Cent für einen Umsatz (in Cent) und die Konzernzugehörigkeit nach Abs 10 lit a bis e. -/
+/-- Der Beitrag in Cent für einen Umsatz (in Cent) und die Konzernzugehörigkeit nach Abs 10 lit a bis e.
+    @key 10003940/p118/abs10/satz3
+    @key 10003940/p118/abs10/lita
+    @key 10003940/p118/abs10/litb
+    @key 10003940/p118/abs10/litc
+    @key 10003940/p118/abs10/litd
+    @key 10003940/p118/abs10/lite -/
 def betrag (s : Schwellen) (umsatz : Nat) (konzern : Bool) : Nat :=
   if konzern then 2000000
   else if s.abs2Z2 < umsatz then 2000000
@@ -145,7 +152,10 @@ def irgendeinKonzern : List Antragsteller → Bool
   | [] => false
   | a :: l => a.konzern || irgendeinKonzern l
 
-/-- Der Beitrag nach Abs 10 für einen oder mehrere Antragsteller: maßgebend ist die Summe der Umsatzerlöse, soweit nicht mindestens einer Teil eines Konzerns ist. -/
+/-- Der Beitrag nach Abs 10 für einen oder mehrere Antragsteller: maßgebend ist die Summe der Umsatzerlöse, soweit nicht mindestens einer Teil eines Konzerns ist.
+    @key 10003940/p118/abs10/satz1
+    @key 10003940/p118/abs10/s1/satz1
+    @key 10003940/p118/abs10/s1/satz2 -/
 def regulaer (s : Schwellen) (as : List Antragsteller) : Nat :=
   betrag s (summeUmsatz as) (irgendeinKonzern as)
 
@@ -161,7 +171,11 @@ inductive Erledigung where
   | vorBeginnZurueckgenommen
   deriving DecidableEq, Repr
 
-/-- Der Verwaltungskostenbeitrag in Cent nach Abs 10 und 11. -/
+/-- Der Verwaltungskostenbeitrag in Cent nach Abs 10 und 11.
+    @key 10003940/p118/abs11/satz1
+    @key 10003940/p118/abs11/lita
+    @key 10003940/p118/abs11/litb
+    @key 10003940/p118/abs11/litc -/
 def verwaltungskostenbeitrag (s : Schwellen) (e : Erledigung) (as : List Antragsteller) : Nat :=
   match e with
   | .sachlich _ => regulaer s as

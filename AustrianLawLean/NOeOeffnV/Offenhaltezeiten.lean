@@ -80,11 +80,10 @@ im Vorbringen der Nachbarn vor; eine hier gerechnete Regel legt er nicht aus.
 
 ## Nicht modelliert
 
-* **§ 2 Abs 5 und 6 und die Gesamtoffenhaltezeit:** Wochensummen, kein Zeitpunkt; der Wochenverlauf ist keine Eingabe.
+* **§ 2 Abs 5 und 6 (Gesamtoffenhaltezeit), §§ 4 und 6 (Beschäftigung, Strafen):** in `NOeOeffnV.Ergaenzung`; die
+  Funktionen dieses Moduls prüfen die Wochengrenze nicht.
 * **§ 2 Abs 3 (Orts- und Straßenfeste):** Die Höchstzahl von vier Werktagen ist eine Eingabe (`festRahmen`); das
   Modell zählt nicht.
-* **§ 4 (Beschäftigung von Arbeitnehmern):** Nicht Offenhalten, sondern Beschäftigungsrecht.
-* **§ 6 (Strafe):** Die Strafe folgt der Gewerbeordnung und dem Arbeitsruhegesetz.
 
 ## Befunde
 

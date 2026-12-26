@@ -25,6 +25,11 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Vorlageantrag an das Bundesfinanzgericht | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Wiedereinsetzung (§ 308 BAO) | [§ 264 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html) · [Modell](AustrianLawLean/BAO/Beschwerde.lean) |
 | Arbeitnehmerveranlagung beantragen | 5 Jahre | Ende des Veranlagungsjahres | hier nicht geprüft, früher handeln | Der Antrag ist verspätet | [§ 41 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html) · [Modell](AustrianLawLean/EStG/Veranlagung.lean) |
 
+| Steuererklärung | Bis wann | Beispiel | Freie Tage | Versäumt? | Paragraph und Modell |
+|---|---|---|---|---|---|
+| Einkommen-, Körperschaft-, Umsatzsteuer, Feststellung | bis Ende Juni über FinanzOnline; Papier nur bei Unzumutbarkeit, dann Ende April, jeweils im Folgejahr | für 2026: Mittwoch, 30. Juni 2027 (Papier: Freitag, 30. April 2027) | nächster Werktag | Verspätungszuschlag bis 10 % möglich, unter 50 Euro keiner | [§ 134 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263545/NOR40263545.html), [§ 135](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043933/NOR40043933.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |
+| Dasselbe mit Steuerberatung in der Quote | 31. März des zweitfolgenden Jahres, bei Verlängerung 30. Juni; betriebliche Feststellung früher | für 2025: Mittwoch, 31. März 2027 | nächster Werktag | Abberufung | [§ 134a BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258397/NOR40258397.html), [Quotenregelungsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262391/NOR40262391.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |
+
 **Wiedereinsetzung** heißt: Sie bekommen noch eine Chance, wenn ein unvorhergesehenes oder unabwendbares Ereignis Sie gehindert hat und Sie
 höchstens ein geringes Versehen trifft. Der Antrag ist befristet: zwei Wochen nach dem Ende des Hindernisses bei Behörden und
 Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254634/NOR40254634.html),
@@ -213,7 +218,7 @@ Hier geht es um GmbH und AG, auch um GmbH & Co KG ohne einen Menschen als Vollha
 * **Verein:** Fünf Monate für die Einnahmen-Ausgaben-Rechnung mit Vermögensübersicht ([§ 21 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html)), bei großen Vereinen
   ebenso für den Jahresabschluss ([§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html)).
 * **Privatstiftung:** Auch sie hat fünf Monate für den Abschluss. Ins Firmenbuch kommt er nicht ([§ 18 PSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html)).
-* Die Fristen für die Steuererklärung sind hier nicht erfasst.
+* Die Fristen für die Steuererklärung stehen in der Tabelle oben.
 
 **Beispiel:** Ihr Geschäftsjahr endet am Donnerstag, 31. Dezember 2026. Der Abschluss ist bis Montag, 31. Mai 2027, aufzustellen, die Versammlung
 bis Dienstag, 31. August 2027, abzuhalten, eingereicht wird bis Donnerstag, 30. September 2027.

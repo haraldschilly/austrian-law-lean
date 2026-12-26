@@ -100,7 +100,8 @@ Altbewilligungen von 2012.
 * § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): hier
   nicht eingeordnet; die Einordnung nach Größe gilt nur für die Fälle ohne diese Zusatzmerkmale.
 * § 8 Abs 7 bis 9, § 9 Abs 8, §§ 10, 11, 15, 16, 18, 20 und 23 (Entscheidungsfristen, Fiktion, Stätten, Behörden) stehen in
-  `StmkVAG.Verfahren`. Nicht modelliert sind § 8 Abs 3 bis 6, § 9 Abs 3 bis 7, § 29 Abs 1 außer Z 5.
+  `StmkVAG.Verfahren`. Nicht modelliert sind § 8 Abs 3 bis 6, § 9 Abs 3 bis 7; § 29 Abs 1 außer Z 5 und Z 15 nur als
+  Übertretung in `StmkVAG.Betrieb`.
 * § 2 Z 9 lit b, zweite Alternative: In Gastgewerbebetrieben genügen die gewerberechtlich zulässigen Betriebszeiten
   statt der Zeit zwischen 8 und 23 Uhr. Das Modell kennt nur die Zeit zwischen 8 und 23 Uhr (`kleinveranstaltung`);
   eine Veranstaltung in einem Gastgewerbebetrieb außerhalb dieser Zeit wird daher als nicht klein gewertet, obwohl

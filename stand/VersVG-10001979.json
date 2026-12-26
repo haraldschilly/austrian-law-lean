@@ -147,6 +147,9 @@
         "AustrianLawLean/Faelle/UrlaubKreta.lean",
         "AustrianLawLean/VersVG/BeendigungAllaussagen.lean",
         "AustrianLawLean/Fragen/VersicherungBeendigung.lean"
+      ],
+      "historisch": [
+        "NOR12026516"
       ]
     },
     {
@@ -1582,6 +1585,510 @@
       "historisch": [
         "NOR12026495"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12026513",
+      "hash": "sha256:4877b591c6703c99bc50790951470be1cd1182a87f98c8d16d12de99028ed34b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12026511",
+      "hash": "sha256:dd9b236fd6b745ee7df95e7153164751808a57cdf574f080420269d9379c22e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemienverzug.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12026506",
+      "hash": "sha256:4c4678885808a04ee363a6dec2b483d0d8f89d0f607ced6334967720d0be111d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12026501",
+      "hash": "sha256:a4f4ed39e28d8fdfbeb596d92d057172124c51e234fc72689ddf6b0a5e2fe31b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12026502",
+      "hash": "sha256:b4012cffcfebbd57951159b2e4a9bc4b15cd1744bebcbbaa6b6946e9616d2947",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12026503",
+      "hash": "sha256:0f229968d349af7bf9f30ced32e8890986d45c3340d08d52841f47c2adabcbcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR12026510",
+      "hash": "sha256:bb1ff96b6ee83be899fc02c98d098aece786bbdc4b512902cbf20413302d1503",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12026514",
+      "hash": "sha256:d116a5db37c4fd1bec56f5a1b6df67f6b6687b21c7156962e083b3a6ea31bfa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12026515",
+      "hash": "sha256:4045673b152f90f492079965ba5c8f204469c2a45b92fefdd12dccfab7c1bb3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12026504",
+      "hash": "sha256:6ec8e52ec310f63f698257f29d5f239fdb96134584894563bab1493486ac8def",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12026507",
+      "hash": "sha256:8f494c70e479cb0d3f3e3ff2d4a77da2108ef775b1dfddfcc88adacbe5484e8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12026509",
+      "hash": "sha256:464fbe5abeb31d20374be6cd446c000bdbb99392b25038fb67b0dfefde827c26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12026505",
+      "hash": "sha256:18f414da376623900bc57c7357dd08d15172024a7fb3848ab58ba834b0900581",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR12026508",
+      "hash": "sha256:704a8505c08cb365c0a0bb15948fb014de3eb9628a55c3b7721397788ea556bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12026512",
+      "hash": "sha256:e54b09c2af01acde9f9068d23fbde0d25c271efdb35443f651c370a4c1df3437",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12026523",
+      "hash": "sha256:5ee29d6ab3370f9e84382f15d5f6336c3ae836dc11d434bda79d45cb685ed7bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR12026519",
+      "hash": "sha256:a995ae1cc53340e909b71f07380cb8f0fd3b2a8dec417a90b8b7324065d91b6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR12026525",
+      "hash": "sha256:b7c3ee93d356a90e3791a30f2c639878b756576ac37633f968890ba1d55ff38f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12026521",
+      "hash": "sha256:eab9ff2b3139d18ee8e3f86c4f36b71bccc293bc57d6f0876ce182452afac745",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR12026526",
+      "hash": "sha256:9fbdc5e2026b800261cc0dea10c20dd31e931f9fae95d3c7eef91b9b7c002bc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12026518",
+      "hash": "sha256:d9ad9ae88b53473fdd28725a4bc0f1a53cb9a8e03756001b387bd2f1570bd98d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR12037691",
+      "hash": "sha256:b701318e74fd3a57beeede1b27c420f7e5d16c95c4d6c1666913933804ce5f2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ],
+      "historisch": [
+        "NOR12026530"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12026517",
+      "hash": "sha256:5e213fc4825d77b6f65280b83758c7da7884483f7c48b874b754ed9645d2a686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR12026520",
+      "hash": "sha256:c011a8b6f401578086bc6da9a2bfe5b58ab82fcef9feb8b236de05e1c93bce81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR12026522",
+      "hash": "sha256:a3a4e79a96bd752ac05b295af8b096ef0e6e7404ec0c27f2ea4045048d0da0e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "107b",
+      "dokumentnummer": "NOR12026529",
+      "hash": "sha256:8a1adb29815e300cb055f87806de8cfbc8da4d542d77e15c1b8de510412bae10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR12026524",
+      "hash": "sha256:48fa5896fb7ec21c56f1798c2c1bbd3c0de8361dd1068635a9a686556264364b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "107a",
+      "dokumentnummer": "NOR12026528",
+      "hash": "sha256:3e8ee5186ab4641a45379e1665db98116a83685993bba53a89c35da5b8a2eab4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR12026527",
+      "hash": "sha256:c641b25bb511e8caa4275d68453cbf3c150f4d525d5731b7183465034b9fd5ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR12026537",
+      "hash": "sha256:abe8cc5d31763ce1e9ce00941a0b76f6b48326d7aaf2b990a62f02a56af1d2cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12026534",
+      "hash": "sha256:e42bc17c2eb7c38916e70045f6de1ee985c9355c064d4b3d4150165b4aec5b21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12026531",
+      "hash": "sha256:59d5a0660cf888cbc4d949c9e8836019f652c3216211b41c848c4aafa21ce837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR12026533",
+      "hash": "sha256:c8c897527f93fc76a760301e588dfaabc598e17e7a606393ec9c1f931d2dec9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "115a",
+      "dokumentnummer": "NOR12037693",
+      "hash": "sha256:31197749f4e2f4c56792fa440546c5148b67251dd7dcb2602c6aecbaf3b22f73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ],
+      "historisch": [
+        "NOR12026538"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12026532",
+      "hash": "sha256:36b6ff2cf385ce9bf7edc00e4a39ee63f823940839ddce23e2e18b622dc22358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean",
+        "AustrianLawLean/Fragen/VersicherungFeuer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR12037692",
+      "hash": "sha256:f78559c04feb8728f9a01a042961a29e9fea760948655546a837d3e21a0200c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ],
+      "historisch": [
+        "NOR12026535"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12026536",
+      "hash": "sha256:32649e4413f9d97ecd8c663f58d34d628bd3b95292ece93e89b58aa04c1fa4ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2391,6 +2898,303 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/FremdeRechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §83",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §85",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §86",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §87",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §88",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §89",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §91",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemienverzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §92",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §94",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Feuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §97",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §99",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §100",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §101",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §102",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §103",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §104",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §105",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §106",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §107",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §107a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §107b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §108",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hypothek.lean",
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §109",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §110",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §111",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §112",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §113",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §114",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §115a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Hagel.lean"
       ]
     }
   ]

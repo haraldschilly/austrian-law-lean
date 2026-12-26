@@ -52,9 +52,8 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 
 * Die Verordnungen (Hundertsatz, Mindest- und Höchstbeträge, Obergrenze des Mietzinses); § 31 Abs 2 Satz 1 (Subsidiarität gegenüber
   anderen Ansprüchen) als eigene Prüfung.
-* § 33 Abs 2 und 3 (Höhe der erweiterten Wohnbeihilfe aus dem Hauptmietzins: `hoehe` rechnet nur § 32), § 34 Abs 3 und 6 (die
-  Gründe für Einstellung und Rückzahlung samt Ausnahme bei rückwirkender Pension).
-* § 34 Abs 2 (Zahlungsempfänger), Abs 4 (Umstellung mit Ende der Förderdauer), Abs 7 und 8 (Absehen von der Klage, Abschreibung).
+* Die erweiterte Höhe (§ 33 Abs 2 und 3), Empfänger, Einstellung, Rückzahlungsgründe, Absehen und Abschreibung (§ 34 Abs 2, 3, 4,
+  6 bis 8) stehen in `SbgWFG.Einstellung`; `hoehe` hier rechnet § 32.
 * Die Fristberechnung der Rückzahlung: § 34 Abs 6 nennt keinen Beginn der vier Wochen; `rueckzahlungsEnde` nimmt ihn als Eingabe.
 
 ## Lesarten

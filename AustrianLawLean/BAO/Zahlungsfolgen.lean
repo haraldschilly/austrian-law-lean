@@ -44,7 +44,6 @@ VwGH Ra 2025/15/0042 (ECLI:AT:VWGH:2026:RA2025150042.L00) zur Bedeutung entricht
 
 ## Stellen außerhalb der Kernregel
 
-@nicht-modelliert 10003940/p135/t1/satz2: Der Haftungspflichtige mit eigener Selbstberechnung ist ein eigener Fall; das Modul rechnet nur den Abgabepflichtigen.
 @nicht-modelliert 10003940/p204/abs2-3: Selbstberechnung und Abzugsteuern sind hier nicht gerechnet; die Zinsen rechnen mit festgesetzten Beträgen.
 @nicht-modelliert 10003940/p205/abs1/satz2: Die sinngemäße Geltung für Aufhebungen, Bescheide ohne Veranlagung und Rückzahlungsbescheide wird nicht gerechnet.
 @nicht-modelliert 10003940/p205/abs1/lita: Aufhebungen sind nicht modelliert.

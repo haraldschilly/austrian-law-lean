@@ -57,6 +57,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # die Hall of Fame zählt aus der Git-Geschichte (tools/beitrag_zaehlung.py)
       - name: Bibliothek bauen
         uses: leanprover/lean-action@v1
         with:

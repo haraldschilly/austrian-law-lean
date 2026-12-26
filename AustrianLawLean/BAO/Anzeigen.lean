@@ -24,14 +24,8 @@ Nicht abgefragt; das Modul setzt den Wortlaut um.
 
 ## Nicht modelliert
 
-* Die weiteren Anzeigen (§§ 120 Abs 1 und 3, 120a) und die Verschiebung eines Fristendes an freien Tagen (§ 108 Abs 3 BAO).
-
-## Stellen
-
-Nur die genannte Frist ist modelliert.
-
-@nicht-modelliert p120/abs1: keine Meldefrist dieses Moduls
-@nicht-modelliert p120/abs3: keine Meldefrist dieses Moduls
+* Die weiteren Anzeigen (§§ 120 Abs 1 und 3, 120a) und die Verschiebung eines Fristendes an freien Tagen (§ 108 Abs 3 BAO):
+  Beides steht in `BAO.Pflichten120`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

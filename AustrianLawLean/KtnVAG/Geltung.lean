@@ -67,13 +67,13 @@ gefunden. Zum VfGH: G 110/2024 und E 3608/2023 betreffen das aufgehobene Karfrei
 
 ## Nicht modelliert
 
-* § 5 (Pflichten), § 17 (Berechtigungsdauer und Erlöschen).
+* § 5 (Pflichten). § 17 (Berechtigungsdauer und Erlöschen) steht in `KtnVAG.Betrieb`.
 * Eine Veranstaltung über Mitternacht in den 24. Dezember oder Karfreitag: `verbot` beurteilt nur den angegebenen Tag; jeder
   berührte Tag ist eigens zu prüfen.
 * § 1 Abs 2 lit a (Bundeskompetenz), lit g (Volksbrauchtum, unbestimmt), lit n: nur als Eingabe in `Ausnahme`.
 * § 2 (Begriffe außer Abs 2), § 3 Abs 2, Abs 3 und Abs 4 bis 10, § 7 Abs 3 bis 5, § 8 Abs 1, 2 und 2a (Experimente,
   Spielautomaten).
-* § 9 bis § 14 (Veranstaltungsstätten), § 18 bis § 29, § 31, § 32.
+* § 11, § 14 (Prüfstellen, Parteien), § 18, § 19, § 21, § 23 bis § 29, § 31, § 32; §§ 9, 10, 12, 13, 20 und 22 stehen in `KtnVAG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

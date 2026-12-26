@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ]
     },
@@ -44,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Abfertigung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ]
     },
@@ -103,6 +105,174 @@
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ],
       "notiz": "Abs 34: Außerkrafttreten der §§ 1 bis 21, 28 bis 71 und 72 bis 75 mit 1. 7. 2027 (LGBl. Nr. 68/2026)"
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40024170",
+      "hash": "sha256:cadcf4ce377e5c7e6c63322670c7c413204129a6cdf258984f0f628e3916ba51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40026052",
+      "hash": "sha256:c28f286f30e6192aab1bb339564d49b4b6fb598cbd4455d58f16ad905772e9e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40020223",
+      "hash": "sha256:2d259f3bd682fd33329db9152539e8432cac6d16f1da749c3517e0aa30a0448e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40023818",
+      "hash": "sha256:cbf4f4346718713e0171971720e9d764a6ab94c4f24eb4b1b22c1f48ad162c1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40014429",
+      "hash": "sha256:1507653a7d0631e6f90e7b5cd7ea2b08e0c0f2b267cf7b204caa6f1b5be6c43f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40014430",
+      "hash": "sha256:f255d9df3a91f205fb27b2171a3de4115d52db5f8b046a0f3c8203e2457af9b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40026053",
+      "hash": "sha256:8464adfac7013749c4b71acfcc1693d7974a63f5ff1d3dec658e301775c8785c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40027291",
+      "hash": "sha256:ec4ee06ec314cfd313b00b68dbf8f9b9850398c4782f4c4bbc7902164fb9628d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41c",
+      "dokumentnummer": "LSB40017762",
+      "hash": "sha256:dee1286b0097e01ee5f23d596dcc057139a91a5cd1c987def71c7fb2e1b28fec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LSB40000669",
+      "hash": "sha256:7950c9b767f91ef8c331600da0977bee922f2ff59b111595daa747afe11c9c26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LSB40001890",
+      "hash": "sha256:aaaf0fe9ee34e93069ebd0e79b4d68377bf9d034fe8a47f069b1e9a8c9009a82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LSB40024180",
+      "hash": "sha256:44a39d54bb5bde15ae558e7b302cced58d40bccc4b2e674f7b07b391d8765fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Abfertigung.lean"
+      ]
     }
   ]
 }

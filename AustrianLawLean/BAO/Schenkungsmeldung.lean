@@ -149,7 +149,17 @@ inductive Beziehung where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 1 bis 3 BAO: Ist die Beziehung eine Angehörigenbeziehung? -/
+/-- § 25 Abs 1 bis 3 BAO: Ist die Beziehung eine Angehörigenbeziehung?
+    @key 10003940/p25/abs1/satz1
+    @key 10003940/p25/abs1/z1
+    @key 10003940/p25/abs1/z2
+    @key 10003940/p25/abs1/z3
+    @key 10003940/p25/abs1/z4
+    @key 10003940/p25/abs1/z5
+    @key 10003940/p25/abs1/z6
+    @key 10003940/p25/abs2
+    @key 10003940/p25/abs3/satz1
+    @key 10003940/p25/abs3/satz2 -/
 def angehoerig : Beziehung → Bool
   | .ehegatte _ => true
   | .eingetragenerPartner _ => true
@@ -243,7 +253,9 @@ def grenzeCent (b : Beziehung) : Nat := if angehoerig b then 5000000 else 150000
 def imFenster (n : Nat) (frueher spaeter : Datum) : Bool :=
   decide (frueher.toTag ≤ spaeter.toTag ∧ spaeter.toTag ≤ (plusJahre frueher n).toTag)
 
-/-- Summe der Vorerwerbe (Cent), die im Zusammenrechnungszeitraum liegen. -/
+/-- Summe der Vorerwerbe (Cent), die im Zusammenrechnungszeitraum liegen.
+    @key 10003940/p121a/abs2/lita/satz2
+    @key 10003940/p121a/abs2/litb/satz2 -/
 def vorsumme (e : Erwerb) : Nat :=
   ((e.vorerwerbe.filter fun v => imFenster (fensterJahre e.beziehung) v.datum e.erwerbstag).map
     (·.wertCent)).foldl (· + ·) 0
@@ -289,7 +301,13 @@ inductive Ergebnis where
   | anzeigepflichtig
   deriving DecidableEq, Repr
 
-/-- Abs 1: Vorgang und Gegenstand und Inlandsbezug erfüllt? -/
+/-- Abs 1: Vorgang und Gegenstand und Inlandsbezug erfüllt?
+    @key 10003940/p121a/abs1/satz1
+    @key 10003940/p121a/abs1/z1/satz1
+    @key 10003940/p121a/abs1/z1/lita
+    @key 10003940/p121a/abs1/z1/litb
+    @key 10003940/p121a/abs1/z1/litc
+    @key 10003940/p121a/abs1/z2 -/
 def erfasst (e : Erwerb) : Option Nichterfasst :=
   if e.vorgang = .erwerbVonTodesWegen then some .keinVorgangUnterLebenden
   else if e.gegenstand = .grundstueck then some .gegenstandNichtErfasst
@@ -298,7 +316,13 @@ def erfasst (e : Erwerb) : Option Nichterfasst :=
 
 /-- Abs 2: die erste zutreffende Befreiung (in der Reihenfolge lit c, d, e, a und b), aus den einzelnen
     Merkmalen: `c` lit c, `d` lit d, `g` Gelegenheitsgeschenk, `h` Hausrat, `w` Wert (Cent), `v` Summe der
-    zusammenzurechnenden Vorerwerbe (Cent). -/
+    zusammenzurechnenden Vorerwerbe (Cent).
+    @key 10003940/p121a/abs2/satz1
+    @key 10003940/p121a/abs2/lita/satz1
+    @key 10003940/p121a/abs2/litb/satz1
+    @key 10003940/p121a/abs2/litc
+    @key 10003940/p121a/abs2/litd
+    @key 10003940/p121a/abs2/lite -/
 def befreiungAus (c d g h : Bool) (w v : Nat) (b : Beziehung) : Option Befreiung :=
   if c then some .erbStG15
   else if d then some .stiftungseingang
@@ -323,7 +347,9 @@ def beurteile (e : Erwerb) : Ergebnis :=
     | none => .anzeigepflichtig
 
 /-- Abs 4 Satz 2: Löst genau dieser Erwerb die Anzeigepflicht erstmals aus? Die Vorerwerbe für sich
-    haben die Grenze noch nicht überschritten, mit diesem Erwerb ist sie überschritten. -/
+    haben die Grenze noch nicht überschritten, mit diesem Erwerb ist sie überschritten.
+    @key 10003940/p121a/abs4/satz2
+    @key 10003940/p121a/abs2/s1 -/
 def loestErstmalsAus (e : Erwerb) : Bool :=
   decide (vorsumme e ≤ grenzeCent e.beziehung) && decide (grenzeCent e.beziehung < zusammengerechnet e)
 
@@ -331,7 +357,8 @@ def loestErstmalsAus (e : Erwerb) : Bool :=
     seine eigene Frist ab seinem Erwerb (Satz 1). Entsteht die Pflicht erst durch Zusammenrechnung, beginnt
     die Frist mit dem Erwerb, der die Grenze erstmals überschreitet (Satz 2). `none`, wenn die Pflicht nicht
     besteht oder wenn sie nur durch Zusammenrechnung entstand und schon ein früherer Erwerb die Grenze
-    überschritten hat (dessen Frist läuft; das Modell kennt ihn nicht). -/
+    überschritten hat (dessen Frist läuft; das Modell kennt ihn nicht).
+    @key 10003940/p121a/abs4/satz1 -/
 def fristBeginn (e : Erwerb) : Option Datum :=
   if beurteile e = .anzeigepflichtig &&
       (loestErstmalsAus e || decide (grenzeCent e.beziehung < e.wertCent)) then some e.erwerbstag
@@ -365,7 +392,8 @@ inductive Person where
   | dritter
   deriving DecidableEq, Repr
 
-/-- Abs 3: Ist die Person zur Anzeige verpflichtet (zur ungeteilten Hand)? -/
+/-- Abs 3: Ist die Person zur Anzeige verpflichtet (zur ungeteilten Hand)?
+    @key 10003940/p121a/abs3 -/
 def verpflichtet : Person → Bool
   | .erwerber => true
   | .geschenkgeber => true
@@ -385,7 +413,8 @@ theorem verpflichtete_personen :
 
 /-- Abs 8: Wird eine Schenkung behauptet, die entgegen Abs 1 bis 7 nicht angezeigt wurde, trägt der
     Abgabepflichtige die Beweislast. Im Modell: die Schenkung war anzeigepflichtig und wurde nicht
-    angezeigt. -/
+    angezeigt.
+    @key 10003940/p121a/abs8 -/
 def beweislastBeimAbgabepflichtigen (e : Erwerb) (angezeigt : Bool) : Bool :=
   decide (beurteile e = .anzeigepflichtig) && !angezeigt
 
