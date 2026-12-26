@@ -2089,6 +2089,450 @@
       "dateien": [
         "AustrianLawLean/VersVG/Hagel.lean"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR12026544",
+      "hash": "sha256:9ee574745346f3704b294cadef88c63c32a928022779074f078d7dea65d3875c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR12026546",
+      "hash": "sha256:13e7e8d04d856e61d784ae92436c4c197e8b8c91ac70a9466baf79bb371dd1f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR12026547",
+      "hash": "sha256:7c9432c8fc83d2e4a35a93d01a41eabf960093caff6cb2a53d89a76d59d11346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12026550",
+      "hash": "sha256:a6d6e81af2cff2908e182342c4a43062dfe6ca5b626e8ba7e92fd80054810e6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12026548",
+      "hash": "sha256:fd825137f74614b545e5aec90a80042261be9410ae0e2902f332c7d02854d83a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12026539",
+      "hash": "sha256:3b047e16b4c5babec8c60a673ba52405891f557e4f36b064909ae3f6c3eec099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR12026540",
+      "hash": "sha256:e0b670f35e27ca1e2005b1b69c8fccb4ac61809b00b4178edcf1d4866333ea5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR12026549",
+      "hash": "sha256:54b1bae85fbf20dceafe801867dc12d52156aec153b1244504bf63ca3f2dc5b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR12026543",
+      "hash": "sha256:b13862dea30001005e6a3b5f4e2e696524fe6f4bbdd901eaee56cb9310bd3781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR12026545",
+      "hash": "sha256:aa96be9e98916c8c022f455e6234b4c56cb8de3765c8c362f16b391a588daa78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12026551",
+      "hash": "sha256:a2b940f4cfc7eb812294a041356c07aeeec7b4d2d455884fd2a31dc351c634f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12026542",
+      "hash": "sha256:4045673b152f90f492079965ba5c8f204469c2a45b92fefdd12dccfab7c1bb3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR12026541",
+      "hash": "sha256:116efc7e73872103c8764149448a814b28db2ff449ce9491974a71935033f28f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR12026565",
+      "hash": "sha256:29ec94201d1eb2fb7fe3aa731c34fc978927c7a5fa768e89395d6e2efd59f678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR12026568",
+      "hash": "sha256:196b1c17ce51329fecc52ad44e5638e8bc5fd9dff6fe97fcc9f8984d21c863ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR12026554",
+      "hash": "sha256:6791881d48f8658028a21d089ca758328f37b99f25f7e51b0287b638d1195704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR12026571",
+      "hash": "sha256:becefcacfa4db68a9e8fd84312f5603bc29cc8d0d855833a7e4030158e50eed6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR12026552",
+      "hash": "sha256:a33b47b26cec0972f7cc38fff1576172e9314e286ff452676c724c1505c7afbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/VersVG/Schiff.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR12026570",
+      "hash": "sha256:6f4c499608abac5f1a456a94b07df0afbddd4748d41442e30014867d13b2a874",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR12026559",
+      "hash": "sha256:10160ddc8599a549fe723f81d3b375cc4c5367ac5c9e750ea55729e3163e8574",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR12026560",
+      "hash": "sha256:a49a8b05b52a2326fa4a21d223283e5eb6667f0cc9d209cebf62f364762ccc5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR12026563",
+      "hash": "sha256:64ab53e594b1d256740c03f7d88740c2d477d5039741dff50f0910e11eacef85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR12026558",
+      "hash": "sha256:75abb4e1140186bcf2a2a60ee192e59bbf8bb850c1d3e88e9ef026e670bd09da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR12026567",
+      "hash": "sha256:7b198f0863e3f78c3a58cbc84bedc8296ee81b4330b3d3e780dcd500993ea68c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR12026557",
+      "hash": "sha256:1da1adc53c29aa278b0af65db3c726b62e13c8c31884594157325c59437507d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR12026553",
+      "hash": "sha256:89bf693e494327579144437e5b109a37dc48c740b6c4c2ef784554af437b0523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/VersVG/Schiff.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR12026562",
+      "hash": "sha256:58a3eb5e32bb149a6e4894a28ca04c97e99f7802af259bd756e2bafd5b7f98c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR12026556",
+      "hash": "sha256:8a34d66e963400bc1ed2859c65a0c6262c1790d00359e6878ab0b3f739c743a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR12026566",
+      "hash": "sha256:510ec954f594384c0879363495ba26fee9652d8022766b9d2b5879f53ef93159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR12026569",
+      "hash": "sha256:220ff2542043ca9eaba7e6eb180c366d8e0660819aa23881a3307ac9c9aaf9ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12026555",
+      "hash": "sha256:626456fa8761d3352337be3e21bd5e8d5aec582123c735b012dd40df8094caad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean",
+        "AustrianLawLean/Fragen/VersicherungTierTransport.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR12026564",
+      "hash": "sha256:f0b8bf4d4a39df7b3a4e481c6034b4e309503d92ca102e676f087f2d1497bc5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR12026561",
+      "hash": "sha256:152b210ba7547758353879f2d215b000b83b2fe2348ad15af709f87940e6e761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -3195,6 +3639,272 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/Hagel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §116",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §117",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §120",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §121",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §122",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §123",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §124",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §125",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §126",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §127",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §128",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Tier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §129",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §130",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean",
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §131",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §134",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §135",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §136",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §137",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §140",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §142",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §144",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §145",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §147",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §148",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Transport.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §132",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §133",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §138",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §139",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §141",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §143",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §146",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Schiff.lean"
       ]
     }
   ]

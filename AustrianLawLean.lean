@@ -2246,6 +2246,7 @@ import AustrianLawLean.Fragen.VersicherungPraemie
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.VersicherungSchaden
 import AustrianLawLean.Fragen.Versicherungsvertrag
+import AustrianLawLean.Fragen.VersicherungTierTransport
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -5095,6 +5096,9 @@ import AustrianLawLean.VersVG.Regress
 import AustrianLawLean.VersVG.Rettung
 import AustrianLawLean.VersVG.RuecktrittAlt
 import AustrianLawLean.VersVG.Schadensfeststellung
+import AustrianLawLean.VersVG.Schiff
+import AustrianLawLean.VersVG.Tier
+import AustrianLawLean.VersVG.Transport
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.VersVG.Verjaehrung
 import AustrianLawLean.VersVG.Versicherungsschein

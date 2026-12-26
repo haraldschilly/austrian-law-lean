@@ -1948,6 +1948,7 @@ FRAGEN_GRUPPE = {
     "VersicherungFeuer": 4,  # AustrianLawLean/Fragen/VersicherungFeuer.lean
     "VersicherungPraemie": 4,  # AustrianLawLean/Fragen/VersicherungPraemie.lean
     "VersicherungSchaden": 4,  # AustrianLawLean/Fragen/VersicherungSchaden.lean
+    "VersicherungTierTransport": 4,  # AustrianLawLean/Fragen/VersicherungTierTransport.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
