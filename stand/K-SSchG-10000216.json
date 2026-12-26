@@ -64,6 +64,7 @@
       "hash_stand": "2026-12-24",
       "notiz": "nur im Kopf zitiert (Geltungsbeginn)",
       "dateien": [
+        "AustrianLawLean/KtnSSchG/Gesellschaft.lean",
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]
     },
@@ -95,6 +96,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KtnSSchG/Ausbildung.lean",
         "AustrianLawLean/KtnSSchG/Betrieb.lean",
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]
@@ -180,6 +182,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KtnSSchG/Ausbildung.lean",
         "AustrianLawLean/KtnSSchG/Betrieb.lean"
       ]
     },
@@ -251,6 +254,48 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KtnSSchG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40016799",
+      "hash": "sha256:adec88c4be32ea7b33cbfb4b0d10523917b30fa8f21165311f6d7dfbf2132e78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40005012",
+      "hash": "sha256:e227ff9b61212c3e4969287913ee5b862501d78121cff267cd40d90278f62d83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40005355",
+      "hash": "sha256:39ce1bde29b4047de6c83a38db8d97793056b0c6a8a311e56429af93bf7d5360",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Aufsicht.lean"
       ]
     }
   ]

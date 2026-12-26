@@ -2204,6 +2204,78 @@
       "dateien": [
         "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Einsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Einsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Einsatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Kuerzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Leistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Leistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Deckel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG AusführungsG NÖ 2020 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Leistungen.lean"
+      ]
     }
   ]
 }
