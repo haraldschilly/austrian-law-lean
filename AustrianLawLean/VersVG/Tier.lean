@@ -11,7 +11,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 * **Wie viel:** Der Wert vor der Krankheit oder dem Unfall, nicht der Wert des kranken Tieres.
 * **Tierarzt:** Bei einer erheblichen Krankheit oder einem erheblichen Unfall muss man ihn unverzüglich holen und den Versicherer verständigen.
 * **Nottötung:** Nur mit Einwilligung des Versicherers, außer man kann nicht auf ihn warten.
-* **Tier verkauft:** Der Vertrag endet für dieses Tier. Bei der Versicherung eines Hauses oder Autos geht er dagegen auf den Käufer über.
+* **Tier verkauft:** Der Vertrag endet für dieses Tier, außer es gehört zu einem Hof und geht mit ihm über. Bei der Versicherung eines Hauses oder Autos geht er dagegen auf den Käufer über.
 
 ## Rechtsprechung
 
@@ -22,7 +22,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 116 bis 128 (Justiz) und Suche na
 
 ## Befunde
 
-* **Verkauft ist nicht mehr versichert** (`versvg_tier_verkauf`): Der Käufer bekommt den Vertrag nicht. Der Verkäufer zahlt trotzdem die Prämie für die laufende Periode.
+* **Verkauft ist nicht mehr versichert** (`versvg_tier_verkauf`): Der Käufer bekommt den Vertrag nicht, außer er übernimmt das Tier mit dem Hof. Der Verkäufer zahlt trotzdem die Prämie für die laufende Periode.
 * **Der Verkäufer bleibt aber geschützt** (`versvg_tier_verkauf_mangel`): Stirbt das Tier bald nach dem Verkauf an einem Mangel, für den er nach dem Gesetz haftet, zahlt der Versicherer noch.
 * **Den ersten Tierarztbesuch teilt man sich** (`versvg_tier_kosten`): Bei einer Krankheit zahlen Kunde und Versicherer je die Hälfte, die weitere Behandlung zahlt der Kunde.
 * **Nicht gemeldet, nicht bezahlt?** (`versvg_tier_melden`): Schon die Krankheit muss gemeldet werden, auch wenn nur der Tod versichert ist.
@@ -30,7 +30,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 116 bis 128 (Justiz) und Suche na
 ## Auslegung
 
 * **Plötzlicher Tod ohne Krankheit oder Unfall:** Dann zählt der Wert unmittelbar vor dem Tod (Folgerung aus § 55).
-* **Erste Untersuchung nach einem Unfall:** § 123 Abs 2 nennt nur die Erkrankung. Ob auch hier geteilt wird: kein Ergebnis.
+* **Erste Untersuchung nach einem Unfall:** Der Kunde zahlt sie ganz. § 123 Abs 1 nimmt alle Tierarztkosten aus, Abs 2 macht nur für die Erkrankung eine Ausnahme, und §§ 121, 122 trennen Erkrankung und Unfall (Folgerung).
 * **Tierarzt zu spät geholt:** Ob das schon eine schwere Vernachlässigung ist, sagt § 125 nicht; er nennt nur das Unterlassen. `offen`.
 * **§ 125 verlangt immer Absicht oder grobe Fahrlässigkeit,** auch wenn kein Tierarzt geholt wurde (Folgerung aus Satz 1). Dass Helfer nicht zählen, ist von § 61 übertragen.
 * **Unerlaubte Nottötung:** § 126 Abs 2 fragt nicht nach dem Verschulden. Das Modell auch nicht.
@@ -153,16 +153,15 @@ inductive Kosten where
   | pflege
   deriving DecidableEq, Repr
 
-/-- **§§ 120, 123:** Teil dieser Kosten, den der Versicherer nach dem Gesetz trägt. `none`: nicht geregelt. Der Vertrag kann mehr versprechen.
+/-- **§§ 120, 123:** Teil dieser Kosten, den der Versicherer nach dem Gesetz trägt. Der Vertrag kann mehr versprechen.
 
 * @key p120/t1/satz1
 * @key p123/abs1/satz1
 * @key p123/abs2/satz1 -/
-def anteilVersicherer (betrag : Nat) : Kosten → Option Nat
-  | .besichtigung => some betrag
-  | .ersteBeiKrankheit => some (betrag / 2)
-  | .ersteBeiUnfall => none
-  | .behandlung | .pflege => some 0
+def anteilVersicherer (betrag : Nat) : Kosten → Nat
+  | .besichtigung => betrag
+  | .ersteBeiKrankheit => betrag / 2
+  | .ersteBeiUnfall | .behandlung | .pflege => 0
 
 /-- **§ 121 Satz 1:** Muss der Kunde den Versicherer unverzüglich verständigen? `weiss`: Er weiß davon; `tot`: Das Tier ist tot; `erheblich`: Krankheit oder Unfall sind erheblich.
 
@@ -237,11 +236,12 @@ def nottoetungGedeckt (einwilligung notwendig konnteWarten : Bool) (g : Gutachte
 
 /-! ## Nach dem Ende und nach dem Verkauf -/
 
-/-- **§ 127:** Zahlt der Versicherer den Tod, wenn der Vertrag am Tag `ende` endete? Das Tier wurde während des Vertrags krank oder verletzt und starb daran, spätestens zwei Wochen danach. Krankheit genau am Tag des Endes: `offen`.
+/-- **§ 127:** Zahlt der Versicherer den Tod, wenn der Vertrag am Tag `ende` endete? Das Tier wurde während des Vertrags krank oder verletzt und starb daran, spätestens zwei Wochen danach. Krankheit genau am Tag des Endes: `offen`. `none`: Der Tod liegt vor der Krankheit.
 
 * @key p127/t1/satz1 -/
-def todGedeckt (ende erkrankt tod : Datum) : Wertung :=
-  if Datum.lt ende erkrankt || Datum.lt (tageNach ende 14) tod then .nein else if erkrankt = ende then .offen else .ja
+def todGedeckt (ende erkrankt tod : Datum) : Option Wertung :=
+  if Datum.lt tod erkrankt then none
+  else if Datum.lt ende erkrankt || Datum.lt (tageNach ende 14) tod then some .nein else if erkrankt = ende then some .offen else some .ja
 
 /-- **§ 128 mit der Rechtsprechung zu § 69:** Endet der Vertrag für ein Tier, das jemand anderer bekommt? `mitGrundstueck`: Es gehört zum Inventar und geht mit dem Eigentum oder Besitz am Grundstück über. Dann geht der Vertrag mit (§§ 69 bis 73).
 
@@ -253,11 +253,12 @@ def vertragEndet (w : Weg) (mitGrundstueck : Bool) : Wertung :=
 /-- **§ 128 Abs 1 Satz 1:** Muss der Verkäufer die Prämie für eine Periode zahlen, die an diesem Tag beginnt? Die laufende ganz, spätere nicht mehr. -/
 def praemieGeschuldet (verkauf periodenbeginn : Datum) : Bool := Datum.le periodenbeginn verkauf
 
-/-- **§ 128 Abs 1 Satz 2:** Was der Versicherer dem Verkäufer zahlt, wenn das Tier nach dem Verkauf stirbt. `periodenende`: letzter Tag der Periode, in der verkauft wurde; `durchMangel`: Es starb an einem Mangel, für den er kraft Gesetzes einstehen muss; `schuld`: was er dem Käufer deshalb nach dem Gesetz schuldet, ohne vertragliche Garantien; `rest`: verbleibende Summe.
+/-- **§ 128 Abs 1 Satz 2:** Was der Versicherer dem Verkäufer zahlt, wenn das Tier nach dem Verkauf stirbt. `periodenende`: letzter Tag der Periode, in der verkauft wurde; `durchMangel`: Es starb an einem Mangel, für den er kraft Gesetzes einstehen muss; `schuld`: was er dem Käufer deshalb nach dem Gesetz schuldet, ohne vertragliche Garantien; `rest`: verbleibende Summe. `none`: Das Tier starb schon vor dem Verkauf.
 
 * @key p128/abs1/satz2 -/
-def nachVerkauf (verkauf periodenende tod : Datum) (durchMangel : Bool) (schuld rest : Nat) : Nat :=
-  if durchMangel && Datum.le tod (spaeter periodenende (tageNach verkauf 14)) then min schuld rest else 0
+def nachVerkauf (verkauf periodenende tod : Datum) (durchMangel : Bool) (schuld rest : Nat) : Option Nat :=
+  if Datum.lt tod verkauf then none
+  else if durchMangel && Datum.le tod (spaeter periodenende (tageNach verkauf 14)) then some (min schuld rest) else some 0
 
 /-! ## Sätze -/
 
@@ -283,10 +284,10 @@ theorem versvg_tier_rest :
     zinssatz ⟨2026, 10, 5⟩ none none 0 ⟨2026, 11, 5⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ none none 0 ⟨2026, 11, 6⟩ = 400 ∧
     zinssatz ⟨2026, 10, 5⟩ (some ⟨⟨2026, 10, 20⟩, 3⟩) none 0 ⟨2026, 11, 8⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ none (some ⟨2026, 11, 20⟩) 900 ⟨2026, 11, 21⟩ = 900 := by decide
 
-/-- **Kosten:** Die erste Untersuchung bei Krankheit wird geteilt, Behandlung und Pflege zahlt der Kunde, Kontrollen der Versicherer. -/
+/-- **Kosten:** Die erste Untersuchung bei Krankheit wird geteilt. Die nach einem Unfall, Behandlung und Pflege zahlt der Kunde, Kontrollen der Versicherer. -/
 theorem versvg_tier_kosten :
-    anteilVersicherer 12000 .ersteBeiKrankheit = some 6000 ∧ anteilVersicherer 12000 .behandlung = some 0 ∧ anteilVersicherer 12000 .pflege = some 0 ∧
-    anteilVersicherer 12000 .besichtigung = some 12000 ∧ anteilVersicherer 12000 .ersteBeiUnfall = none := by decide
+    anteilVersicherer 12000 .ersteBeiKrankheit = 6000 ∧ anteilVersicherer 12000 .behandlung = 0 ∧ anteilVersicherer 12000 .pflege = 0 ∧
+    anteilVersicherer 12000 .besichtigung = 12000 ∧ anteilVersicherer 12000 .ersteBeiUnfall = 0 := by decide
 
 /-- **Melden:** den Tod und jede erhebliche Krankheit, sobald man davon weiß. Folgen hat das Schweigen nur, wenn der Vertrag sie vorsieht und der Versicherer nicht anders davon erfuhr. -/
 theorem versvg_tier_melden :
@@ -317,8 +318,9 @@ theorem versvg_tier_nottoetung :
 /-- **Vertrag zu Ende, Tier krank:** Stirbt es binnen zwei Wochen daran, zahlt der Versicherer noch. -/
 theorem versvg_tier_nach_ende :
     let e : Datum := ⟨2026, 6, 30⟩
-    todGedeckt e ⟨2026, 6, 29⟩ ⟨2026, 7, 14⟩ = .ja ∧ todGedeckt e ⟨2026, 6, 29⟩ ⟨2026, 7, 15⟩ = .nein ∧ todGedeckt e e ⟨2026, 7, 3⟩ = .offen ∧
-    todGedeckt e ⟨2026, 7, 1⟩ ⟨2026, 7, 3⟩ = .nein ∧ todGedeckt e ⟨2026, 6, 1⟩ ⟨2026, 6, 20⟩ = .ja := by decide
+    todGedeckt e ⟨2026, 6, 29⟩ ⟨2026, 7, 14⟩ = some .ja ∧ todGedeckt e ⟨2026, 6, 29⟩ ⟨2026, 7, 15⟩ = some .nein ∧ todGedeckt e e ⟨2026, 7, 3⟩ = some .offen ∧
+    todGedeckt e ⟨2026, 7, 1⟩ ⟨2026, 7, 3⟩ = some .nein ∧ todGedeckt e ⟨2026, 6, 1⟩ ⟨2026, 6, 20⟩ = some .ja ∧
+    todGedeckt e ⟨2026, 6, 20⟩ ⟨2026, 6, 20⟩ = some .ja ∧ todGedeckt e ⟨2026, 6, 20⟩ ⟨2026, 6, 19⟩ = none := by decide
 
 /-- **Verkauft:** Der Vertrag endet für das Tier, außer es geht mit dem Hof über. Beim Erben läuft er weiter. Die Prämie der laufenden Periode bleibt geschuldet. -/
 theorem versvg_tier_verkauf :
@@ -329,8 +331,9 @@ theorem versvg_tier_verkauf :
 /-- **Verkauft und bald gestorben:** Haftet der Verkäufer nach dem Gesetz für den Mangel, zahlt der Versicherer bis zum Ende der Periode, mindestens zwei Wochen lang. -/
 theorem versvg_tier_verkauf_mangel :
     let p : Datum := ⟨2026, 12, 31⟩
-    nachVerkauf ⟨2026, 5, 4⟩ p p true 500000 800000 = 500000 ∧ nachVerkauf ⟨2026, 5, 4⟩ p ⟨2027, 1, 1⟩ true 500000 800000 = 0 ∧
-    nachVerkauf ⟨2026, 12, 28⟩ p ⟨2027, 1, 11⟩ true 500000 800000 = 500000 ∧ nachVerkauf ⟨2026, 12, 28⟩ p ⟨2027, 1, 12⟩ true 500000 800000 = 0 ∧
-    nachVerkauf ⟨2026, 5, 4⟩ p p false 500000 800000 = 0 ∧ nachVerkauf ⟨2026, 5, 4⟩ p p true 500000 300000 = 300000 := by decide
+    nachVerkauf ⟨2026, 5, 4⟩ p p true 500000 800000 = some 500000 ∧ nachVerkauf ⟨2026, 5, 4⟩ p ⟨2027, 1, 1⟩ true 500000 800000 = some 0 ∧
+    nachVerkauf ⟨2026, 12, 28⟩ p ⟨2027, 1, 11⟩ true 500000 800000 = some 500000 ∧ nachVerkauf ⟨2026, 12, 28⟩ p ⟨2027, 1, 12⟩ true 500000 800000 = some 0 ∧
+    nachVerkauf ⟨2026, 5, 4⟩ p p false 500000 800000 = some 0 ∧ nachVerkauf ⟨2026, 5, 4⟩ p p true 500000 300000 = some 300000 ∧
+    nachVerkauf ⟨2026, 5, 4⟩ p ⟨2026, 5, 4⟩ true 500000 800000 = some 500000 ∧ nachVerkauf ⟨2026, 5, 4⟩ p ⟨2026, 5, 3⟩ true 500000 800000 = none := by decide
 
 end AustrianLawLean.VersVG.Tier

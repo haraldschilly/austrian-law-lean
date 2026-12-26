@@ -8,7 +8,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 Wer Ware zu Lande oder auf Flüssen und Seen verschickt, kann sie für die Reise versichern. Die Versicherung eines Schiffes steht in `VersVG.Schiff`.
 
 * **Alles gedeckt, was unterwegs passiert,** außer das Gesetz oder der Vertrag nimmt es aus.
-* **Ausgenommen** sind Schäden durch eigenes Verschulden, Verderb, schlechte Verpackung, Ratten und Mäuse.
+* **Ausgenommen** sind Schäden durch eigenes Verschulden (leichte Fehler beim Führen des Schiffes schaden nicht), Verderb, schlechte Verpackung, Ratten und Mäuse.
 * **Wann:** Von der Übernahme durch den Frächter bis zur Ablieferung.
 * **Wie viel:** Der Wert am Ort der Absendung mit den Versicherungskosten. Der Preis am Ziel zählt nur für das Verhältnis.
 * **Der Vertrag darf fast alles anders regeln:** Bei Gütern gelten die Verbote zum Schutz des Kunden nicht (§ 187).
@@ -20,12 +20,13 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 129 bis 148 (Justiz), dazu Suche 
 * **OGH RS0114765** (`ECLI:AT:OGH0002:2000:RS0114765`): »Es gilt bei ihr der Grundsatz der Allgefahrendeckung«. Der Kunde »muss nur beweisen, dass der Schaden während des versicherten Zeitraumes eingetreten ist.«
 * **OGH RS0080988** (`ECLI:AT:OGH0002:1993:RS0080988`): Versichert ist die Ware, nicht die Haftung des Frächters.
 * **OGH RS0114768** (`ECLI:AT:OGH0002:2000:RS0114768`): Die üblichen Bedingungen ändern § 131: Nur »grobe Fahrlässigkeit des Versicherungsnehmers bzw Versicherten« schadet.
-* **OGH 7 Ob 162/25m** (`ECLI:AT:OGH0002:2025:0070OB00162.25M.1119.000`): Den Ausschluss muss der Versicherer beweisen. Wird die Ware erst durch eine versicherte Gefahr unterwegs mangelhaft, greift der Ausschluss wegen mangelhafter Beschaffenheit nicht. Ergangen zu einer Klausel.
+* **OGH 7 Ob 52/00y** (`ECLI:AT:OGH0002:2000:0070OB00052.00Y.1122.000`): Die Entscheidung gibt § 8 Abs 1 dieser Bedingungen (AÖTB 1988) wieder. Der Versicherer ist frei, »wenn der Schaden vom Versicherungsnehmer, Absender oder Empfänger vorsätzlich oder grobfahrlässig verursacht wurde«. Was die Fassung 2011 dazu sagt, ist nicht geprüft.
+* **OGH 7 Ob 162/25m** (`ECLI:AT:OGH0002:2025:0070OB00162.25M.1119.000`): Den Ausschluss muss der Versicherer beweisen. Wird die Ware erst durch eine versicherte Gefahr unterwegs mangelhaft, greift der Ausschluss wegen mangelhafter Beschaffenheit nicht. Ergangen zu einer Klausel (AÖTB 2011); dieselben Bedingungen erleichtern dem Versicherer den Beweis, woher der Schaden kam.
 * **OGH 7 Ob 234/13g** (`ECLI:AT:OGH0002:2014:0070OB00234.13G.0226.000`): Nach einem Schaden gibt es hier kein gesetzliches Recht zu kündigen; eine »analoge Anwendung des gesetzlich geregelten Kündigungsrechts im Schadensfall auf die Transportversicherung« kommt »nicht in Betracht«.
 
 ## Befunde
 
-* **Schon leichte Fahrlässigkeit schadet** (`versvg_transport_verschulden`): Nach dem Gesetz verliert man den Schutz auch bei einem kleinen eigenen Fehler, sonst erst bei grobem (§ 61). Die üblichen Bedingungen mildern das.
+* **Schon leichte Fahrlässigkeit schadet** (`versvg_transport_verschulden`): Nach dem Gesetz verliert man den Schutz auch bei einem kleinen eigenen Fehler, sonst erst bei grobem (§ 61). Die AÖTB 1988, übliche Bedingungen, mildern das.
 * **Nach dem Schaden kann der Kunde nicht kündigen** (`versvg_transport_kuendigung`): Das geht nach dem Gesetz bei Feuer und Hagel, beim Transport nicht.
 * **Kein Vorrang für den Kunden** (`versvg_transport_regress`): Schuldet der Frächter weniger als den Schaden, bekommt sonst zuerst der Kunde seinen Rest. In der Transportversicherung fehlt dieser Schutz.
 * **Loskaufen** (`versvg_transport_loskaufen`): Der Versicherer kann die ganze Summe zahlen und ist dann alle weiteren Pflichten los, bis auf schon ausgegebene Kosten.
@@ -37,7 +38,8 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 129 bis 148 (Justiz), dazu Suche 
 * **Regress ohne Vorrang:** § 148 nimmt nur den Schutz des Kunden weg. Wie zu teilen ist, wenn das Geld nicht für beide reicht, sagt er nicht. Das Modell nennt den Höchstbetrag für den Versicherer.
 * **Rettungskosten:** Sie werden auch über die Summe hinaus ersetzt. Bei zu niedriger Summe wird weiter nach § 63 Abs 2 gekürzt (Folgerung; § 144 ändert nur die Grenze).
 * **Frühere Entschädigungen:** § 144 Abs 2 sagt nur, dass frühere Aufwendungen und Beiträge die Summe nicht mindern. Ob andere Zahlungen sie mindern: kein Ergebnis.
-* **Beschaffenheit der Ware:** Was die Entscheidung 7 Ob 162/25m zur Klausel sagt, überträgt das Modell auf § 131 Abs 2.
+* **Beschaffenheit der Ware:** § 131 Abs 2 nennt nur die natürliche Beschaffenheit. Die Entscheidung 7 Ob 162/25m betrifft eine Klausel, die auch die mangelhafte nennt. Übertragen ist nur der Gedanke, dass ein Mangel, der erst durch einen Unfall unterwegs entsteht, nicht aus der Ware selbst kommt.
+* **Fehler beim Führen des Schiffes:** § 130 Satz 2 ist nicht auf die Versicherung des Schiffes beschränkt. Er gilt darum auch für einen Schiffer, der seine eigene Ladung versichert hat, aber nur für den Kunden selbst, nicht für Absender oder Empfänger (Folgerung).
 * **Beträge** in Cent, abgerundet.
 
 ## Zeitlicher Bereich
@@ -136,12 +138,13 @@ inductive Wer where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 130 Satz 1, § 131 Abs 1 mit OGH RS0114768:** Entfällt die Haftung wegen eines Verschuldens? `nurGrobes`: Nach dem Vertrag schadet nur grobe Fahrlässigkeit oder Absicht.
+/-- **§ 130, § 131 Abs 1 mit OGH RS0114768:** Entfällt die Haftung wegen eines Verschuldens? `nurGrobes`: Nach dem Vertrag schadet nur grobe Fahrlässigkeit oder Absicht. `fahrfehler`: Der Kunde hat ein Schiff fehlerhaft geführt; auch dann schadet nur das.
 
 * @key p130/t1/satz1
+* @key p130/t1/satz2
 * @key p131/abs1/satz1 -/
-def verschuldenSchadet (nurGrobes : Bool) (w : Wer) (v : Verschulden) : Bool :=
-  w ≠ .andere && (if nurGrobes then herbeifuehrung v else v ≠ .unverschuldet)
+def verschuldenSchadet (nurGrobes fahrfehler : Bool) (w : Wer) (v : Verschulden) : Bool :=
+  w ≠ .andere && (if nurGrobes || (fahrfehler && w = .kunde) then herbeifuehrung v else v ≠ .unverschuldet)
 
 /-- Woher der Schaden kommt. -/
 inductive Ursache where
@@ -165,6 +168,8 @@ structure Fall where
   wer : Wer
   /-- Wie sehr ihn das trifft. -/
   verschulden : Verschulden
+  /-- Er hat dabei ein Schiff fehlerhaft geführt. -/
+  fahrfehler : Bool
   /-- Woher er kommt. -/
   ursache : Ursache
   /-- Betrag des Schadens. -/
@@ -178,7 +183,7 @@ structure Fall where
 * @key p129/abs1/satz1
 * @key p131/abs2/satz1 -/
 def haftung (nurGrobes : Bool) (f : Fall) : Nat :=
-  if !versichert f.station || !wegVersichert f.weg || verschuldenSchadet nurGrobes f.wer f.verschulden then 0
+  if !versichert f.station || !wegVersichert f.weg || verschuldenSchadet nurGrobes f.fahrfehler f.wer f.verschulden then 0
   else if f.ursache = .vonAussen then f.schaden else min f.schaden f.durchVerzoegerung
 
 /-- Was vor Gericht zu beweisen ist. -/
@@ -298,7 +303,7 @@ def uebergangHoechstens (gezahlt forderung : Nat) : Nat := min gezahlt forderung
 /-! ## Sätze -/
 
 /-- Unfall unterwegs, Schaden 5.000 Euro, niemand auf der Seite des Kunden ist schuld. -/
-def beispiel : Fall := ⟨.unterwegs, .vereinbart, .andere, .unverschuldet, .vonAussen, 500000, 0⟩
+def beispiel : Fall := ⟨.unterwegs, .vereinbart, .andere, .unverschuldet, false, .vonAussen, 500000, 0⟩
 
 /-- **Beweis:** Der Kunde zeigt nur, dass es während der Reise passierte. Den Ausschluss beweist der Versicherer. -/
 theorem versvg_transport_beweis : kundeBeweist .zeitraum = true ∧ kundeBeweist .ausschluss = false := by decide
@@ -315,13 +320,16 @@ theorem versvg_transport_weg :
     haftung false { beispiel with weg := .anders } = 0 ∧ haftung false { beispiel with weg := .unfall } = 500000 ∧ haftung false { beispiel with weg := .ohneZustimmung } = 500000 ∧
     mehrkosten .unfall 80000 = 80000 ∧ mehrkosten .ohneZustimmung 80000 = 80000 ∧ mehrkosten .anders 80000 = 0 ∧ mehrkosten .vereinbart 80000 = 0 := by decide
 
-/-- **Verschulden:** Nach dem Gesetz schadet schon leichte Fahrlässigkeit des Kunden, des Absenders oder des Empfängers, nach den üblichen Bedingungen erst grobe. Die des Frächters schadet nie. -/
+/-- **Verschulden:** Nach dem Gesetz schadet schon leichte Fahrlässigkeit des Kunden, des Absenders oder des Empfängers, nach den AÖTB 1988 erst grobe. Führt der Kunde selbst das Schiff, schadet auch nach dem Gesetz nur ein grober Fahrfehler. Die Fahrlässigkeit des Frächters schadet nie. -/
 theorem versvg_transport_verschulden :
     haftung false beispiel = 500000 ∧ haftung false { beispiel with wer := .kunde, verschulden := .leichteFahrlaessigkeit } = 0 ∧
     haftung true { beispiel with wer := .kunde, verschulden := .leichteFahrlaessigkeit } = 500000 ∧
     haftung true { beispiel with wer := .kunde, verschulden := .groberFahrlaessigkeit } = 0 ∧
     haftung false { beispiel with wer := .absenderOderEmpfaenger, verschulden := .leichteFahrlaessigkeit } = 0 ∧
-    haftung false { beispiel with wer := .kunde } = 500000 ∧ haftung false { beispiel with verschulden := .vorsatz } = 500000 := by decide
+    haftung false { beispiel with wer := .kunde } = 500000 ∧ haftung false { beispiel with verschulden := .vorsatz } = 500000 ∧
+    haftung false { beispiel with wer := .kunde, verschulden := .leichteFahrlaessigkeit, fahrfehler := true } = 500000 ∧
+    haftung false { beispiel with wer := .kunde, verschulden := .groberFahrlaessigkeit, fahrfehler := true } = 0 ∧
+    haftung false { beispiel with wer := .absenderOderEmpfaenger, verschulden := .leichteFahrlaessigkeit, fahrfehler := true } = 0 := by decide
 
 /-- **Verderb, Verpackung, Mäuse:** nicht gedeckt, außer soweit ein gedeckter Unfall die Reise ungewöhnlich verzögert hat. -/
 theorem versvg_transport_verderb :
