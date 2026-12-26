@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Vollendung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # OÖ Landes-Vertragsbedienstetengesetz (OÖ LVBG): Abfertigung „alt“ und Ausschlussfristen nach dem Ende (§§ 51, 56)
@@ -53,7 +54,7 @@ Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Ve
 
 * **Selbstkündigung schließt die Abfertigung nicht immer aus.** Aus wichtigem Grund, der klar erkennbar geltend gemacht wird, wahrt sie den Anspruch (RS0060132, RS0031717;
   `eigenkuendigung_wichtiger_grund`); Abs 3 und 5 geben ihn nach Eheschließung, Geburt, vor dem Ende
-  einer Karenz oder bei Pension (`selbstkuendigung_mit_kind`, `ohne_grund_keine`).
+  einer Karenz oder bei Pension (`selbstkuendigung_mit_kind`, `ooe_abfertigung_ohne_grund_keine`).
 * **Die Staffel ist eine Stufenfunktion** mit Sprüngen nach 3, 5, 10, 15, 20 und 25 Jahren (`monatsbezuege_stufen`).
 
 ## Lesarten
@@ -67,7 +68,9 @@ Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Ve
 
 ## Nicht modelliert
 
-* § 56 Abs 2 Z 2 bis 8 Ausführungen: Welche Entlassungsgründe verschuldet sind, prüft das Modell nicht (Eingabe `verschuldet`).
+* § 56 Abs 2 Z 2 bis 8 Ausführungen: Ob den Bediensteten ein Verschulden trifft, ein wichtiger Grund vorliegt oder die Nichtverlängerung
+  zu vertreten ist, ist eine Wertung als Eingabe (`Wertung`); das Modell entscheidet sie nicht.
+* § 48a Abs 4 erster Satz (Unwirksamkeit der Karenz) steht in `OoeLVBG.Familienfreistellung`.
 * § 56 Abs 4 Satz 3 und 4 (Vorrang zwischen zwei Anspruchsberechtigten), Abs 10 bis 18 außer der Wahl der Bezugsbasis (`bezugsbasis`)
   und der Zurechnung (`zurechenbar`): Abs 13 letzter Teil (wer den Sterbekostenbeitrag bekommt) Abs 18.
 * § 56a (Pensionskasse).
@@ -99,12 +102,12 @@ inductive EndeArt where
   | kuendigungDienstgeber (z136 : Bool)
   /-- Kündigung durch die oder den Vertragsbediensteten (Abs 2 Z 3). -/
   | kuendigungSelbst
-  /-- Entlassung nach § 55 Abs 2; `verschuldet` (Abs 2 Z 4). -/
-  | entlassungAbs2 (verschuldet : Bool)
+  /-- Entlassung nach § 55 Abs 2; `verschuldet` ist eine Wertung (Abs 2 Z 4). -/
+  | entlassungAbs2 (verschuldet : Wertung)
   /-- Entlassung nach § 55 Abs 3 oder 4 (Abs 2 Z 5). -/
   | entlassungAbs3oder4
-  /-- Vorzeitiger Austritt; `wichtigerGrund` (Abs 2 Z 6). -/
-  | austritt (wichtigerGrund : Bool)
+  /-- Vorzeitiger Austritt; `wichtigerGrund` ist eine Wertung (Abs 2 Z 6). -/
+  | austritt (wichtigerGrund : Wertung)
   /-- Einvernehmliche Auflösung; `abfertigungVereinbart` (Abs 2 Z 7). -/
   | einvernehmlich (abfertigungVereinbart : Bool)
   /-- § 51 Abs 1 Z 3 oder 6 (Übernahme in ein öffentlich-rechtliches Dienstverhältnis, Verwaltungsgericht), Abs 2 Z 8. -/
@@ -114,24 +117,24 @@ inductive EndeArt where
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 2: Steht die Art des Endes dem Anspruch entgegen? `tod` ist hier nicht ausgeschlossen (Abs 13 gibt den Sterbekostenbeitrag).
-    @key 10000420/p56/abs2 -/
-def ausgeschlossen : EndeArt → Bool
-  | .zeitablauf => true
-  | .kraftGesetzes => false
-  | .kuendigungDienstgeber z136 => z136
-  | .kuendigungSelbst => true
+    Offene Wertungen bleiben `offen`. @key 10000420/p56/abs2 -/
+def ausgeschlossen : EndeArt → Wertung
+  | .zeitablauf => .ja
+  | .kraftGesetzes => .nein
+  | .kuendigungDienstgeber z136 => Wertung.ofBool z136
+  | .kuendigungSelbst => .ja
   | .entlassungAbs2 v => v
-  | .entlassungAbs3oder4 => true
-  | .austritt w => !w
-  | .einvernehmlich v => !v
-  | .uebernahme => true
-  | .tod => false
+  | .entlassungAbs3oder4 => .ja
+  | .austritt w => Wertung.nicht w
+  | .einvernehmlich v => Wertung.ofBool (!v)
+  | .uebernahme => .ja
+  | .tod => .nein
 
 /-- § 56 Abs 3: der Grund, aus dem trotz Selbstkündigung eine Abfertigung gebührt. Die Fristen stehen für die Ehe in `ehefrist`, für die Karenz in
     `karenzfrist`; die übrigen sind Eingabe. Die Eingabe sagt, ob die Frist gewahrt ist; `offen` bleibt offen. -/
 inductive Ausnahme where
-  /-- Abs 3 Z 1: Kündigung innerhalb von sechs Monaten nach der Eheschließung. -/
-  | eheschliessung (fristGewahrt : Wertung) (schonFuerDieseEheBezogen : Bool)
+  /-- Abs 3 Z 1: verheiratet und Kündigung innerhalb von sechs Monaten nach der Eheschließung. -/
+  | eheschliessung (verheiratet : Bool) (fristGewahrt : Wertung) (schonFuerDieseEheBezogen : Bool)
   /-- Abs 3 Z 2: Geburt, Annahme an Kindesstatt oder Pflege eines Kindes unter zwei Jahren; das Kind lebt beim Ausscheiden. -/
   | kind (fristGewahrt : Wertung) (kindLebt kindUnterZweiOderGeburt schonFuerDiesesKindBezogen : Bool)
   /-- Abs 3 Z 3 und 4: spätestens zwei Monate vor Ablauf der (verlängerten) Karenz. -/
@@ -145,7 +148,7 @@ inductive Ausnahme where
 /-- § 56 Abs 3 mit Abs 4 Satz 1 und 2: Greift die Ausnahme (Abs 4: aus Anlass der Eheschließung nur einmal, für ein Kind nach Z 2 bis 4
     und 6 nur einmal)? Z 5 ist nicht auf einmal beschränkt. @key 10000420/p56/abs3 @key 10000420/p56/abs4/satz1-2 -/
 def Ausnahme.greift : Ausnahme → Wertung
-  | .eheschliessung f b => Wertung.und f (Wertung.ofBool (!b))
+  | .eheschliessung v f b => Wertung.und f (Wertung.ofBool (v && !b))
   | .kind f l u b => Wertung.und f (Wertung.ofBool (l && u && !b))
   | .karenz f b => Wertung.und f (Wertung.ofBool (!b))
   | .teilzeit => .ja
@@ -181,8 +184,8 @@ inductive Alterslage where
   | langeVersicherung
   /-- Z 2: Kündigung wegen Pension aus geminderter Arbeitsfähigkeit. -/
   | gemindertFaehig
-  /-- Z 3: Zeitablauf, nicht aus eigenem vertretbarem Grund nicht verlängert. -/
-  | nichtVerlaengert (vomBedienstetenZuVertreten : Bool)
+  /-- Z 3: Zeitablauf, nicht aus eigenem vertretbarem Grund nicht verlängert (Wertung). -/
+  | nichtVerlaengert (vomBedienstetenZuVertreten : Wertung)
   deriving DecidableEq, Repr
 
 /-- Die Altersgrenze des Abs 5 Z 1 lit a (65 Männer, 60 Frauen). -/
@@ -199,10 +202,9 @@ def abs5Greift (lage : Alterslage) (ende : EndeArt) (ununterbrochenMonate dauerM
   | .langeVersicherung => Wertung.ofBool (decide (ende = .kuendigungSelbst ∧ 120 ≤ ununterbrochenMonate))
   | .gemindertFaehig => Wertung.ofBool (decide (ende = .kuendigungSelbst))
   | .nichtVerlaengert v =>
-    if ende ≠ .zeitablauf ∨ v = true then .nein
-    else if 60 ≤ ununterbrochenMonate then .ja
-    else if 60 ≤ dauerMonate then .offen
-    else .nein
+    if ende ≠ .zeitablauf then .nein
+    else Wertung.und (Wertung.nicht v)
+      (if 60 ≤ ununterbrochenMonate then .ja else if 60 ≤ dauerMonate then .offen else .nein)
 
 /-- § 56 Abs 9: Zahl der Monatsbezüge nach vollendeten Jahren. @key 10000420/p56/abs9 -/
 def monatsbezuege (dauerMonate : Nat) : Nat :=
@@ -257,27 +259,33 @@ structure Fall where
 
 /-- § 56 Abs 1 bis 5, 9 und 13: die Abfertigung. Der halbe Betrag des Sterbekostenbeitrags wird auf ganze Cent abgerundet (Lesart). `none`: § 56 gilt nicht (Beginn ab 1. September 2003, dann § 55a, oder Ende vor dem
     1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72), beim Tod ohne unterhaltsberechtigte Erben (dann nur eine Kann-Leistung an die
-    Personen, die das Begräbnis bezahlt haben), oder ein Fall des Abs 3 oder 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-6
+    Personen, die das Begräbnis bezahlt haben), oder eine Wertung zu Abs 2, ein Fall des Abs 3 oder 5 oder der wichtige Grund der
+    Selbstkündigung ist offen, oder die Eingaben sind unmöglich (ununterbrochene Dauer länger als die Dauer, Ende vor dem Beginn). @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-6
     @key 10000420/p56/abs1
     @nicht-modelliert 10000420/p56/abs4/satz3-4: Vorrang zwischen zwei Anspruchsberechtigten; nicht bearbeitet
+    @nicht-modelliert 10000420/p56/abs4/satz6: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p56/abs4/satz7: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p56/abs13/satz7: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p56/abs13/satz8: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
     @nicht-modelliert 10000420/p56/abs6: entfallen
     @nicht-modelliert 10000420/p56/abs7: entfallen
     @nicht-modelliert 10000420/p56/abs8: entfallen
     @nicht-modelliert 10000420/p56/abs14: entfallen
     @nicht-modelliert 10000420/p56/abs18: Zeiten nach § 3 Abs 6 im nachfolgenden Dienstverhältnis; nicht bearbeitet -/
 def anspruch (f : Fall) : Option Zahlung :=
-  if f.vertragslehrer = true ∨ ¬ Datum.lt f.beginn ⟨2003, 9, 1⟩ = true ∨ Datum.lt f.ende stichtag56 = true then none
+  if f.vertragslehrer = true ∨ ¬ Datum.lt f.beginn ⟨2003, 9, 1⟩ = true ∨ Datum.lt f.ende stichtag56 = true
+      ∨ f.dauerMonate < f.ununterbrochenMonate ∨ Datum.lt f.ende f.beginn = true then none
   else if f.art = .tod then
     if f.unterhaltsberechtigteErben = false then none else some (.sterbekosten (if f.dauerMonate < 36 then f.bezugCent else monatsbezuege f.dauerMonate * f.bezugCent / 2))
   else
     let voll : Zahlung := if monatsbezuege f.dauerMonate = 0 then .keine else .abfertigung (monatsbezuege f.dauerMonate * f.bezugCent)
-    if ausgeschlossen f.art = false then some voll
+    if ausgeschlossen f.art = .nein then some voll
     else if f.art = .kuendigungSelbst ∧ ausnahmeGreift f.ausnahme f.weiteresDienstverhaeltnis = .ja then some voll
     else if f.art = .kuendigungSelbst ∧ f.eigenkuendigungWichtig = .ja then some voll
     else
       let sonst : Option Zahlung :=
-        if f.art = .kuendigungSelbst ∧
-            (f.eigenkuendigungWichtig = .offen ∨ ausnahmeGreift f.ausnahme f.weiteresDienstverhaeltnis = .offen) then none
+        if ausgeschlossen f.art = .offen ∨ (f.art = .kuendigungSelbst ∧
+            (f.eigenkuendigungWichtig = .offen ∨ ausnahmeGreift f.ausnahme f.weiteresDienstverhaeltnis = .offen)) then none
         else some .keine
       match f.abs5 with
       | none => sonst
@@ -297,6 +305,9 @@ inductive Bezugsfall where
   /-- Ende während oder mit Ablauf einer Bildungskarenz: letzter Monat davor (Abs 15; § 48a Abs 4 auch für die Bildungsteilzeit;
       § 56 Abs 17: sinngemäß bei Familienhospiz nach § 47a Abs 1 Z 2 oder 3). -/
   | bildungskarenz
+  /-- Ende während einer Pflegekarenz: letzter Monat vor Antritt (§ 48a Abs 4 fünfter Satz, sinngemäß nach § 49a Abs 1 dritter
+      Satz). -/
+  | pflegekarenz
   /-- Freistellung oder Teilzeit aus dem Zeitwertkonto: Ausmaß im Monat davor (§ 25c Abs 7). -/
   | zeitwertkonto
   /-- Teilzeit mit Altersteilzeitgeld: Ausmaß vor der Herabsetzung (Abs 16). -/
@@ -306,13 +317,14 @@ inductive Bezugsfall where
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 9 bis 16: die Grundlage in Cent, aus den vier möglichen Werten (letzter Monat, früheres Ausmaß, Fünfjahresdurchschnitt,
-    Monat vor der Bildungskarenz). @key 10000420/p56/abs10 @key 10000420/p56/abs11 @key 10000420/p56/abs15 @key 10000420/p56/abs16
+    Monat vor der Karenz). @key 10000420/p49a/abs1/satz3 @key 10000420/p56/abs10 @key 10000420/p56/abs11 @key 10000420/p56/abs15 @key 10000420/p56/abs16
     @key 10000420/p56/abs17 -/
 def bezugsbasis (fall : Bezugsfall) (letzterMonat frueheresAusmass durchschnitt5 vorKarenz : Nat) : Nat :=
   match fall with
   | .elternteilzeitAndereBeendigung => frueheresAusmass
   | .elternteilzeitSelbst => durchschnitt5
   | .bildungskarenz => vorKarenz
+  | .pflegekarenz => vorKarenz
   | .zeitwertkonto => vorKarenz
   | .altersteilzeit => frueheresAusmass
   | .regel => letzterMonat
@@ -342,6 +354,8 @@ def zurechenbar : Vorzeit → Bool
 /-- § 51 Abs 6 und 7: das letzte Ende der Ausschlussfrist. Abs 6: sechs Monate nach dem Zugang, bei später fälligen Ansprüchen nach
     der Fälligkeit; Abs 7 (Entlassung): ein Monat nach dem Ende des Dienstverhältnisses. `none`: Zugang vor dem 1. 8. 2021.
     @key 10000420/p51/abs6/satz1-2 @key 10000420/p51/abs7
+    @nicht-modelliert 10000420/p51/abs6/satz4: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p51/abs6/satz5: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
     @nicht-modelliert 10000420/p51/abs6/satz3: Unwirksamkeit der Rückversetzung in ein kündbares Dienstverhältnis; nicht bearbeitet
     @nicht-modelliert 10000420/p51/abs1: Arten des Endes; hier nur über `EndeArt` für § 56 erfasst
     @nicht-modelliert 10000420/p51/abs2: Auflösung auf Probe; nicht Gegenstand dieses Moduls
@@ -382,7 +396,7 @@ def muster : Fall :=
     eigenkuendigungWichtig := .nein, unterhaltsberechtigteErben := true, vertragslehrer := false }
 
 /-- § 56: die Grenzfälle am Stichtag 1. 9. 2003 und 1. 1. 2015, Zwölffaches, Selbstkündigung, Tod. -/
-theorem anspruch_beispiele :
+theorem ooe_lvbg_anspruch_beispiele :
     anspruch muster = some (.abfertigung 3600000) ∧
     anspruch { muster with beginn := ⟨2003, 8, 31⟩ } = some (.abfertigung 3600000) ∧
     anspruch { muster with beginn := ⟨2003, 9, 1⟩ } = none ∧
@@ -390,20 +404,31 @@ theorem anspruch_beispiele :
     anspruch { muster with art := .kuendigungSelbst } = some .keine ∧
     anspruch { muster with art := .kuendigungDienstgeber true } = some .keine ∧
     anspruch { muster with art := .tod } = some (.sterbekosten 1800000) ∧
-    anspruch { muster with art := .tod, dauerMonate := 35 } = some (.sterbekosten 300000) ∧
+    anspruch { muster with art := .tod, dauerMonate := 35, ununterbrochenMonate := 35 } = some (.sterbekosten 300000) ∧
     anspruch { muster with art := .tod, unterhaltsberechtigteErben := false } = none ∧
     anspruch { muster with art := .kraftGesetzes } = some (.abfertigung 3600000) ∧
     anspruch { muster with art := .kuendigungSelbst, ausnahme := some (.karenz .offen false) } = none ∧
-    anspruch { muster with dauerMonate := 24 } = some .keine ∧
+    anspruch { muster with dauerMonate := 24, ununterbrochenMonate := 24 } = some .keine ∧
     anspruch { muster with vertragslehrer := true } = none := by decide
 
-/-- § 56 Abs 2: Welche Arten des Endes den Anspruch ausschließen. -/
+/-- § 56 Abs 2: Welche Arten des Endes den Anspruch ausschließen; eine offene Wertung bleibt offen. -/
 theorem ausgeschlossen_liste :
-    ausgeschlossen .zeitablauf = true ∧ ausgeschlossen (.kuendigungDienstgeber false) = false ∧
-    ausgeschlossen (.entlassungAbs2 false) = false ∧ ausgeschlossen (.entlassungAbs2 true) = true ∧
-    ausgeschlossen (.austritt true) = false ∧ ausgeschlossen (.austritt false) = true ∧
-    ausgeschlossen (.einvernehmlich true) = false ∧ ausgeschlossen (.einvernehmlich false) = true ∧
-    ausgeschlossen .kraftGesetzes = false ∧ ausgeschlossen .uebernahme = true ∧ ausgeschlossen .entlassungAbs3oder4 = true ∧ ausgeschlossen .tod = false := by decide
+    ausgeschlossen .zeitablauf = .ja ∧ ausgeschlossen (.kuendigungDienstgeber false) = .nein ∧
+    ausgeschlossen (.entlassungAbs2 .nein) = .nein ∧ ausgeschlossen (.entlassungAbs2 .ja) = .ja ∧
+    ausgeschlossen (.entlassungAbs2 .offen) = .offen ∧
+    ausgeschlossen (.austritt .ja) = .nein ∧ ausgeschlossen (.austritt .nein) = .ja ∧ ausgeschlossen (.austritt .offen) = .offen ∧
+    ausgeschlossen (.einvernehmlich true) = .nein ∧ ausgeschlossen (.einvernehmlich false) = .ja ∧
+    ausgeschlossen .kraftGesetzes = .nein ∧ ausgeschlossen .uebernahme = .ja ∧ ausgeschlossen .entlassungAbs3oder4 = .ja ∧
+    ausgeschlossen .tod = .nein := by decide
+
+/-- § 56 Abs 2 und 5: eine offene Wertung zur Entlassung oder zum Austritt gibt kein Ergebnis; unmögliche Eingaben ebenso. -/
+theorem offene_wertung_und_eingaben :
+    anspruch { muster with art := .entlassungAbs2 .offen } = none ∧ anspruch { muster with art := .austritt .offen } = none ∧
+    anspruch { muster with art := .entlassungAbs2 .nein } = some (.abfertigung 3600000) ∧
+    anspruch { muster with art := .zeitablauf, abs5 := some (.nichtVerlaengert .offen) } = none ∧
+    anspruch { muster with art := .zeitablauf, abs5 := some (.nichtVerlaengert .ja) } = some .keine ∧
+    anspruch { muster with ununterbrochenMonate := 325 } = none ∧
+    anspruch { muster with beginn := ⟨2003, 1, 1⟩, ende := ⟨2002, 12, 31⟩ } = none := by decide
 
 /-- § 56 Abs 3 Z 2: Selbstkündigung mit Kind gibt die volle Abfertigung; bei schon bezogener oder mit weiterem Dienstverhältnis nicht. -/
 theorem selbstkuendigung_mit_kind :
@@ -413,12 +438,13 @@ theorem selbstkuendigung_mit_kind :
     anspruch { muster with art := .kuendigungSelbst, ausnahme := some (.kind .ja true true false), weiteresDienstverhaeltnis := true }
       = some .keine ∧
     anspruch { muster with art := .kuendigungSelbst, ausnahme := some .teilzeit } = some (.abfertigung 3600000) ∧
-    anspruch { muster with art := .kuendigungSelbst, ausnahme := some (.eheschliessung .ja true) } = some .keine := by decide
+    anspruch { muster with art := .kuendigungSelbst, ausnahme := some (.eheschliessung true .ja true) } = some .keine ∧
+    anspruch { muster with art := .kuendigungSelbst, ausnahme := some (.eheschliessung false .ja false) } = some .keine := by decide
 
 /-- § 56 Abs 3 Z 3, 4 und 6: Fristen als Eingabe. -/
-theorem ausnahme_beispiele :
+theorem ooe_lvbg_ausnahme_beispiele :
     (Ausnahme.karenz .ja false).greift = .ja ∧ (Ausnahme.karenz .nein false).greift = .nein ∧
-    (Ausnahme.bildungskarenz .ja false).greift = .ja ∧ (Ausnahme.eheschliessung .ja false).greift = .ja := by decide
+    (Ausnahme.bildungskarenz .ja false).greift = .ja ∧ (Ausnahme.eheschliessung true .ja false).greift = .ja ∧ (Ausnahme.eheschliessung false .ja false).greift = .nein := by decide
 
 /-- Eigenkündigung aus wichtigem Grund (RS0060132, RS0031717): wahrt die Abfertigung; offen bleibt offen, außer eine Ausnahme des Abs 3 greift. -/
 theorem eigenkuendigung_wichtiger_grund :
@@ -428,14 +454,15 @@ theorem eigenkuendigung_wichtiger_grund :
       = some (.abfertigung 3600000) := by decide
 
 /-- § 56 Abs 2 bis 5: ohne Ausnahme und ohne Fall des Abs 5 gibt eine ausgeschlossene Beendigung nie eine Abfertigung. -/
-theorem ohne_grund_keine (f : Fall) (ha : ausgeschlossen f.art = true) (hb : f.ausnahme = none) (hc : f.abs5 = none)
-    (hw : f.eigenkuendigungWichtig = .nein) (hv : f.vertragslehrer = false) (hd : Datum.lt f.beginn ⟨2003, 9, 1⟩ = true) (he : Datum.lt f.ende stichtag56 = false) : anspruch f = some .keine := by
+theorem ooe_abfertigung_ohne_grund_keine (f : Fall) (ha : ausgeschlossen f.art = .ja) (hb : f.ausnahme = none) (hc : f.abs5 = none)
+    (hw : f.eigenkuendigungWichtig = .nein) (hv : f.vertragslehrer = false) (hd : Datum.lt f.beginn ⟨2003, 9, 1⟩ = true) (he : Datum.lt f.ende stichtag56 = false)
+    (hm : ¬ f.dauerMonate < f.ununterbrochenMonate) (hb' : Datum.lt f.ende f.beginn = false) : anspruch f = some .keine := by
   have ht : f.art ≠ .tod := by
     intro h; rw [h] at ha; simp [ausgeschlossen] at ha
-  simp [anspruch, hw, hv, hd, he, ht, ha, hb, hc, ausnahmeGreift]
+  simp [anspruch, hw, hv, hd, he, ht, ha, hb, hc, hm, hb', ausnahmeGreift]
 
 example : anspruch { muster with art := .uebernahme } = some .keine :=
-  ohne_grund_keine _ (by decide) rfl rfl rfl rfl (by decide) (by decide)
+  ooe_abfertigung_ohne_grund_keine _ (by decide) rfl rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
 
 /-- § 56 Abs 5 Z 1: Altersgrenze 60 für Frauen, am 60. Geburtstag offen, am Tag danach ja; zehn Jahre nötig. -/
 theorem abs5_alter_grenze :
@@ -446,15 +473,15 @@ theorem abs5_alter_grenze :
     abs5Greift (.alter false ⟨1966, 3, 10⟩ ⟨2026, 3, 11⟩) .kuendigungSelbst 120 120 = .nein ∧
     abs5Greift .gemindertFaehig .kuendigungSelbst 1 1 = .ja ∧
     abs5Greift .langeVersicherung .kuendigungSelbst 119 119 = .nein ∧
-    abs5Greift (.nichtVerlaengert false) .zeitablauf 60 60 = .ja ∧
-    abs5Greift (.nichtVerlaengert false) .zeitablauf 59 59 = .nein ∧
-    abs5Greift (.nichtVerlaengert true) .zeitablauf 60 60 = .nein ∧
-    abs5Greift (.nichtVerlaengert false) .zeitablauf 36 72 = .offen := by decide +kernel
+    abs5Greift (.nichtVerlaengert .nein) .zeitablauf 60 60 = .ja ∧
+    abs5Greift (.nichtVerlaengert .nein) .zeitablauf 59 59 = .nein ∧
+    abs5Greift (.nichtVerlaengert .ja) .zeitablauf 60 60 = .nein ∧
+    abs5Greift (.nichtVerlaengert .nein) .zeitablauf 36 72 = .offen := by decide +kernel
 
 /-- § 56 Abs 10 bis 16: welche Grundlage gilt. -/
 theorem bezugsbasis_beispiele :
     bezugsbasis .elternteilzeitAndereBeendigung 1 2 3 4 = 2 ∧ bezugsbasis .elternteilzeitSelbst 1 2 3 4 = 3 ∧
-    bezugsbasis .bildungskarenz 1 2 3 4 = 4 ∧ bezugsbasis .zeitwertkonto 1 2 3 4 = 4 ∧ bezugsbasis .altersteilzeit 1 2 3 4 = 2 ∧ bezugsbasis .regel 1 2 3 4 = 1 := by decide
+    bezugsbasis .bildungskarenz 1 2 3 4 = 4 ∧ bezugsbasis .zeitwertkonto 1 2 3 4 = 4 ∧ bezugsbasis .pflegekarenz 1 2 3 4 = 4 ∧ bezugsbasis .altersteilzeit 1 2 3 4 = 2 ∧ bezugsbasis .regel 1 2 3 4 = 1 := by decide
 
 /-- § 56 Abs 12: Nur `sonst` und die Beendigung zum unmittelbaren Eintritt zählen. -/
 theorem zurechenbar_liste :
@@ -488,6 +515,15 @@ theorem ausschlussfrist_beispiele :
     rechtzeitigGeltend true true ⟨2026, 1, 15⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 4⟩ (argKalender .offen) = some .nein ∧
     rechtzeitigGeltend false false ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ ⟨2026, 3, 31⟩ ⟨2026, 2, 1⟩ (argKalender .offen) = some .nein ∧
     rechtzeitigGeltend false true ⟨2021, 7, 31⟩ ⟨2021, 7, 31⟩ ⟨2021, 9, 30⟩ ⟨2021, 8, 1⟩ (argKalender .offen) = none := by
+  decide +kernel
+
+/-! Grenztage und Randwerte -/
+example : anspruch { muster with art := .tod, dauerMonate := 36, ununterbrochenMonate := 36 } =
+    some (.sterbekosten (monatsbezuege 36 * 300000 / 2)) := by decide +kernel
+example : anspruch { muster with art := .zeitablauf, abs5 := some (.nichtVerlaengert .nein) } = some (.abfertigung 3600000) := by
+  decide +kernel
+example : anspruch { muster with
+    art := .zeitablauf, abs5 := some (.nichtVerlaengert .nein), dauerMonate := 72, ununterbrochenMonate := 36 } = none := by
   decide +kernel
 
 end AustrianLawLean.OoeLVBG.Abfertigung

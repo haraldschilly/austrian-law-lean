@@ -14,7 +14,8 @@ Nr. 152/1957, Gesetzesnummer `10008166`: § 86 (`NOR40149410`), § 87 (`NOR40035
 ## Geltungsbeginn
 
 §§ 86, 92 Z 3, 93 Abs 1 und 3 seit 1. 1. 2014 (§ 115 Abs 15), § 87 Abs 1 seit 1. 1. 2003, § 92 in der Fassung mit
-eingetragenen Partnern seit 1. 1. 2010, § 93 Abs 2 seit 25. 5. 2018 (§ 115 Abs 17). Die
+eingetragenen Partnern seit 1. 1. 2010, § 93 Abs 2 Z 1 und 2 in der heutigen Fassung seit 25. 5. 2018 (§ 115 Abs 17); die Beschwerde
+nach Abs 1 gilt seit 2014, nur die Vorstellung gegen automatisierte Bescheide rechnet `rechtsmittel` erst ab dem 25. 5. 2018. Die
 Funktionen mit Stichtag geben für frühere Tage `none`; `aufschiebend` prüft keinen.
 
 Zitate:
@@ -26,13 +27,8 @@ Zitate:
 
 ## Rechtsprechung
 
-* **VwGH 99/09/0063** (ECLI:AT:VWGH:2000:1999090063.X01, zur Wiederaufnahme): »Unter einem Erschleichen im Sinne des § 69
-  Abs 1 Z 1 AVG ist nur ein vorsätzliches - nicht bloß kausales oder bloß fahrlässiges - Verhalten der Partei im Zuge des
-  Verfahrens zu verstehen«.
-* **VwGH 2000/09/0106** (ECLI:AT:VWGH:2000:2000090106.X01): Für den Devolutionsantrag nach § 73 Abs 2 AVG genügt die
-  Benennung des nicht entschiedenen Antrags.
-
-Abfragen beim VwGH am 26. 12. 2026: `KOVG §86` (43 Treffer, 10 gelesen), `KOVG §93` (27, 10 gelesen), beim OGH je 0.
+Abfragen beim VwGH am 26. 12. 2026: `KOVG §86` (43 Treffer, 10 gelesen), `KOVG §93` (27, 10 gelesen), beim OGH je 0. Keine der
+gelesenen Entscheidungen trägt eine Funktion dieses Moduls.
 
 ## Befunde
 
@@ -42,7 +38,8 @@ Abfragen beim VwGH am 26. 12. 2026: `KOVG §86` (43 Treffer, 10 gelesen), `KOVG 
 
 **Annahmen:** (1) ‚Längstens für einen rückliegenden Zeitraum von drei Jahren‘: das Modell zählt drei Kalenderjahre
 zurück, der Tag selbst zählt mit. (2) Die Fristen des § 93 Abs 3 und § 86 Abs 1 folgen dem AVG (Verschiebung nach § 33
-Abs 2 AVG), weil das Bundesamt das AVG anwendet (Lesart). (3) Bei Einbringung durch die Post ist `einbringen` bzw.
+Abs 2 AVG), weil das Bundesamt das AVG anwendet (Lesart). Eine Frist, die den Zeitraum der Unterbrechung im Frühjahr 2020
+berührt, ist `none` (`KOVG.Frist`). (3) Bei Einbringung durch die Post ist `einbringen` bzw.
 `antrag` der Tag der Übergabe an den Zustelldienst (§ 33 Abs 3 AVG).
 
 ## Nicht modelliert
@@ -137,6 +134,7 @@ inductive Stelle where
 /-- § 87 Abs 1 Satz 2 und Abs 2 KOVG: Gilt die Anmeldung als ursprünglich beim Bundesamt eingebracht (also mit dem Tag der
 Abgabe bei dieser Stelle)? Bei der Krankenanstalt nur für Heilfürsorge und orthopädische Behelfe durch den dort
 Untergebrachten. `none`, wenn § 87 zu der Stelle nichts sagt, oder vor dem 1. 1. 2003.
+@key 10008166/p87/abs1/satz1
 @key 10008166/p87/abs1/satz2
 @key 10008166/p87/abs2 -/
 def giltAlsEingebracht (abgabe : Datum) (stelle : Stelle) (heilfuersorgeOderOrthopaedie untergebracht : Bool) : Option Bool :=
@@ -147,7 +145,7 @@ def giltAlsEingebracht (abgabe : Datum) (stelle : Stelle) (heilfuersorgeOderOrth
     | .sonstige => none
 
 /-- § 87: die genannten Stellen wirken fristwahrend; die Krankenanstalt nur im Fall des Abs 2. -/
-theorem stellen_faelle :
+theorem kovg_stellen_faelle :
     giltAlsEingebracht ⟨2026, 1, 1⟩ .gemeindeamt false false = some true ∧
     giltAlsEingebracht ⟨2026, 1, 1⟩ .sozialversicherung false false = some true ∧
     giltAlsEingebracht ⟨2026, 1, 1⟩ .krankenanstalt true true = some true ∧
@@ -184,7 +182,7 @@ def vertreterZulaessig (stichtag : Datum) (v : Vertreter) : Option Bool :=
     | .sonstiger => false)
 
 /-- § 92: abschließende Liste („nur“). -/
-theorem vertreter_faelle :
+theorem kovg_vertreter_faelle :
     vertreterZulaessig ⟨2026, 1, 1⟩ .rechtsanwalt = some true ∧ vertreterZulaessig ⟨2026, 1, 1⟩ (.organisation true) = some true ∧
     vertreterZulaessig ⟨2026, 1, 1⟩ (.organisation false) = some false ∧ vertreterZulaessig ⟨2026, 1, 1⟩ .sonstiger = some false ∧
     vertreterZulaessig ⟨2013, 12, 31⟩ .rechtsanwalt = none := by decide
@@ -207,13 +205,18 @@ inductive Rechtsmittel where
   | vorstellung
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 1 und 2 KOVG: Bei Bescheiden über eine Dienstbeschädigung oder einen Versorgungsanspruch (`ueberVersorgung`) gegen automatisierte Bescheide Vorstellung, sonst Beschwerde an das BVwG. `none` vor dem
-25. 5. 2018 und für andere Bescheide (§ 93 Abs 1 regelt sie nicht).
+/-- § 93 Abs 1 und 2 KOVG: gegen automatisierte Bescheide Vorstellung; gegen Bescheide des Bundesamts über eine Dienstbeschädigung oder
+einen Versorgungsanspruch (`ueberVersorgung`) und gegen Bescheide des Bundesministers Beschwerde an das BVwG (Abs 1 Satz 2 schränkt
+das nicht auf Versorgungsansprüche ein). `none` für andere Bescheide des Bundesamts, vor dem 1. 1. 2014 und bei automatisierten
+Bescheiden vor dem 25. 5. 2018.
 @key 10008166/p93/abs1
 @key 10008166/p93/abs2 -/
 def rechtsmittel (bescheid : Datum) (ueberVersorgung : Bool) (art : Bescheidart) : Option Rechtsmittel :=
-  if Datum.lt bescheid ⟨2018, 5, 25⟩ || !ueberVersorgung then none
-  else some (match art with | .automatisiert => .vorstellung | _ => .beschwerde)
+  if Datum.lt bescheid ⟨2014, 1, 1⟩ then none
+  else match art with
+    | .automatisiert => if Datum.lt bescheid ⟨2018, 5, 25⟩ then none else some .vorstellung
+    | .bundesminister => some .beschwerde
+    | .ordentlich => if ueberVersorgung then some .beschwerde else none
 
 /-- § 93 Abs 2 letzter Satz KOVG: Die Vorstellung hat aufschiebende Wirkung; § 93 sagt für die Beschwerde nichts dazu
 (`none`).
@@ -225,12 +228,14 @@ def aufschiebend (r : Rechtsmittel) : Option Bool :=
 
 /-- § 93 Abs 3 Satz 1 und 3 KOVG: rechtzeitig binnen sechs Wochen (42 Tage) nach Zustellung oder Verkündung. Bei der
 Beschwerde genügt auch die Einbringung beim BVwG (`beimBvwg`); für die Vorstellung sagt der Satz das nicht (`none`). `none`
-vor dem 1. 1. 2014 und für Bescheide, die nicht unter § 93 Abs 1 fallen. Vorausgesetzt ist eine richtige Rechtsmittelbelehrung
-(AVG § 61).
+vor dem 1. 1. 2014 und für Bescheide, die nicht unter § 93 fallen (`unterP93`: Versorgung oder Dienstbeschädigung, Bundesminister
+oder automatisiert erstellt). Vorausgesetzt ist eine richtige Rechtsmittelbelehrung
+(AVG § 61). Die Erklärung zu Protokoll bei der belangten Behörde ist eine Einbringung (Satz 2).
 @key 10008166/p93/abs3/satz1
+@key 10008166/p93/abs3/satz2
 @key 10008166/p93/abs3/satz3 -/
-def fristWahrt (zustellung einbringen : Datum) (ueberVersorgung : Bool) (r : Rechtsmittel) (beimBvwg : Bool) : Option Wertung :=
-  if Datum.lt zustellung ⟨2014, 1, 1⟩ || !ueberVersorgung || Frist.beruehrt2020 zustellung (Datum.plusTage zustellung 42) then none
+def fristWahrt (zustellung einbringen : Datum) (unterP93 : Bool) (r : Rechtsmittel) (beimBvwg : Bool) : Option Wertung :=
+  if Datum.lt zustellung ⟨2014, 1, 1⟩ || !unterP93 || Frist.beruehrt2020 zustellung (Datum.plusTage zustellung 42) then none
   else if beimBvwg && r == .vorstellung then none
   else some (Wertung.ofBool (Datum.le einbringen (fristendeAvg33 (Datum.plusTage zustellung 42))))
 
@@ -247,8 +252,21 @@ theorem sechs_wochen_rechtsmittel :
     fristWahrt ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ true .vorstellung false = some .nein ∧
     rechtsmittel ⟨2026, 1, 1⟩ true .automatisiert = some .vorstellung ∧
     rechtsmittel ⟨2026, 1, 1⟩ true .bundesminister = some .beschwerde ∧
-    rechtsmittel ⟨2018, 5, 24⟩ true .ordentlich = none ∧
+    rechtsmittel ⟨2018, 5, 24⟩ true .ordentlich = some .beschwerde ∧
+    rechtsmittel ⟨2018, 5, 24⟩ true .automatisiert = none ∧
+    rechtsmittel ⟨2026, 1, 1⟩ false .bundesminister = some .beschwerde ∧
+    rechtsmittel ⟨2026, 1, 1⟩ false .automatisiert = some .vorstellung ∧
+    rechtsmittel ⟨2013, 12, 31⟩ true .ordentlich = none ∧
     fristWahrt ⟨2020, 3, 10⟩ ⟨2020, 3, 20⟩ true .beschwerde false = none ∧
     rechtsmittel ⟨2026, 1, 1⟩ false .ordentlich = none ∧ fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 1⟩ false .beschwerde false = none := by decide +kernel
+
+/-! Grenztage und Randwerte -/
+example : rechtsmittel ⟨2014, 1, 1⟩ true .ordentlich = some .beschwerde := by decide +kernel
+example : rechtsmittel ⟨2018, 5, 25⟩ true .automatisiert = some .vorstellung := by decide +kernel
+example : (fristWahrt ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ true .beschwerde false).isSome = true ∧
+    fristWahrt ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ true .beschwerde false = none := by decide +kernel
+
+example : (fristWahrt ⟨2020, 2, 8⟩ ⟨2020, 2, 9⟩ true .beschwerde false).isSome = true ∧
+    fristWahrt ⟨2020, 2, 9⟩ ⟨2020, 2, 10⟩ true .beschwerde false = none := by decide +kernel
 
 end AustrianLawLean.KOVG.Verfahren

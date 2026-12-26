@@ -38,7 +38,7 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 22. Dezember 2012 (§ 24 Abs 1); vor diesem Tag geben die Funktionen mit Stichtag `none` (`giltWeiter` prüft keinen, `widerruf` gibt vor 2020 wie
+Das Gesetz gilt seit 22. Dezember 2012 (§ 24 Abs 1); vor diesem Tag geben die Funktionen mit Stichtag `none` (`widerruf` gibt vor 2020 wie
 `prueferQualifiziert` `none`). § 4, § 5, § 6 und § 15 sind
 seither unverändert. § 16 wurde mit 7. Juli 2026 geändert (Verzeichnis); die Zahlen des Abs 2 standen schon in der Fassung ab
 1. Jänner 2020 (`LTI40043282`); für frühere Tage gibt `prueferQualifiziert` `none`. § 23 Abs 4 (anhängige Verfahren nach dem
@@ -179,17 +179,21 @@ inductive Altbestand where
   | pruefzeugnis1998
   | bestellterAufzugspruefer
   | bestellterWaerter
+  | bestellteBetreuungsperson
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 1 bis 3: bleibt bzw. gilt weiter. Vorausgesetzt ist, dass der Umstand beim Inkrafttreten bestand. `false` heißt:
-    § 23 erfasst ihn nicht. -/
-def giltWeiter : Altbestand → Bool
-  | .rechtskraeftigeBewilligung => true
-  | .pruefzeugnis1998 => true
-  | .bestellterAufzugspruefer => true
-  | .bestellterWaerter => true
-  | .sonstiges => false
+/-- § 23 Abs 1 bis 3: bleibt bzw. gilt am Tag `tag` weiter. Vorausgesetzt ist, dass der Umstand beim Inkrafttreten bestand. `false`
+    heißt: § 23 erfasst ihn nicht. `none` vor dem Inkrafttreten. -/
+def giltWeiter (tag : Datum) (a : Altbestand) : Option Bool :=
+  if tag.lt inKraft then none
+  else some (match a with
+    | .rechtskraeftigeBewilligung => true
+    | .pruefzeugnis1998 => true
+    | .bestellterAufzugspruefer => true
+    | .bestellterWaerter => true
+    | .bestellteBetreuungsperson => true
+    | .sonstiges => false)
 
 /-! ## Sätze -/
 
@@ -260,7 +264,14 @@ example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 40 false false true true fal
 example : widerruf ⟨2024, 5, 1⟩ ⟨2026, 5, 1⟩ false false false = some false := by decide +kernel
 example : widerruf ⟨2024, 5, 1⟩ ⟨2026, 5, 2⟩ false false false = some true := by decide +kernel
 example : widerruf ⟨2026, 5, 1⟩ ⟨2026, 5, 2⟩ false true false = some true := by decide +kernel
-example : giltWeiter .pruefzeugnis1998 = true := by decide
-example : giltWeiter .sonstiges = false := by decide
+example : giltWeiter ⟨2027, 1, 1⟩ .pruefzeugnis1998 = some true := by decide
+example : giltWeiter ⟨2027, 1, 1⟩ .bestellteBetreuungsperson = some true := by decide
+example : giltWeiter ⟨2027, 1, 1⟩ .sonstiges = some false := by decide
+example : giltWeiter ⟨2012, 12, 21⟩ .pruefzeugnis1998 = none := by decide
+
+/-! Grenztage und Randwerte -/
+example : giltWeiter ⟨2012, 12, 22⟩ .rechtskraeftigeBewilligung = some true ∧
+    giltWeiter ⟨2027, 1, 1⟩ .bestellterAufzugspruefer = some true ∧ giltWeiter ⟨2027, 1, 1⟩ .bestellterWaerter = some true := by
+  decide +kernel
 
 end AustrianLawLean.TirAufzHG.Verfahren

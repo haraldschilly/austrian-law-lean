@@ -8,11 +8,14 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Niederösterreichisches Landesrecht, Fassung vom 26. Dezember 2026 (Gesetzesnummer 20001147), CC BY 4.0. § 4
 (`LNO40083298`), § 12 (`LNO40083306`), § 15 (`LNO40083309`), ab 1. Jänner 2026 (LGBl. Nr. 104/2025); § 6 (`LNO40022145`)
-und § 20 (`LNO40022159`), ab 1. März 2017.
+und § 20 (`LNO40022159`), ab 1. März 2017. NÖ Aufzugstechnikverordnung 2017 (Gesetzesnummer 20001156), § 6 (`LNO40023214`) und
+§ 7 (`LNO40023215`), ab 1. März 2017.
 
 Zitate (wörtlich):
 * **§ 4 Abs 1:** „Der Einbau sowie jede wesentliche Änderung einer überwachungsbedürftigen Hebeanlage bedürfen der Bewilligung
   der Baubehörde.“
+* **§ 6 Abs 1 Aufzugstechnikverordnung** (ebenso § 7 Abs 1 für Fahrtreppen und Fahrsteige): „Folgende Änderungen von Aufzügen sind
+  wesentlich“ (es folgen 15 Ziffern).
 * **§ 6 Abs 1:** „ist die Abnahmeprüfung zu unterbrechen und erst nach der Behebung dieses Mangels fortzusetzen“.
 * **§ 15 Abs 1:** „ist eine Bewilligung nach § 4 Abs. 1 nicht erforderlich“.
 * **§ 15 Abs 2:** „gelten nach diesem Gesetz als bewilligt , wenn auf diese die Anwendbarkeit der gewerberechtlichen
@@ -31,8 +34,9 @@ Zitate (wörtlich):
 
 4. **Anwendungsbereich** nach § 1 ist vorausgesetzt; für Treppenschrägaufzüge innerhalb von Wohnungen gilt nach § 1 Abs 2 nur
    § 3, also keine der hier modellierten Regeln.
-5. **§ 4 Abs 3.** Die Landesregierung legt durch Verordnung fest, welche Maßnahmen eine wesentliche Änderung sind; sie ist nicht
-   gelesen, ein `nein` gilt nur für das Gesetz.
+5. **§ 4 Abs 3.** Die Aufzugstechnikverordnung 2017 nennt in § 6 Abs 1 (Aufzüge) und § 7 Abs 1 (Fahrtreppen, Fahrsteige) wesentliche
+   Änderungen; ob eine Ziffer zutrifft, ist Eingabe (`verordnung`). Das Modell verbindet sie mit § 4 Abs 2 durch ‚oder‘ (Lesart:
+   die Verordnung nimmt dem Gesetz nichts weg).
 
 ## Geltungsbeginn
 
@@ -91,14 +95,15 @@ def novelle2026 : Datum := ⟨2026, 1, 1⟩
 inductive Vorhaben where
   | einbau
   /-- § 4 Abs 2: Änderung mit ihren Merkmalen: Anzahl oder Lage der Halte- oder Ladestellen eines Aufzugs, Eignung zur
-      Beeinflussung der Stand- oder Betriebssicherheit oder des Brandschutzes, Verwendungszweck. -/
-  | aenderung (haltestellen : Bool) (sicherheit : Wertung) (verwendungszweck : Bool)
+      Beeinflussung der Stand- oder Betriebssicherheit oder des Brandschutzes, Verwendungszweck; `verordnung`: eine Ziffer der
+      Aufzugstechnikverordnung 2017 (§ 6 Abs 1 oder § 7 Abs 1) trifft zu. -/
+  | aenderung (haltestellen : Bool) (sicherheit : Wertung) (verwendungszweck verordnung : Bool)
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 und 2: ob das Vorhaben an sich bewilligungspflichtig ist. -/
+/-- § 4 Abs 1 bis 3: ob das Vorhaben an sich bewilligungspflichtig ist. -/
 def nachP4 : Vorhaben → Wertung
   | .einbau => .ja
-  | .aenderung h s v => Wertung.oder (Wertung.ofBool (h || v)) s
+  | .aenderung h s v vo => Wertung.oder (Wertung.ofBool (h || v || vo)) s
 
 /-- § 4 Abs 1 und 2 mit § 15 Abs 1: Seit 2026 brauchen Anlagen in gewerblichen Betriebsanlagen keine Bewilligung. `none` vor dem
     1. März 2017. -/
@@ -106,7 +111,7 @@ def bewilligungspflichtig (tag : Datum) (betriebsanlage : Bool) (v : Vorhaben) :
   if tag.lt inKraft then none
   else some (if betriebsanlage && !tag.lt novelle2026 then .nein else nachP4 v)
 
-/-- § 15 (bis 2025: Ausschluss der §§ 7 bis 11; seit 2026 nicht mehr): Gelten die Regeln über Überprüfung, sicherheitstechnische
+/-- § 15 (bis 2025: Ausschluss von § 3 Abs 5 und §§ 7 bis 11; seit 2026 nicht mehr): Gelten die Regeln über Überprüfung, sicherheitstechnische
     Prüfung, Betreuung und Sperre? Für Betriebsanlagen seit 2026 `offen`: Der Ausschluss steht nicht mehr im Text, ob Gewerberecht
     vorgeht, ist nicht geprüft. `none` vor dem 1. März 2017. -/
 def betriebsregelnGelten (tag : Datum) (betriebsanlage : Bool) : Option Wertung :=
@@ -197,10 +202,11 @@ theorem mangel_kein_gutachten (t : Datum) (b m : Bool) : abnahme t true b m ≠ 
 example : bewilligungspflichtig ⟨2027, 1, 1⟩ false .einbau = some .ja := by decide
 example : bewilligungspflichtig ⟨2025, 12, 31⟩ true .einbau = some .ja := by decide
 example : bewilligungspflichtig ⟨2026, 1, 1⟩ true .einbau = some .nein := by decide
-example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .offen false) = some .offen := by decide
-example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung true .nein false) = some .ja := by decide
-example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein false) = some .nein := by decide
-example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein true) = some .ja := by decide
+example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .offen false false) = some .offen := by decide
+example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung true .nein false false) = some .ja := by decide
+example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein false false) = some .nein := by decide
+example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein true false) = some .ja := by decide
+example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein false true) = some .ja := by decide
 example : bewilligungspflichtig ⟨2017, 2, 28⟩ false .einbau = none := by decide
 example : betriebsregelnGelten ⟨2025, 12, 31⟩ true = some .nein := by decide
 example : betriebsregelnGelten ⟨2026, 1, 1⟩ true = some .offen := by decide

@@ -35,7 +35,7 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 47a, § 47b u
 
 ## Befunde
 
-* **Für schwerst erkrankte Kinder länger:** fünf statt drei Monate je Zeitraum, neun statt sechs insgesamt (`hospiz_grenzen`).
+* **Für schwerst erkrankte Kinder länger:** fünf statt drei Monate je Zeitraum, neun statt sechs insgesamt (`ooe_lvbg_hospiz_grenzen`).
 * **Meldung der Frühkarenz:** zwei Monate vor Antritt; bei wichtigen persönlichen Gründen bis eine Woche vorher (`fruehkarenz_meldung`).
 
 ## Lesarten
@@ -54,10 +54,12 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 47a, § 47b u
   vertraglich Bediensteten, Richtlinien), Abs 9 Satz 2 (vorzeitige Beendigung auf Antrag).
 * Geltung: vorausgesetzt ist eine Person, für die das Gesetz gilt (§ 2; § 47a Abs 8 erweitert § 47a auf alle vertraglich Bediensteten
   außer § 2 Abs 2 Z 1 und 3); Vertragslehrpersonen wenden den 1. Abschnitt sinngemäß an (§ 61 Abs 2).
-* § 49a Abs 1: Wirkungen auf Bezug und Besoldung (Verweise auf § 48 Abs 4 und § 48a Abs 4).
+* § 49a Abs 1 Satz 3 und 4: die dienst- und besoldungsrechtlichen Wirkungen der Verweise auf § 48a Abs 4 und § 48 Abs 4; modelliert
+  sind nur die Unwirksamkeit (`inSperrzeit`, ganzer Zeitraum) und die Abfertigungsbasis (`OoeLVBG.Abfertigung.Bezugsfall`). Fällt nur
+  ein Teil der Zeit in eine solche Lage, ist das nicht gerechnet.
 -/
 
--- Modultabelle: §§ 47a, 47b, 49a OÖ LVBG, Familienhospiz, Früh- und Pflegekarenz | `hospiz_grenzen`, `pflegekarenz_voraussetzungen`
+-- Modultabelle: §§ 47a, 47b, 49a OÖ LVBG, Familienhospiz, Früh- und Pflegekarenz | `ooe_lvbg_hospiz_grenzen`, `pflegekarenz_voraussetzungen`
 
 namespace AustrianLawLean.OoeLVBG.Familienfreistellung
 
@@ -93,32 +95,43 @@ def hoechstdauer : Anlass → Nat × Nat
   | .krankesKind => (5, 9)
   | .weitereTherapie => (9, 9)
 
-/-- § 47a Abs 1 und 4: Ist eine Maßnahme von `monate` zulässig, wenn der Anlassfall schon `bisher` Monate genützt hat? `verlaengerung`
-    ist falsch beim ersten Zeitraum (dann ist `bisher` 0 vorausgesetzt und wird nicht gelesen), `therapienBisher` die schon bezogenen weiteren Therapien. Eine weitere
-    Therapie setzt voraus, dass die neun Monate voll ausgeschöpft sind (`bisher`). `none`: Ansuchen vor dem 1. 8. 2021.
+/-- § 47a Abs 1 und 4: Liegt die Dauer einer Maßnahme von `monate` im Rahmen, wenn der Anlassfall schon `bisher` Monate genützt hat? Geprüft
+    wird nur die Dauer, nicht Ansuchen, Angehörigeneigenschaft oder Glaubhaftmachung. `verlaengerung` ist falsch beim ersten Zeitraum (dann
+    ist `bisher` 0 vorausgesetzt und wird nicht gelesen), `therapienBisher` die schon bezogenen weiteren Therapien. Eine weitere Therapie
+    setzt voraus, dass die neun Monate voll ausgeschöpft sind (`bisher`). Null Monate und eine Verlängerung ohne bisherige Zeit liegen
+    nicht im Rahmen. `none`: Ansuchen vor dem 1. 8. 2021.
     @key 10000420/p47a/abs1 @key 10000420/p47a/abs4
     @nicht-modelliert 10000420/p47a/abs2: Glaubhaftmachung und Bescheinigung; Beweisfrage, nicht bearbeitet
     @nicht-modelliert 10000420/p47a/abs5: Geldzuwendungen nach Richtlinien; nicht bearbeitet
     @nicht-modelliert 10000420/p47a/abs6: kein Rechtsanspruch auf Geldzuwendungen; nicht bearbeitet
     @nicht-modelliert 10000420/p47a/abs7: Auftrag, Richtlinien zu erlassen
     @nicht-modelliert 10000420/p47a/abs8: erweiterter Personenkreis abweichend von § 2; wer Vertragsbediensteter ist, ist vorausgesetzt -/
-def hospizZulaessig (ansuchen : Datum) (anlass : Anlass) (verlaengerung : Bool) (monate bisher therapienBisher : Nat) : Option Bool :=
+def hospizDauerImRahmen (ansuchen : Datum) (anlass : Anlass) (verlaengerung : Bool) (monate bisher therapienBisher : Nat) : Option Bool :=
   if Datum.lt ansuchen stichtagHospiz = true then none
   else
-    some (match anlass with
+    some (decide (0 < monate) && match anlass with
       | .weitereTherapie => decide (monate ≤ 9 ∧ 9 ≤ bisher ∧ therapienBisher < 2)
       | a =>
-        if verlaengerung then decide (bisher + monate ≤ (hoechstdauer a).2)
+        if verlaengerung then decide (0 < bisher ∧ bisher + monate ≤ (hoechstdauer a).2)
         else decide (monate ≤ (hoechstdauer a).1))
 
 /-- § 47a Abs 3: Ist rechtzeitig entschieden worden? `arbeitstage` ab Einlangen. @key 10000420/p47a/abs3 -/
 def entscheidungRechtzeitig (verlaengerung : Bool) (arbeitstage : Nat) : Bool :=
   decide (arbeitstage ≤ (if verlaengerung then 10 else 5))
 
-/-- § 47a Abs 9: Ist der Wegfall des Grundes binnen zwei Wochen gemeldet? @key 10000420/p47a/abs9/satz1 -/
+/-- § 47a Abs 9: Ist der Wegfall des Grundes binnen zwei Wochen gemeldet? @key 10000420/p47a/abs9/satz1
+    @nicht-modelliert 10000420/p47a/abs9/satz3: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p47a/abs9/satz4: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p47a/abs9/satz5: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm. -/
 def wegfallGemeldet (wegfall meldung : Datum) (k : Fristkalender) : Option Wertung :=
   if Datum.lt wegfall stichtagHospiz = true then none
   else some ((Regel.zivilrecht.ende k (wegfall.plusTage 14).toTag).rechtzeitig meldung.toTag)
+
+/-- § 47a Abs 9 Satz 2: Darf der Dienstgeber auf Antrag die vorzeitige Beendigung verfügen (‚kann‘)? `none`: Antrag vor dem 1. 8. 2021.
+    @key 10000420/p47a/abs9/satz2 -/
+def beendigungAufAntragMoeglich (antragstag : Datum) (antrag : Bool) (dienstlicheInteressen : Wertung) : Option Wertung :=
+  if Datum.lt antragstag stichtagHospiz = true then none
+  else some (Wertung.und (Wertung.ofBool antrag) (Wertung.nicht dienstlicheInteressen))
 
 /-- § 47b: Das Kind ist geboren oder angenommen. -/
 inductive Kind where
@@ -189,6 +202,13 @@ def nochNichtBezogen (bisher : Nat) : Bool := decide (bisher = 0)
 structure Pflegeantrag where
   /-- Tag des Antritts. -/
   antritt : Datum
+  /-- Ist die gepflegte Person eine nahe Angehörige oder ein naher Angehöriger im Sinn des § 47a? -/
+  naherAngehoeriger : Bool
+  /-- Wird die Maßnahme zum Zweck der Pflege oder Betreuung beantragt? -/
+  zurPflege : Bool
+  /-- Fällt die ganze Zeit in ein Beschäftigungsverbot, eine Karenz nach MSchG oder VKG, einen Präsenz- oder Zivildienst (§ 48a
+      Abs 4 erster Satz sinngemäß; nur für die Pflegekarenz)? -/
+  inSperrzeit : Bool
   /-- Ununterbrochene Dauer des Dienstverhältnisses in Monaten. -/
   dienstMonate : Nat
   /-- Schriftlich angesucht. -/
@@ -212,18 +232,24 @@ structure Pflegeantrag where
   /-- Stehen wichtige dienstliche Interessen entgegen? -/
   dienstlicheInteressen : Wertung
 
-/-- § 49a Abs 1 und 2: Die förmlichen Voraussetzungen (ohne die Untersagung): Dienstdauer, Schriftform, Pflegegeldstufe (3, bei Demenz
+/-- § 49a Abs 1 und 2: Die förmlichen Voraussetzungen (ohne die Untersagung): Angehörigeneigenschaft, Zweck, Dienstdauer, Schriftform, Pflegegeldstufe (3, bei Demenz
     oder Minderjährigen 1), Dauer ein bis drei Monate, Teilzeit mindestens zehn Stunden, Einmaligkeit mit der Ausnahme der wesentlichen
     Erhöhung, keine Kombination der beiden Maßnahmen. -/
 def formellErfuellt (a : Pflegeantrag) : Bool :=
-  decide (3 ≤ a.dienstMonate) && a.schriftlich && decide ((if a.dementOderMinderjaehrig then 1 else 3) ≤ a.stufe) &&
+  a.naherAngehoeriger && a.zurPflege && decide (3 ≤ a.dienstMonate) && a.schriftlich && decide ((if a.dementOderMinderjaehrig then 1 else 3) ≤ a.stufe) &&
   decide (1 ≤ a.monate ∧ a.monate ≤ 3) && (match a.teilzeitStunden with | none => true | some s => decide (10 ≤ s)) &&
   (!a.schonBezogen || (decide (a.fruehereStufe < a.stufe) && !a.schonErneuert)) && !a.andereAngetreten
 
-/-- § 49a: Besteht ein Anspruch? Die Untersagung setzt wichtige dienstliche Interessen voraus. `none`: Antritt vor dem 1. 10. 2024.
-    @key 10000420/p49a/abs1/satz1-2 @key 10000420/p49a/abs2 -/
+/-- § 49a: Besteht ein Anspruch? Die Untersagung setzt wichtige dienstliche Interessen voraus. Bei der Pflegekarenz (nicht bei der
+    Pflegeteilzeit) ist die Genehmigung für die Zeit in einer Sperrzeit unwirksam. `none`: Antritt vor dem 1. 10. 2024.
+    @key 10000420/p49a/abs1/satz1-2 @key 10000420/p49a/abs1/satz3 @key 10000420/p49a/abs2
+    @nicht-modelliert 10000420/p49a/abs1/satz4: Verweis auf § 48 Abs 4 (Anrechnung eines Karenzurlaubs für das Besoldungsdienstalter); das Besoldungsdienstalter ist nicht Gegenstand dieser Module
+    @nicht-modelliert 10000420/p49a/abs1/satz5: Pflicht zur schriftlichen Begründung ohne genannte Rechtsfolge
+    @nicht-modelliert 10000420/p49a/abs1/satz6: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm.
+    @nicht-modelliert 10000420/p49a/abs1/satz7: Anmerkung des RIS (Novellenangabe), keine Rechtsnorm. -/
 def pflegekarenz (a : Pflegeantrag) : Option Wertung :=
   if Datum.lt a.antritt stichtagPflege = true then none
+  else if a.inSperrzeit && a.teilzeitStunden.isNone then some .nein
   else some (if formellErfuellt a then Wertung.nicht a.dienstlicheInteressen else .nein)
 
 /-- § 49a Abs 3: Der Grund der vorzeitigen Rückkehr. -/
@@ -249,20 +275,22 @@ def rueckkehrZulaessig (grund : Option Rueckkehrgrund) (meldung rueckkehr : Datu
 /-! ## Sätze -/
 
 /-- § 47a: die Höchstdauern auf beiden Seiten; weitere Therapie nur zweimal; alte Fassung `none`. -/
-theorem hospiz_grenzen :
-    hospizZulaessig ⟨2026, 1, 1⟩ .sterbebegleitung false 3 0 0 = some true ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .sterbebegleitung false 4 0 0 = some false ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .sterbebegleitung true 3 3 0 = some true ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .sterbebegleitung true 4 3 0 = some false ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .krankesKind false 5 0 0 = some true ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .krankesKind false 6 0 0 = some false ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .krankesKind true 4 5 0 = some true ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .krankesKind true 5 5 0 = some false ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 9 9 1 = some true ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 9 9 2 = some false ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 10 9 0 = some false ∧
-    hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 9 8 0 = some false ∧
-    hospizZulaessig ⟨2021, 7, 31⟩ .sterbebegleitung false 1 0 0 = none := by decide
+theorem ooe_lvbg_hospiz_grenzen :
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung false 3 0 0 = some true ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung false 4 0 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung true 3 3 0 = some true ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung true 4 3 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .krankesKind false 5 0 0 = some true ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .krankesKind false 6 0 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .krankesKind true 4 5 0 = some true ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .krankesKind true 5 5 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .weitereTherapie false 9 9 1 = some true ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .weitereTherapie false 9 9 2 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .weitereTherapie false 10 9 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .weitereTherapie false 9 8 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung false 0 0 0 = some false ∧
+    hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung true 1 0 0 = some false ∧
+    hospizDauerImRahmen ⟨2021, 7, 31⟩ .sterbebegleitung false 1 0 0 = none := by decide
 
 /-- § 47a Abs 3 und 9: fünf und zehn Arbeitstage; zwei Wochen Meldefrist. -/
 theorem hospiz_fristen :
@@ -270,7 +298,10 @@ theorem hospiz_fristen :
     entscheidungRechtzeitig true 11 = false ∧
     wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ (argKalender .offen) = some .ja ∧
     wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ (argKalender .offen) = some .nein ∧
-    wegfallGemeldet ⟨2021, 7, 31⟩ ⟨2021, 8, 2⟩ (argKalender .offen) = none := by decide +kernel
+    wegfallGemeldet ⟨2021, 7, 31⟩ ⟨2021, 8, 2⟩ (argKalender .offen) = none ∧
+    beendigungAufAntragMoeglich ⟨2026, 3, 2⟩ true .nein = some .ja ∧ beendigungAufAntragMoeglich ⟨2026, 3, 2⟩ true .offen = some .offen ∧
+    beendigungAufAntragMoeglich ⟨2026, 3, 2⟩ true .ja = some .nein ∧ beendigungAufAntragMoeglich ⟨2026, 3, 2⟩ false .nein = some .nein := by
+  decide +kernel
 
 /-- § 47b Abs 1 und 2: Geburt am 1. 6. 2026: Ende 31. 8. ja, bis vier Wochen später offen, danach nein; Annahme nur unter zwei Jahren,
     das Ende offen; Geburt am 30. 11. 2025: Ende am 28. 2. 2026. -/
@@ -317,13 +348,17 @@ theorem fruehkarenz_meldung :
 
 /-- Ein Muster: drei Monate Dienst, Stufe 3, zwei Monate Pflegekarenz. -/
 def muster : Pflegeantrag :=
-  { antritt := ⟨2026, 1, 1⟩, dienstMonate := 3, schriftlich := true, stufe := 3, dementOderMinderjaehrig := false, monate := 2,
+  { antritt := ⟨2026, 1, 1⟩, naherAngehoeriger := true, zurPflege := true, inSperrzeit := false, dienstMonate := 3, schriftlich := true, stufe := 3, dementOderMinderjaehrig := false, monate := 2,
     teilzeitStunden := none, schonBezogen := false, fruehereStufe := 0, schonErneuert := false, andereAngetreten := false,
     dienstlicheInteressen := .nein }
 
 /-- § 49a: jede förmliche Voraussetzung auf beiden Seiten. -/
 theorem pflegekarenz_voraussetzungen :
     pflegekarenz muster = some .ja ∧
+    pflegekarenz { muster with naherAngehoeriger := false } = some .nein ∧
+    pflegekarenz { muster with zurPflege := false } = some .nein ∧
+    pflegekarenz { muster with inSperrzeit := true } = some .nein ∧
+    pflegekarenz { muster with inSperrzeit := true, teilzeitStunden := some 10 } = some .ja ∧
     pflegekarenz { muster with dienstMonate := 2 } = some .nein ∧
     pflegekarenz { muster with schriftlich := false } = some .nein ∧
     pflegekarenz { muster with stufe := 2 } = some .nein ∧
@@ -343,7 +378,10 @@ theorem pflegekarenz_voraussetzungen :
 
 /-- § 49a: Ohne die förmlichen Voraussetzungen gibt es nie einen Anspruch, gleich wie die dienstlichen Interessen liegen. -/
 theorem formfehler_nein (a : Pflegeantrag) (h : formellErfuellt a = false) (hd : Datum.lt a.antritt stichtagPflege = false) :
-    pflegekarenz a = some .nein := by simp [pflegekarenz, h, hd]
+    pflegekarenz a = some .nein := by
+  unfold pflegekarenz
+  rw [hd, h]
+  cases a.inSperrzeit && a.teilzeitStunden.isNone <;> rfl
 
 example : pflegekarenz { muster with stufe := 2 } = some .nein := formfehler_nein _ (by decide) (by decide)
 
@@ -354,5 +392,12 @@ theorem rueckkehr_grenze :
     rueckkehrZulaessig (some .andereBetreuung) ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .offen = some .offen ∧
     rueckkehrZulaessig none ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .nein = some .nein ∧
     rueckkehrZulaessig (some .tod) ⟨2024, 9, 30⟩ ⟨2024, 11, 1⟩ .nein = none := by decide +kernel
+
+/-! Grenztage und Randwerte -/
+example : hospizDauerImRahmen ⟨2021, 8, 1⟩ .weitereTherapie false 1 9 0 = some true := by decide +kernel
+example : hospizDauerImRahmen ⟨2026, 1, 1⟩ .sterbebegleitung true 1 1 0 = some true := by decide +kernel
+example : beendigungAufAntragMoeglich ⟨2021, 8, 1⟩ true .nein = some .ja := by decide +kernel
+example : formellErfuellt { muster with monate := 1 } = true ∧ formellErfuellt { muster with monate := 3 } = true ∧
+    formellErfuellt { muster with monate := 0 } = false ∧ formellErfuellt { muster with monate := 4 } = false := by decide +kernel
 
 end AustrianLawLean.OoeLVBG.Familienfreistellung

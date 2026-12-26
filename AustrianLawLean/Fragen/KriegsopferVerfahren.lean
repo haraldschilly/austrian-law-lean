@@ -14,42 +14,43 @@ namespace AustrianLawLean.Fragen.KriegsopferVerfahren
 
 open AustrianLawLean.KOVG AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** Ich beziehe als Witwe eine Rente nach dem KOVG.
-Bin ich trotzdem in der Versicherung der Kriegshinterbliebenen, wenn ich schon über meinen Beruf bei einem Träger der gesetzlichen
-Krankenversicherung versichert bin?
-**Antwort:** Nein. Wer auf Grund anderer Vorschriften bei einem Träger der gesetzlichen Krankenversicherung versichert ist, ist von der
-Versicherung der Kriegshinterbliebenen ausgenommen (§ 70 KOVG). -/
-theorem frage_doppelt_versichert :
+/-- **Frage:** Sie beziehen in Österreich eine Witwenrente nach dem Kriegsopferversorgungsgesetz und sind schon über Ihren Beruf bei
+einem Träger der gesetzlichen Krankenversicherung versichert. Sind Sie trotzdem in der Krankenversicherung der
+Kriegshinterbliebenen?
+**Antwort:** Nein. Wer schon nach anderen Vorschriften bei einem solchen Träger versichert ist, ist in Österreich davon
+ausgenommen. -/
+theorem frage_kovg_doppelt_versichert :
     Krankenversicherung.versicherung ⟨2026, 1, 1⟩ .witwe true = some .keine := by decide
 
-/-- **Frage:** Wir sind zwei versicherte Hinterbliebene in einem Haushalt. Zahlt jeder den Beitrag?
-**Antwort:** Nein. Gehören mehrere Versicherte einem Haushalt an, leistet nur der Hauptversicherte den Beitrag (§ 74 Abs 1
-KOVG). -/
+/-- **Frage:** Sie leben in Österreich mit einer zweiten nach dem Kriegsopferversorgungsgesetz versicherten Person in einem Haushalt
+und sind nicht die Hauptversicherte. Zahlen Sie einen eigenen Beitrag?
+**Antwort:** Nein. Leben mehrere Versicherte in einem Haushalt, zahlt in Österreich nur die hauptversicherte Person. -/
 theorem frage_zwei_im_haushalt :
-    Krankenversicherung.beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 false = some 0 := by decide
+    Krankenversicherung.beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 true false = some 0 := by decide
 
-/-- **Frage:** Ich bin ohne Grund nicht zu einer stationären ärztlichen Untersuchung erschienen und wurde nie auf die Folgen hingewiesen.
-Darf die Rente eingestellt werden?
-**Antwort:** Nein. § 62 KOVG verlangt, dass auf die Folgen nachweislich aufmerksam gemacht wurde. -/
+/-- **Frage:** Sie sind in Österreich ohne Grund nicht zu einer stationären Untersuchung für Ihre Kriegsopferrente erschienen und
+wurden nie auf die Folgen hingewiesen. Darf die Rente deshalb eingestellt werden?
+**Antwort:** Nein. In Österreich müssen Sie vorher nachweislich auf die Folgen aufmerksam gemacht worden sein. -/
 theorem frage_ohne_belehrung :
     Auszahlung.darfEingestellt ⟨2026, 1, 1⟩ ⟨.stationaer, true, .nein, false, .ja, .ja⟩ = some .nein := by decide
 
-/-- **Frage:** Ich bekomme 800 Euro Rentengebührnisse, darin 20 Euro Kleider- und Wäschepauschale. Bekomme ich im Mai die vollen
-800 Euro als Sonderzahlung?
-**Antwort:** Nein, es sind 780 Euro. Am 1. Mai und 1. Oktober gibt es eine Sonderzahlung in Höhe der Rentengebührnisse, aber ohne
-das Kleider- und Wäschepauschale (§ 109 KOVG). -/
-theorem frage_sonderzahlung :
+/-- **Frage:** Sie bekommen in Österreich 800 Euro Rentengebührnisse nach dem Kriegsopferversorgungsgesetz, darin 20 Euro Kleider-
+und Wäschepauschale. Bekommen Sie im Mai 800 Euro Sonderzahlung?
+**Antwort:** Nein, es sind 780 Euro. In Österreich zählt das Kleider- und Wäschepauschale bei der Sonderzahlung nicht mit. -/
+theorem frage_kovg_sonderzahlung :
     Auszahlung.sonderzahlungCent ⟨2026, 5, 1⟩ true false 80000 2000 = some 78000 := by decide
 
-/-- **Frage:** Mein Bescheid über meinen Versorgungsanspruch wurde mir am 6. März 2026 zugestellt. Ist meine Beschwerde vom 18. April noch rechtzeitig?
-**Antwort:** Nein. Die sechs Wochen enden am Freitag, dem 17. April 2026 (§ 93 Abs 3 KOVG). -/
-theorem frage_beschwerde_frist :
+/-- **Frage:** Ein österreichischer Bescheid über Ihren Versorgungsanspruch als Kriegsopfer wurde Ihnen am 6. März 2026 zugestellt. Ist
+Ihre Beschwerde vom 18. April 2026 noch rechtzeitig?
+**Antwort:** Nein. In Österreich endet die Frist von sechs Wochen hier am Freitag, dem 17. April 2026. -/
+theorem frage_kovg_beschwerde_frist :
     Verfahren.fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 18⟩ true .beschwerde false = some .nein := by decide +kernel
 
-/-- **Frage:** Ein Bescheid wird nach Jahren von Amts wegen zu meinen Gunsten abgeändert. Bekomme ich alles ab der
-Fälligkeit nachgezahlt?
-**Antwort:** Nein, höchstens für drei Jahre vor dem neuen Bescheid; gerechnet von der Erlassung dieses Bescheides (§ 86 Abs 4 KOVG). -/
-theorem frage_nachzahlung :
+/-- **Frage:** Die österreichische Behörde ändert am 10. Mai 2026 von sich aus einen alten Bescheid über Ihre Kriegsopferrente zu Ihren
+Gunsten ab. Die Ansprüche waren seit 2015 fällig. Bekommen Sie alles seit 2015 nachgezahlt?
+**Antwort:** Nein, in Österreich geht die Nachzahlung höchstens drei Jahre zurück, gerechnet ab dem neuen Bescheid. Was in diesen
+drei Jahren fällig war, wird ab der Fälligkeit nachgezahlt. -/
+theorem frage_kovg_nachzahlung :
     Verfahren.nachzahlungAb ⟨2015, 1, 1⟩ ⟨2026, 5, 10⟩ = some ⟨2023, 5, 10⟩ := by decide
 
 end AustrianLawLean.Fragen.KriegsopferVerfahren

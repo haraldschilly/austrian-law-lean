@@ -15,9 +15,10 @@ Nr. 152/1957, Gesetzesnummer `10008166`: § 62 (`NOR12094356`), § 64 (`NOR40249
 ## Geltungsbeginn
 
 § 62 laut RIS seit 1. 7. 1967, § 64a seit 1. 7. 2005, § 67 seit 1. 1. 2002 (§ 115 Abs 6),
-§ 89 Abs 1 zweiter Satz seit 1. 1. 2020, § 98 seit 1. 1. 2003, § 100 seit 1. 1. 2002, § 109 seit 1. 1. 1992. Für frühere
-Tage geben die Funktionen mit Stichtag `none` (`nachzahlungAusgeschlossen`, `bemessungsMde`, `elternEinkommenZusatz`,
-`nachAnrechnungCent`, `innehaltenLebensbestaetigung`, die `teilbetrag…`-Rechnungen prüfen keinen); die früheren Fassungen sind nicht verglichen. Der Kalender von § 65 (keine Datumsangabe
+§ 89 Abs 1 erster Satz seit 1. 1. 2003 (§ 115 Abs 7), sein zweiter Satz seit 1. 1. 2020 (Abs 18), § 98 seit 1. 1. 2003, § 100
+seit 1. 1. 2002, § 109 seit 1. 1. 1992. Für frühere Tage geben die Funktionen mit Stichtag `none`; die früheren Fassungen sind nicht
+verglichen. Keinen Stichtag prüfen `nachzahlungAusgeschlossen`, `mitOfg`, `bemessungsMde`, `elternEinkommenZusatz`,
+`nachAnrechnungCent` und `innehaltenLebensbestaetigung`. Der Kalender von § 65 (keine Datumsangabe
 im Wortlaut, Fassung seit 1957) wird ohne Stichtag gerechnet.
 
 Zitate:
@@ -61,7 +62,6 @@ das Modell vergleicht die beiden Gesamtbeträge; bei Gleichstand bleibt die Rege
 
 * § 64 Abs 2 und 3 (Gebührenfreiheit, Zustellgebühren); § 64 Abs 1 (Einkommensteuerfreiheit); § 98 Abs 1 Satz 1 (Barzahlung
   über die Postsparkasse).
-* § 89 Abs 1 Satz 2 (vorläufige Zuweisung zur ÖGK) nur als Verweis auf § 26 Abs 2.
 * § 100 Abs 1 (inländischer Zahlungsempfänger, Beglaubigung), Abs 3 Satz 1 und 2 (Aufforderung und Frist): nur die Folge.
 * Ob die Sonderzahlung wie die laufende Rente auf den vorhergehenden Werktag vorgezogen wird (§ 66 Abs 2 nennt nur den
   „Fälligkeitstag“ der Renten): offen, nicht gerechnet.
@@ -74,7 +74,7 @@ das Modell vergleicht die beiden Gesamtbeträge; bei Gleichstand bleibt die Rege
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen`
+-- Modultabelle: §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `kovg_mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen`
 namespace AustrianLawLean.KOVG.Auszahlung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
@@ -123,7 +123,7 @@ theorem belehrung_noetig (s : Datum) (m : Mitwirkung) (hs : Datum.lt s ⟨1967, 
   simp [darfEingestellt, hs, h]
 
 /-- § 62: die Fälle: triftiger Grund, Belehrung, Unzumutbarkeit, Unerlässlichkeit je nach Art des Auftrags. -/
-theorem mitwirkung_faelle :
+theorem kovg_mitwirkung_faelle :
     darfEingestellt ⟨2026, 1, 1⟩ ⟨.stationaer, true, .nein, true, .ja, .ja⟩ = some .ja ∧
     darfEingestellt ⟨2026, 1, 1⟩ ⟨.stationaer, true, .ja, true, .ja, .ja⟩ = some .nein ∧
     darfEingestellt ⟨2026, 1, 1⟩ ⟨.stationaer, true, .nein, false, .ja, .ja⟩ = some .nein ∧
@@ -157,7 +157,7 @@ def rundeCent (stichtag : Datum) (cent : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then none else some (Witwenrente.runden10 cent)
 
 /-- § 67: die Grenze bei fünf Cent. -/
-theorem rundung_grenze :
+theorem kovg_rundung_grenze :
     rundeCent ⟨2026, 1, 1⟩ 12344 = some 12340 ∧ rundeCent ⟨2026, 1, 1⟩ 12345 = some 12350 ∧
     rundeCent ⟨2026, 1, 1⟩ 12340 = some 12340 ∧ rundeCent ⟨2001, 12, 31⟩ 12345 = none := by decide
 
@@ -239,12 +239,20 @@ theorem gesamt_mde : bemessungsMde false 30 50 = 50 ∧ bemessungsMde true 30 50
 /-! ## Vorschüsse (§ 89) -/
 
 /-- § 89 Abs 1 Satz 1 KOVG: Vorschuss möglich bei nachgewiesenem dringendem Bedarf und wahrscheinlich begründetem Anspruch
-vor Abschluss des Ermittlungsverfahrens („kann“). `none` vor dem 1. 1. 2020.
+vor Abschluss des Ermittlungsverfahrens („kann“). `none` vor dem 1. 1. 2003.
 @key 10008166/p89/abs1/satz1 -/
 def vorschussMoeglich (stichtag : Datum) (bedarfNachgewiesen verfahrenLaeuft : Bool) (wahrscheinlich : Wertung) :
     Option Wertung :=
-  if Datum.lt stichtag ⟨2020, 1, 1⟩ then none
+  if Datum.lt stichtag ⟨2003, 1, 1⟩ then none
   else some (Wertung.und (Wertung.ofBool (bedarfNachgewiesen && verfahrenLaeuft)) wahrscheinlich)
+
+/-- § 89 Abs 1 Satz 2 KOVG: Unter gleichen Voraussetzungen können Beschädigte, die nicht als Versicherte einem Träger der
+Krankenversicherung angehören, vorläufig der ÖGK zugewiesen werden („können“). `none` vor dem 1. 1. 2020.
+@key 10008166/p89/abs1/satz2 -/
+def zuweisungOegkMoeglich (stichtag : Datum) (beschaedigter krankenversichert bedarfNachgewiesen verfahrenLaeuft : Bool)
+    (wahrscheinlich : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2020, 1, 1⟩ then none
+  else some (Wertung.und (Wertung.ofBool (beschaedigter && !krankenversichert && bedarfNachgewiesen && verfahrenLaeuft)) wahrscheinlich)
 
 /-- § 89 Abs 2 KOVG: Bei Anerkennung ist der Vorschuss auf die gebührenden Leistungen anzurechnen: der Restbetrag, nie
 negativ.
@@ -255,7 +263,11 @@ def nachAnrechnungCent (gebuehrt vorschuss : Nat) : Nat := gebuehrt - vorschuss
 theorem vorschuss_faelle :
     vorschussMoeglich ⟨2026, 1, 1⟩ true true .ja = some .ja ∧ vorschussMoeglich ⟨2026, 1, 1⟩ true false .ja = some .nein ∧
     vorschussMoeglich ⟨2026, 1, 1⟩ false true .ja = some .nein ∧ vorschussMoeglich ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
-    vorschussMoeglich ⟨2019, 12, 31⟩ true true .ja = none ∧
+    vorschussMoeglich ⟨2019, 12, 31⟩ true true .ja = some .ja ∧ vorschussMoeglich ⟨2002, 12, 31⟩ true true .ja = none ∧
+    zuweisungOegkMoeglich ⟨2026, 1, 1⟩ true false true true .ja = some .ja ∧
+    zuweisungOegkMoeglich ⟨2026, 1, 1⟩ true true true true .ja = some .nein ∧
+    zuweisungOegkMoeglich ⟨2026, 1, 1⟩ false false true true .ja = some .nein ∧
+    zuweisungOegkMoeglich ⟨2019, 12, 31⟩ true false true true .ja = none ∧
     nachAnrechnungCent 50000 20000 = 30000 ∧ nachAnrechnungCent 20000 50000 = 0 := by decide
 
 /-! ## Auszahlung (§§ 98, 100) -/
@@ -324,11 +336,11 @@ theorem staatsbuergerschaft_frist :
 /-- § 109 KOVG: Am 1. Mai und am 1. Oktober eine Sonderzahlung. Rentenempfänger: in Höhe der an diesem Tag zustehenden
 Rentengebührnisse ohne das Kleider- und Wäschepauschale (`gebuehrnisseCent` sind die Rentengebührnisse samt Pauschale,
 `pauschaleCent` das darin enthaltene Pauschale). Wer nur ein Taschengeld nach § 56 Abs 4 als Schwerbeschädigter bekommt, hat Anspruch, die Höhe nennt Satz 2
-nicht (`none`). Ohne beides 0. `none` auch an anderen Tagen und vor dem 1. 1. 1992.
+nicht (`none`). Ohne beides 0. `none` auch an anderen Tagen, vor dem 1. 1. 1992 und bei einem Pauschale über den Gebührnissen.
 @key 10008166/p109/t1 -/
 def sonderzahlungCent (faellig : Datum) (rentenbezug schwerbeschaedigtMitTaschengeld : Bool)
     (gebuehrnisseCent pauschaleCent : Nat) : Option Nat :=
-  if Datum.lt faellig ⟨1992, 1, 1⟩ then none
+  if Datum.lt faellig ⟨1992, 1, 1⟩ || decide (gebuehrnisseCent < pauschaleCent) then none
   else if faellig.tag == 1 && (faellig.monat == 5 || faellig.monat == 10) then
     if rentenbezug then some (gebuehrnisseCent - pauschaleCent)
     else if schwerbeschaedigtMitTaschengeld then none
@@ -338,7 +350,7 @@ def sonderzahlungCent (faellig : Datum) (rentenbezug schwerbeschaedigtMitTaschen
 /-- § 109 Satz 1: Ein im Betrag enthaltenes Pauschale erhöht die Sonderzahlung nicht. -/
 theorem pauschale_ausgenommen (s : Datum) (r t : Bool) (rente p : Nat) :
     sonderzahlungCent s r t (rente + p) p = sonderzahlungCent s r t rente 0 := by
-  simp [sonderzahlungCent]
+  simp [sonderzahlungCent, Nat.not_lt.mpr (Nat.le_add_left p rente)]
 
 /-- § 109: die Termine und die drei Fälle des Bezugs. -/
 theorem sonderzahlung_termine :
@@ -347,6 +359,12 @@ theorem sonderzahlung_termine :
     sonderzahlungCent ⟨2026, 4, 1⟩ true false 80000 0 = none ∧ sonderzahlungCent ⟨2026, 5, 2⟩ true false 80000 0 = none ∧
     sonderzahlungCent ⟨2026, 5, 1⟩ false false 80000 0 = some 0 ∧
     sonderzahlungCent ⟨2026, 5, 1⟩ false true 0 0 = none ∧
-    sonderzahlungCent ⟨1991, 10, 1⟩ true false 1 0 = none := by decide
+    sonderzahlungCent ⟨1991, 10, 1⟩ true false 1 0 = none ∧ sonderzahlungCent ⟨2026, 5, 1⟩ true false 1 2 = none := by decide
+
+/-! Grenztage und Randwerte -/
+example : vorschussMoeglich ⟨2003, 1, 1⟩ true true .ja = some .ja := by decide +kernel
+example : zuweisungOegkMoeglich ⟨2020, 1, 1⟩ true false true true .ja = some .ja := by decide +kernel
+example : sonderzahlungCent ⟨1992, 5, 1⟩ true false 100 0 = some 100 ∧ sonderzahlungCent ⟨1992, 1, 1⟩ false false 100 0 = none ∧
+    sonderzahlungCent ⟨1991, 5, 1⟩ true false 100 0 = none := by decide +kernel
 
 end AustrianLawLean.KOVG.Auszahlung

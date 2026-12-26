@@ -2,13 +2,14 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Oö. Aufzugsgesetz 1998: Anzeige, Untersagung, Benützung, Aufzugsprüfer, Altanlagen (§§ 4 bis 7, 13, 16)
+# Oö. Aufzugsgesetz 1998: Anzeige, Untersagung, Baubeginn, Aufzugsprüfer, Altanlagen (§§ 4 bis 6, 13, 16)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Oberösterreichisches Landesrecht, Fassung vom 26. Dezember 2026 (Gesetzesnummer 10000612), CC BY 4.0. § 4
-(`LOO40023728`), § 7 (`LOO40023729`), § 13 (`LOO40023730`), alle ab 1. Jänner 2023; § 5 (`LOO12009077`), § 6
-(`LOO12009078`), ab 1. Jänner 1999; § 16 (`LOO40009925`, ab 29. Dezember 2009).
+(`LOO40023728`), § 13 (`LOO40023730`), ab 1. Jänner 2023; § 5 (`LOO12009077`), § 6 (`LOO12009078`), ab 1. Jänner 1999;
+§ 16 (`LOO40009925`, ab 29. Dezember 2009). Oö. Aufzugsverordnung 2010 (Gesetzesnummer 20000603), § 1 (`LOO40019711`, ab
+1. Februar 2019). Die Benützung nach § 7 rechnet `OoeAufzG.Betrieb.benuetzung`.
 
 Zitate (wörtlich):
 * **§ 5 Abs 1:** „Im Fall einer Anzeige nach § 4 Abs. 1 hat die Behörde binnen längstens acht Wochen ab Einlangen der
@@ -19,8 +20,7 @@ Zitate (wörtlich):
   werden.“
 * **§ 6:** „Die Errichtung handbetriebener Aufzüge zur Güterbeförderung mit höchstens 20 kg Tragkraft bedarf weder einer
   Bewilligung noch einer Anzeige.“
-* **§ 7 Abs 4:** „Der Aufzug darf bis zur allfälligen Versagung der Benützungsbewilligung oder Erlassung eines
-  Untersagungsbescheides provisorisch benützt werden, wenn ein mängelfreier Abnahmebefund vorliegt.“
+* **§ 1 Z 5 Aufzugsverordnung:** „jedenfalls eine Änderung im Sinn des § 6b Abs. 2 Z 1 bis 9 der Aufzüge-Sicherheitsverordnung 2015“.
 * **§ 13 Abs 6:** „Aufzugsprüfer sind aus dem Verzeichnis zu streichen, wenn sie ihre Befugnis länger als zwei Jahre nicht
   ausgeübt“.
 * **§ 16 Abs 1:** „Nachträgliche Vorschreibungen sind nur zulässig, wenn sie zur Abwehr von Gefahren für das Leben oder die
@@ -28,7 +28,7 @@ Zitate (wörtlich):
 
 ## Annahmen und Lesarten
 
-1. **Fristende.** Die acht Wochen (§ 5 Abs 1, § 7 Abs 1) beginnen mit dem Einlangen der vollständigen Anzeige. Ob das Ende auf
+1. **Fristende.** Die acht Wochen (§ 5 Abs 1) beginnen mit dem Einlangen der vollständigen Anzeige. Ob das Ende auf
    einem Samstag, Sonntag oder Feiertag nach § 33 Abs 2 AVG rückt, ist als offene Lesart geführt: zwischen dem rechnerischen und
    dem verschobenen Tag ist das Ergebnis `offen`.
 2. **‚Darf begonnen werden‘.** Vor dem Ablauf der Frist heißt das ohne Feststellung der Behörde nein; nach dem Ablauf ohne
@@ -42,17 +42,15 @@ Zitate (wörtlich):
    unzulässig; liegt sie vor, sagt das Modell nicht schon ‚zulässig‘.
 
 6. **Anwendungsbereich** nach § 1 ist vorausgesetzt (auch die Ausnahmen des § 1 Abs 2).
-7. **§ 4 Abs 2 Satz 2.** Eine Verordnung kann näher regeln, welche wesentlichen Änderungen jedenfalls anzuzeigen sind; sie ist
-   nicht gelesen, ein `nein` gilt nur für das Gesetz.
-8. **§ 7.** Die Regeln zur Benützung betreffen Aufzüge im Anzeigeweg; für im Bauverfahren mitentschiedene Aufzüge (§ 4 Abs 4,
-   § 5 Abs 3) gilt nach § 7 Abs 2 die Bauordnung. Ob § 7 Abs 4 die provisorische Benützung schon vor der vollständigen
-   Fertigstellungsanzeige erlaubt, ist offen.
+7. **§ 4 Abs 2 Satz 2.** Die Oö. Aufzugsverordnung 2010 nennt ‚jedenfalls‘ die Änderungen des § 6b Abs 2 Z 1 bis 9 ASV 2015; ob eine
+   Änderung darunter fällt, ist Eingabe (`asvFall`). Die Fassungen der Verordnung vor dem 1. Februar 2019 sind nicht gelesen (dann
+   `offen`, wenn das Gesetz selbst nicht schon ‚wesentlich‘ sagt).
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Jänner 1999 (§ 19 Abs 1); vor diesem Tag geben die Funktionen `none`. §§ 4 und 7 lauten seit 1. Jänner
+Das Gesetz gilt seit 1. Jänner 1999 (§ 19 Abs 1); vor diesem Tag geben die Funktionen `none`. § 4 lautet seit 1. Jänner
 2023 (LGBl. Nr. 111/2022) um die Einbringung in Papier oder elektronisch ergänzt (§ 4 Abs 5 bis 7); die Regeln über Anzeige,
-wesentliche Änderung, Untersagung und Benützung waren in der Fassung bis 31. Dezember 2022 (`LOO12009076`, `LOO12009079`)
+wesentliche Änderung und Untersagung waren in der Fassung bis 31. Dezember 2022 (`LOO12009076`)
 dieselben. Die Funktionen `pruefervoraussetzungen` und `nachtraeglicheVorschreibung` prüfen keinen Stichtag. Die Fassung des § 13 davor (`LOO40017941`) führte das Verzeichnis anders (Amtliche Linzer Zeitung statt Internet),
 die Qualifikationen und die Streichung waren gleich. § 16 Abs 1a (Verordnung über die sicherheitstechnische Prüfung, seit
 29. Dezember 2009) steht in `OoeAufzG.Sicherheitspruefung`.
@@ -69,20 +67,19 @@ Keine bekannt.
 
 ## Befunde
 
-* Ist die vollständige Fertigstellungsanzeige eingelangt und der Abnahmebefund mängelfrei, darf der Aufzug schon vor dem Ablauf der
-  acht Wochen provisorisch benützt werden, solange die Behörde nicht untersagt (§ 7 Abs 4, `befund_nie_verboten`).
-* Eine Änderung der Zahl der Haltestellen ist in Oberösterreich auch dann wesentlich, wenn Haltestellen wegfallen.
+* Eine Änderung der Zahl der Haltestellen ist in Oberösterreich auch dann wesentlich, wenn Haltestellen wegfallen
+  (`haltestellen_immer_wesentlich`).
 
 ## Nicht modelliert
 
-* § 4 Abs 3 und 5 bis 7 (Beilagen, Einbringung), § 5 Abs 1 Satz 2 (Auflagen) und Abs 3, § 7 Abs 2 (Bauordnung).
+* § 4 Abs 3 und 5 bis 7 (Beilagen, Einbringung), § 5 Abs 1 Satz 2 (Auflagen) und Abs 3, § 7 (siehe `OoeAufzG.Betrieb`).
 * § 13 Abs 2, 3, 5, 7 und 8 (Berufsanerkennung, Nachweise, Verzeichnisse, persönliche Prüfung), § 16 Abs 2 und 3.
 * Die inhaltliche Prüfung nach § 3 (ob untersagt werden muss).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 7, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Benützung, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `befund_nie_verboten`
+-- Modultabelle: §§ 4 bis 6, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Baubeginn, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `haltestellen_immer_wesentlich`
 
 namespace AustrianLawLean.OoeAufzG.Verfahren
 
@@ -119,11 +116,14 @@ structure Massnahme where
   sicherheit : Wertung
   /-- Ob sie den Verwendungszweck betrifft. -/
   verwendungszweck : Bool
+  /-- Ob sie eine Änderung nach § 6b Abs 2 Z 1 bis 9 ASV 2015 ist (§ 1 Z 5 Oö. Aufzugsverordnung 2010). -/
+  asvFall : Bool
 
-/-- § 4 Abs 2: wesentlich, wenn eine der drei Voraussetzungen vorliegt. -/
+/-- § 4 Abs 2: wesentlich, wenn eine der drei Voraussetzungen vorliegt oder die Verordnung die Änderung jedenfalls so einordnet. -/
 def wesentlich (tag : Datum) (m : Massnahme) : Option Wertung :=
   if tag.lt inKraft then none
-  else some (Wertung.oder (Wertung.ofBool (m.haltestellen || m.verwendungszweck)) m.sicherheit)
+  else some (Wertung.oder (Wertung.oder (Wertung.ofBool (m.haltestellen || m.verwendungszweck)) m.sicherheit)
+    (if m.asvFall then (if tag.lt ⟨2019, 2, 1⟩ then .offen else .ja) else .nein))
 
 /-! ## Die achtwöchige Untersagungsfrist (§ 5 Abs 1 und 2, § 7 Abs 1) -/
 
@@ -150,35 +150,6 @@ def untersagungFristgerecht (einlangen abfertigung : Datum) : Option Wertung :=
 def baubeginn (einlangen tag : Datum) (untersagt feststellung : Bool) : Option Wertung :=
   if einlangen.lt inKraft then none
   else some (if untersagt then .nein else if feststellung then .ja else Wertung.nicht (inDerFrist einlangen tag))
-
-/-! ## Benützung (§ 7 Abs 1, 3 und 4) -/
-
-/-- Ergebnis der Benützungsfrage. -/
-inductive Benuetzung where
-  /-- Die Behörde hat untersagt, oder es fehlt an der Voraussetzung. -/
-  | verboten
-  /-- § 7 Abs 4: provisorisch bis zur Versagung oder Untersagung. -/
-  | provisorisch
-  /-- § 7 Abs 1: endgültig erlaubt, weil die Frist ohne Untersagung abgelaufen ist oder die Behörde das Fehlen von Gründen
-      festgestellt hat. -/
-  | erlaubt
-  /-- Der Ablauf der Frist steht nicht fest, oder die provisorische Benützung vor der Anzeige ist nicht geklärt. -/
-  | offen
-  deriving DecidableEq, Repr
-
-/-- § 7 Abs 1, 3 und 4. `einlangen` ist `none`, wenn die Fertigstellungsanzeige noch nicht vollständig belegt ist (dazu gehört
-    der Befund über die Abnahmeprüfung). `befundMaengelfrei` erlaubt die provisorische Benützung. -/
-def benuetzung (einlangen : Option Datum) (tag : Datum) (untersagt feststellung befundMaengelfrei : Bool) : Option Benuetzung :=
-  if tag.lt inKraft then none
-  else some (
-    if untersagt then .verboten
-    else match einlangen with
-      | none => if befundMaengelfrei then .offen else .verboten
-      | some e =>
-        if tag.lt e then (if befundMaengelfrei then .offen else .verboten)
-        else if feststellung || inDerFrist e tag == .nein then .erlaubt
-        else if befundMaengelfrei then .provisorisch
-        else if inDerFrist e tag == .offen then .offen else .verboten)
 
 /-! ## Aufzugsprüfer (§ 13 Abs 1, 2 und 6) -/
 
@@ -234,9 +205,9 @@ theorem ohne_verfahren_nur_bei_kleinem_gueteraufzug (tag : Datum) (h n : Bool) (
     · split at hv <;> simp at hv
 
 /-- § 4 Abs 2: Eine Änderung der Haltestellen ist unabhängig von der Wertung zur Sicherheit wesentlich. -/
-theorem haltestellen_immer_wesentlich (tag : Datum) (w : Wertung) (z : Bool) (h : tag.lt inKraft = false) :
-    wesentlich tag ⟨true, w, z⟩ = some .ja := by
-  cases w <;> simp [wesentlich, h, Wertung.oder, Wertung.ofBool]
+theorem haltestellen_immer_wesentlich (tag : Datum) (w : Wertung) (z a : Bool) (h : tag.lt inKraft = false) :
+    wesentlich tag ⟨true, w, z, a⟩ = some .ja := by
+  cases w <;> cases a <;> cases htag : tag.lt ⟨2019, 2, 1⟩ <;> simp [wesentlich, h, htag, Wertung.oder, Wertung.ofBool]
 
 /-- § 5 Abs 1 und 2: Am selben Tag ist nie beides sicher, dass die Untersagung noch rechtzeitig ist und dass mit dem Bau
     begonnen werden darf, weil die Frist abgelaufen ist. -/
@@ -247,15 +218,6 @@ theorem untersagung_und_baubeginn_nie_beide_sicher (e t : Datum) (h : e.lt inKra
   intro hu
   rw [hu]; decide
 
-/-- § 7 Abs 4: Mit mängelfreiem Befund und ohne Untersagung sagt das Modell nie ‚verboten‘. -/
-theorem befund_nie_verboten (e : Option Datum) (t : Datum) (f : Bool) (h : t.lt inKraft = false) :
-    benuetzung e t false f true ≠ some .verboten := by
-  unfold benuetzung
-  cases e with
-  | none => simp [h]
-  | some e => simp [h]; repeat' split
-              all_goals simp
-
 /-- § 13 Abs 1: Mehr Praxis schadet nie. -/
 theorem pruefer_monoton (b : Befaehigung) (p q : Nat) (a : Bool) (h : pruefervoraussetzungen b p a = true) (hq : p ≤ q) :
     pruefervoraussetzungen b q a = true := by
@@ -264,17 +226,19 @@ theorem pruefer_monoton (b : Befaehigung) (p q : Nat) (a : Bool) (h : pruefervor
 
 /-! ## Beispiele -/
 
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 1, 1⟩ false false true = some .offen := by decide
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 1, 1⟩ false true false = some .verboten := by decide
 
 example : verfahren ⟨2027, 1, 1⟩ true true 20 false = some .ohneVerfahren := by decide
 example : verfahren ⟨2027, 1, 1⟩ true true 21 false = some .anzeige := by decide
 example : verfahren ⟨2027, 1, 1⟩ false true 10 false = some .anzeige := by decide
 example : verfahren ⟨2027, 1, 1⟩ true false 10 true = some .imBauverfahren := by decide
 example : verfahren ⟨1998, 12, 31⟩ true true 10 false = none := by decide
-example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .offen, false⟩ = some .offen := by decide
-example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .nein, false⟩ = some .nein := by decide
-example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .nein, true⟩ = some .ja := by decide
+example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .offen, false, false⟩ = some .offen := by decide
+example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .nein, false, false⟩ = some .nein := by decide
+example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .nein, true, false⟩ = some .ja := by decide
+
+example : wesentlich ⟨2027, 1, 1⟩ ⟨false, .nein, false, true⟩ = some .ja := by decide
+example : wesentlich ⟨2019, 1, 31⟩ ⟨false, .nein, false, true⟩ = some .offen := by decide
+example : wesentlich ⟨2019, 1, 31⟩ ⟨true, .nein, false, true⟩ = some .ja := by decide
 
 -- Anzeige vollständig am Montag, 4. Jänner 2027: acht Wochen später ist Montag, 1. März 2027.
 example : fristEnde ⟨2027, 1, 4⟩ = ⟨2027, 3, 1⟩ := by decide +kernel
@@ -292,16 +256,7 @@ example : untersagungFristgerecht ⟨2027, 1, 9⟩ ⟨2027, 3, 9⟩ = some .nein
 example : untersagungFristgerecht ⟨2020, 2, 3⟩ ⟨2020, 4, 30⟩ = some .offen := by decide +kernel
 example : untersagungFristgerecht ⟨2020, 2, 3⟩ ⟨2020, 3, 30⟩ = some .ja := by decide +kernel
 
-example : benuetzung none ⟨2027, 1, 1⟩ false false true = some .offen := by decide
-example : benuetzung none ⟨2027, 1, 1⟩ false false false = some .verboten := by decide
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ false false false = some .verboten := by decide +kernel
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ false false true = some .provisorisch := by decide +kernel
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 3, 2⟩ false false false = some .erlaubt := by decide +kernel
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 3, 2⟩ true false true = some .verboten := by decide +kernel
-example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ false true false = some .erlaubt := by decide +kernel
 
-example : benuetzung (some ⟨2027, 1, 9⟩) ⟨2027, 3, 8⟩ false false false = some .offen := by decide +kernel
-example : benuetzung (some ⟨2020, 2, 3⟩) ⟨2027, 1, 1⟩ false false false = some .erlaubt := by decide +kernel
 example : baubeginn ⟨2020, 2, 3⟩ ⟨2027, 1, 1⟩ false false = some .ja := by decide +kernel
 example : pruefervoraussetzungen .htl 36 false = true := by decide
 example : pruefervoraussetzungen .htl 35 false = false := by decide
@@ -315,5 +270,8 @@ example : zuStreichen ⟨2026, 5, 1⟩ ⟨2026, 5, 2⟩ false true = some true :
 example : nachtraeglicheVorschreibung ⟨1998, 12, 31⟩ .nein = some .nein := by decide
 example : nachtraeglicheVorschreibung ⟨1998, 12, 31⟩ .ja = some .offen := by decide
 example : nachtraeglicheVorschreibung ⟨1999, 1, 1⟩ .nein = none := by decide
+
+/-! Grenztage und Randwerte -/
+example : wesentlich ⟨2019, 2, 1⟩ ⟨false, .nein, false, true⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.OoeAufzG.Verfahren

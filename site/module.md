@@ -2497,10 +2497,10 @@
 | [`KommStG/Kommunalsteuer.lean`](AustrianLawLean/KommStG/Kommunalsteuer.lean) | §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460` |
 | [`KommStG/SteuerAllaussagen.lean`](AustrianLawLean/KommStG/SteuerAllaussagen.lean) | § 9 KommStG 1993 für alle Bemessungsgrundlagen | `steuer_null_gdw`, `steuer_luecke`, `aufteilung` |
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
-| [`KOVG/Auszahlung.lean`](AustrianLawLean/KOVG/Auszahlung.lean) | §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen` |
+| [`KOVG/Auszahlung.lean`](AustrianLawLean/KOVG/Auszahlung.lean) | §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `kovg_mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen` |
 | [`KOVG/Elternrente.lean`](AustrianLawLean/KOVG/Elternrente.lean) | §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `kovg_mindestbetrag_grenze`, `ohne_einkommen` |
 | [`KOVG/Frist.lean`](AustrianLawLean/KOVG/Frist.lean) | KOVG, Fristen über die Unterbrechung 2020 | `raender` |
-| [`KOVG/Krankenversicherung.lean`](AustrianLawLean/KOVG/Krankenversicherung.lean) | §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `gruppen`, `hauptversicherter_faelle`, `anzeige_faelle` |
+| [`KOVG/Krankenversicherung.lean`](AustrianLawLean/KOVG/Krankenversicherung.lean) | §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `kovg_gruppen`, `hauptversicherter_faelle`, `kovg_anzeige_faelle` |
 | [`KOVG/Leistungsbeginn.lean`](AustrianLawLean/KOVG/Leistungsbeginn.lean) | §§ 51 bis 55b, 61, 66 KOVG, VwGH 89/09/0115 | `spaeter_antrag`, `kovg_rueckersatz_grenzen`, `kovg_auszahlung_beispiele`, `kovg_zahlung_bis_monatsende` |
 | [`KOVG/Leistungsbetrag.lean`](AustrianLawLean/KOVG/Leistungsbetrag.lean) | §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege` |
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
@@ -2998,7 +2998,7 @@
 | [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
-| [`OoeAufzG/Verfahren.lean`](AustrianLawLean/OoeAufzG/Verfahren.lean) | §§ 4 bis 7, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Benützung, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `befund_nie_verboten` |
+| [`OoeAufzG/Verfahren.lean`](AustrianLawLean/OoeAufzG/Verfahren.lean) | §§ 4 bis 6, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Baubeginn, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `haltestellen_immer_wesentlich` |
 | [`OoeAWG/Anzeige.lean`](AustrianLawLean/OoeAWG/Anzeige.lean) | § 23 Abs 3, 4, 6 Oö AWG 2009 | `fristEnde`, `untersagungRechtzeitig`, `beginnDarf`, `wirksamkeitEnde` |
 | [`OoeAWG/Gemeinde.lean`](AustrianLawLean/OoeAWG/Gemeinde.lean) | §§ 5 Abs 8, 6 Abs 3 und 4, 18 Abs 1 und 10, 21 Abs 2 Oö AWG 2009 | `meldungRechtzeitig`, `genehmigung`, `gebuehrPflichtig`, `gebuehrBeginn`, `abbruchMeldepflichtig` |
 | [`OoeAWG/Sammlung.lean`](AustrianLawLean/OoeAWG/Sammlung.lean) | § 5 Abs 2, 3 und 5 Oö AWG 2009 | `hausabfallAbstand`, `biotonneAbstand`, `gewerbeAbstand` |
@@ -3044,9 +3044,9 @@
 | [`OoeLVBG/Abfertigung.lean`](AustrianLawLean/OoeLVBG/Abfertigung.lean) | §§ 51 Abs 6 und 7, 56 OÖ LVBG, Abfertigung und Ausschlussfristen | `monatsbezuege_stufen`, `selbstkuendigung_mit_kind` |
 | [`OoeLVBG/Arbeitszeit.lean`](AustrianLawLean/OoeLVBG/Arbeitszeit.lean) | §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ooe_ausnahmen_dienstzeit` |
 | [`OoeLVBG/Ausbildungskosten.lean`](AustrianLawLean/OoeLVBG/Ausbildungskosten.lean) | § 59 Oö. LVBG (Ersatz der Ausbildungskosten, Sechzigstel, Ausnahmen) | `sechzigstel_grenzen`, `bezuege_nur_schwelle` |
-| [`OoeLVBG/Auszahlung.lean`](AustrianLawLean/OoeLVBG/Auszahlung.lean) | §§ 20, 21, 21a, 21b OÖ LVBG, Auszahlung, Verjährung, Übergenuss | `auszahltag_beispiele`, `unterbrechung_beispiele` |
+| [`OoeLVBG/Auszahlung.lean`](AustrianLawLean/OoeLVBG/Auszahlung.lean) | §§ 20, 21, 21a, 21b OÖ LVBG, Auszahlung, Verjährung, Übergenuss | `auszahltag_beispiele`, `ooe_lvbg_unterbrechung_beispiele` |
 | [`OoeLVBG/Dienstverhinderung.lean`](AustrianLawLean/OoeLVBG/Dienstverhinderung.lean) | § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `ooe_anspruchstage_grenzen`, `ooe_gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung` |
-| [`OoeLVBG/Familienfreistellung.lean`](AustrianLawLean/OoeLVBG/Familienfreistellung.lean) | §§ 47a, 47b, 49a OÖ LVBG, Familienhospiz, Früh- und Pflegekarenz | `hospiz_grenzen`, `pflegekarenz_voraussetzungen` |
+| [`OoeLVBG/Familienfreistellung.lean`](AustrianLawLean/OoeLVBG/Familienfreistellung.lean) | §§ 47a, 47b, 49a OÖ LVBG, Familienhospiz, Früh- und Pflegekarenz | `ooe_lvbg_hospiz_grenzen`, `pflegekarenz_voraussetzungen` |
 | [`OoeLVBG/Freistellungen.lean`](AustrianLawLean/OoeLVBG/Freistellungen.lean) | § 50 Oö. LVBG (Pflegefreistellung, zweite Woche, Umrechnung) | `zweite_woche`, `zwoelftes_jahr_offen`, `umrechnen_grenzen` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
 | [`OoeLVBG/Ueberstunden.lean`](AustrianLawLean/OoeLVBG/Ueberstunden.lean) | §§ 24, 25 OÖ LVBG, Überstunden und Rufbereitschaft | `sonntag_grenze`, `teilzeit_grenze` |

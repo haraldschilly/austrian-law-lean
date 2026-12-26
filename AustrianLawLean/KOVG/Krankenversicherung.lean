@@ -14,7 +14,8 @@ Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 §§ 68, 73, 74 Abs 6 und 75 in der heutigen Fassung seit 1. 1. 2020 (§ 115 Abs 18), §§ 69 Abs 2, 71 Abs 2 zweiter Satz
-und 74 Abs 5 erster Satz seit 1. 1. 2003 (§ 115 Abs 7). Die Funktionen geben vor dem 1. 1. 2020 `none`. § 74 Abs 1 hat in
+und 74 Abs 5 erster Satz seit 1. 1. 2003 (§ 115 Abs 7). Die Funktionen mit Stichtag geben vor dem 1. 1. 2020 `none`;
+`teilbetragHundertstelCent` und `teilbetragTermine` prüfen keinen. § 74 Abs 1 hat in
 der Vergangenheit mehrmals gewechselt (§ 115 Abs 3, 8, 12); die früheren Sätze sind nicht gerechnet.
 
 Zitate:
@@ -64,7 +65,7 @@ die Personen der §§ 68 und 69 sind entsprechend zu lesen. (3) Bei einer Anzeig
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `gruppen`, `hauptversicherter_faelle`, `anzeige_faelle`
+-- Modultabelle: §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `kovg_gruppen`, `hauptversicherter_faelle`, `kovg_anzeige_faelle`
 namespace AustrianLawLean.KOVG.Krankenversicherung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
@@ -93,7 +94,8 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- §§ 68, 69 Abs 1 und 70 KOVG: Pflichtversichert, freiwillig beitrittsfähig oder ausgeschlossen. Wer auf Grund anderer
-gesetzlicher Vorschriften krankenversichert ist (`andersVersichert`), ist ausgenommen (§ 70). `none` vor dem 1. 1. 2020.
+gesetzlicher Vorschriften bei einem Träger der gesetzlichen Krankenversicherung versichert ist (`andersVersichert`), ist ausgenommen
+(§ 70). `none` vor dem 1. 1. 2020.
 @key 10008166/p68/t1
 @key 10008166/p68/z1
 @key 10008166/p68/z2
@@ -111,7 +113,7 @@ def versicherung (stichtag : Datum) (p : Person) (andersVersichert : Bool) : Opt
     | .pflegeperson a b c d => some (if a && b && c && d then .freiwillig else .keine)
 
 /-- §§ 68 bis 70: je Gruppe ein Fall; eine andere Versicherung schließt aus. -/
-theorem gruppen :
+theorem kovg_gruppen :
     versicherung ⟨2026, 1, 1⟩ .witwe false = some .pflicht ∧ versicherung ⟨2026, 1, 1⟩ .waise true = some .keine ∧
     versicherung ⟨2026, 1, 1⟩ (.angehoeriger true) false = some .freiwillig ∧
     versicherung ⟨2026, 1, 1⟩ (.angehoeriger false) false = some .keine ∧
@@ -166,16 +168,18 @@ theorem beginn_ende_grenzen :
 /-! ## Beiträge (§§ 73, 74) -/
 
 /-- § 74 Abs 1 Satz 1 KOVG: der Beitrag der Pflichtversicherten: 3,9 vH der gebührenden Hinterbliebenenrente, in
-Tausendsteln eines Cents (keine Rundung im Text). `hauptversicherter`: bei gemeinsamem Haushalt leistet nur er.
+Tausendsteln eines Cents (keine Rundung im Text). Gehören mehrere Versicherte einem gemeinsamen Haushalt an
+(`mehrereImHaushalt`), leistet nur der Hauptversicherte (`hauptversicherter`, Abs 3); wer allein versichert lebt, zahlt selbst.
 @key 10008166/p74/abs1 -/
-def beitragPflichtTausendstelCent (stichtag : Datum) (renteCent : Nat) (hauptversicherter : Bool) : Option Nat :=
-  if Datum.lt stichtag stand then none else some (if hauptversicherter then renteCent * 39 else 0)
+def beitragPflichtTausendstelCent (stichtag : Datum) (renteCent : Nat) (mehrereImHaushalt hauptversicherter : Bool) : Option Nat :=
+  if Datum.lt stichtag stand then none else some (if mehrereImHaushalt && !hauptversicherter then 0 else renteCent * 39)
 
-/-- § 74 Abs 1 Satz 2: im gemeinsamen Haushalt zahlt nur die Hauptversicherte. -/
+/-- § 74 Abs 1 Satz 2: im gemeinsamen Haushalt zahlt nur die Hauptversicherte; wer allein lebt, zahlt selbst. -/
 theorem haushalt_ein_beitrag :
-    beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 true = some 3900000 ∧
-    beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 false = some 0 ∧
-    beitragPflichtTausendstelCent ⟨2019, 12, 31⟩ 100000 true = none := by decide
+    beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 true true = some 3900000 ∧
+    beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 true false = some 0 ∧
+    beitragPflichtTausendstelCent ⟨2026, 1, 1⟩ 100000 false false = some 3900000 ∧
+    beitragPflichtTausendstelCent ⟨2019, 12, 31⟩ 100000 true true = none := by decide
 
 /-- § 74 Abs 2 KOVG mit den Anmerkungen des RIS: Monatsbeitrag in Cent, den der Beschädigte in der freiwilligen
 Versicherung für den Hauptversicherten (`haupt`) oder einen Zusatzversicherten entrichtet. 2020 bis 2026, sonst `none`.
@@ -250,7 +254,7 @@ def ersatzpflicht (stichtag : Datum) (unterlassen ursaechlich : Bool) (ohneVersc
     (Wertung.nicht (Wertung.und ohneVerschulden gutglaeubig)))
 
 /-- § 74 Abs 5: die Frist von 14 Tagen am Rand und der Ersatz. -/
-theorem anzeige_faelle :
+theorem kovg_anzeige_faelle :
     anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = some .offen ∧
     ersatzpflicht ⟨2026, 1, 1⟩ true true .nein .ja = some .ja ∧
@@ -274,5 +278,8 @@ def teilbetragTermine (jahr : Nat) : List Datum := [⟨jahr, 4, 1⟩, ⟨jahr, 1
 
 /-- § 73 Abs 1: Termine. -/
 theorem termine_zwei : teilbetragTermine 2026 = [⟨2026, 4, 1⟩, ⟨2026, 10, 1⟩] := by decide
+
+/-! Grenztage und Randwerte -/
+example : beitragPflichtTausendstelCent ⟨2020, 1, 1⟩ 100 false true = some 3900 := by decide +kernel
 
 end AustrianLawLean.KOVG.Krankenversicherung

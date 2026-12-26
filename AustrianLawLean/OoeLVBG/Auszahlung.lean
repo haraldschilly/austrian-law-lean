@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ARG.Feiertage
 
@@ -44,13 +45,15 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 21a (Justiz, 
 * **Zahltag.** Fällt der 15. auf Samstag, Sonntag oder Feiertag, wird am Arbeitstag davor ausbezahlt
   (`auszahltag_beispiele`).
 * **Unterbrechung der Verjährung fällt weg**, wenn nach einer Ablehnung oder nach zwölf Monaten Schweigen nicht binnen drei Monaten
-  geklagt wird (`unterbrechung_beispiele`).
+  geklagt wird (`ooe_lvbg_unterbrechung_beispiele`).
 
 ## Lesarten
 
 * **Arbeitstag**: nicht Samstag, Sonntag oder Feiertag (`ARG.Feiertage`); der Karfreitag zählt als Arbeitstag, weil § 83 Abs 2
   Dienstzeiteinschränkungen zum Karfreitag für nichtig erklärt.
 * **Klagefristen** (§ 21a Abs 3): Art 5 EuFrÜb wie bei Handlungsfristen; bei offener Notifikation des Karfreitags zwischen zwei Tagen.
+* **Frühjahr 2020:** Die drei Monate sind eine Frist, in der bei Gericht zu klagen ist; die Zeit vom 22. März bis 30. April 2020 wird nach
+  § 2 1. COVID-19-JuBG nicht eingerechnet (`Grundlagen.HemmungFruehjahr2020`). Die zwölf Monate des Dienstgebers sind keine solche Frist.
 * **‚Binnen einem Monat nach Beendigung‘** (§ 21 Abs 2): der Tag im folgenden Monat (`Datum.plusMonate`), ohne Verschiebung.
 
 ## Nicht modelliert
@@ -62,7 +65,7 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 21a (Justiz, 
 * § 21b Abs 3 bis 6 (Abzug, Raten, Rang, Stundung, Verminderung beim Tod).
 -/
 
--- Modultabelle: §§ 20, 21, 21a, 21b OÖ LVBG, Auszahlung, Verjährung, Übergenuss | `auszahltag_beispiele`, `unterbrechung_beispiele`
+-- Modultabelle: §§ 20, 21, 21a, 21b OÖ LVBG, Auszahlung, Verjährung, Übergenuss | `auszahltag_beispiele`, `ooe_lvbg_unterbrechung_beispiele`
 
 namespace AustrianLawLean.OoeLVBG.Auszahlung
 
@@ -121,13 +124,16 @@ def auszahltagSonderzahlung (gg2001 : Bool) (jahr quartal : Nat) : Option Datum 
 def sonderzahlungBeiAusscheiden (beendigung : Datum) : Datum := beendigung.plusMonate 1
 
 /-- § 20 Abs 4: der Anteil eines Monatsentgelts (in Cent) für `tage` Kalendertage eines Monats mit `tageImMonat` Tagen. Keine Rundung:
-    der Text nennt keine. @key 10000420/p20/abs4 -/
-def anteil (monatsentgeltCent tage tageImMonat : Nat) : Rat :=
-  (monatsentgeltCent : Rat) * (tage : Rat) / (tageImMonat : Rat)
+    der Text nennt keine. `none`: unmögliche Eingabe (kein Tag im Monat oder mehr Tage als der Monat hat). @key 10000420/p20/abs4 -/
+def anteil (monatsentgeltCent tage tageImMonat : Nat) : Option Rat :=
+  if tageImMonat = 0 ∨ tageImMonat < tage then none
+  else some ((monatsentgeltCent : Rat) * (tage : Rat) / (tageImMonat : Rat))
 
 /-- § 20 Abs 3 Satz 2 und 3: das Entgelt bei einem vom Dienstgeber verschuldeten vorzeitigen Austritt für die Monate bis zum
     hypothetischen Ende. `erspart` sind die je Monat einzurechnenden Beträge; die ersten drei Monate bleiben unberührt.
-    @key 10000420/p20/abs3/satz2 @key 10000420/p20/abs3/z2 -/
+    @key 10000420/p20/abs3/satz2 @key 10000420/p20/abs3/z2
+    @nicht-modelliert 10000420/p20/abs3/satz1: Ende des Entgeltanspruchs mit dem Dienstverhältnis; das Ende ist Eingabe (`auszahltagEntgelt`), eine eigene Rechnung gibt es nicht
+    @nicht-modelliert 10000420/p20/abs3/z1: das hypothetische Ende eines befristeten Dienstverhältnisses ist Eingabe: die Zahl der Monate in `erspart` -/
 def austrittsentgelt (monatsentgeltCent : Nat) (erspart : List Nat) : Nat :=
   (erspart.zipIdx.map fun (e, i) => if i < 3 then monatsentgeltCent else monatsentgeltCent - e).sum
 
@@ -154,10 +160,10 @@ structure Geltendmachung where
   /-- Tag der Klage. -/
   klage : Option Datum
 
-/-- Ist die Klage bis zum Ende von drei Monaten nach `ab` eingebracht (nach Art 5 EuFrÜb verschoben)? Ohne Klage: `offen`, solange die Frist am Tag
-    `heute` läuft, danach `nein`. -/
+/-- Ist die Klage bis zum Ende von drei Monaten nach `ab` eingebracht (nach Art 5 EuFrÜb verschoben, mit der Hemmung im Frühjahr 2020)? Ohne
+    Klage: `offen`, solange die Frist am Tag `heute` läuft, danach `nein`. -/
 def klageNach (klage : Option Datum) (ab heute : Datum) (k : Fristkalender) : Wertung :=
-  let e := Regel.zivilrecht.ende k (ab.plusMonate 3).toTag
+  let e := HemmungFruehjahr2020.endeMonate .zivilrecht k ab (fun d => d.plusMonate 3)
   match klage with
   | some t => e.rechtzeitig t.toTag
   | none => Wertung.und (e.rechtzeitig heute.toTag) .offen
@@ -205,7 +211,7 @@ theorem sonderzahlung_beispiele :
 
 /-- § 20 Abs 4 und 3: Anteil für 10 von 31 Tagen bei 3 100 Euro; die ersten drei Monate ohne Einrechnung, der vierte mit, nie unter 0. -/
 theorem anteil_und_austritt :
-    anteil 310000 10 31 = 100000 ∧
+    anteil 310000 10 31 = some 100000 ∧ anteil 310000 32 31 = none ∧ anteil 310000 0 0 = none ∧
     austrittsentgelt 100 [100, 100, 100, 30] = 370 ∧
     austrittsentgelt 100 [0, 0, 0, 500] = 300 ∧
     austrittsentgelt 100 [] = 0 := by decide +kernel
@@ -222,7 +228,7 @@ def muster : Geltendmachung :=
 
 /-- § 21a Abs 3: Klage drei Monate nach Ablehnung; zwölf Monate Schweigen und drei weitere; Zuerkennung schadet nicht; verjährt bei der
     Geltendmachung: keine Unterbrechung; offen, solange eine Frist läuft und noch nicht geklagt ist, danach nein. -/
-theorem unterbrechung_beispiele :
+theorem ooe_lvbg_unterbrechung_beispiele :
     unterbrechungBleibt false { muster with abschlaegig := some ⟨2026, 4, 1⟩, klage := some ⟨2026, 7, 1⟩ } ⟨2026, 8, 1⟩
       (argKalender .offen) = some .ja ∧
     unterbrechungBleibt false { muster with abschlaegig := some ⟨2026, 4, 1⟩, klage := some ⟨2026, 7, 2⟩ } ⟨2026, 8, 1⟩
@@ -238,10 +244,23 @@ theorem unterbrechung_beispiele :
     unterbrechungBleibt false { muster with nochNichtVerjaehrt := .nein } ⟨2026, 3, 1⟩ (argKalender .offen) = some .nein ∧
     unterbrechungBleibt true muster ⟨2026, 3, 1⟩ (argKalender .offen) = none := by decide +kernel
 
+/-- § 21a Abs 3 mit § 2 1. COVID-19-JuBG: Ablehnung am 1. Februar 2020, die drei Monate werden um 40 Tage länger (10. Juni 2020); eine
+    Klage am 1. Juni 2020 ist rechtzeitig, am 11. Juni nicht. -/
+theorem klagefrist_2020 :
+    unterbrechungBleibt false { muster with geltend := ⟨2019, 12, 1⟩, abschlaegig := some ⟨2020, 2, 1⟩, klage := some ⟨2020, 6, 1⟩ }
+      ⟨2020, 7, 1⟩ (argKalender .offen) = some .ja ∧
+    unterbrechungBleibt false { muster with geltend := ⟨2019, 12, 1⟩, abschlaegig := some ⟨2020, 2, 1⟩, klage := some ⟨2020, 6, 10⟩ }
+      ⟨2020, 7, 1⟩ (argKalender .offen) = some .ja ∧
+    unterbrechungBleibt false { muster with geltend := ⟨2019, 12, 1⟩, abschlaegig := some ⟨2020, 2, 1⟩, klage := some ⟨2020, 6, 11⟩ }
+      ⟨2020, 7, 1⟩ (argKalender .offen) = some .nein := by decide +kernel
+
 /-- § 21b Abs 2: guter Glaube schützt, offen bleibt offen. -/
 theorem uebergenuss_beispiele :
     ersatzpflichtig false ⟨2026, 1, 1⟩ .ja = some .nein ∧ ersatzpflichtig false ⟨2026, 1, 1⟩ .nein = some .ja ∧
     ersatzpflichtig false ⟨2026, 1, 1⟩ .offen = some .offen ∧ ersatzpflichtig true ⟨2026, 1, 1⟩ .nein = none ∧
     ersatzpflichtig false ⟨2009, 9, 30⟩ .nein = none := by decide
+
+/-! Grenztage und Randwerte -/
+example : (anteil 300000 30 30).isSome = true := by decide +kernel
 
 end AustrianLawLean.OoeLVBG.Auszahlung
