@@ -32,7 +32,8 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 129 bis 148 (Justiz), dazu Suche 
 * **Nicht mehr zu reparieren:** § 141 Abs 2 sagt nichts dazu: kein Ergebnis.
 * **Abrechnung der großen Haverei (Dispache), die nicht der Schiffer aufgestellt hat:** § 133 Abs 2 regelt nur die des Schiffers; `offen`.
 * **Zusammenstoß und Summe:** Eigener und fremder Schaden werden im Modell zusammen durch die Summe begrenzt (Folgerung aus § 50).
-* **Beträge** in Cent.
+* **Reparatur bei zu niedriger Summe:** Auch hier wird nach § 56 gekürzt (Folgerung; das Kapitel nimmt das Schiff davon nicht aus).
+* **Beträge** in Cent, abgerundet.
 
 ## Zeitlicher Bereich
 
@@ -42,7 +43,7 @@ Seit 6. April 1959 unverändert.
 
 * @nicht-modelliert p133/abs2/satz1: Für die Aufteilung der großen Haverei gelten §§ 835 bis 839 UGB sinngemäß; die Beiträge sind hier Eingaben.
 * Wie die Kosten der Reparatur berechnet werden (§§ 709, 710 UGB); auch sie sind eine Eingabe.
-* Kürzung bei zu niedriger Summe (`Versicherungswert.anteilig`).
+* Kürzung bei zu niedriger Summe in `haftung`; für die Reparatur rechnet sie `reparaturersatz`.
 * Kündigung und Meldung außerhalb einer Reise (`VersVG.Gefahrerhoehung`, `VersVG.Veraeusserung`).
 * Seeschiffe (§ 186).
 
@@ -57,6 +58,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.VersVG.Obliegenheit (Verschulden herbeifuehrung)
 open AustrianLawLean.VersVG.Praemienverzug (spaeter)
+open AustrianLawLean.VersVG.Versicherungswert (anteilig)
 
 /-! ## Was gedeckt ist -/
 
@@ -156,16 +158,13 @@ def endeAufZeit (ablauf : Datum) (unterwegs ausgeschlossen : Bool) (r : Reise) :
 
 /-! ## Wert -/
 
-/-- **§ 141 Abs 1:** Versicherungswert: der Wert zu Beginn, auch noch beim Schaden.
+/-- **§ 141 mit §§ 50, 56:** Entschädigung für das beschädigte Schiff: die Kosten der Reparatur nach §§ 709, 710 UGB, höchstens die Summe. Ist die Summe kleiner als der Wert, wird im selben Verhältnis gekürzt. `wertZuBeginn`: Wert beim Beginn der Versicherung; er gilt auch beim Schaden, spätere Änderungen zählen nicht. `none`: Das Schiff ist nicht zu reparieren, dazu sagt der Absatz nichts.
 
 * @key p141/abs1/satz1
-* @key p141/abs1/satz2 -/
-def versicherungswert (zuBeginn _beimSchaden : Nat) : Nat := zuBeginn
-
-/-- **§ 141 Abs 2:** Schaden am beschädigten Schiff: die Kosten der Reparatur nach §§ 709, 710 UGB. `none`: Es ist nicht zu reparieren, dazu sagt der Absatz nichts.
-
+* @key p141/abs1/satz2
 * @key p141/abs2/satz1 -/
-def schadensbetrag (reparierbar : Bool) (kosten : Nat) : Option Nat := if reparierbar then some kosten else none
+def reparaturersatz (summe wertZuBeginn : Nat) (reparierbar : Bool) (kosten : Nat) : Option Nat :=
+  if reparierbar then some (min summe (anteilig kosten summe wertZuBeginn)) else none
 
 /-! ## Unterwegs -/
 
@@ -243,9 +242,10 @@ theorem versvg_schiff_auf_zeit :
     endeAufZeit ⟨2026, 6, 5⟩ true false fahrt = ⟨2026, 6, 14⟩ ∧ endeAufZeit ⟨2026, 6, 5⟩ true true fahrt = ⟨2026, 6, 5⟩ ∧
     endeAufZeit ⟨2026, 6, 5⟩ false false fahrt = ⟨2026, 6, 5⟩ ∧ endeAufZeit ⟨2026, 6, 5⟩ true false { fahrt with entladen := none } = ⟨2026, 6, 10⟩ := by decide
 
-/-- **Wert:** der zu Beginn. Beim beschädigten Schiff zählen die Kosten der Reparatur. -/
+/-- **Wert:** der zu Beginn. War das Schiff damals 500.000 Euro wert, werden 12.000 Euro Reparatur bei voller Summe ganz ersetzt, bei halber zur Hälfte. Mehr als die Summe gibt es nie. -/
 theorem versvg_schiff_wert :
-    versicherungswert 50000000 40000000 = 50000000 ∧ schadensbetrag true 1200000 = some 1200000 ∧ schadensbetrag false 1200000 = none := by decide
+    reparaturersatz 50000000 50000000 true 1200000 = some 1200000 ∧ reparaturersatz 25000000 50000000 true 1200000 = some 600000 ∧
+    reparaturersatz 50000000 50000000 true 60000000 = some 50000000 ∧ reparaturersatz 50000000 50000000 false 1200000 = none := by decide
 
 /-- **Gekündigt, während das Schiff fährt:** Der Schutz bleibt bis zum Ende der Reise. War die Meldung schon vor der Abfahrt versäumt, nur wenn der Versicherer es schon wusste. -/
 theorem versvg_schiff_kuendigung :
