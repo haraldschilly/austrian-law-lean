@@ -128,6 +128,14 @@ def formErfuellt : Formgebot → Abgabe → Wertung
   | .schriftform, .text _ => .nein
   | .schriftform, .nachgebildet ueblich => ueblich
 
+/-- **§ 191c Abs 11:** Für §§ 12, 158d, 158e, 158l und 158n genügt bei Verträgen nach dem 1. Juli 2012 die geschriebene Form, davor war die Schriftform nötig. Bei einem Vertrag genau von diesem Tag ist es `offen`, wenn beides nicht zum selben Ergebnis führt. -/
+def formSeit2012 (vertrag : Datum) (a : Abgabe) : Wertung :=
+  let neu := formErfuellt .geschrieben a
+  let alt := formErfuellt .schriftform a
+  if Datum.lt ⟨2012, 7, 1⟩ vertrag then neu
+  else if Datum.lt vertrag ⟨2012, 7, 1⟩ then alt
+  else if neu = alt then neu else .offen
+
 /-- Hat der Versicherer mitgeteilt, dass er die Erklärung wegen der Form nicht gelten lässt? -/
 inductive Mitteilung where
   /-- Bisher nicht. `nochUnverzueglich`: Könnte er es noch unverzüglich tun? -/
@@ -486,5 +494,10 @@ theorem versvg_inlaendische_gerichtsbarkeit :
     gerichtsbarkeit ⟨1998, 1, 1⟩ false .nein false = some .ausgeschlossen ∧
     gerichtsbarkeit ⟨1997, 12, 31⟩ false .nein false = none := by
   decide
+
+/-- **Seit Juli 2012** genügt etwa eine E-Mail mit Namen, bei älteren Verträgen braucht es eine Unterschrift. Bei einem Vertrag vom 1. Juli 2012 ist das `offen`, mit Unterschrift geht es immer, mündlich nie. -/
+theorem versvg_form_seit_2012 :
+    formSeit2012 ⟨2012, 7, 2⟩ (.text true) = .ja ∧ formSeit2012 ⟨2012, 6, 30⟩ (.text true) = .nein ∧ formSeit2012 ⟨2012, 7, 1⟩ (.text true) = .offen ∧
+    formSeit2012 ⟨2012, 7, 1⟩ .unterschrieben = .ja ∧ formSeit2012 ⟨2012, 6, 30⟩ .unterschrieben = .ja ∧ formSeit2012 ⟨2012, 7, 1⟩ .muendlich = .nein := by decide
 
 end AustrianLawLean.VersVG.Form

@@ -71,7 +71,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.Grundlagen.HemmungFruehjahr2020 (enden beideEnden)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist neinWirdOffen)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.VersVG.Form (Abgabe formErfuellt)
+open AustrianLawLean.VersVG.Form (Abgabe)
 
 /-! ## Tage zählen, auch vor 2000 -/
 
@@ -124,12 +124,7 @@ structure Ablehnung where
 
 /-- **§ 12 Abs 2, 3:** Hat die Ablehnung die nötige Form? Bei Verträgen nach dem 1. Juli 2012 die geschriebene Form, davor die Schriftform.
     * @key p12/abs2/satz1 -/
-def formDerAblehnung (vertrag : Datum) (a : Ablehnung) : Wertung :=
-  let neu := formErfuellt .geschrieben a.form
-  let alt := formErfuellt .schriftform a.form
-  if Datum.lt ⟨2012, 7, 1⟩ vertrag then neu
-  else if Datum.lt vertrag ⟨2012, 7, 1⟩ then alt
-  else if neu = alt then neu else .offen
+def formDerAblehnung (vertrag : Datum) (a : Ablehnung) : Wertung := Form.formSeit2012 vertrag a.form
 
 /-- **§ 12 Abs 2 Satz 1:** Ist die Ablehnung ausreichend begründet?
     * @key p12/abs2/satz1 -/
