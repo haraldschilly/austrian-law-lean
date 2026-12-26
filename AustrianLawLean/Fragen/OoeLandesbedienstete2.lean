@@ -80,7 +80,7 @@ open AustrianLawLean.OoeLVBG.Abfertigung in
 Sie kündigen selbst, ohne wichtigen Grund, Heirat, Kind, Karenz oder Pension. Bekommen Sie die Abfertigung?
 **Antwort:** Nein, in Oberösterreich gibt es sie dann bei einer Selbstkündigung nicht. Es gibt Ausnahmen, etwa eine Kündigung aus
 wichtigem Grund, nach der Geburt eines Kindes, vor dem Ende einer Karenz oder bei Pension. -/
-theorem frage_selbstkuendigung :
+theorem frage_ooe_lvbg_selbstkuendigung :
     anspruch { muster with art := .kuendigungSelbst } = some .keine := by decide
 
 open AustrianLawLean.OoeLVBG.Abfertigung in
