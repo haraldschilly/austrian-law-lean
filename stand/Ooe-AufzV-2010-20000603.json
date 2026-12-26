@@ -111,6 +111,21 @@
         "AustrianLawLean/OoeAufzG/Betrieb.lean"
       ],
       "notiz": "Abs 3"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40019711",
+      "hash": "sha256:2d0d4767a316a733c8ba075642381be87d2de78a008b252baac08951753282ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
+      ],
+      "notiz": "Z 5 wesentliche Änderung; Fassung gültig ab 01.02.2019"
     }
   ]
 }

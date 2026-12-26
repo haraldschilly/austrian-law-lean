@@ -31,6 +31,8 @@ Zitate (wörtlich):
 4. **Anwendungsbereich.** Die Anlage ist eine überwachungsbedürftige Hebeanlage (§ 2 Abs 1: Aufzüge, Fahrtreppen, Fahrsteige) in
    baulicher Verbindung mit einem Bauwerk; für Treppenschrägaufzüge innerhalb von Wohnungen gilt nur § 3 (§ 1). Das ist
    vorausgesetzt. Welche Gruppe zutrifft, ist Tatfrage und Eingabe.
+   § 15 schloss bis 31. Dezember 2025 die §§ 7 bis 11 für Hebeanlagen in gewerblichen Betriebsanlagen aus; Stichtage vor 2026
+   setzen voraus, dass die Anlage nicht dazu gehört (`NOeAufzO.Verfahren.betriebsregelnGelten`).
 
 ## Geltungsbeginn
 

@@ -2525,7 +2525,10 @@
 | [`KommStG/Kommunalsteuer.lean`](AustrianLawLean/KommStG/Kommunalsteuer.lean) | §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460` |
 | [`KommStG/SteuerAllaussagen.lean`](AustrianLawLean/KommStG/SteuerAllaussagen.lean) | § 9 KommStG 1993 für alle Bemessungsgrundlagen | `steuer_null_gdw`, `steuer_luecke`, `aufteilung` |
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
+| [`KOVG/Auszahlung.lean`](AustrianLawLean/KOVG/Auszahlung.lean) | §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `kovg_mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen` |
 | [`KOVG/Elternrente.lean`](AustrianLawLean/KOVG/Elternrente.lean) | §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `kovg_mindestbetrag_grenze`, `ohne_einkommen` |
+| [`KOVG/Frist.lean`](AustrianLawLean/KOVG/Frist.lean) | KOVG, Fristen über die Unterbrechung 2020 | `raender` |
+| [`KOVG/Krankenversicherung.lean`](AustrianLawLean/KOVG/Krankenversicherung.lean) | §§ 68 bis 75 KOVG, Krankenversicherung der Kriegshinterbliebenen | `kovg_gruppen`, `hauptversicherter_faelle`, `kovg_anzeige_faelle` |
 | [`KOVG/Leistungsbeginn.lean`](AustrianLawLean/KOVG/Leistungsbeginn.lean) | §§ 51 bis 55b, 61, 66 KOVG, VwGH 89/09/0115 | `spaeter_antrag`, `kovg_rueckersatz_grenzen`, `kovg_auszahlung_beispiele`, `kovg_zahlung_bis_monatsende` |
 | [`KOVG/Leistungsbetrag.lean`](AustrianLawLean/KOVG/Leistungsbetrag.lean) | §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege` |
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
@@ -2534,6 +2537,7 @@
 | [`KOVG/RenteAllaussagen.lean`](AustrianLawLean/KOVG/RenteAllaussagen.lean) | § 11 Abs 1 und 2 KOVG | `satz_mono`, `voraussetzungenAbs2_iff` |
 | [`KOVG/Schwerstbeschaedigt.lean`](AustrianLawLean/KOVG/Schwerstbeschaedigt.lean) | § 11a KOVG, VwGH 99/09/0122 | `summe_125_offen`, `eine_kleine_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger` |
 | [`KOVG/Sterbefall.lean`](AustrianLawLean/KOVG/Sterbefall.lean) | §§ 46b bis 48a, 113k KOVG, VwGH 91/09/0194 | `sterbegeld_entfaellt`, `ohne_vierteljahr_offen`, `kovg_reihenfolge_beispiele` |
+| [`KOVG/Verfahren.lean`](AustrianLawLean/KOVG/Verfahren.lean) | §§ 86, 87, 92, 93 KOVG, Bescheide, Anmeldung, Vertretung und Rechtsmittel | `nachzahlung_drei_jahre`, `sechs_wochen_rechtsmittel` |
 | [`KOVG/Waisenrente.lean`](AustrianLawLean/KOVG/Waisenrente.lean) | §§ 39 bis 43, 52 KOVG, VwGH 89/09/0070: Voraussetzungen der Waisenrente, Zahlung bis zum Monatsende | `kovg_waisen_alter_grenzen`, `gebrechen_ohne_hoechstalter`, `beitraege_2026`, `kovg_waisenrente_bis_monatsende` |
 | [`KOVG/Witwenrente.lean`](AustrianLawLean/KOVG/Witwenrente.lean) | §§ 34 bis 38 KOVG, VwGH 91/09/0178, 90/09/0083 | `lebensgefaehrtin_nie`, `kind_hebt_jahresfrist`, `abfertigung_fuenfunddreissig` |
 | [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
@@ -2928,6 +2932,7 @@
 | [`NOeAufzO/Betrieb.lean`](AustrianLawLean/NOeAufzO/Betrieb.lean) | §§ 7, 8, 11, 16 NÖ Aufzugsordnung 2016, §§ 16 bis 19 NÖ ATV 2017 (Sperre, Befreiung, Strafen) | `ausserordentlich`, `sperrgrund`, `strafrahmen` |
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
+| [`NOeAufzO/Verfahren.lean`](AustrianLawLean/NOeAufzO/Verfahren.lean) | §§ 4, 6, 12, 15, 20 NÖ Aufzugsordnung 2016 (Bewilligung, Abnahme, Betriebsanlagen, Inspektionsstellen) | `bewilligungspflichtig`, `betriebsregelnGelten`, `betriebsanlage_vorher_nachher` |
 | [`NOeBestG/Bestimmung.lean`](AustrianLawLean/NOeBestG/Bestimmung.lean) | §§ 12, 17 Abs 2 NÖ Bestattungsgesetz 2007 (Bestimmungsrecht, Urne außerhalb des Friedhofs) | `lebensgefaehrte_vor_kindern` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBestG/Grab.lean`](AustrianLawLean/NOeBestG/Grab.lean) | §§ 19, 27, 28, 29, 30, 33 NÖ Bestattungsgesetz 2007 (Grabrecht) | `erdgrab_ende`, `eintritt_frist`, `mahnung_jahreswechsel` |
@@ -3025,6 +3030,7 @@
 | [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
+| [`OoeAufzG/Verfahren.lean`](AustrianLawLean/OoeAufzG/Verfahren.lean) | §§ 4 bis 6, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Baubeginn, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `haltestellen_immer_wesentlich` |
 | [`OoeAWG/Anzeige.lean`](AustrianLawLean/OoeAWG/Anzeige.lean) | § 23 Abs 3, 4, 6 Oö AWG 2009 | `fristEnde`, `untersagungRechtzeitig`, `beginnDarf`, `wirksamkeitEnde` |
 | [`OoeAWG/Gemeinde.lean`](AustrianLawLean/OoeAWG/Gemeinde.lean) | §§ 5 Abs 8, 6 Abs 3 und 4, 18 Abs 1 und 10, 21 Abs 2 Oö AWG 2009 | `meldungRechtzeitig`, `genehmigung`, `gebuehrPflichtig`, `gebuehrBeginn`, `abbruchMeldepflichtig` |
 | [`OoeAWG/Sammlung.lean`](AustrianLawLean/OoeAWG/Sammlung.lean) | § 5 Abs 2, 3 und 5 Oö AWG 2009 | `hausabfallAbstand`, `biotonneAbstand`, `gewerbeAbstand` |
@@ -3067,11 +3073,15 @@
 | [`OoeLBG/Grab.lean`](AustrianLawLean/OoeLBG/Grab.lean) | §§ 17, 20 Abs 5, 21, 21a, 26 Oö. Leichenbestattungsgesetz 1985 | `wasser_nur_am_ufer`, `enterdigung_gebunden` |
 | [`OoeLBG/Strafen.lean`](AustrianLawLean/OoeLBG/Strafen.lean) | § 39 Oö. Leichenbestattungsgesetz 1985, Verwaltungsstrafen | `strengere_verdraengt`, `nur_groeblich` |
 | [`OoeLTWO/Wahlrecht.lean`](AustrianLawLean/OoeLTWO/Wahlrecht.lean) | §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts` |
+| [`OoeLVBG/Abfertigung.lean`](AustrianLawLean/OoeLVBG/Abfertigung.lean) | §§ 51 Abs 6 und 7, 56 OÖ LVBG, Abfertigung und Ausschlussfristen | `monatsbezuege_stufen`, `selbstkuendigung_mit_kind` |
 | [`OoeLVBG/Arbeitszeit.lean`](AustrianLawLean/OoeLVBG/Arbeitszeit.lean) | §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ooe_ausnahmen_dienstzeit` |
 | [`OoeLVBG/Ausbildungskosten.lean`](AustrianLawLean/OoeLVBG/Ausbildungskosten.lean) | § 59 Oö. LVBG (Ersatz der Ausbildungskosten, Sechzigstel, Ausnahmen) | `sechzigstel_grenzen`, `bezuege_nur_schwelle` |
+| [`OoeLVBG/Auszahlung.lean`](AustrianLawLean/OoeLVBG/Auszahlung.lean) | §§ 20, 21, 21a, 21b OÖ LVBG, Auszahlung, Verjährung, Übergenuss | `auszahltag_beispiele`, `ooe_lvbg_unterbrechung_beispiele` |
 | [`OoeLVBG/Dienstverhinderung.lean`](AustrianLawLean/OoeLVBG/Dienstverhinderung.lean) | § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `ooe_anspruchstage_grenzen`, `ooe_gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung` |
+| [`OoeLVBG/Familienfreistellung.lean`](AustrianLawLean/OoeLVBG/Familienfreistellung.lean) | §§ 47a, 47b, 49a OÖ LVBG, Familienhospiz, Früh- und Pflegekarenz | `ooe_lvbg_hospiz_grenzen`, `pflegekarenz_voraussetzungen` |
 | [`OoeLVBG/Freistellungen.lean`](AustrianLawLean/OoeLVBG/Freistellungen.lean) | § 50 Oö. LVBG (Pflegefreistellung, zweite Woche, Umrechnung) | `zweite_woche`, `zwoelftes_jahr_offen`, `umrechnen_grenzen` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
+| [`OoeLVBG/Ueberstunden.lean`](AustrianLawLean/OoeLVBG/Ueberstunden.lean) | §§ 24, 25 OÖ LVBG, Überstunden und Rufbereitschaft | `sonntag_grenze`, `teilzeit_grenze` |
 | [`OoeLVBG/Urlaub.lean`](AustrianLawLean/OoeLVBG/Urlaub.lean) | §§ 33, 34, 35, 37, 41, 42, 45, 47 Abs 5, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt` |
 | [`OoeMSchG/Foerderung.lean`](AustrianLawLean/OoeMSchG/Foerderung.lean) | §§ 5, 8 bis 12 und 16 O.ö. MSchG (55 % Instrumente und Personal, Ausschluss, Fristen, Einstellung) | `errichtung_neben_landesmusikschule_schliesst_aus`, `einstellung_nur_nach_aufforderung` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
@@ -3956,6 +3966,7 @@
 | [`TirAufzHG/Betrieb.lean`](AustrianLawLean/TirAufzHG/Betrieb.lean) | §§ 9 bis 12, 14, 20 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `ausserordentlich_kosten`, `hoechststrafeEuro` |
 | [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`TirAufzHG/Sicherheitspruefung.lean`](AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean) | § 17 Tiroler Aufzugsgesetz, §§ 6, 8 Tiroler Aufzugsverordnung 2015 (Fristen nach Baujahr) | `baujahrTermin`, `planungRechtzeitig` |
+| [`TirAufzHG/Verfahren.lean`](AustrianLawLean/TirAufzHG/Verfahren.lean) | §§ 4 bis 6, 15, 16, 23 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (wesentliche Änderung, Abnahme, Betreuung, Prüfer) | `wesentlich`, `tir_wien_foerderhoehe_senken`, `betreuungVermerkt` |
 | [`TirAWG/Einloesung.lean`](AustrianLawLean/TirAWG/Einloesung.lean) | §§ 6 Abs 4 und 6, 6a Abs 4, 7 Tiroler AWG | `bausperre`, `einloesungAnspruch`, `zustimmungGilt`, `verguetungsAntrag` |
 | [`TirAWG/Feststellung.lean`](AustrianLawLean/TirAWG/Feststellung.lean) | § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `tir_abaenderung_grenze`, `ende_am_freien_tag` |
 | [`TirAWG/Sammlung.lean`](AustrianLawLean/TirAWG/Sammlung.lean) | §§ 11 Abs 2 und 3, 14 Abs 3, 15 Abs 2 lit d, 15a Tiroler AWG | `abholpflicht`, `bioabfallRichtig`, `sperrmuellSystem`, `eigentumGeht` |
@@ -4781,6 +4792,7 @@
 | [`WrAufzG/Betrieb.lean`](AustrianLawLean/WrAufzG/Betrieb.lean) | §§ 12 bis 15, 20 Wiener Aufzugsgesetz 2006 (Betriebskontrolle, Notbefreiung, Sperre, Strafe) | `hoechstabstand`, `vier_monate_nur_mit_allen`, `sperre_immer_bei_grund` |
 | [`WrAufzG/Pruefung.lean`](AustrianLawLean/WrAufzG/Pruefung.lean) | § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`, `ausser_betrieb_nie_nein` |
 | [`WrAufzG/Sicherheitspruefung.lean`](AustrianLawLean/WrAufzG/Sicherheitspruefung.lean) | § 22 Wiener Aufzugsgesetz 2006 (Sicherheitsprüfung, Maßnahmenfristen, Verständigung) | `fristAbs4_monoton`, `massnahmenFrist_nie_spaeter`, `verstaendigung_nur_mit_mangel` |
+| [`WrAufzG/Verfahren.lean`](AustrianLawLean/WrAufzG/Verfahren.lean) | §§ 3, 5 bis 8, 21, 26 Wiener Aufzugsgesetz 2006 (wesentliche Änderung, Vorprüfung, Abnahme, Anzeige, Übergang) | `wesentlich`, `foerderhoehe_senken_nicht_wesentlich`, `auflageEntfaellt` |
 | [`WrBaumSchG/Abgabe.lean`](AustrianLawLean/WrBaumSchG/Abgabe.lean) | § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `baum_festsetzung_faelle`, `baum_kundmachung_grenze` |
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
 | [`WrBaumSchG/Draussen.lean`](AustrianLawLean/WrBaumSchG/Draussen.lean) | Wiener Ersatzbäume (§ 7 Abs 2) und Schutzschwelle für die Übersicht | `ersatzbaum_unter_40` |

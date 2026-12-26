@@ -29,7 +29,9 @@ Zitate (wörtlich):
 4. Vor dem 1. März 2017 gibt das Modell kein Urteil.
 
 **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2 NÖ Aufzugsordnung 2016. Eine
-Ausnahme für gewerbliche Betriebsanlagen nennt § 1 nicht (Vorrang von Bundesrecht nicht geprüft).
+Ausnahme für gewerbliche Betriebsanlagen nennt § 1 nicht, § 15 in der Fassung bis 31. Dezember 2025 aber schon (§§ 7 bis 11 galten für
+sie nicht); Stichtage vor 2026 setzen voraus, dass die Anlage nicht zu einer solchen Betriebsanlage gehört
+(`NOeAufzO.Verfahren.betriebsregelnGelten`). Vorrang von Bundesrecht nicht geprüft.
 
 ## Geltungsbeginn
 
