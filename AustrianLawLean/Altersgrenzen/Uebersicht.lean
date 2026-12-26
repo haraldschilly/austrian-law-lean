@@ -120,6 +120,11 @@ import AustrianLawLean.StKJHG.JungeErwachsene
 import AustrianLawLean.TKJHG.JungeErwachsene
 import AustrianLawLean.TMSG.Verfahren
 import AustrianLawLean.KKJHG.JungeErwachsene
+import AustrianLawLean.KtnSSchG.Ausbildung
+import AustrianLawLean.SbgSSchG.Ausbildung
+import AustrianLawLean.FHG.Studienberechtigung
+import AustrianLawLean.OoeLVBG.Abfertigung
+import AustrianLawLean.SbgLVBG.Abfertigung
 
 /-!
 # Was gilt ab welchem Geburtstag: die Zeilen der Übersichtsseite
@@ -128,7 +133,9 @@ Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der heran
 unverändert; Stichtag: § 223 Abs 2 ASVG, `NOR40134256`). Die Zeilen zu Kindergartenpflicht, Ausgehzeiten, Übernachten, Tieren,
 Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abgeglichen (unverändert). Die Zeilen zu
 Schulstartgeld, eigenem Antrag auf Familienbeihilfe, Online-Einwilligung, Aufenthaltstitel und Deutschnachweis sind am
-26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`; TMSG § 29 `LTI40039855`). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`; TMSG § 29
+`LTI40039855`). Die Zeilen zu Schilehrern, Fachhochschule und alter Abfertigung stützen sich auf die am 26. Dezember 2026 gelesenen
+Fassungen der Einzelmodule. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -163,7 +170,8 @@ dann neu zu prüfen.
 ## Nicht modelliert
 
 * Alterswerte im Landesrecht außer Landtags- und Gemeindewahl, Jugendschutz, Kindergartenpflicht (alle neun Länder nur an einem
-  Beispielkind, `kindergarten_alle_neun`; das allgemeine Beginnjahr nur für Niederösterreich und Oberösterreich), Feuerwehr, Jagd- und Fischerkarte sowie die Wiener Wettregel (Höchstalter und
+  Beispielkind, `kindergarten_alle_neun`; das allgemeine Beginnjahr nur für Niederösterreich und Oberösterreich), Feuerwehr, Jagd- und Fischerkarte, Schilehrerausbildung in Kärnten und
+  Salzburg, alte Abfertigung in Oberösterreich und Salzburg sowie die Wiener Wettregel (Höchstalter und
   Berufsjägerausbildung stehen nur in den Einzelmodulen); die Bedingungen der einzelnen Rechte neben dem Alter (sie
   stehen in den Einzelmodulen).
 
@@ -228,6 +236,7 @@ inductive Zeile
   | paragleiter
   | feuerwehr
   | integrationskurs
+  | schilehrerKaernten
   | waehlenNR
   | waehlenEU
   | waehlenLandtag
@@ -252,6 +261,7 @@ inductive Zeile
   | naechtigung
   | tierAbgabe
   | hundHalten
+  | schilehrerSalzburg
   | l17
   | wehrpflicht
   | privatpilot
@@ -296,11 +306,13 @@ inductive Zeile
   | bestattung
   | berufsreife
   | motorradAVorbesitz
+  | studienberechtigungFH
   | jungerErwachsenerEnde
   | lkw
   | waffenKategorieC
   | linienpilot
   | jugendhilfeEnde
+  | schischuleKaernten
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
@@ -329,6 +341,7 @@ inductive Zeile
   | ivfPartner
   | schwerarbeit
   | regelpensionFrauen
+  | abfertigungSelbstkuendigung
   | korridor
   | regelpensionMaenner
   | geschworeneEnde
@@ -384,6 +397,7 @@ def alter : Zeile → Nat
   | .paragleiter => 15
   | .feuerwehr => 15
   | .integrationskurs => 15
+  | .schilehrerKaernten => 15
   | .waehlenNR => 16
   | .waehlenEU => 16
   | .waehlenLandtag => 16
@@ -408,6 +422,7 @@ def alter : Zeile → Nat
   | .naechtigung => 16
   | .tierAbgabe => 16
   | .hundHalten => 16
+  | .schilehrerSalzburg => 16
   | .l17 => 17
   | .wehrpflicht => 17
   | .privatpilot => 17
@@ -452,11 +467,13 @@ def alter : Zeile → Nat
   | .bestattung => 18
   | .berufsreife => 19
   | .motorradAVorbesitz => 20
+  | .studienberechtigungFH => 20
   | .jungerErwachsenerEnde => 21
   | .lkw => 21
   | .waffenKategorieC => 21
   | .linienpilot => 21
   | .jugendhilfeEnde => 21
+  | .schischuleKaernten => 23
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
@@ -486,6 +503,7 @@ def alter : Zeile → Nat
   | .schwerarbeit => 60
   | .korridor => 62
   | .regelpensionFrauen => 60
+  | .abfertigungSelbstkuendigung => 60
   | .regelpensionMaenner => 65
   | .geschworeneEnde => 65
   | .beamteRuhestand => 65
@@ -570,6 +588,7 @@ def beginn : Zeile → Beginn
   | .rollerHelm => .umGeburtstag
   | .jugendhilfeEnde => .umGeburtstag
   | .nachtruhe => .umGeburtstag
+  | .abfertigungSelbstkuendigung => .umGeburtstag
   | .unterhaltsvorschuss => .umGeburtstag
   | _ => .geburtstag
 
@@ -578,7 +597,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -801,19 +820,19 @@ def alleZeilen : List Zeile :=
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
    .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
-   .integrationskurs, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
+   .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .ausgehzeiten, .naechtigung, .tierAbgabe,
-   .hundHalten, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .hundHalten, .schilehrerSalzburg, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
-   .berufsreife, .motorradAVorbesitz, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde,
+   .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .arbeitslos39,
-   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .ivfPartner, .schwerarbeit, .regelpensionFrauen,
+   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
    .korridor, .regelpensionMaenner, .geschworeneEnde, .beamteRuhestand]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
@@ -853,16 +872,16 @@ theorem anzahl_bis13 : (zeilenIn .bis13).length = 19 := by decide +kernel
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 35 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 37 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 21 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 23 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 18 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 19 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -887,7 +906,8 @@ def thema : Zeile → Thema
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
-    .ausbildungspflichtEnde | .berufsreife => .schuleAusbildung
+    .ausbildungspflichtEnde | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
+    .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator => .arbeit
@@ -905,7 +925,8 @@ def thema : Zeile → Thema
   | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol |
-    .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol => .geldPension
+    .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
+    .abfertigungSelbstkuendigung => .geldPension
 
 /-! ## Zeilen, die noch von anderem abhängen -/
 
@@ -1860,5 +1881,54 @@ theorem integrationskurs_ab (p : IntG.Zielgruppen.Person) (st : Datum) (hf : Int
     IntG.Zielgruppen.kursAlterJahre, alter]
   cases p.gruppe.deutschkursNachParagraph4 <;> cases Datum.vollendetAmAnfang p.geburt st 15 <;>
     cases IntG.Zielgruppen.anwendbar4bis6 p <;> simp [und, ofBool]
+
+/-! ## Schischule, Fachhochschule, alte Abfertigung -/
+
+/-- § 9 Abs 2 und 3 Kärntner Schischulgesetz: Zum Lehrgang wird vor dem 15. Geburtstag niemand zugelassen, danach bei
+Unionsbürgerschaft und ausreichenden Fertigkeiten; zur Abschlussprüfung erst ein Jahr später. -/
+theorem schilehrerKaernten_ab (g t : Datum) (h : Datum.lt t KtnSSchG.Betrieb.inkraft = false) :
+    (KtnSSchG.Ausbildung.zulassungLehrgang g t true ja = some ja ↔
+      Datum.vollendetAmAnfang g t (alter .schilehrerKaernten) = true) ∧
+    (KtnSSchG.Ausbildung.zulassungAbschlusspruefung g t true true ja = some ja ↔
+      Datum.vollendetAmAnfang g t (alter .schilehrerKaernten + 1) = true) := by
+  simp only [KtnSSchG.Ausbildung.zulassungLehrgang, KtnSSchG.Ausbildung.zulassungAbschlusspruefung,
+    KtnSSchG.Betrieb.alterErreicht, KtnSSchG.Betrieb.Zulassung.alter, h, alter]
+  cases Datum.vollendetAmAnfang g t 15 <;> cases Datum.vollendetAmAnfang g t 16 <;> decide
+
+/-- §§ 17, 18 und 18a Salzburger Schischulgesetz: Anwärterprüfung ab 16, staatliche Ausbildung und Schiführer ab 18. -/
+theorem schilehrerSalzburg_ab (g t : Datum) (h : Datum.lt t ⟨2013, 12, 31⟩ = false) (h' : Datum.lt t ⟨2000, 1, 1⟩ = false) :
+    SbgSSchG.Ausbildung.alterAnwaerterpruefung g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg)) ∧
+    SbgSSchG.Ausbildung.alterSchifuehrer g t = some (Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg + 2)) ∧
+    (SbgSSchG.Ausbildung.zulassungStaatlich g t true true ja = some ja ↔
+      Datum.vollendetAmAnfang g t (alter .schilehrerSalzburg + 2) = true) := by
+  simp only [SbgSSchG.Ausbildung.alterAnwaerterpruefung, SbgSSchG.Ausbildung.alterSchifuehrer,
+    SbgSSchG.Ausbildung.zulassungStaatlich, h, h', alter]
+  cases Datum.vollendetAmAnfang g t 18 <;> simp [und, ofBool]
+
+/-- § 5 Abs 3 FHG: Die Studienberechtigungsprüfung an einer Fachhochschule steht (bei sonst erfüllten Voraussetzungen) genau ab
+dem 20. Geburtstag offen. -/
+theorem studienberechtigungFH_ab (g t : Datum) (h : Datum.lt t FHG.Studienberechtigung.abOktober2017 = false) :
+    FHG.Studienberechtigung.zulassung true true false true g t ja = ja ↔
+      Datum.vollendetAmAnfang g t (alter .studienberechtigungFH) = true := by
+  simp only [FHG.Studienberechtigung.zulassung, h, alter]
+  cases Datum.vollendetAmAnfang g t 20 <;> decide
+
+/-- § 9a Abs 2 Kärntner Schischulgesetz: Zum Unternehmerlehrgang (mit Diplomschilehrerprüfung) genau ab 23. -/
+theorem schischuleKaernten_ab (g t : Datum) (h : Datum.lt t KtnSSchG.Betrieb.inkraft = false) :
+    KtnSSchG.Ausbildung.zulassungUnternehmerlehrgang g t true true =
+      some (Datum.vollendetAmAnfang g t (alter .schischuleKaernten)) := by
+  simp [KtnSSchG.Ausbildung.zulassungUnternehmerlehrgang, KtnSSchG.Betrieb.alterErreicht, KtnSSchG.Betrieb.Zulassung.alter, h, alter]
+
+/-- § 56 Abs 5 Z 1 Oö. LVBG und § 70 Abs 5 Z 1 Salzburger L-VBG: Bei Selbstkündigung nach dem 60. (Frauen) oder 65. Lebensjahr
+(Männer) bleibt die alte Abfertigung nach zehn Jahren erhalten; das Salzburger Modul bekommt das Alter als Eingabe. -/
+theorem abfertigungSelbstkuendigung_ab :
+    OoeLVBG.Abfertigung.altersgrenze true = alter .abfertigungSelbstkuendigung ∧
+    OoeLVBG.Abfertigung.altersgrenze false = alter .regelpensionMaenner ∧
+    OoeLVBG.Abfertigung.abs5Greift (.alter true ⟨1966, 3, 10⟩ ⟨2026, 3, 11⟩) .kuendigungSelbst 120 120 = ja ∧
+    OoeLVBG.Abfertigung.abs5Greift (.alter true ⟨1966, 3, 10⟩ ⟨2026, 3, 10⟩) .kuendigungSelbst 120 120 = offen ∧
+    OoeLVBG.Abfertigung.abs5Greift (.alter true ⟨1966, 3, 10⟩ ⟨2026, 3, 9⟩) .kuendigungSelbst 120 120 = nein ∧
+    SbgLVBG.Abfertigung.pensionsfallErfuellt .alter 120 true = true ∧
+    SbgLVBG.Abfertigung.pensionsfallErfuellt .alter 120 false = false ∧
+    SbgLVBG.Abfertigung.pensionsfallErfuellt .alter 119 true = false := by decide +kernel
 
 end AustrianLawLean.Altersgrenzen.Uebersicht
