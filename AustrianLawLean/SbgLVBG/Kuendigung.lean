@@ -116,7 +116,7 @@ Ausbildungen nach Z 4a.
 * Die Entlassung (§ 69 Abs 2) mit ihren Gründen.
 * § 67 Abs 1 Satz 2: das Ende der Kündigungsfrist mit dem Ablauf einer Woche oder eines Kalendermonats wird nicht gerechnet.
 * § 69 Abs 3 und 4 (strafgerichtliches Urteil, Staatsbürgerschaft), § 64 Abs 1 (andere Enden) und Abs 4 (Entgeltfortzahlung).
-* § 70 (Abfertigung bei Dienstverhältnissen vor dem 1. 1. 2003 oder Übergangsregeln): eigene Vorschriften.
+* § 70 (Abfertigung): siehe `SbgLVBG.Abfertigung`.
 -/
 
 -- Modultabelle: §§ 11 Abs 1a, 60 Abs 10, 64, 66, 67, 69 Abs 5 L-VBG 2000 (Probe, Kündigung, Frist, Austritt; Geltung bis 30. 6. 2027) | `nichtGeregelt_vor_schutzfrist`, `formfehler_unwirksam`, `arzt_erstes_jahr_ein_monat`

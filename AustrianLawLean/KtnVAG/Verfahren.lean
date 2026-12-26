@@ -75,11 +75,11 @@ und § 33. Zu §§ 4, 6, 12, 15, 16 wurde keine Entscheidung gefunden.
 
 ## Nicht modelliert
 
-* § 5 (Pflichten des Veranstalters) und § 17 (Berechtigungsdauer, Erlöschen, Ruhensanzeige binnen drei Wochen).
+* § 5 (Pflichten des Veranstalters) und die Ruhensanzeige nach § 17 Abs 6; § 17 Abs 1 bis 4 steht in `KtnVAG.Betrieb`.
 * Die Unterbrechung der Fristen vom 22. März bis 30. April 2020 (COVID-19): Fristfunktionen mit Anknüpfungstag vor dem
   1. Mai 2020 geben `none`.
 * § 4 Abs 1, Abs 2, Abs 4 bis 6 (Eigenberechtigung, Nachweise, Unionsbürger, Sitz); § 6 Abs 2, Abs 5 bis 7, Abs 9;
-  § 12 Abs 1, Abs 1b, 1c, Abs 4 bis 6; § 15 Abs 3, Abs 6; § 16 Abs 1 bis 3 (Antragsinhalt).
+  § 12 Abs 1, 1c und 4 bis 6 (Abs 1a und 1b teils in `KtnVAG.Betrieb`); § 15 Abs 3, Abs 6; § 16 Abs 1 bis 3 (Antragsinhalt).
 
 Keine Rechtsauskunft. Siehe README.
 -/

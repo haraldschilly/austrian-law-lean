@@ -74,7 +74,8 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
   1. Mai 2020 geben `none`.
 * § 8 Abs 1, 3 bis 6 (Abgrenzung, Inhalt, Auflagen), § 9 Abs 1 bis 7, 9; die Ausnahme des § 9 Abs 1 für von der
   Stättenbewilligung umfasste Großveranstaltungen (`StmkVAG.Anzeige.verfahren` berücksichtigt sie nicht).
-* § 10 Abs 2 bis 4, 6 bis 9; § 11 Abs 2, 6; § 15 Abs 2 bis 10 im Übrigen; § 16 Abs 1, 3, 5; § 17; § 19; § 21; § 22.
+* § 10 Abs 2 bis 4, 6 bis 9; § 11 Abs 2, 6; § 15 Abs 2 bis 10 im Übrigen; § 16 Abs 1, 3, 5; § 19 (§§ 12, 14, 17, 18, 20
+  bis 22 in `StmkVAG.Betrieb`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

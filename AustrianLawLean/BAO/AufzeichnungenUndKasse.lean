@@ -66,8 +66,6 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 @nicht-modelliert 10003940/p131/abs1/satz1-7: Führung der Bücher im Ausland, Überblick und Verfolgbarkeit der Geschäftsvorfälle: Ordnungsvorschriften für die Buchführung, nicht der Aufbewahrung und Kasse.
 @nicht-modelliert 10003940/p131/abs1/z1/satz1-3: Sprache der Bücher und Übersetzung: Ordnungsvorschrift ohne Rechenschritt.
 @nicht-modelliert 10003940/p131/abs1/z2/lita/satz1: Eintragungen sollen geordnet, vollständig, richtig und zeitgerecht erfolgen: Soll-Vorschrift ohne Rechenschritt; die Zeitgerechtheit rechnet eintragungsende.
-@nicht-modelliert 10003940/p131/abs1/z2/litb: Tägliche Einzelaufzeichnung der Bareingänge und Barausgänge in den Büchern: Soll-Vorschrift, nicht modelliert.
-@nicht-modelliert 10003940/p131/abs1/z2/litc: Einzelaufzeichnung aller Bargeschäfte bei Einnahmen-Ausgaben-Rechnung: Soll-Vorschrift, nicht modelliert.
 @nicht-modelliert 10003940/p131/abs1/z3/satz1-2: Bezeichnung der Konten und Bücher: Ordnungsvorschrift ohne Rechenschritt.
 @nicht-modelliert 10003940/p131/abs1/z4/satz1-2: Fortlaufende Seitenzahlen und Kontenregister bei gebundenen Büchern: Ordnungsvorschrift ohne Rechenschritt.
 @nicht-modelliert 10003940/p131/abs1/z5: Geordnete Aufbewahrung der Belege, damit die Überprüfung jederzeit möglich ist: Ordnungsvorschrift ohne Rechenschritt.

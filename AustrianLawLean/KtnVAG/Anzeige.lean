@@ -82,9 +82,9 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
   15 Abs 2 und 4 bis 8 und § 16 Abs 4 (Verlässlichkeit, Bewilligung, Stätten, Entscheidungsfristen, Genehmigungsfiktion) in
   `KtnVAG.Verfahren`. Dieses Modul zählt die Versagungsfrist ab Einlangen; verschiebt § 16 Abs 4 den Beginn, gilt
   `KtnVAG.Verfahren.fristbeginn`.
-* § 9 bis § 11, § 13, § 14, § 19 bis § 26 (Stätten im Übrigen, Behörden, Organbefugnisse, Register).
+* §§ 9, 10, 13, 17, 20, 22 und 33 stehen in `KtnVAG.Betrieb`; nicht modelliert sind § 11, § 14, § 19, § 21 und § 23 bis § 26.
 * § 15 Abs 1 letzter Satz (die Behörde darf einen verspäteten Antrag zurückweisen oder trotzdem behandeln).
-* § 30 Abs 1 lit b bis n und Abs 3 (Versuch strafbar). Der Strafrahmen wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
+* § 30 Abs 1 lit b bis n im Einzelnen. Rahmen, Versuch und Subsidiarität stehen in `KtnVAG.Betrieb.strafbar30`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

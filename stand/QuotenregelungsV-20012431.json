@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20012431",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "QuotenregelungsV",
+      "gesetzesnummer": "20012431",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40262391",
+      "hash": "sha256:3539010a20f4426750f5abbc629ddda44dcf04c943b3bc1ce83413d2992dbbdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Erklaerung133.lean"
+      ]
+    },
+    {
+      "kurz": "QuotenregelungsV",
+      "gesetzesnummer": "20012431",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40257597",
+      "hash": "sha256:042a4c64c73b76cddd8549a4eb8bb16852208a9aad7549d45dac72641fd081cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Erklaerung133.lean"
+      ]
+    },
+    {
+      "kurz": "QuotenregelungsV",
+      "gesetzesnummer": "20012431",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40262395",
+      "hash": "sha256:1972c1520bfd45f5dff375326b014dd6bd61918b5b390c5e5d8d17975fccec3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Erklaerung133.lean"
+      ]
+    }
+  ]
+}

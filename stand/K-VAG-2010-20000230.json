@@ -65,7 +65,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KtnVAG/Anzeige.lean"
+        "AustrianLawLean/KtnVAG/Anzeige.lean",
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LKT40011799"
       ]
     },
     {
@@ -166,7 +170,130 @@
       "hash_stand": "2026-12-25",
       "land": "Kärnten",
       "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean",
         "AustrianLawLean/KtnVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40012732",
+      "hash": "sha256:984adeec27850dfb91a0d81f2ad74634f93fda8f997c0e3b984e59d2689c5c0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40011786",
+      "hash": "sha256:6092c2080c2346428943887489ccee587e3c09c3060b6a432109935bedf47e04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40011789",
+      "hash": "sha256:c7574f281f2927538132ff7f127f3c004533988e6fa7ca9b39f05c49535c1618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40011792",
+      "hash": "sha256:7a4d25d1bda3f0fa16322f98a4f9d5d8444d47d4d959d11c0e7cd1955ba01674",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40009597",
+      "hash": "sha256:ec240754fcdef7ae3c9cafe58cd77c3033143b931d76d23c0a0c4164a26b60c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40011795",
+      "hash": "sha256:12c9f9f2f70a5cbbc0bebd54cd47e0bbf58e92440181cb6b7a08c097011605a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40009600",
+      "hash": "sha256:99660f9c467d907afb6162424bb215023ede6a8a08fcf60c2023b4c27ad9e1f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40008380",
+      "hash": "sha256:df39f5ae2bc5817a6703e311c566c477dbc86935f62fd4aa9151152a6fae3fd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-VAG 2010 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
       ]
     }
   ]

@@ -143,11 +143,18 @@ SOLL_COVID = [
 ]
 JAHR_KOPF = "| Geschäftsjahr bis 31. Dezember | aufstellen bis | wegen der Pandemie spätestens | einreichen bis |"
 KOPF = "| Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |"
+# Die Tabelle zur Steuererklärung: Kopf und jede Zeile zeichengenau; ihre Daten stehen als `tagNr` im Modul `BAO/Erklaerung133.lean`.
+ERKLAERUNG_KOPF = '| Steuererklärung | Bis wann | Beispiel | Freie Tage | Versäumt? | Paragraph und Modell |'
+MODELL_ERKLAERUNG = '[Modell](AustrianLawLean/BAO/Erklaerung133.lean)'
+SOLL_ERKLAERUNG = [
+    '| Einkommen-, Körperschaft-, Umsatzsteuer, Feststellung | bis Ende Juni über FinanzOnline; Papier nur bei Unzumutbarkeit, dann Ende April, jeweils im Folgejahr | für 2026: Mittwoch, 30. Juni 2027 (Papier: Freitag, 30. April 2027) | nächster Werktag | Verspätungszuschlag bis 10 % möglich, unter 50 Euro keiner | [§ 134 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263545/NOR40263545.html), [§ 135](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043933/NOR40043933.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |',
+    '| Dasselbe mit Steuerberatung in der Quote | 31. März des zweitfolgenden Jahres, bei Verlängerung 30. Juni; betriebliche Feststellung früher | für 2025: Mittwoch, 31. März 2027 | nächster Werktag | Abberufung | [§ 134a BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258397/NOR40258397.html), [Quotenregelungsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262391/NOR40262391.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |',
+]
 # Absätze nach der COVID-Tabelle, deren Daten in einem Satz des Moduls stehen müssen.
 DATEN_SAETZE = {"* **Jahresversammlung:**": ("jahresabschluss_covid_versammlung", set()),
                 "* **1. bis 30. Oktober 2022:**": ("jahresabschluss_covid_tabelle", set())}
 # Zahlen, Einheiten und Monatsnamen aller Texte außerhalb der Tabellen, und die Dokumentnummern ihrer Links, je in der Reihenfolge der Seite.
-ZAHLEN = "ein ein ein eine Tagen ein keine 25 Dezember 2026 Tage Werktag einem Werktag 24 Dezember Tage eine ein höchstens ein zwei Wochen 71 33 drei Monate 308 49 50 ein Tage einen vier Wochen drei Monaten 67 10 Dezember 2026 zwei Wochen 24 Dezember 28 Dezember 2026 29 Dezember nicht 14 Tagen 461 2 15 Juli 17 August 24 Dezember 6 Jänner 222 39 4 23 ein eine einen 27 nicht vier Wochen 14 Tage 521 nicht ein einen 14 Tagen 397 einer 26 November 2026 24 Dezember 6 Jänner 7 Jänner 2027 eine 14 Tage 11 kein einem 18 50 Euro 1 höchstens zwölf Monate 12 nicht ein 3 nicht spätestens einen Monat nicht 3 keine 14 Tage ein zwei Werktagen 13 zwei Jahre ein Jahr ein Jahr 10 4 933 4 nicht 9 14 Tagen 30 Tagen 5 12 März 2027 14 Tage 26 März 30 März nicht 26 März Tag nicht 33 1 Tag spätestens einen Monat 30 frühestens sechs Monate einem Jahr drei Monaten 29 einer nicht 31 Jänner 2027 spätestens 31 Dezember 2026 Monate drei Jahren zwei Wochen einer 107 nicht zwei Wochen einem nicht 106 34 Tag nicht nicht Tagen eine höchstens ein Monat 19 20 1159 31 Dezember 2024 31 Dezember 2026 nicht 1 Jänner 2027 drei Jahre frühestens ein Jahr dreißig Jahre sechs Monate nicht zehn Jahre drei Jahre nicht nicht nicht eine mindestens vier Wochen 157 12 März 2026 drei Jahre 12 März 2027 12 März 2030 drei Jahren 1486 spätestens 10 Jahren 6 10 Jahre 13 eine nicht 3 Dezember 2026 3 Dezember 2029 4 Dezember 2029 nicht einen 31 Dezember Tag einen nicht nicht 278 279 fünf Monate acht Monaten 27 ein neun Monaten 22 Monate 21 22 fünf Monate nicht 18 nicht 31 Dezember 2026 31 Mai 2027 31 August 2027 30 September 2027 Tag 31 Dezember nicht einem Tag 31 Oktober 2022 22 Juli 2019 30 Juni 2022 zwölf Monate 31 Oktober 2022 nicht 2 19 1 30 Oktober 2022 30 Juni 2023 neun Monate neun Monate nicht Tage Tag nicht Wochen eine Monaten Monats nicht 33 eine nicht ein Tag nicht 17 24 Dezember eine 33 2 108 3 nicht eine nicht Tage nicht Tagen"
+ZAHLEN = "ein ein ein eine Tagen ein keine 25 Dezember 2026 Tage Werktag einem Werktag 24 Dezember Tage eine ein höchstens ein zwei Wochen 71 33 drei Monate 308 49 50 ein Tage einen vier Wochen drei Monaten 67 10 Dezember 2026 zwei Wochen 24 Dezember 28 Dezember 2026 29 Dezember nicht 14 Tagen 461 2 15 Juli 17 August 24 Dezember 6 Jänner 222 39 4 23 ein eine einen 27 nicht vier Wochen 14 Tage 521 nicht ein einen 14 Tagen 397 einer 26 November 2026 24 Dezember 6 Jänner 7 Jänner 2027 eine 14 Tage 11 kein einem 18 50 Euro 1 höchstens zwölf Monate 12 nicht ein 3 nicht spätestens einen Monat nicht 3 keine 14 Tage ein zwei Werktagen 13 zwei Jahre ein Jahr ein Jahr 10 4 933 4 nicht 9 14 Tagen 30 Tagen 5 12 März 2027 14 Tage 26 März 30 März nicht 26 März Tag nicht 33 1 Tag spätestens einen Monat 30 frühestens sechs Monate einem Jahr drei Monaten 29 einer nicht 31 Jänner 2027 spätestens 31 Dezember 2026 Monate drei Jahren zwei Wochen einer 107 nicht zwei Wochen einem nicht 106 34 Tag nicht nicht Tagen eine höchstens ein Monat 19 20 1159 31 Dezember 2024 31 Dezember 2026 nicht 1 Jänner 2027 drei Jahre frühestens ein Jahr dreißig Jahre sechs Monate nicht zehn Jahre drei Jahre nicht nicht nicht eine mindestens vier Wochen 157 12 März 2026 drei Jahre 12 März 2027 12 März 2030 drei Jahren 1486 spätestens 10 Jahren 6 10 Jahre 13 eine nicht 3 Dezember 2026 3 Dezember 2029 4 Dezember 2029 nicht einen 31 Dezember Tag einen nicht nicht 278 279 fünf Monate acht Monaten 27 ein neun Monaten 22 Monate 21 22 fünf Monate nicht 18 31 Dezember 2026 31 Mai 2027 31 August 2027 30 September 2027 Tag 31 Dezember nicht einem Tag 31 Oktober 2022 22 Juli 2019 30 Juni 2022 zwölf Monate 31 Oktober 2022 nicht 2 19 1 30 Oktober 2022 30 Juni 2023 neun Monate neun Monate nicht Tage Tag nicht Wochen eine Monaten Monats nicht 33 eine nicht ein Tag nicht 17 24 Dezember eine 33 2 108 3 nicht eine nicht Tage nicht Tagen"
 BELEGE = "NOR40254634 NOR40235311 NOR40145137 NOR40280810 NOR40280811 NOR40150743 NOR40124567 NOR40124564 NOR40124905 NOR40124990 NOR40106053 NOR40105052 NOR40030256 NOR40162337 NOR40245435 NOR40279239 NOR40162338 NOR40204682 NOR40204683 NOR40176283 NOR40279639 NOR40237220 NOR40237226 NOR40279617 NOR40105103 NOR40162138 NOR40273695 NOR40123098 NOR12097081 NOR12092403 NOR12092388 NOR40198599 NOR40273789 NOR40204947 NOR40108842 NOR40153328 NOR12036592 NOR40214165 NOR40167724 NOR12160322 NOR40275603 NOR40029832 NOR40167773 NOR12037024 NOR40249084 NOR40254631 NOR40096031"
 ZAHLWORT = (r"\d+|\b(?:ein(?:e[rmn]?)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|vierzehn|dreißig)\b"
             r"|\b(?:Tag(?:e|en)?|Werktag(?:e|en)?|Woche(?:n)?|Monat(?:e|en|s)?|Jahr(?:e|en|s)?|Euro|Uhr|Jänner|Februar|März|April|Mai|Juni"
@@ -156,8 +163,8 @@ MONATE = "Jänner Februar März April Mai Juni Juli August September Oktober Nov
 BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kauf und Vertrag", "wohnen": "Wohnen",
            "arbeit": "Arbeit", "familieErbe": "Familie und Erbe", "schaden": "Schaden und Verjährung", "firma": "Firma: Jahresabschluss"}
 # Daten im Beispieltext, die nicht als Literal im Satz stehen: rechnerisches Ende und Grenzen der Hemmung.
-SOLL_SUMMEN = "7f98368aef 5e0332b33d 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7f98368aef 6cb44e4181 af9156807a 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
-SOLL_REST = "ed7c35396a"
+SOLL_SUMMEN = "7f98368aef 5e0332b33d 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 74f2231e7f 5a60476a27 2b3931a799 7f98368aef 6cb44e4181 af9156807a 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
+SOLL_REST = "85e25ba4b1"
 # Die Fehlerseite zu § 4 Abs 3 COVID-19-GesG, als Ganzes.
 SOLL_FEHLERSEITE = "ccada39ab1"
 ZUSAETZLICH = {"behoerde": {(2026, 12, 24), (None, 12, 24)}, "gericht": {(None, 12, 24), (None, 1, 6)}, "kauf": {(None, 3, 26)},
@@ -208,6 +215,16 @@ else:
 if covid_zeilen != SOLL_COVID:
     fehler.append("COVID-Tabelle geändert: " + " / ".join(z for z in covid_zeilen if z not in SOLL_COVID or True)[:600])
 haupt = alle_zeilen if covid_ab is None else alle_zeilen[:covid_ab] + alle_zeilen[covid_bis:]
+if ERKLAERUNG_KOPF not in haupt:
+    fehler.append("Kopfzeile der Tabelle zur Steuererklärung fehlt oder geändert")
+else:
+    ab = haupt.index(ERKLAERUNG_KOPF)
+    bis = ab + 2
+    while bis < len(haupt) and haupt[bis].startswith("|"):
+        bis += 1
+    if haupt[ab + 2:bis] != SOLL_ERKLAERUNG:
+        fehler.append("Tabelle zur Steuererklärung geändert")
+    haupt = haupt[:ab] + haupt[bis:]
 
 
 def datum(t: tuple) -> str:
@@ -334,6 +351,14 @@ for text, name, extra in pruefen:
     fremd = {d for d in daten(text) if (d[0] is not None and d not in erlaubt) or (d[0] is None and d[1:] not in ohne_jahr)}
     if fremd:
         fehler.append(f"Daten ohne Satz {name}: {sorted(fremd, key=str)}")
+
+
+# Jedes Datum der Tabelle zur Steuererklärung steht als `tagNr` im Modul.
+ERKLAERUNG = (ROOT / "AustrianLawLean/BAO/Erklaerung133.lean").read_text(encoding="utf-8")
+belegt = {(int(j), int(m), int(t)) for j, m, t in re.findall(r"tagNr (\d{4}) (\d+) (\d+)", ERKLAERUNG)}
+fremd = {d for d in daten("\n".join(SOLL_ERKLAERUNG)) if d[0] is not None and d not in belegt}
+if fremd:
+    fehler.append(f"Daten zur Steuererklärung ohne Satz: {sorted(fremd)}")
 
 
 # Antworttexte der Fragen zum Jahresabschluss: jedes Datum steht im Satz darunter.

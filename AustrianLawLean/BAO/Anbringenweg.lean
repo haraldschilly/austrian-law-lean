@@ -45,8 +45,8 @@ Keine Rechtsauskunft. Siehe README.
     @nicht-modelliert 10003940/p85/abs4: Vollmacht (bis 2026).
     @nicht-modelliert 10003940/p85/abs5: Übersetzungen.
     @nicht-modelliert 10003940/p86a/abs1/satz2: Übermittlungsstellen.
-    @nicht-modelliert 10003940/p86a/abs1/satz3: Unterschrift bei zugelassenen Wegen.
-    @nicht-modelliert 10003940/p86a/abs1/satz4: unterschriebene Bestätigung.
+    @nicht-modelliert 10003940/p86a/abs1/satz3: Unterschrift bei zugelassenen Wegen; gerechnet in `BAO.Anbringen83a.istMangel`.
+    @nicht-modelliert 10003940/p86a/abs1/satz4: unterschriebene Bestätigung; gerechnet in `BAO.Anbringen83a.bestaetigungsStand`.
     @nicht-modelliert 10003940/p86a/abs2: Verordnungsermächtigung.
     @nicht-modelliert 10003940/p86a/abs3: Online-Identifikation. -/
 

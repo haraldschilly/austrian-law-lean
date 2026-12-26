@@ -84,7 +84,7 @@ Alle drei sind Entscheidungen eines Verwaltungsgerichts, keine eines Höchstgeri
 
 * § 1 Abs 3 (Begriff Filmvorführung), § 2 Abs 2 (Verbot bei Staats- oder Landestrauer durch Verordnung).
 * § 13 Abs 1, 2, 5 und 6 (Prädikate, Aushang an der Kasse, Vorschauen).
-* § 19 (Übergangsbestimmungen).
+* § 19 Abs 1 steht in `NOeVAG.Betrieb`; Abs 2 bis 6 nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

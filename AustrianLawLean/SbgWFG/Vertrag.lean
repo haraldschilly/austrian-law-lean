@@ -48,8 +48,8 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu §§ 37
 
 * Die Folgeänderungen im Einzelnen nach § 50 Abs 1 Z 1 (welche Vorschrift welche ersetzt, außer über `gilt2025`) und Abs 3
   (Miet-Kaufwohnung).
-* § 39 Abs 1 Z 2, 3, 6 bis 8 nur als Tatsachen; die Zinsen ab der Kündigung (Abs 4), die Anmeldung der Forderung im
-  Versteigerungsverfahren (Abs 5) und die Wirkung des Widerrufs.
+* § 39 Abs 1 Z 2, 3, 6 bis 8 nur als Tatsachen; die Anmeldung der Forderung im Versteigerungsverfahren (Abs 5) und die Wirkung
+  des Widerrufs. Die Zinsen ab der Kündigung (Abs 4) stehen in `SbgWFG.Einstellung.kuendigungszinsen`.
 
 ## Lesarten
 

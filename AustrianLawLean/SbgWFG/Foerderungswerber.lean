@@ -87,7 +87,7 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
   Voraussetzungen, ist das Ergebnis `nein`.
 * **`ja` heißt nur: die modellierten Voraussetzungen sind erfüllt** (`beispiele_erreichen_alle_ausgaenge`): Die Mindestfremdmittel
   (§ 21 Abs 2 Z 2 lit a) und das Einkommen stehen als Wertungen im Eingang, die Höhe und Art der Förderung (§ 22), die Förderarten
-  Abs 1 Z 2 bis 6 sind nicht modelliert; die Flächen nach § 11 Abs 2 und 3 stehen in `SbgWFG.Personen`.
+  Abs 1 Z 2 bis 6 stehen in `SbgWFG.Eigentum`; die Flächen nach § 11 Abs 2 und 3 stehen in `SbgWFG.Personen`.
 * **Ohne Staatsbürgerschaft oder Gleichstellung nach § 9 gibt es keine Förderung** (`ohne_staatsbuerger_nein`): Das ist ein
   feststehender Ausschluss (§ 8 Abs 1 Z 1), der die offene Einkommensfrage überlagert (`feststehend schlägt offen`).
 
@@ -95,13 +95,12 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
 
 * Die Einkommensgrenze nach § 8 Abs 4 (Verordnung der Landesregierung): Eingabe als Wertung, nicht berechnet.
 * § 9 Abs 1 Z 2 bis 4 (Familienangehörige, Staatsverträge, Rückkehrer) und § 9 Abs 2 (Verordnung): Gleichstellung als Tatsache.
-* § 10 (Wohnbedarf) im Einzelnen und die Wohnraumzahl nach § 10 Abs 2: nicht modelliert.
+* § 10 (Wohnbedarf) steht in `SbgWFG.Wohnbedarf`; hier geht er als Tatsache `wohnbedarf` ein.
 * Die Mindestfremdmittel nach § 21 Abs 2 Z 2 lit a (Verordnung der Landesregierung): als Wertung `mindestfremdmittel` eingegeben, nicht berechnet.
 * Die Erstmieter-Regel ist nur als Ausnahme bei der Übergabe (Abs 2 Z 3 lit a) und bei Abs 3 Z 1 als Tatsache modelliert.
-* § 21 Abs 1 Z 2 bis 6 (Miet-Kauf, Baulandsicherungsmodell, Nachverdichtung, Bauernhäuser, unbebaute Grundstücke) und § 21 Abs 2
-  Z 2 (Mindestfremdmittel und Investitionssummen nach Verordnung): nicht modelliert.
+* § 21 Abs 1 Z 2 bis 6 und Abs 4 (Miet-Kauf, Errichtung, Austragwohnung) stehen in `SbgWFG.Eigentum`.
 * § 22 (Art und Höhe des Zuschusses, Kaufpreisgrenze nach Verordnung): nicht modelliert.
-* § 14 Abs 1 Z 2 lit b und Abs 2 (Sozialunterstützung), §§ 15, 16, 20 (Nachweis, Bankgeheimnis, Baubeginn): nicht modelliert.
+* §§ 13 und 14 stehen in `SbgWFG.Einkommen`, § 20 in `SbgWFG.Wohnbedarf`; §§ 15 und 16 (Nachweis, Bankgeheimnis) sind nicht modelliert.
 * Die Erhöhungen der Wohnnutzfläche stehen in `SbgWFG.Personen`, Grundpfand, Veräußerungsverbot und Rückzahlung in
   `SbgWFG.Rueckzahlung`. Der Übergang nach § 50 steht in `SbgWFG.Vertrag` (`ergebnisAm` für ein Ansuchen ab 2025).
 
@@ -219,7 +218,7 @@ def abs3Wertung (f : Fall) : Wertung :=
     und die Randmonate zählen (`feststehend schlägt offen`); die Wertungen zu Übergabe und Abs 3 sind Glieder der Kette `Wertung.und`, in der
     ein `nein` ein `offen` überlagert (kein eigener Vorab-Ausschluss nötig, `ergebnis_je_wertung`). `ja` heißt nur, dass die modellierten Voraussetzungen erfüllt sind (Abs 1 Z 1,
     Abs 2 Z 1 bis 4, Abs 3, § 8) und eine Förderung gewährt werden kann (§ 21 Abs 1 ‚kann‘), nicht dass sie zu gewähren ist; Höhe und Art
-    der Förderung (§ 22) und die Förderarten Abs 1 Z 2 bis 6 sind nicht modelliert. -/
+    der Förderung (§ 22) sind nicht modelliert; die Förderarten Abs 1 Z 2 bis 6 stehen in `SbgWFG.Eigentum`. -/
 def ergebnis (f : Fall) : Wertung :=
   if persoenlichFestAusgeschlossen f || !grundstueckOk f || !f.dreiWohnungenOderBaulandModell || !f.eigentumErworben then .nein
   else
