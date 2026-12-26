@@ -20,8 +20,8 @@ Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
 
-Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Krnt‘, VwGH sieben Rechtssätze, Justiz keine): zu den §§ 16
-bis 19 keine Entscheidung.
+Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Krnt‘: VwGH sieben Rechtssätze, Justiz keine; VfGH ein Rechtssatz,
+G 184/88 vom 30. November 1988 zur Bedarfsprüfung in § 1 des Gesetzes von 1966): zu den §§ 16 bis 19 keine Entscheidung.
 
 ## Befunde
 
@@ -29,8 +29,18 @@ bis 19 keine Entscheidung.
   Gleichstellung des § 1a gilt, wo das Gesetz auf Staatsangehörige von EU-Staaten abstellt; § 16 Abs 2 lit a nennt die
   österreichische. Ob Unionsrecht hier etwas anderes verlangt, ist nicht geprüft.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Ob die zwei Wochen des § 19 Abs 2 eine Verfahrensfrist (§ 33 AVG) oder eine materiellrechtliche Frist sind, sagt das Gesetz nicht, und eine
+  Entscheidung dazu wurde nicht gefunden. Ein Ende am freien Tag rückt nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb auf den nächsten Werktag, die
+  beiden gehen nur am 24. Dezember und Karfreitag auseinander (`auskunftRechtzeitig` rechnet beide). Den Postlauf rechnet nur § 33 Abs 3 AVG
+  nicht ein: Ist die Auskunft rechtzeitig zur Post gegeben und langt später ein, ist es `offen`.
+
 ## Nicht modelliert
 
+* § 19 Abs 2 Satz 1 (Identitätsfeststellung durch das Aufsichtsorgan und Anzeige an die Landesregierung).
+@nicht-modelliert 10000216/p19/abs2/satz1: Pflicht des Organs zur Identitätsaufforderung und Anzeige; keine Rechenregel.
 * § 16 Abs 1 (Bestellung, Vorschläge des Interessenverbandes), Abs 4 und 5 (Nachweise, Befragung).
 * § 17 Abs 1 (Bescheid und Gelöbnis), § 18 (Dienstabzeichen und Ausweis), § 19 Abs 1 und 3 (Befugnisse bei der Kontrolle),
   § 20 (Stellung).
@@ -117,19 +127,17 @@ def verzichtWirksam (einlangen : Datum) (spaeter : Option Datum) (tag : Datum) :
 def erlischt (tag : Datum) (tod widerrufen verzichtet : Bool) : Option Bool :=
   if Datum.lt tag inkraft then none else some (tod || widerrufen || verzichtet)
 
-/-- § 19 Abs 2 Satz 2: Ist die Auskunft am `tag` noch binnen zwei Wochen ab der schriftlichen Aufforderung (`zugang`)
-    erteilt? Endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`. **Lesart:** Die Frist
-    läuft ab dem Zugang, und `tag` ist der Tag, der für die Frist zählt (bei Postversand nach § 33 Abs 3 AVG die Aufgabe,
-    sonst das Einlangen). Wer nicht entspricht, begeht eine Übertretung (§ 15 Abs 1 lit c).
+/-- § 19 Abs 2 Satz 2: Ist die Auskunft, die am `tag` einlangt, noch binnen zwei Wochen ab der schriftlichen Aufforderung (`zugang`)
+    erteilt? Ein Ende an einem freien Tag rückt auf den nächsten Werktag (§ 33 Abs 2 AVG wie Art 5 EuFrÜb; am Karfreitag und 24. Dezember gehen
+    beide auseinander: `offen`). War die Auskunft rechtzeitig zur Post gegeben und langt sie erst danach ein, ist es `offen` (Abschnitt
+    Spannungen). **Lesart:** Die Frist läuft ab dem Zugang. Wer nicht entspricht, begeht eine Übertretung (§ 15 Abs 1 lit c).
 
     @key 10000216/p19/abs2/satz2 -/
-def auskunftRechtzeitig (zugang tag : Datum) : Option Wertung :=
+def auskunftRechtzeitig (zugang tag : Datum) (rechtzeitigAufgegeben : Bool) : Option Wertung :=
   if Datum.lt zugang inkraft then none
   else
-    let ende := zugang.plusTage 14
-    some (if Datum.le tag ende then ja
-      else if Datum.le tag (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 ende) then offen
-      else nein)
+    let w := (AustrianLawLean.Grundlagen.Fristende.endeAvgOderArt5 (zugang.plusTage 14)).rechtzeitig tag.toTag
+    some (if w = nein && rechtzeitigAufgegeben then offen else w)
 
 /-! ## Sätze und Beispiele -/
 
@@ -183,12 +191,16 @@ theorem ktn_organ_verzicht_grenze :
   decide
 
 /-- Aufforderung zugegangen am 9. Jänner 2026 (Freitag): bis 23. Jänner. Zugang am 10.: Der 24. ist ein Samstag, bis
-    Montag `offen`, am Dienstag zu spät. -/
+    Montag rechtzeitig, am Dienstag zu spät (rechtzeitig aufgegeben: offen). Zugang am 20. März: Die zwei Wochen enden am Karfreitag, dort
+    gehen die beiden Regeln auseinander. -/
 theorem ktn_auskunft_grenze :
-    auskunftRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 23⟩ = some ja ∧ auskunftRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 24⟩ = some nein ∧
-    auskunftRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 1, 26⟩ = some offen ∧
-    auskunftRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 1, 27⟩ = some nein ∧
-    auskunftRechtzeitig ⟨2022, 8, 8⟩ ⟨2022, 8, 9⟩ = none := by
-  decide
+    auskunftRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 23⟩ false = some ja ∧ auskunftRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 24⟩ false = some nein ∧
+    auskunftRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 1, 26⟩ false = some ja ∧
+    auskunftRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 1, 27⟩ false = some nein ∧
+    auskunftRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 1, 27⟩ true = some offen ∧
+    auskunftRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 3⟩ false = some ja ∧
+    auskunftRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ false = some offen ∧
+    auskunftRechtzeitig ⟨2022, 8, 8⟩ ⟨2022, 8, 9⟩ false = none := by
+  decide +kernel
 
 end AustrianLawLean.KtnSSchG.Aufsicht

@@ -23,12 +23,12 @@ Mindestalter für die Anwärterprüfung und verlangte die Tätigkeit in einer Sa
 
 ## Rechtsprechung
 
-Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Slbg‘, VwGH 29 Rechtssätze, Justiz keine): zu den §§ 17 bis
-20 und 27 keine Entscheidung.
+Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Slbg‘: VwGH 29 Rechtssätze, Justiz und VfGH keine; die
+Entscheidungen des VfGH zum Gesetz von 1989 siehe `SbgSSchG.Begleiter`): zu den §§ 17 bis 20 und 27 keine Entscheidung.
 
 ## Befunde
 
-* **Die Anwärterprüfung ab 16, die staatliche Ausbildung ab 18 (`sbg_alter_grenze`):** maßgeblich ist der Geburtstag.
+* **Die Anwärterprüfung ab 16, die staatliche Ausbildung ab 18 (`sbg_schischul_alter_grenze`):** maßgeblich ist der Geburtstag.
 * **Von den sechs Monaten Praxis sind mindestens zwei während der Ausbildung zu leisten (`sbg_praxis_mindestens_zwei`):**
   Nachgesehen werden höchstens vier, und nur bei Praxis davor.
 
@@ -41,6 +41,9 @@ Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Slbg‘, VwGH 29 Re
 * Die Ahndung unbefugter Bezeichnungen nach dem Salzburger Landes-Polizeistrafgesetz (§ 33 Abs 4).
 
 @nicht-modelliert 10001085/p17/abs1: Aufbau der Ausbildung in zwei Teilen.
+@nicht-modelliert 10001085/p18/abs3/satz1: Dauer der Ausbildung (zwei Jahre); keine eigene Rechtsfolge.
+@nicht-modelliert 10001085/p18a/abs1/satz2: Abschluss durch die Schiführerprüfung; ihr Bestehen ist Eingabe (`Bewerber`).
+@nicht-modelliert 10001085/p20/abs2/satz1: Zuständigkeit für die Lehrgänge zur Unternehmerprüfung.
 @nicht-modelliert 10001085/p18/t1: Überschrift.
 @nicht-modelliert 10001085/p18/abs2: Inhalt der Aufnahmeprüfung.
 @nicht-modelliert 10001085/p18/abs4: Abschluss der Ausbildung durch Prüfung.
@@ -54,7 +57,7 @@ Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Slbg‘, VwGH 29 Re
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 18, 18a, 20 Abs 2, 27 Abs 1 Salzburger Schischulgesetz (Zulassung zu Ausbildung und Prüfungen, Bezeichnungen) | `sbg_alter_grenze`, `sbg_taetigkeit_grenze`, `sbg_praxis_mindestens_zwei`
+-- Modultabelle: §§ 17, 18, 18a, 20 Abs 2, 27 Abs 1 Salzburger Schischulgesetz (Zulassung zu Ausbildung und Prüfungen, Bezeichnungen) | `sbg_schischul_alter_grenze`, `sbg_taetigkeit_grenze`, `sbg_praxis_mindestens_zwei`
 
 namespace AustrianLawLean.SbgSSchG.Ausbildung
 
@@ -127,7 +130,7 @@ def bezeichnungErlaubt (stichtag : Datum) (pruefung anerkannt eignungOderAnpassu
 /-! ## Sätze und Beispiele -/
 
 /-- Am Tag vor dem 16. bzw. 18. Geburtstag noch nicht, am Geburtstag schon. -/
-theorem sbg_alter_grenze :
+theorem sbg_schischul_alter_grenze :
     alterAnwaerterpruefung ⟨2010, 3, 1⟩ ⟨2026, 2, 28⟩ = some false ∧
     alterAnwaerterpruefung ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
     alterSchifuehrer ⟨2008, 3, 1⟩ ⟨2026, 2, 28⟩ = some false ∧ alterSchifuehrer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧

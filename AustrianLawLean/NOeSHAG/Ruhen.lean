@@ -23,11 +23,16 @@ Zitate (wörtlich, Auszüge):
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §28" --gericht Vwgh` und `--gericht Vfgh` (je 0 Rechtssätze).
+Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §28" --gericht Vwgh` (0 Rechtssätze); beim VfGH unter dem dort
+gebräuchlichen Namen ‚Nö Sozialhilfe-AusführungsG‘ 2 Rechtssätze (G 63/2024 zu § 5 und G 172/2021 zum NÖ Grundversorgungsgesetz, keiner zu § 28).
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Ob die zwei Monate des § 28 Abs 3 eine Verfahrensfrist (§ 33 AVG) oder eine materiellrechtliche Frist sind, sagt das Gesetz nicht, und eine
+  Entscheidung dazu wurde nicht gefunden. Ein Ende am freien Tag rückt nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb auf den nächsten Werktag, die
+  beiden gehen nur am 24. Dezember und Karfreitag auseinander. Den Postlauf rechnet nur § 33 Abs 3 AVG nicht ein: Ist der Antrag rechtzeitig
+  zur Post gegeben und langt später ein, ist es `offen`.
 * Ob bei mehr als zwei Wochen im Ausland im Jahr auch die ersten 14 Tage ruhen, sagt Abs 1 Z 3 nicht; das Modell gibt für sie `offen`.
 
 ## Befunde
@@ -57,10 +62,10 @@ def monatsZahl (d : Datum) : Nat := 12 * d.jahr + d.monat
 
 /-- § 28 Abs 1 Z 1: Ruht die Leistung im Monat `m` (Zahl wie `monatsZahl`) bei stationärem Aufenthalt von `eintritt` bis `austritt`, dessen
     Kosten ein Sozialversicherungsträger, der Bund oder ein Sozialhilfeträger trägt? Nicht im Eintritts- und nicht im Austrittsmonat. `none` vor
-    2020 oder ohne solchen Kostenträger (dann sagt Z 1 nichts).
+    2020, ohne solchen Kostenträger (dann sagt Z 1 nichts) und wenn der Austritt vor dem Eintritt liegt (unmöglich).
     @key p28/abs1/satz1 @key p28/abs1/z1 -/
 def ruhtStationaer (eintritt austritt : Datum) (oeffentlicherKostentraeger : Bool) (m : Nat) : Option Bool :=
-  if Datum.lt eintritt seit || !oeffentlicherKostentraeger then none
+  if Datum.lt eintritt seit || !oeffentlicherKostentraeger || Datum.lt austritt eintritt then none
   else some (decide (monatsZahl eintritt < m) && decide (m < monatsZahl austritt))
 
 /-- § 28 Abs 2: Für den Wohnbedarf ruht es nach Z 1 nicht, wenn in absehbarer Zeit wieder ein Wohnbedarf in derselben Unterkunft besteht
@@ -76,15 +81,17 @@ def ruhtHaft (stichtag : Datum) (inHaft einzustellen : Bool) : Option Bool :=
   if Datum.lt stichtag seit then none else some (inHaft && !einzustellen)
 
 /-- § 28 Abs 1 Z 3: Ruht der Anspruch an einem Auslandstag? `tageImKalenderjahr` ist die Gesamtzahl der Auslandstage des Kalenderjahres,
-    `nummer` die laufende Nummer dieses Tages unter ihnen.
+    `nummer` die laufende Nummer dieses Tages unter ihnen. `none` bei unmöglichen Angaben (Nummer 0, Nummer über der Gesamtzahl, mehr als 366
+    Tage).
     @key p28/abs1/z3 -/
-def ruhtAusland (tageImKalenderjahr nummer : Nat) : Wertung :=
-  if tageImKalenderjahr ≤ 14 then .nein else if nummer ≤ 14 then .offen else .ja
+def ruhtAusland (tageImKalenderjahr nummer : Nat) : Option Wertung :=
+  if nummer = 0 || tageImKalenderjahr < nummer || 366 < tageImKalenderjahr then none
+  else some (if tageImKalenderjahr ≤ 14 then .nein else if nummer ≤ 14 then .offen else .ja)
 
 /-- § 28 Abs 3: Ein Bescheid über das Ruhen ist nur auf Antrag zu erlassen, der innerhalb von zwei Monaten ab dem Wegfall des Grundes gestellt
     wird (Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb). `none` auch für einen Antragstag
-    vor 2000 (die Tageszählung beginnt dort). `antrag` ist der Tag des Einlangens; bei rechtzeitiger Aufgabe zur Post und späterem Einlangen offen
-    (§ 33 Abs 3 AVG, soweit das AVG gilt).
+    vor 2000 (die Tageszählung beginnt dort). `antrag` ist der Tag des Einlangens; bei rechtzeitiger Aufgabe zur Post und späterem Einlangen offen:
+    Ob die Frist eine Verfahrensfrist ist (§ 33 Abs 3 AVG rechnet den Postlauf nicht ein) oder eine materiellrechtliche, sagt das Gesetz nicht.
     @key p28/abs3 -/
 def bescheidAntragRechtzeitig (wegfall antrag : Datum) (rechtzeitigAufgegeben : Bool) : Option Wertung :=
   if Datum.lt wegfall seit || Datum.lt antrag ⟨2000, 1, 1⟩ then none else
@@ -118,7 +125,10 @@ example : wohnbedarfRuht .ja .nein = .nein ∧ wohnbedarfRuht .nein .ja = .nein 
 example : ruhtHaft ⟨2026, 3, 1⟩ true false = some true ∧ ruhtHaft ⟨2026, 3, 1⟩ true true = some false ∧
     ruhtHaft ⟨2026, 3, 1⟩ false false = some false ∧ ruhtHaft ⟨2019, 12, 31⟩ true false = none := by decide
 
-example : ruhtAusland 14 14 = .nein ∧ ruhtAusland 15 15 = .ja ∧ ruhtAusland 15 14 = .offen ∧ ruhtAusland 15 1 = .offen := by decide
+example : ruhtAusland 14 14 = some .nein ∧ ruhtAusland 15 15 = some .ja ∧ ruhtAusland 15 14 = some .offen ∧
+    ruhtAusland 15 1 = some .offen ∧ ruhtAusland 15 0 = none ∧ ruhtAusland 15 16 = none ∧ ruhtAusland 367 1 = none ∧
+    ruhtAusland 366 366 = some .ja ∧ ruhtStationaer ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ true (monatsZahl ⟨2026, 3, 1⟩) = none ∧
+    ruhtStationaer ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ true (monatsZahl ⟨2026, 3, 1⟩) = some false := by decide
 
 /-- Wegfall am 31. März 2026: zwei Monate bis 31. Mai (Sonntag), verschoben auf Montag, 1. Juni. -/
 example : bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 1⟩ false = some .ja ∧

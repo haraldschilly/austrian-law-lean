@@ -17,8 +17,8 @@ gleichlautend, aber keinen Abs 4 (Umgründung durch den Bewilligungsinhaber).
 
 ## Rechtsprechung
 
-Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Krnt‘, VwGH sieben Rechtssätze, Justiz keine): zu § 3a keine
-Entscheidung.
+Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Krnt‘: VwGH sieben Rechtssätze, Justiz keine; VfGH ein Rechtssatz,
+G 184/88 zu § 1 des Gesetzes von 1966): zu § 3a keine Entscheidung.
 
 ## Befunde
 
@@ -29,7 +29,7 @@ Entscheidung.
 
 * § 3a Abs 3 (Aufgaben und Verantwortung des Geschäftsführers).
 * Die Untersagung der Tätigkeit nach Abs 4 Satz 3 binnen vier Monaten: `KtnSSchG.Betrieb.untersagung`.
-* Die Bewilligung der Gesellschaft (§§ 1, 5) und die sachlichen Anforderungen (§ 4).
+* Die Bewilligung der Gesellschaft (§§ 1, 5) und die sachlichen Anforderungen (§ 4) im Einzelnen (Eingabe `par4` bei der Umgründung).
 * Die persönlichen Voraussetzungen des § 3 selbst (`KtnSSchG.Schischulbewilligung`): Eingabe.
 
 @nicht-modelliert 10000216/p3a/abs3: Aufgaben und Verantwortung wie beim Inhaber; kein eigener Tatbestand.
@@ -78,13 +78,14 @@ def geschaeftsfuehrerGenuegt (tag : Datum) (g : Geschaeftsfuehrer) : Option Wert
   if Datum.lt tag inkraft then none
   else some (und (ofBool (g.stellung != .sonstige && g.zugestimmt)) (und g.anordnungsbefugnis g.par3))
 
-/-- § 3a Abs 4 Satz 1: Darf ein Bewilligungsinhaber nach Gründung oder Umgründung einer Gesellschaft weiter ausüben?
+/-- § 3a Abs 4 Satz 1 und 3: Darf ein Bewilligungsinhaber nach Gründung oder Umgründung einer Gesellschaft weiter ausüben?
     Wenn die Voraussetzungen nach Abs 2 vorliegen. **Lesart:** ‚Der Geschäftsführer‘ des Abs 2 ist der des Abs 1, er muss also auch
-    die persönlichen Voraussetzungen (§ 3) erfüllen; fehlen sie, hat die Behörde nach Satz 3 zu untersagen.
+    die persönlichen Voraussetzungen (§ 3) erfüllen. `par4`: die sachlichen Anforderungen des § 4 liegen vor. Fehlen sie, hat die
+    Landesregierung nach Satz 3 zu untersagen; ob die Tätigkeit bis dahin erlaubt ist, ist `offen`.
 
     @key 10000216/p3a/abs4/satz1 -/
-def weiterNachUmgruendung (tag : Datum) (bewilligungsinhaber : Bool) (g : Geschaeftsfuehrer) : Option Wertung :=
-  (geschaeftsfuehrerGenuegt tag g).map fun w => und (ofBool bewilligungsinhaber) w
+def weiterNachUmgruendung (tag : Datum) (bewilligungsinhaber : Bool) (g : Geschaeftsfuehrer) (par4 : Wertung) : Option Wertung :=
+  (geschaeftsfuehrerGenuegt tag g).map fun w => und (und (ofBool bewilligungsinhaber) w) (oder par4 offen)
 
 /-- § 3a Abs 4 Satz 2: Ist die Anzeige vier Wochen (28 Tage) vor der Aufnahme der Tätigkeit erstattet? Rückwärtsfrist wie
     `KtnSSchG.Betrieb.verlegungRechtzeitig`: Fällt der 28. Tag davor auf einen freien Tag, ist der Zeitraum ab dem
@@ -110,8 +111,10 @@ theorem ktn_gf_befugnis :
     geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with zugestimmt := false, par3 := offen } = some nein ∧
     geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with par3 := offen } = some offen ∧
     geschaeftsfuehrerGenuegt ⟨2022, 8, 8⟩ beispielGf = none ∧
-    weiterNachUmgruendung ⟨2026, 1, 1⟩ true beispielGf = some ja ∧
-    weiterNachUmgruendung ⟨2026, 1, 1⟩ false beispielGf = some nein := by
+    weiterNachUmgruendung ⟨2026, 1, 1⟩ true beispielGf ja = some ja ∧
+    weiterNachUmgruendung ⟨2026, 1, 1⟩ true beispielGf nein = some offen ∧
+    weiterNachUmgruendung ⟨2026, 1, 1⟩ true beispielGf offen = some offen ∧
+    weiterNachUmgruendung ⟨2026, 1, 1⟩ false beispielGf ja = some nein := by
   decide
 
 /-- Aufnahme am 1. Dezember 2026: Der 28. Tag davor ist der 3. November, ein Dienstag. -/

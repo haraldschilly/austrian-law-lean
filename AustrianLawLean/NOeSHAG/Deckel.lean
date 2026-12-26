@@ -24,7 +24,8 @@ Bildungszuschlag des § 14 Abs 1a nicht in die Bemessungsgrundlage einzubeziehen
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §16" --gericht Vwgh` (1 Rechtssatz, Ra 2020/10/0152, zur
-Monatsweise), `--gericht Vfgh` (0). Kein Rechtssatz zur Deckelung selbst. Zum gleich lautenden § 5 Abs 4 SH-GG: VfGH G 164/2019 (siehe
+Monatsweise), beim VfGH unter dem dort gebräuchlichen Namen
+‚Nö Sozialhilfe-AusführungsG‘ 2 Rechtssätze (G 63/2024 zu § 5 und G 172/2021 zum NÖ Grundversorgungsgesetz). Kein Rechtssatz zur Deckelung selbst. Zum gleich lautenden § 5 Abs 4 SH-GG: VfGH G 164/2019 (siehe
 `SHGG.Hoechstsaetze`).
 
 ## Spannungen
@@ -34,7 +35,7 @@ Monatsweise), `--gericht Vfgh` (0). Kein Rechtssatz zur Deckelung selbst. Zum gl
   ‚dass ihre Summe‘ die Grenze ergibt), sagt der Text nicht. Greift die Untergrenze, rechnet `gekuerzt` nur, wenn die Eingabe `ohneUmlegung`
   diese Lesart bejaht, sonst `none`; die Rechnung mit Umlegung ist nicht modelliert.
 * Übersteigen schon die nach § 9 Abs 7 ausgenommenen Personen allein die Grenze, regelt der Text nicht, was mit den übrigen geschieht
-  (`none`).
+  (`none`). Sind alle ausgenommen, bleibt nach Abs 3 alles unverändert.
 
 ## Befunde
 
@@ -103,11 +104,13 @@ def kuerzePerson (basis f : Rat) (p : Person) : Person :=
 def untergrenzeGreift (basis f : Rat) (p : Person) : Bool :=
   !p.befreit && decide (f * p.lebensunterhalt < min p.lebensunterhalt (untergrenze basis))
 
-/-- § 16: der gekürzte Haushalt am Tag `stichtag`. `none` vor dem 6. Jänner 2026, wenn die ausgenommenen Personen allein über der Grenze liegen
-    (nicht geregelt) und wenn die Untergrenze greift, ohne dass `ohneUmlegung` die Lesart bejaht, dass nichts umgelegt wird.
+/-- § 16: der gekürzte Haushalt am Tag `stichtag`. Sind alle Personen ausgenommen, bleibt er unverändert (Abs 3). `none` vor dem 6. Jänner 2026,
+    wenn die ausgenommenen Personen allein über der Grenze liegen und andere daneben leben (nicht geregelt) und wenn die Untergrenze greift, ohne
+    dass `ohneUmlegung` die Lesart bejaht, dass nichts umgelegt wird.
     @key p16 -/
 def gekuerzt (stichtag : Datum) (basis : Rat) (haushalt : List Person) (ohneUmlegung : Wertung) : Option (List Person) :=
   if Datum.lt stichtag seit then none
+  else if haushalt.all (·.befreit) then some haushalt
   else if grenze basis < summe (haushalt.filter (·.befreit)) then none
   else
     let f := faktor basis haushalt
@@ -156,7 +159,9 @@ example : summeMit (faktor 1000 drei) drei = grenze 1000 :=
 example : faktor 1000 [⟨600, 400, false⟩] = 1 ∧
     gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨600, 400, false⟩] .offen = some [⟨600, 400, false⟩] ∧
     gekuerzt ⟨2026, 1, 5⟩ 1000 [⟨600, 400, false⟩] .offen = none ∧
-    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨1200, 800, true⟩] .offen = none ∧
+    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨1200, 800, true⟩] .offen = some [⟨1200, 800, true⟩] ∧
+    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨1200, 800, true⟩, ⟨420, 280, false⟩] .offen = none ∧
+    gekuerzt ⟨2026, 1, 5⟩ 1000 [⟨1200, 800, true⟩] .offen = none ∧
     (kuerzePerson 1000 (1 / 2) ⟨420, 280, true⟩).wohnen = 280 ∧
     (kuerzePerson 1000 (1 / 10) ⟨420, 280, false⟩).lebensunterhalt = 200 ∧
     (kuerzePerson 1000 (1 / 10) ⟨150, 100, false⟩).lebensunterhalt = 150 := by decide +kernel

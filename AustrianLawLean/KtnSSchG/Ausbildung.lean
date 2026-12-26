@@ -18,8 +18,8 @@ Jahren, und § 9a kannte den Ersatz des Lehrganges (Abs 2a) nicht.
 
 ## Rechtsprechung
 
-Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Krnt‘, VwGH sieben Rechtssätze, Justiz keine): zu den §§ 9
-und 9a keine Entscheidung.
+Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Krnt‘: VwGH sieben Rechtssätze, Justiz keine; VfGH ein Rechtssatz,
+G 184/88 zu § 1 des Gesetzes von 1966): zu den §§ 9 und 9a keine Entscheidung.
 
 ## Befunde
 

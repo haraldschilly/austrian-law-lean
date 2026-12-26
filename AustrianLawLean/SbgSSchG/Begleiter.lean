@@ -16,7 +16,7 @@ ab 1. 12. 2018), § 22 (`LSB40015426`), § 24 (`LSB40015428`) (ab 31. 12. 2013),
 
 ## Geltungsbeginn
 
-Die Funktionen mit Stichtag geben für einen Tag vor dem 1. Dezember 2018 `none` aus; `darfUebernehmen`,
+Die Funktionen mit Stichtag geben für einen Tag vor dem 1. Dezember 2018 `none` aus; `keinVerbotWegenGast`,
 `untersagungOffenSteht` und `praxisGenug` kennen kein Datum und gelten für die geltende Fassung. Frühere Fassungen nennen die Landesregierung statt
 der Schischulbehörde (§§ 4, 25, 26); § 22 verlangte vor 2014 die Praxis an einer österreichischen Schischule oder an einer
 Sportanstalt des Bundes oder eines Landes, ohne den Anteil im alpinen Gebiet, und statt der Schiführerprüfung den
@@ -25,12 +25,19 @@ Eingabe `bewilligung`. Verfahren, die an diesem Tag anhängig waren, sind nach f
 
 ## Rechtsprechung
 
-Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Rechtssätze, Justiz keine) und Suchwort
-‚Schibegleiter‘ (VwGH keine, LVwG vier Entscheidungen zu anderen Bestimmungen oder Gesetzen). Zu den §§ 4, 4a und 22 bis
-26b wurde keine Entscheidung gefunden.
+Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Rechtssätze, Justiz und VfGH keine) und Suchwort
+‚Schibegleiter‘ (VwGH keine, LVwG vier Entscheidungen zu anderen Bestimmungen oder Gesetzen; VfGH B 762/90 und G 134/90). Zur
+geltenden Fassung wurde keine Entscheidung gefunden. Zum Vorgängergesetz von 1989:
+* **VfGH 10. Oktober 1991, B 762/90** (`ECLI:AT:VFGH:1991:B762.1990`), Volltext gelesen: Die Abweisung einer Schibegleiter-Bewilligung wegen
+  fehlenden Alpinlehrgangs verletzte den Gleichheitssatz, weil die Behörde nicht prüfte, ob die Ausbildung zum Landesschilehrer gleichwertig
+  ist, und der Lehrgang noch nicht angeboten worden war (Gesetz von 1989, §§ 22, 23, 35).
+* **VfGH 26. Juni 1991, G 134/90** (`ECLI:AT:VFGH:1991:G134.1990`): Ein Individualantrag gegen § 2 Abs 1 und § 4 Abs 1 des Gesetzes von 1989
+  wurde zurückgewiesen.
 
 ## Befunde
 
+* **Die Bewilligung allein sagt für weiter abliegende Abfahrten nichts (`sbg_begleiter_kein_widerspruch`):** `befugt` gibt dort `offen`,
+  weil sich Schitouren nach dem Bergsportführergesetz richten (§ 24 Abs 1 Satz 2).
 * **Beim Begleiter eröffnet, nach erfolgloser Ermahnung, schon die nur mangelhafte Teilnahme die Untersagung (`sbg_begleiter_mangelhaft`):** § 25 Abs 3
   nennt sie ausdrücklich. § 21 Abs 4 nennt für Lehrkräfte nur das Nichtbesuchen.
 * **Auf der Piste liegt die Grenze bei zwölf Gästen, pistennah bei acht (`sbg_begleiter_gruppe_grenze`):** 13 bis 15 nur
@@ -47,6 +54,11 @@ Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Re
 * § 24 Abs 2 (persönliche Ausübung), Abs 4 (Rücksicht), Abs 5 (Hilfeleistung).
 * § 25 Abs 2 (Inhalt des Kurses). Das ärztliche Zeugnis ab 65 (§ 26 Abs 3) ist `SbgSSchG.Erloeschen.zeugnisPflicht`.
 
+@nicht-modelliert 10001085/p4/abs2/satz2: sinngemäße Pflichten der §§ 13 Abs 3 und 14 für die Ausgenommenen.
+@nicht-modelliert 10001085/p22/abs2/s1: Anerkennung nach § 21a; sie geht in die Eingaben von `Bewerber` ein.
+@nicht-modelliert 10001085/p23/abs1/satz1: Schriftform des Antrags.
+@nicht-modelliert 10001085/p25/abs1/satz3: Nachweis der Verhinderung durch ärztliche Bescheinigung.
+@nicht-modelliert 10001085/p25/abs1/satz4: Anerkennung von Fortbildungskursen nach § 21a.
 @nicht-modelliert 10001085/p26/abs3: steht in `SbgSSchG.Erloeschen.zeugnisPflicht`.
 @nicht-modelliert 10001085/p26/abs4: Gelegenheit zur Stellungnahme; keine Rechtsfolge genannt.
 * Die Befugnisse nach dem Salzburger Bergsportführergesetz (§ 4 Abs 3, § 24 Abs 1 Satz 2).
@@ -93,10 +105,10 @@ structure Taetigkeit where
   /-- Der Schiführerausbildung vergleichbare Befähigung (§ 4 Abs 2). -/
   wieSchifuehrer : Wertung
 
-/-- §§ 4 und 4a: Darf die Person diese Tätigkeit im Gelände ausüben, was die Bewilligungspflicht angeht? Ohne Erwerb, mit
-    Bewilligung oder als Bergführer `ja` (die Grenzen der Bewilligung im Gelände prüft `gelaendeZulaessig`). Sonst nur mit
-    einer Ausnahme, außerhalb des Pistenbereichs zusätzlich mit der vergleichbaren Befähigung. § 4a Abs 2 übernimmt das für
-    Snowboardbegleiter. `none` vor dem 1. 12. 2018.
+/-- §§ 4 und 4a: Darf die Person diese Tätigkeit im Gelände ausüben, was die Bewilligungspflicht angeht? Ohne Erwerb oder als
+    Bergführer `ja`. Auf der Piste und pistennah genügt die Bewilligung oder eine Ausnahme. Darüber hinaus richten sich Schitouren nach dem
+    Bergsportführergesetz (§ 24 Abs 1 Satz 2): Eine Bewilligung oder eine Ausnahme mit der vergleichbaren Befähigung (§ 4 Abs 2, notwendig)
+    gibt nur `offen`, ohne sie `nein`. § 4a Abs 2 übernimmt das für Snowboardbegleiter. `none` vor dem 1. 12. 2018.
 
     @key 10001085/p4/abs1
     @key 10001085/p4/abs2/satz1
@@ -104,8 +116,9 @@ structure Taetigkeit where
     @key 10001085/p4a -/
 def befugt (tag : Datum) (t : Taetigkeit) (g : Gelaende) : Option Wertung :=
   if Datum.lt tag inkraft2018 then none
-  else some (oder (ofBool (!t.erwerbsmaessig || t.bewilligung || t.bergfuehrer))
-    (und t.ausnahme (if g = .darueberHinaus then t.wieSchifuehrer else ja)))
+  else some (if !t.erwerbsmaessig || t.bergfuehrer then ja
+    else if g = .darueberHinaus then und (oder (ofBool t.bewilligung) (und t.ausnahme t.wieSchifuehrer)) offen
+    else oder (ofBool t.bewilligung) t.ausnahme)
 
 /-- Die Voraussetzungen der Bewilligung nach § 22 Abs 2 (Schi) und § 26a Abs 2 (Snowboard). -/
 structure Bewerber where
@@ -132,7 +145,8 @@ structure Bewerber where
   unternehmerpruefung : Bool
 
 /-- § 22 Abs 2 lit c, § 26a Abs 2 lit c: mindestens zehn Wochen (70 Tage) Praxis, davon mindestens zwei Drittel im alpinen
-    Gebiet. **Lesart:** Die zehn Wochen sind als 70 Kalendertage der Tätigkeit gezählt, nicht als Unterrichtstage. ‚Dieser
+    Gebiet. **Lesart:** Die zehn Wochen sind ein Zeitraum von 70 Kalendertagen der Tätigkeit. Gegenlesart: zehn Arbeitswochen mit weniger
+    Arbeitstagen; danach könnte schon weniger genügen, was `praxisGenug` mit `nein` beantwortet (Beispiel unten). ‚Dieser
     Berufspraxis‘ kann die gesamte Praxis oder die verlangten zehn Wochen meinen: Reichen die alpinen Tage nur für die zehn
     Wochen (mindestens 47), ist es offen. -/
 def praxisGenug (praxisTage alpinTage : Nat) : Wertung :=
@@ -145,6 +159,7 @@ def praxisGenug (praxisTage alpinTage : Nat) : Wertung :=
     oder einen Alpinlehrgang‘ schließt nicht aus, dass jemand beides hat.
 
     @key 10001085/p22/abs1
+    @key 10001085/p22/abs2/satz1
     @key 10001085/p22/abs2/lita
     @key 10001085/p22/abs2/litb
     @key 10001085/p22/abs2/litc
@@ -178,11 +193,12 @@ def gelaendeZulaessig (tag : Datum) (nurAlpinlehrgang : Bool) (g : Gelaende) : O
     | .piste | .pistennah => some ja
     | .darueberHinaus => if nurAlpinlehrgang then some nein else none
 
-/-- § 24 Abs 3 Satz 1: Darf die Führung übernommen werden? Nicht, wenn ein Gast augenscheinlich körperlich ungeeignet oder
-    unzureichend ausgerüstet ist oder fehlende Kenntnisse erkennen lässt.
+/-- § 24 Abs 3 Satz 1: Steht kein Übernahmeverbot wegen eines Gastes entgegen? Verboten ist die Führung, wenn ein Gast augenscheinlich
+    körperlich ungeeignet oder unzureichend ausgerüstet ist oder fehlende Kenntnisse erkennen lässt. `ja` heißt nur, dass Satz 1 nicht
+    entgegensteht; Bewilligung, Gelände und Gruppengröße sind nicht geprüft.
 
     @key 10001085/p24/abs3/satz1 -/
-def darfUebernehmen (ungeeignet schlechtAusgeruestet ohneKenntnisse : Wertung) : Wertung :=
+def keinVerbotWegenGast (ungeeignet schlechtAusgeruestet ohneKenntnisse : Wertung) : Wertung :=
   nicht (oder ungeeignet (oder schlechtAusgeruestet ohneKenntnisse))
 
 /-- § 24 Abs 3 Satz 2 bis 4: Ist eine Gruppe von `gaeste` Personen zulässig? Auf der Piste bis 12, ausnahmsweise bis 15;
@@ -274,7 +290,10 @@ theorem sbg_begleiter_ausnahme :
     befugt ⟨2026, 1, 10⟩ beispielAusnahme .piste = some ja ∧
     befugt ⟨2026, 1, 10⟩ beispielAusnahme .pistennah = some ja ∧
     befugt ⟨2026, 1, 10⟩ beispielAusnahme .darueberHinaus = some nein ∧
-    befugt ⟨2026, 1, 10⟩ { beispielAusnahme with wieSchifuehrer := ja } .darueberHinaus = some ja ∧
+    befugt ⟨2026, 1, 10⟩ { beispielAusnahme with wieSchifuehrer := ja } .darueberHinaus = some offen ∧
+    befugt ⟨2026, 1, 10⟩ { beispielAusnahme with ausnahme := nein, wieSchifuehrer := ja } .darueberHinaus = some nein ∧
+    befugt ⟨2026, 1, 10⟩ { beispielAusnahme with ausnahme := nein, bewilligung := true } .darueberHinaus = some offen ∧
+    befugt ⟨2026, 1, 10⟩ { beispielAusnahme with ausnahme := nein, bergfuehrer := true } .darueberHinaus = some ja ∧
     befugt ⟨2026, 1, 10⟩ { beispielAusnahme with ausnahme := nein } .piste = some nein ∧
     befugt ⟨2026, 1, 10⟩ { beispielAusnahme with ausnahme := nein, bergfuehrer := true } .piste = some ja ∧
     befugt ⟨2026, 1, 10⟩ { beispielAusnahme with ausnahme := nein, bewilligung := true } .piste = some ja ∧
@@ -290,8 +309,27 @@ theorem sbg_begleiter_ohne_grundlage (tag : Datum) (t : Taetigkeit) (g : Gelaend
   unfold befugt at h
   split at h
   · exact absurd h (by simp)
-  · simp [he, hb, hf, ha, oder, und, ofBool] at h
-    exact h.symm
+  · rw [Option.some.injEq] at h
+    subst h
+    cases g <;> simp [he, hb, hf, ha, oder, und, ofBool]
+
+/-- **Befund:** Bewilligung und Gelände widersprechen sich nie: Wer erwerbsmäßig ohne Bergführerbewilligung begleitet, bekommt nie zugleich
+    `ja` zur Befugnis und `nein` zum Gelände. -/
+theorem sbg_begleiter_kein_widerspruch (tag : Datum) (t : Taetigkeit) (nur : Bool) (g : Gelaende) (he : t.erwerbsmaessig = true)
+    (hf : t.bergfuehrer = false) : ¬ (befugt tag t g = some ja ∧ gelaendeZulaessig tag nur g = some nein) := by
+  rintro ⟨hb, hg⟩
+  unfold befugt at hb
+  unfold gelaendeZulaessig at hg
+  split at hb
+  · exact absurd hb (by simp)
+  · rename_i h
+    rw [ite_eq_right h] at hg
+    cases g <;> simp_all
+    exact absurd hb (by cases t.bewilligung <;> cases t.ausnahme <;> cases t.wieSchifuehrer <;> simp [oder, und, ofBool])
+
+example : ¬ (befugt ⟨2026, 1, 1⟩ { beispielAusnahme with bewilligung := true } .darueberHinaus = some ja ∧
+    gelaendeZulaessig ⟨2026, 1, 1⟩ true .darueberHinaus = some nein) :=
+  sbg_begleiter_kein_widerspruch _ _ _ _ rfl rfl
 
 example : befugt ⟨2026, 1, 1⟩ { beispielAusnahme with ausnahme := nein } .piste = some nein := by decide
 
@@ -338,10 +376,13 @@ theorem sbg_begleiter_gelaende :
     gelaendeZulaessig ⟨2026, 1, 1⟩ false .piste = some ja ∧ gelaendeZulaessig ⟨2018, 11, 30⟩ true .piste = none := by
   decide
 
+/-- Zehn Arbeitswochen zu je fünf Tagen (50 Tage) genügen in dieser Lesart nicht. -/
+example : praxisGenug 50 40 = nein := by decide
+
 /-- Ein augenscheinlich ungeeigneter Gast genügt für das Verbot; ist nichts davon gegeben, steht Satz 1 nicht entgegen. -/
 theorem sbg_begleiter_uebernahme :
-    darfUebernehmen nein nein nein = ja ∧ darfUebernehmen ja nein nein = nein ∧ darfUebernehmen nein ja nein = nein ∧
-    darfUebernehmen nein nein ja = nein ∧ darfUebernehmen offen nein nein = offen := by
+    keinVerbotWegenGast nein nein nein = ja ∧ keinVerbotWegenGast ja nein nein = nein ∧ keinVerbotWegenGast nein ja nein = nein ∧
+    keinVerbotWegenGast nein nein ja = nein ∧ keinVerbotWegenGast offen nein nein = offen := by
   decide
 
 /-- Die Gruppengrößen: 12 und 13, 15 und 16 auf der Piste; 8 und 9 pistennah. -/

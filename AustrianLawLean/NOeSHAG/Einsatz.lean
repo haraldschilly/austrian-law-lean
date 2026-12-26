@@ -30,7 +30,8 @@ und die Unzumutbarkeit der Unterhaltsverfolgung (§ 8 Abs 4). §§ 50 und 51 ent
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §N" --gericht Vwgh` für §§ 6 bis 9 (2, 0, 2, 2 Rechtssätze),
-`--gericht Vfgh` (0). Alle zu früheren Fassungen; die angeführten Sätze lauten unverändert.
+Beim VfGH heißt die Norm ‚Nö Sozialhilfe-AusführungsG‘ (2 Rechtssätze,
+G 63/2024 zu § 5 und G 172/2021 zum NÖ Grundversorgungsgesetz, keiner zu den §§ 6 bis 9). Alle Rechtssätze zu früheren Fassungen; die angeführten Sätze lauten unverändert.
 * **VwGH 3. Februar 2022, Ra 2020/10/0152** (`ECLI:AT:VWGH:2022:RA2020100152.L01`): Zu berücksichtigen sind die Einkünfte, die in einem Kalendermonat
   tatsächlich zufließen.
 * **VwGH 7. Jänner 2025, Ra 2022/10/0107** (`ECLI:AT:VWGH:2025:RA2022100107.L01`): Deckt ein Dritter den Bedarf tatsächlich, kommt es nicht darauf an,
@@ -155,13 +156,14 @@ def anrechnungHaushalt (stichtag : Datum) (unterhaltspflichtigOderLebensgefaehrt
 def unterhaltUnzumutbar (geburt t : Datum) (arbeitsunfaehig behindertenpass : Bool) : Bool :=
   Datum.vollendetAmAnfang geburt t 25 && arbeitsunfaehig && behindertenpass
 
-/-- § 8 Abs 3 Satz 1 und Abs 4: Muss der Anspruch gegen Dritte verfolgt werden? `unterhalt`: es ist ein gesetzlicher Unterhaltsanspruch.
+/-- § 8 Abs 3 Satz 1 und Abs 4: Muss der Anspruch gegen Dritte verfolgt werden? `unterhalt`: es ist ein gesetzlicher Unterhaltsanspruch;
+    `minderndeErfuellung`: Würde er erfüllt, wären die Leistungen der Sozialhilfe nicht oder nicht in diesem Ausmaß zu leisten.
     @key p8/abs3/satz1 -/
-def mussVerfolgen (stichtag geburt : Datum) (unterhalt arbeitsunfaehig behindertenpass : Bool) (offenbarAussichtslos unzumutbar : Wertung) :
-    Option Wertung :=
+def mussVerfolgen (stichtag geburt : Datum) (unterhalt arbeitsunfaehig behindertenpass : Bool)
+    (minderndeErfuellung offenbarAussichtslos unzumutbar : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit6 then none
   else if unterhalt && unterhaltUnzumutbar geburt stichtag arbeitsunfaehig behindertenpass then some .nein
-  else some (Wertung.und (Wertung.nicht offenbarAussichtslos) (Wertung.nicht unzumutbar))
+  else some (Wertung.und minderndeErfuellung (Wertung.und (Wertung.nicht offenbarAussichtslos) (Wertung.nicht unzumutbar)))
 
 /-! ## § 9 Arbeitskraft -/
 
@@ -265,11 +267,13 @@ example : unterhaltUnzumutbar ⟨2001, 7, 2⟩ ⟨2026, 7, 1⟩ true true = fals
     unterhaltUnzumutbar ⟨2001, 7, 2⟩ ⟨2026, 7, 2⟩ false true = false ∧
     unterhaltUnzumutbar ⟨2001, 7, 2⟩ ⟨2026, 7, 2⟩ true false = false := by decide +kernel
 
-example : mussVerfolgen ⟨2026, 7, 2⟩ ⟨2001, 7, 2⟩ true true true .nein .nein = some .nein ∧
-    mussVerfolgen ⟨2026, 7, 2⟩ ⟨2001, 7, 2⟩ false true true .nein .nein = some .ja ∧
-    mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .ja .offen = some .nein ∧
-    mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .nein .offen = some .offen ∧
-    mussVerfolgen ⟨2026, 1, 5⟩ ⟨1990, 1, 1⟩ true false false .nein .nein = none := by decide +kernel
+example : mussVerfolgen ⟨2026, 7, 2⟩ ⟨2001, 7, 2⟩ true true true .ja .nein .nein = some .nein ∧
+    mussVerfolgen ⟨2026, 7, 2⟩ ⟨2001, 7, 2⟩ false true true .ja .nein .nein = some .ja ∧
+    mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .ja .ja .offen = some .nein ∧
+    mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .ja .nein .offen = some .offen ∧
+    mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .nein .nein .nein = some .nein ∧
+    mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .offen .nein .nein = some .offen ∧
+    mussVerfolgen ⟨2026, 1, 5⟩ ⟨1990, 1, 1⟩ true false false .ja .nein .nein = none := by decide +kernel
 
 /-- **Befund:** Die Sperre nach Z 1 umfasst genau 28 Tage: den Endtag nicht, den 28. Tag danach noch, den 29. nicht. -/
 theorem sperre_genau_28_tage :

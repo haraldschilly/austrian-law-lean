@@ -30,7 +30,9 @@ Cent-Beträge als Eingaben.
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §N" --gericht Vwgh` für §§ 12, 14 und 17 (11, 10 und 1 Rechtssätze),
-`--gericht Vfgh` (0); alle zur Fassung vor 2026. § 14 Abs 1 Z 1 bis 5 und Abs 2 Sätze 1 bis 3 sind unverändert.
+beim VfGH unter dem
+dort gebräuchlichen Namen ‚Nö Sozialhilfe-AusführungsG‘ 2 Rechtssätze (G 63/2024 zu § 5 und G 172/2021 zum NÖ Grundversorgungsgesetz). Alle
+Rechtssätze zur Fassung vor 2026. § 14 Abs 1 Z 1 bis 5 und Abs 2 Sätze 1 bis 3 sind unverändert.
 * **VwGH 27. Oktober 2023, Ro 2022/10/0028** (`ECLI:AT:VWGH:2023:RO2022100028.J01`): Liegen die Mietkosten unter dem Höchstbetrag, ist der Wohnzuschuss
   von den tatsächlichen Kosten abzuziehen: »den Unterstützungsbeziehern lediglich die Differenz als Wohnbedarf zuzusprechen«.
 * **VwGH 25. November 2021, Ra 2020/10/0160** (`ECLI:AT:VWGH:2021:RA2020100160.L01`): Die Anrechnung des Wohnzuschusses auf den Richtsatz entspricht
@@ -47,8 +49,10 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Ob Abs 9 (6 Wochen) auch greift, wenn das Ende der sechs Wochen auf einen freien Tag fällt, richtet sich nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
-  (`weiterOhneUnterbrechung` rechnet mit beiden).
+* Ob die sechs Wochen des § 12 Abs 9 eine Verfahrensfrist (§ 33 AVG) oder eine materiellrechtliche Frist sind, sagt das Gesetz nicht, und eine
+  Entscheidung dazu wurde nicht gefunden. Ein Ende am freien Tag rückt nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb auf den nächsten Werktag, die
+  beiden gehen nur am 24. Dezember und Karfreitag auseinander. Den Postlauf rechnet nur § 33 Abs 3 AVG nicht ein: Ist der Antrag rechtzeitig
+  zur Post gegeben und langt später ein, ist es `offen` (`weiterOhneUnterbrechung`).
 
 ## Befunde
 
@@ -122,8 +126,8 @@ def satzKind : Nat → Nat
   | 4 => 125
   | _ => 120
 
-/-- § 14 Abs 1 Z 5 und Abs 4: Zuschlag bei Behinderung, 18 %, für Inhaberinnen und Inhaber eines Behindertenpasses, ab dessen Gültigkeit
-    (Ro 2022/10/0027).
+/-- § 14 Abs 1 Z 4 und Abs 4: Zuschlag bei Behinderung, 18 %, für Inhaberinnen und Inhaber eines Behindertenpasses, ab dessen Gültigkeit
+    (Ro 2022/10/0027). Abs 4 nennt dafür eine ‚Z 5‘, die es in Abs 1 nicht gibt; die Zuschläge stehen in Z 4.
     @key p14/abs1/z4 @key p14/abs4 -/
 def zuschlagBehinderung (passGueltigAb : Option Datum) (t : Datum) : Nat :=
   match passGueltigAb with
@@ -136,15 +140,17 @@ def zuschlagAlleinerziehende (alleinerziehend : Bool) (minderjaehrige : Nat) : N
   if alleinerziehend then zuschlagAlleinerziehend minderjaehrige else 0
 
 /-- § 14 Abs 1: Richtsatz in Cent für eine volljährige Person am Tag `stichtag`: Basis (Netto-Ausgleichszulagenrichtsatz für Alleinstehende nach der
-    Verordnung), Satz und Zuschläge. `none` vor dem 6. Jänner 2026. Abgerundet auf Cent. -/
+    Verordnung), Satz und Zuschläge. `none` vor dem 6. Jänner 2026 und bei unmöglichen Angaben (alleinerziehend, aber weder allein noch
+    alleinerziehend nach Z 1; Rang 0 in der Haushaltsgemeinschaft). Abgerundet auf Cent. -/
 def richtsatzErwachsen (stichtag : Datum) (basis : Nat) (alleinOderAlleinerziehend betreuteWohnform alleinerziehend : Bool) (rang kinder : Nat)
     (pass : Option Datum) : Option Nat :=
-  if Datum.lt stichtag seit14 then none
+  if Datum.lt stichtag seit14 || (alleinerziehend && !alleinOderAlleinerziehend)
+      || (!alleinOderAlleinerziehend && !betreuteWohnform && rang == 0) then none
   else some (anteil basis (satzErwachsen alleinOderAlleinerziehend betreuteWohnform rang
     + zuschlagAlleinerziehende alleinerziehend kinder + zuschlagBehinderung pass stichtag))
 
 /-- § 14 Abs 2 Satz 1: Geldleistung für den Lebensunterhalt (60 %) aus dem Grundbetrag, also der Leistung nach Abs 1 Z 1 oder 2 ohne die
-    Zuschläge der Z 4 und 5 (diese dienen ganz dem Lebensunterhalt).
+    Zuschläge der Z 4 (diese dienen ganz dem Lebensunterhalt).
     @key p14/abs2/satz1 @key p14/abs2/satz2 -/
 def lebensunterhalt (grundbetrag : Nat) : Nat := anteil grundbetrag 600
 
@@ -192,8 +198,8 @@ def mitPostlauf (nachEinlangen : Wertung) (rechtzeitigAufgegeben : Bool) : Wertu
 /-- § 12 Abs 9 Satz 2: Wird der Antrag auf Weitergewährung nach dem Ende der befristeten Leistung (`ende`, letzter Tag) gestellt, läuft die
     Leistung ohne Unterbrechung weiter, wenn er innerhalb von sechs Wochen nach dem Ende einlangt und die Verspätung nicht vorwerfbar ist.
     Die Anspruchsvoraussetzungen (`voraussetzungen`) müssen vorliegen; rechtzeitig ist der Antrag bis zum Ende. `none` auch für Tage vor 2000 (die Tageszählung beginnt dort). Das Ende der sechs Wochen nach § 33 Abs 2 AVG oder Art 5 EuFrÜb.
-    `antrag` ist der Tag des Einlangens; war der Antrag rechtzeitig zur Post gegeben und langt er erst danach ein, ist es offen (§ 33 Abs 3 AVG
-    rechnet den Postlauf nicht ein, soweit das AVG gilt).
+    `antrag` ist der Tag des Einlangens; war der Antrag rechtzeitig zur Post gegeben und langt er erst danach ein, ist es offen: Ob die Frist eine
+    Verfahrensfrist ist (§ 33 Abs 3 AVG rechnet den Postlauf nicht ein) oder eine materiellrechtliche, sagt das Gesetz nicht.
     @key p12/abs9/satz2 -/
 def weiterOhneUnterbrechung (stichtag ende antrag : Datum) (voraussetzungen vorwerfbar : Wertung)
     (rechtzeitigAufgegeben : Bool) : Option Wertung :=
@@ -269,7 +275,10 @@ example : zuschlagAlleinerziehende true 1 = 120 ∧ zuschlagAlleinerziehende tru
 example : richtsatzErwachsen ⟨2026, 7, 1⟩ 100000 true false false 1 0 none = some 100000 ∧
     richtsatzErwachsen ⟨2026, 7, 1⟩ 100000 true false true 1 2 none = some 121000 ∧
     richtsatzErwachsen ⟨2026, 7, 1⟩ 100000 false false false 3 0 (some ⟨2026, 1, 1⟩) = some 63000 ∧
-    richtsatzErwachsen ⟨2026, 1, 5⟩ 100000 true false false 1 0 none = none := by decide +kernel
+    richtsatzErwachsen ⟨2026, 1, 5⟩ 100000 true false false 1 0 none = none ∧
+    richtsatzErwachsen ⟨2026, 7, 1⟩ 100000 false false true 1 2 none = none ∧
+    richtsatzErwachsen ⟨2026, 7, 1⟩ 100000 false false false 0 0 none = none ∧
+    richtsatzErwachsen ⟨2026, 7, 1⟩ 100000 false true false 0 0 none = some 100000 := by decide +kernel
 
 /-- 1 000 Euro Richtsatz: 600 Euro Lebensunterhalt, 400 Euro Wohnen, im Eigentum 200 Euro. -/
 example : lebensunterhalt 100000 = 60000 ∧ wohnHoechstbetrag 100000 false = 40000 ∧ wohnHoechstbetrag 100000 true = 20000 := by decide
