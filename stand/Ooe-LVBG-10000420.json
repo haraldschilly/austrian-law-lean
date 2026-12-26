@@ -46,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/OoeLVBG/Abfertigung.lean",
         "AustrianLawLean/OoeLVBG/Kuendigung.lean"
       ]
     },
@@ -361,6 +362,166 @@
       ],
       "historisch": [
         "LOO40015985"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40003776",
+      "hash": "sha256:af6fcc1e176bcc00b5200f8060393d71378aeeaabfbc7bcd19bc224c7bc7be66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40007967",
+      "hash": "sha256:85ac6d7c34fec8e3ef37c0de3b9c01aaf2ab15f2e2207b00011465a73ba4d0e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LOO40003778",
+      "hash": "sha256:d50db415991c9733fdb8d40a2f9b70e8c4a9d5918a75e869369c583377858009",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "21b",
+      "dokumentnummer": "LOO40010078",
+      "hash": "sha256:9af38c3ec6c53992b0dfc3caf1f180735ea08539555bfefb323186106c956109",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40022561",
+      "hash": "sha256:b0350bb246b610a115927df47c5185a380bed2def07e2d0c86975b2942bf2858",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Ueberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO12005941",
+      "hash": "sha256:570085ed154afa0f51377d498c7cf108a2fe3f9fe95d79dbb3d4b84b7a4b681c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Ueberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "47a",
+      "dokumentnummer": "LOO40022567",
+      "hash": "sha256:2840fb85897c7a12134f28edca02a67c2292494a5d385e4e29410d601e898252",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Familienfreistellung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "47b",
+      "dokumentnummer": "LOO40024130",
+      "hash": "sha256:2730ed5209ffa15a11b4855b58dd67eabc999847b9f06a0b1edab7ed328df94d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Familienfreistellung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "LOO40025410",
+      "hash": "sha256:5f1e2efbf3e287c4ccadacc43de7fc261ab7ec0d723641376cf30361e82d1bd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Familienfreistellung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LOO40015984",
+      "hash": "sha256:6acfdd1ee8221b2329a1c268ad46095b6b462e345b18fe6b8b1ffbd6df4db931",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Abfertigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §51",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. LVBG §56",
+      "land": "Oberösterreich",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Abfertigung.lean"
       ]
     }
   ]

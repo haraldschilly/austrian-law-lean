@@ -12,6 +12,7 @@ Wer ein Haus oder ein Auto kauft, bekommt die Versicherung mit.
 * **Auch der Versicherer kann kündigen,** binnen eines Monats ab Kenntnis vom Verkauf und mit einem Monat Frist.
 * **Prämie:** Für die laufende Periode haften beide. Wird gekündigt, zahlt nur der Verkäufer.
 * **Melden:** Der Verkauf ist dem Versicherer unverzüglich zu melden. Sonst kann der Schutz nach einem Monat verloren gehen.
+* **Ausnahmen:** Ist Ware für den Transport versichert, muss niemand den Verkauf melden (§ 142, `VersVG.Transport.mussMelden`). Bei einem einzeln verkauften Tier endet der Vertrag (§ 128, `VersVG.Tier.vertragEndet`).
 * **Erben ist kein Kauf:** Erben übernehmen den Vertrag, können ihn aber nicht aus diesem Grund kündigen.
 
 ## Rechtsprechung

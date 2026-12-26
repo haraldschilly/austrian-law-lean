@@ -104,6 +104,36 @@
       "dateien": [
         "AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean"
       ]
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40023214",
+      "hash": "sha256:ae2ba473daecdb9d1afe636e6040db17163d20574b83ad6dce60d2bdd497e867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ],
+      "notiz": "Wesentliche Änderungen von Aufzügen; Fassung gültig ab 01.03.2017"
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40023215",
+      "hash": "sha256:310da1ca81fba27cd088fdfb61d7a487a35ff622cddf87b1c754f0d318ce97d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ],
+      "notiz": "Wesentliche Änderungen von Fahrtreppen und Fahrsteigen"
     }
   ]
 }

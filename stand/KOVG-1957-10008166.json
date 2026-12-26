@@ -326,6 +326,280 @@
       "kurz": "KOVG 1957",
       "gesetzesnummer": "10008166",
       "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40210397",
+      "hash": "sha256:d3c3cfb21a816503258cc9671b19bd17c321f2eaf1dcaea2569afe4482e7c52a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40035579",
+      "hash": "sha256:bd0860447b45b5aa168306db3faf02c4f4c74c001d085a2087a14c8c0ce5acc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12094365",
+      "hash": "sha256:7236fe1c02fbb9cdf974926df13d4e4960c3e993a6a446351638a6b0bc324b51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40035580",
+      "hash": "sha256:77a2b5bf65eb5508e9ffc552a5c483bae850212cf213b632f3e3e7314beafad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12113148",
+      "hash": "sha256:4ea09187298858d5fe16b8698643a985eae9a2ec6bff436f10f244656ab8c938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40210398",
+      "hash": "sha256:b48b5db72d9aab334699f2ae3f166dfee6b8b19161d21d0f787188a66d7a7cf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40210399",
+      "hash": "sha256:54bd0ec57624cc83f570712cec3725b52730f5418f82f7c6d139da1d255f9234",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40210400",
+      "hash": "sha256:0a6a9ffae68ef3a16725e77859689e82e59fe40ec0ca77bf77bc55888867fa41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12094356",
+      "hash": "sha256:4f7242832d3201990e25844ecad4e218b05603cf735e73e6f791deac6129e79c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40249294",
+      "hash": "sha256:f40e0e0b50d22ddde28f8b84bfb45197a149c85d33c0cf2a7fe33558c06d5277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "NOR40067159",
+      "hash": "sha256:2213e13a48a38ba3364d40b640d37de3ecebfccf0b6d0ff97db37cd4257f049c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12094360",
+      "hash": "sha256:2cff020f984ebf391f9418812c6178439098a746deff074165fa41cb84f6d0f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40019716",
+      "hash": "sha256:1b20c5bfe64f6f3fe3900061ec2cee20283a25ba69b1cb99093d200754607a22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean",
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40210401",
+      "hash": "sha256:b641fde4d3aa62c7e7b55def3fcfe3b5633eebd24e2f66ac79104db9a72c49e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40035595",
+      "hash": "sha256:d7145e05bc5901df6c9bacbdf198df29d780e330311ffbee71a16e38ef07a7c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40019723",
+      "hash": "sha256:4209125b8d096a6811256082ae3d9ae7c1bcb70b7d4232b93bbaa0a0c95ec360",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12106022",
+      "hash": "sha256:a0d62c4081643641c80beb90b8ef249366e928f9d555309aa567b805641941d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40149410",
+      "hash": "sha256:15331f94c09bcf9642e36ff1d24a298a572f250ee1dce8573d6f749a5877e858",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40035587",
+      "hash": "sha256:142179652bcc8ceef5f8905f94afa1e973424ecf0afbda0a28997c985459dc11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40149411",
+      "hash": "sha256:1b700d2a15b4ca0de1fe4f0a04934cdb0408a2ba541b1e5c1e634ea11c57eb86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40202446",
+      "hash": "sha256:0c19280cb3aa3530fbc5bc779a3e099b9bfd772a93ac6ee572907981fd95a17b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
       "nummer": "34",
       "dokumentnummer": "NOR12094321",
       "hash": "sha256:23a608e25ea9ab2ead02027db8dd0bec936ce7fbdfae521e0dab3fa3b9558626",
@@ -560,19 +834,6 @@
       "kurz": "KOVG 1957",
       "gesetzesnummer": "10008166",
       "art": "§",
-      "nummer": "67",
-      "dokumentnummer": "NOR40019716",
-      "hash": "sha256:1b20c5bfe64f6f3fe3900061ec2cee20283a25ba69b1cb99093d200754607a22",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-26",
-      "dateien": [
-        "AustrianLawLean/KOVG/Witwenrente.lean"
-      ]
-    },
-    {
-      "kurz": "KOVG 1957",
-      "gesetzesnummer": "10008166",
-      "art": "§",
       "nummer": "53",
       "dokumentnummer": "NOR40035576",
       "hash": "sha256:b9b6148852571c2d951543270bf5523f506eac5d0b39756767b9ea0ac14147f9",
@@ -723,6 +984,38 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KOVG/Rente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Krankenversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG §86",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Verfahren.lean"
       ]
     },
     {

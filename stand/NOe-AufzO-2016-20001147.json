@@ -76,6 +76,85 @@
       "dateien": [
         "AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean"
       ]
+    },
+    {
+      "kurz": "NÖ AufzO 2016",
+      "gesetzesnummer": "20001147",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40083298",
+      "hash": "sha256:dc78e04985481e6620ce75bac39fb14840c7483e59f83c1993fdddf41d055020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ],
+      "historisch": [
+        "LNO40022143"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzO 2016",
+      "gesetzesnummer": "20001147",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40022145",
+      "hash": "sha256:795b94ffcceca37de86e58dc73866663d234dbada762e87e26a76d83fc7fdfa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzO 2016",
+      "gesetzesnummer": "20001147",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40083306",
+      "hash": "sha256:92a3581789b32305e399100940a58035b61beaf6494b85b0d430ad764795f0d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ],
+      "historisch": [
+        "LNO40022151"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzO 2016",
+      "gesetzesnummer": "20001147",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40083309",
+      "hash": "sha256:1b072cbaac6a006ae559438d10ce55a17b861c2302dc9749d693adbb59647811",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ],
+      "historisch": [
+        "LNO40022154"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzO 2016",
+      "gesetzesnummer": "20001147",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40022159",
+      "hash": "sha256:98c84b9ce28065b103496e99671c6370c2b3a0df06102b38c7e838de6982732f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Verfahren.lean"
+      ]
     }
   ]
 }

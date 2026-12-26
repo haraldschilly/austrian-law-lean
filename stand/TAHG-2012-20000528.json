@@ -122,6 +122,96 @@
       "historisch": [
         "LTI40034411"
       ]
+    },
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40034398",
+      "hash": "sha256:2d788fb0235bc89c1e43dbf8fc0a66ef1c189c67960716dfe90c3d0cccc229bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40034399",
+      "hash": "sha256:4742552390c5eb2cada84441448d2c814fe14786c43b31ae399d82a67d24c76b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40034400",
+      "hash": "sha256:3283e3a1db13f68d1864bcc1fbcb2179a9e9c6c7f99e4a4befa9a54351d93eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40034409",
+      "hash": "sha256:46700700e92f989d88b1e9d18719e334dd2bb4d010b1a477f81c7a97ea0718f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40055117",
+      "hash": "sha256:1411c9116d1d6721460601d6cc0a2cfbd3b138e05d2ead976d217ebb3477b913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40043282"
+      ]
+    },
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40055121",
+      "hash": "sha256:0c3572bc59407ef4959ec399fa9633d6cea4c9c52d40f3172c3c34921b9b0f8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40039636"
+      ]
     }
   ]
 }

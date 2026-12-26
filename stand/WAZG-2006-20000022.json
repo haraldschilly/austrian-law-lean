@@ -126,6 +126,107 @@
         "AustrianLawLean/WrAufzG/Sicherheitspruefung.lean"
       ],
       "notiz": "Abs 2 bis 6 und 9"
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40016309",
+      "hash": "sha256:8f7c58b2a9600dd50dd4f87ece519e95c0b2207f176336504fd904193713b41d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LWI40000535"
+      ]
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016311",
+      "hash": "sha256:a50946bd21dddc9a694af8dcbe432a3f260984f0ee90ca412f32030eb5633df0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40016312",
+      "hash": "sha256:fe9c7dc86bbe64fb12ebbbf6e7439cf77468888c2c9bb049a5d681378de877a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40000539",
+      "hash": "sha256:5f91b7956b03fdafc0907eb9bde8a8435d50e86786a19c1918a2fa195b3eeb2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016313",
+      "hash": "sha256:a779e1f435eaa4779d1d4d94e5284bb5c561bd6a27e78adb44df749b328321fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40016322",
+      "hash": "sha256:f657e283061d3b278b7e57d3e6b77b6a3adec2752c36b86e6f5f9d74892d1be7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LWI40016342",
+      "hash": "sha256:552a6f98890074ca2c4f23d100893715c46b51c656df14d68e02ecf5347fc9a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Verfahren.lean"
+      ]
     }
   ]
 }

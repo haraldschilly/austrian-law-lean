@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+        "AustrianLawLean/OoeAufzG/Pruefung.lean",
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
       ],
       "notiz": "handbetriebene Güteraufzüge bis 20 kg; Fassung gültig ab 01.01.1999"
     },
@@ -48,9 +49,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+        "AustrianLawLean/OoeAufzG/Betrieb.lean",
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
       ],
-      "notiz": "Abs 1, 2, 4"
+      "notiz": "Abs 1, 2, 4",
+      "historisch": [
+        "LOO12009079"
+      ]
     },
     {
       "kurz": "Oö. AufzG 1998",
@@ -96,6 +101,68 @@
         "AustrianLawLean/OoeAufzG/Betrieb.lean"
       ],
       "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40023728",
+      "hash": "sha256:bc677a38b0d72754545249bc157af53c6f4f652d05d55d01a1429a2df169869d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO12009076"
+      ]
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO12009077",
+      "hash": "sha256:3bfebba3ff4af9769bac63cfeba468310cb1590c68ea4e125e8f857a62623181",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40023730",
+      "hash": "sha256:6441fe21edb461b169c13c4a422e6dfacb77b0fc01491e86a1b6b76f6b32951d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40017941"
+      ]
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40009925",
+      "hash": "sha256:65fa2f16cb5cf5f87924c035108759bfe37bb2038e39611409bbd7028eed55fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Verfahren.lean"
+      ]
     }
   ]
 }

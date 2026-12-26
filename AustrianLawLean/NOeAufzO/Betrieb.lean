@@ -40,8 +40,10 @@ Zitate (wörtlich):
 4. **Versuch.** § 16 erwähnt ihn nicht; nach § 8 Abs 1 VStG ist der Versuch nur strafbar, wenn die Verwaltungsvorschrift das
    ausdrücklich anordnet (nicht modelliert).
 
-5. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2; eine Ausnahme für gewerbliche
-   Betriebsanlagen nennt § 1 nicht (Vorrang von Bundesrecht nicht geprüft); die Ausnahmen des § 1 Abs 2 sind
+5. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2. § 1 nennt keine Ausnahme für gewerbliche
+   Betriebsanlagen, § 15 in der Fassung bis 31. Dezember 2025 aber schon: Für sie galten die §§ 7 bis 11 nicht; Stichtage vor 2026
+   setzen daher voraus, dass die Anlage nicht zu einer solchen Betriebsanlage gehört (`NOeAufzO.Verfahren.betriebsregelnGelten`).
+   Vorrang von Bundesrecht nicht geprüft; die Ausnahmen des § 1 Abs 2 sind
    nicht geprüft. Die Befreiungsfrist betrifft Personenaufzüge und Hebeeinrichtungen für Personen.
 
 ## Geltungsbeginn
