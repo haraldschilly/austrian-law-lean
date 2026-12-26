@@ -4,12 +4,12 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Prämie nicht bezahlt (§§ 38, 39, 39a VersVG)
 
-Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 38 (`NOR12037672`), § 39 (`NOR12037674`), § 39a (`NOR40022166`). Frühere Fassungen: § 38 (`NOR12026456`), § 39 (`NOR12026457`, `NOR12037673`), § 39a (`NOR12037675`).
+Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 38 (`NOR12037672`), § 39 (`NOR12037674`), § 39a (`NOR40022166`), § 91 (`NOR12026511`). Frühere Fassungen: § 38 (`NOR12026456`), § 39 (`NOR12026457`, `NOR12037673`), § 39a (`NOR12037675`).
 
 Wer die Prämie nicht zahlt, verliert den Schutz nicht sofort. Der Versicherer muss vorher warnen.
 
 * **Erste Prämie:** 14 Tage Zeit ab Vertrag und Zahlungsaufforderung. Ohne Polizze muss man noch nicht zahlen. Danach ist der Schutz weg, bis bezahlt wird, und der Versicherer kann zurücktreten. Das gilt nur, wenn er auf diese Folgen hingewiesen hat.
-* **Spätere Prämien:** Der Versicherer muss schriftlich mahnen, mindestens zwei Wochen Zeit geben und die Folgen nennen. Erst danach verliert man den Schutz, und er kann kündigen.
+* **Spätere Prämien:** Der Versicherer muss schriftlich mahnen, mindestens zwei Wochen Zeit geben (in der Feuerversicherung für ein Gebäude einen Monat, § 91) und die Folgen nennen. Erst danach verliert man den Schutz, und er kann kündigen.
 * **Kleine Rückstände schaden nicht:** höchstens 10 Prozent der Jahresprämie und höchstens 60 Euro.
 * **Ohne Verschulden verhindert:** Dann bleibt der Schutz.
 * **Klagt der Versicherer die erste Prämie drei Monate lang nicht ein,** gilt das als Rücktritt.
@@ -51,6 +51,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 38, 39, 39a (Justiz), dazu Suche 
 * **Ohne Hinweis keine Folge bei der ersten Prämie** (`erst_ohne_hinweis_folgenlos`), **ohne Polizze auch nicht** (`erst_ohne_polizze_folgenlos`), außer es soll keine geben.
 * **Eine zu frühe, zu kurze oder unvollständige Mahnung bewirkt nichts** (`folge_unwirksame_frist_folgenlos`, `versvg_verzug_mahnung`).
 * **Endet die Frist am Wochenende,** reicht die Zahlung am Montag, und ein Schaden am Sonntag ist gedeckt (`versvg_verzug_freie_tage`).
+* **Beim Haus reicht eine Mahnung mit zwei Wochen nicht** (`versvg_verzug_haus`): In der Feuerversicherung für ein Gebäude muss die Frist einen Monat dauern.
 * **Nachzahlen hilft nur, solange nichts passiert ist** (`nachholen_nach_versicherungsfall_wirkungslos`).
 * **Ein kleiner Rückstand rettet den Schutz, nicht den Vertrag** (`versvg_verzug_kleiner_rest`): § 39a nennt nur die Leistungsfreiheit. Kündigen kann der Versicherer trotzdem.
 
@@ -94,7 +95,7 @@ Die Regeln gelten, wenn der Verzug ab dem 1. Jänner 1995 eintrat, die Prämie a
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39, 39a VersVG (Verzug mit erster und späterer Prämie, Rücktritt durch Schweigen, kleiner Rückstand), OGH RS0080654, RS0080582, RS0080742 | `erst_ohne_hinweis_folgenlos`, `erst_gezahlt_deckung`, `folge_unwirksame_frist_folgenlos`, `folge_gezahlt_deckung`, `fiktion_nicht_bei_gezahlter_praemie`, `nachholen_nach_versicherungsfall_wirkungslos`, `erst_ohne_polizze_folgenlos`, `versvg_verzug_erste_praemie`, `versvg_verzug_erste_polizze`, `versvg_verzug_freie_tage`, `versvg_verzug_kleiner_rest`, `versvg_verzug_kuendigung`, `versvg_verzug_mahnung`
+-- Modultabelle: §§ 38, 39, 39a, 91 VersVG (Verzug mit erster und späterer Prämie, Rücktritt durch Schweigen, kleiner Rückstand), OGH RS0080654, RS0080582, RS0080742 | `erst_ohne_hinweis_folgenlos`, `erst_gezahlt_deckung`, `folge_unwirksame_frist_folgenlos`, `folge_gezahlt_deckung`, `fiktion_nicht_bei_gezahlter_praemie`, `nachholen_nach_versicherungsfall_wirkungslos`, `erst_ohne_polizze_folgenlos`, `versvg_verzug_erste_praemie`, `versvg_verzug_erste_polizze`, `versvg_verzug_freie_tage`, `versvg_verzug_kleiner_rest`, `versvg_verzug_kuendigung`, `versvg_verzug_mahnung`, `versvg_verzug_haus`
 
 namespace AustrianLawLean.VersVG.Praemienverzug
 
@@ -255,22 +256,30 @@ structure Fristbestimmung where
   zugang : Datum
   /-- Tag, an dem die ganze Prämie bezahlt war, auch ohne Zinsen und Kosten. -/
   bezahlt : Option Datum
+  /-- Es geht um die Feuerversicherung eines Gebäudes. -/
+  gebaeudeFeuer : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 39 Abs 1:** Ist die Mahnung wirksam? Mindestens zwei Wochen, schriftlich, mit den Folgen, und erst wenn die Prämie nicht rechtzeitig gezahlt ist.
+/-- Letzter Tag der Zahlungsfrist, ohne Verschiebung. -/
+def Fristbestimmung.ablauf (f : Fristbestimmung) : Datum := tageNach f.zugang f.tage
+
+/-- **§ 39 Abs 1, § 91:** Ist die gesetzte Frist lang genug? Mindestens zwei Wochen, in der Feuerversicherung für ein Gebäude mindestens ein Monat.
+
+* @key p91/t1/satz1 -/
+def Fristbestimmung.langGenug (f : Fristbestimmung) : Bool :=
+  if f.gebaeudeFeuer then Datum.le (f.zugang.plusMonate 1) f.ablauf else decide (14 ≤ f.tage)
+
+/-- **§ 39 Abs 1:** Ist die Mahnung wirksam? Lang genug, schriftlich, mit den Folgen, und erst wenn die Prämie nicht rechtzeitig gezahlt ist.
 
 * @key p39/abs1/satz1
 * @key p39/abs1/satz2
 * @key p39/abs1/satz3 -/
 def Fristbestimmung.wirksam (f : Fristbestimmung) (k : Fristkalender := argKalender) : Wertung :=
-  if !f.schriftlich || !f.rechtsfolgenAngegeben || decide (f.tage < 14) then .nein
+  if !f.schriftlich || !f.rechtsfolgenAngegeben || !f.langGenug then .nein
   else (inFrist k f.faellig f.zugang).nicht.und (match f.betrag with
     | .richtig => .ja
     | .zuHoch => .offen
     | .irrefuehrendeSammelmahnung => .nein)
-
-/-- Letzter Tag der Zahlungsfrist, ohne Verschiebung. -/
-def Fristbestimmung.ablauf (f : Fristbestimmung) : Datum := tageNach f.zugang f.tage
 
 /-- Ist am Tag `tag` eine wirksam gesetzte Frist vorbei? -/
 def Fristbestimmung.fristVorbei (f : Fristbestimmung) (tag : Datum) (k : Fristkalender) : Wertung :=
@@ -319,7 +328,7 @@ def ohneSchonung : Schonung := ⟨false, false⟩
 def ersteBeispiel : Erstpraemie := ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, .uebermittelt ⟨2026, 10, 6⟩, some ⟨2026, 10, 6⟩, true, none⟩
 
 /-- Beispiel: Mahnung mit 14 Tagen, angekommen am 6. Oktober 2026. -/
-def folgeBeispiel : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, 14, true, .richtig, ⟨2026, 10, 6⟩, none⟩
+def folgeBeispiel : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, 14, true, .richtig, ⟨2026, 10, 6⟩, none, false⟩
 
 /-- **Erste Prämie:** Bis zum 20. Oktober ist der Kunde geschützt, danach nicht mehr, bis er zahlt. War er ohne Verschulden verhindert, bleibt der Schutz. Zahlung am Tag des Schadens: offen. -/
 theorem versvg_verzug_erste_praemie :
@@ -467,6 +476,15 @@ theorem versvg_verzug_mahnung :
     leistungsfreiFolge folgeBeispiel ⟨2026, 10, 21⟩ ⟨true, false⟩ = some .nein ∧
     leistungsfreiFolge { folgeBeispiel with faellig := ⟨1994, 12, 30⟩ } ⟨2026, 10, 21⟩ ohneSchonung = none ∧
     darfKuendigen { folgeBeispiel with faellig := ⟨1994, 12, 30⟩ } ⟨2026, 10, 21⟩ = none := by
+  decide +kernel
+
+/-- **Feuerversicherung für ein Haus:** Die Zahlungsfrist muss einen Monat dauern. Kommt die Mahnung am 6. Oktober an, sind 14 oder 30 Tage zu kurz und die Mahnung unwirksam, 31 genügen. -/
+theorem versvg_verzug_haus :
+    let h : Fristbestimmung := { folgeBeispiel with gebaeudeFeuer := true }
+    h.wirksam = .nein ∧ { h with tage := 30 }.wirksam = .nein ∧ { h with tage := 31 }.wirksam = .ja ∧
+    leistungsfreiFolge h ⟨2026, 11, 20⟩ ohneSchonung = some .nein ∧ darfKuendigen h ⟨2026, 11, 20⟩ = some .nein ∧
+    leistungsfreiFolge { h with tage := 31 } ⟨2026, 11, 6⟩ ohneSchonung = some .nein ∧
+    leistungsfreiFolge { h with tage := 31 } ⟨2026, 11, 7⟩ ohneSchonung = some .ja := by
   decide +kernel
 
 /-- **Wer die spätere Prämie vor dem Schaden bezahlt hat, ist geschützt** und kann nicht mehr gekündigt werden. -/

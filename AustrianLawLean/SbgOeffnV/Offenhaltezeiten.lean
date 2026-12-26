@@ -115,9 +115,9 @@ Abfrage im RIS am 23. Dezember 2026 (Vwgh, Vfgh, Justiz in Rechtssätzen und Ent
 
 * **§ 1 Abs 4 (Automaten, Gastgewerbe, Konditorgewerbe, Tankstellen, Kasernen, Marktverkehr):** von der Verordnung
   ausgenommen; das Modell setzt eine erfasste Verkaufsstelle voraus.
-* **§ 2 Abs 4 (72 Stunden je Kalenderwoche):** eine Wochensumme, kein Zeitpunkt.
-* **§ 4 Abs 2 bis 4 (Begriff der Publikumsmesse):** Ob eine Veranstaltung eine Messe ist, ist die Eingabe `ort`.
-* **§ 10 (Beschäftigung), § 11 (Straßenhandel), § 12 (Strafe):** nicht Offenhalten.
+* **§ 2 Abs 4 (72 Stunden), § 4 Abs 2 bis 4 (Publikumsmesse), §§ 10 und 12:** in `SbgOeffnV.Ergaenzung`; die
+  Funktionen dieses Moduls prüfen die Wochengrenze nicht, und `ort` setzt die Messe voraus.
+* **§ 11 (Straßenhandel):** folgt den Zeiten der Verkaufsstellen.
 
 ## Befunde
 

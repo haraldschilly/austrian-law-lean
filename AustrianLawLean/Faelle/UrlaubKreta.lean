@@ -179,7 +179,7 @@ theorem einbruch_obliegenheit :
     unverschuldet an der Zahlung verhindert war und mehr als ein kleiner Rest offen war (§ 39a VersVG). -/
 theorem folgepraemie_zehn_tage :
     let mahnung (tage : Nat) : VersVG.Praemienverzug.Fristbestimmung :=
-      ⟨⟨2027, 1, 1⟩, true, tage, true, .richtig, ⟨2027, 1, 18⟩, none⟩
+      ⟨⟨2027, 1, 1⟩, true, tage, true, .richtig, ⟨2027, 1, 18⟩, none, false⟩
     VersVG.Praemienverzug.leistungsfreiFolge (mahnung 10) ⟨2027, 2, 22⟩ ⟨false, false⟩ = some .nein ∧
     VersVG.Praemienverzug.leistungsfreiFolge (mahnung 14) ⟨2027, 2, 22⟩ ⟨false, false⟩ = some .ja ∧
     VersVG.Praemienverzug.leistungsfreiFolge (mahnung 14) ⟨2027, 2, 22⟩ ⟨true, false⟩ = some .nein := by

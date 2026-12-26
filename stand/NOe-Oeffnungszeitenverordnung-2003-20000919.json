@@ -18,7 +18,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
         "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean",
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/NOeOeffnV/Ergaenzung.lean"
       ],
       "notiz": "Abs 1 (ab 5 Uhr Montag bis Freitag) und Abs 6 (Einrechnung) zitiert (Issue #51)"
     },
@@ -61,7 +62,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean",
+        "AustrianLawLean/NOeOeffnV/Ergaenzung.lean"
       ]
     },
     {
@@ -89,7 +91,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean",
+        "AustrianLawLean/NOeOeffnV/Ergaenzung.lean"
       ]
     },
     {

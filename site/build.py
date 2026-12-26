@@ -16,7 +16,7 @@ Rechtsgrundlage, Tabelle je Gruppe) und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
-* `<!-- BEITRAEGE -->`: angenommene Pull Requests je GitHub-Konto aus `site/mitarbeit.json`,
+* `<!-- BEITRAEGE -->`: Bestimmungen, Module und Pull Requests je GitHub-Konto (`site/mitarbeit.json`, Git-Geschichte),
 * `<!-- AUFGABEN -->`: freigegebene Issues und Ansagen aus demselben Stand,
 * `<!-- INHALT -->`: die Tabelle der Module aus `site/module.md`,
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
@@ -1825,6 +1825,7 @@ FRAGEN_GRUPPE = {
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
+    "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
@@ -1863,6 +1864,7 @@ FRAGEN_GRUPPE = {
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
     "Bergfuehrer": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
@@ -1950,13 +1952,14 @@ FRAGEN_GRUPPE = {
     "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean
     "Firmenkrise": 5,  # AustrianLawLean/Fragen/Firmenkrise.lean
+    "VersicherungFeuer": 4,  # AustrianLawLean/Fragen/VersicherungFeuer.lean
     "VersicherungPraemie": 4,  # AustrianLawLean/Fragen/VersicherungPraemie.lean
     "VersicherungSchaden": 4,  # AustrianLawLean/Fragen/VersicherungSchaden.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
-    "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
     "Psychologenberuf": 1,  # AustrianLawLean/Fragen/Psychologenberuf.lean
     "PsychotherapieAusbildung": 1,
@@ -3319,6 +3322,14 @@ def main() -> None:
     import beitraege
     mitarbeit = beitraege.stand_lesen()
 
+    def beitrag_zahlen() -> dict | None:
+        """Bestimmungen und Module je Konto aus der Git-Geschichte (rund 15 Sekunden); ohne sie zeigt die Seite nur die PRs."""
+        import beitrag_zaehlung
+        zahlen = beitrag_zaehlung.zaehlen(mitarbeit["beitraege"])
+        if zahlen is None:
+            print("Hall of Fame: keine vollständige Git-Geschichte, nur Pull Requests gezählt", file=sys.stderr)
+        return zahlen
+
     def nach_md(body: str) -> str:
         """Platzhalter, die erst im HTML ersetzt werden (Startseite)."""
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
@@ -3328,7 +3339,7 @@ def main() -> None:
                               lambda m: ohne_ballast(lean_auszug("AustrianLawLean/" + m.group(1))), beispiel)
             body = body.replace("<!-- ABSTIMMUNG -->", beispiel)
         if "<!-- BEITRAEGE -->" in body:
-            body = body.replace("<!-- BEITRAEGE -->", beitraege.uebersicht(mitarbeit))
+            body = body.replace("<!-- BEITRAEGE -->", beitraege.uebersicht(mitarbeit, beitrag_zahlen()))
         if "<!-- AUFGABEN -->" in body:
             body = body.replace("<!-- AUFGABEN -->", beitraege.aufgabenliste(mitarbeit))
         return body

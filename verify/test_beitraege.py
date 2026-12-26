@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import beitraege  # noqa: E402
+import beitrag_zaehlung  # noqa: E402
 
 
 STAND = "2026-12-15T12:15:00+00:00"
@@ -102,3 +103,36 @@ class BeitraegeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_reihung_nach_bestimmungen(self):
+        daten = {"stand": STAND, "beitraege": {"a": [1, 2, 3], "b": [4], "c": [5]}}
+        html = beitraege.uebersicht(daten, {"a": {"bestimmungen": 0, "module": 1}, "b": {"bestimmungen": 1234, "module": 2}})
+        self.assertLess(html.index("@b"), html.index("@a"))
+        self.assertLess(html.index("@a"), html.index("@c"))
+        self.assertIn("<b>1.234</b> Bestimmungen<small>2 Module · ", html)
+        self.assertIn("<b>1</b> Modul<small>", html)
+        self.assertNotIn("0 Bestimmungen", html)
+
+    def test_konto_je_commit(self):
+        # main: 1 - 5 - 6; Zweig von „eins“: 1 - 2 - 4 mit dem eingemischten Zweig 3 von „zwei“; 7 ohne Pull Request
+        commits = [("1", [], "Wer", "w@x", "Anfang"), ("3", ["1"], "Wer", "w@x", "innen"),
+                   ("2", ["1"], "Wer", "w@x", "außen"), ("4", ["2", "3"], "Wer", "w@x", "Merge PR #2: innen"),
+                   ("5", ["1"], "Wer", "w@x", "Nachtrag zu #1"), ("6", ["5", "4"], "Wer", "w@x", "Merge #1 von eins"),
+                   ("7", ["6"], "Neu", "12+Zwei@users.noreply.github.com", "direkt"),
+                   ("8", ["7"], "Wer", "w@x", "alles in einem (#1)")]
+        konto = beitrag_zaehlung.konto_je_commit(commits, {"eins": [1], "zwei": [2]})
+        besitzer = beitraege.REPO.split("/")[0]
+        self.assertEqual(konto, {"1": besitzer, "2": "eins", "3": "zwei", "4": "eins", "5": besitzer, "6": besitzer,
+                                 "7": "zwei", "8": "eins"})
+
+    def test_erster_commit_zaehlt(self):
+        a, b = "a" * 40, "b" * 40
+        stand = f'C {b}\n+++ b/stand/X.json\n+  "dokumentnummer": "NOR12345678",\n+ "NOR99999999"\n'.encode()
+        lean = f"C {a}\n+++ b/L/X.lean\n+/-- NOR12345678 -/\n-NOR87654321\nC {b}\n+++ b/L/X.lean\n+LOO40012345\n".encode()
+        zahlen = beitrag_zaehlung.auswerten([stand, lean], {a: 0, b: 1}, {a: "eins", b: "zwei"},
+                                            {"NOR12345678", "NOR87654321", "LOO40012345"}, {"L/X.lean"})
+        self.assertEqual(zahlen, {"eins": {"bestimmungen": 1, "module": 1}, "zwei": {"bestimmungen": 1, "module": 1}})
+
+    def test_ohne_geschichte(self):
+        with patch.object(beitrag_zaehlung, "git", return_value=b"true\n"):
+            self.assertIsNone(beitrag_zaehlung.zaehlen({"eins": [1]}))

@@ -98,8 +98,7 @@ Abfrage im RIS am 23. Dezember 2026 (Vwgh, Vfgh, Justiz in Rechtssätzen und Ent
 ## Nicht modelliert
 
 * Die Sonn- und Feiertags-Öffnungszeitenverordnung (siehe oben) und die Verordnungen davor.
-* **§ 4 Abs 3 (Gesamtoffenhaltezeit 72 Stunden im Kerngebiet):** Eine Wochensumme, kein Zeitpunkt; der Wochenverlauf
-  ist keine Eingabe.
+* **§ 4 Abs 3 (Gesamtoffenhaltezeit 72 Stunden) und § 6 (Strafe):** in `VbgOeffnV.Ergaenzung`.
 * **Sommerzeit:** Die Eingabe `sommerzeit` wird nicht aus dem Datum berechnet, sondern als Tatsache übergeben.
 
 ## Befunde

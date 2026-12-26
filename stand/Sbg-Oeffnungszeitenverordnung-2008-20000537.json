@@ -17,7 +17,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
-        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean",
+        "AustrianLawLean/SbgOeffnV/Ergaenzung.lean"
       ],
       "notiz": "Abs 2 (Bäckereien ab 5:30 Uhr) zitiert (Issue #51)"
     },
@@ -63,7 +64,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean",
+        "AustrianLawLean/SbgOeffnV/Ergaenzung.lean"
       ]
     },
     {
@@ -151,6 +153,48 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40009007",
+      "hash": "sha256:79c02d7f80fb687f5c1249d84ce33463e8e0572e8e7d42bad03a918737ac1313",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40009009",
+      "hash": "sha256:10eb84dde45642e0f8035c378aaadf24d6a890b2f2ca16ba8d193136f2a0a8aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40009008",
+      "hash": "sha256:ca7cf1c44b8e7a5124ee281181089b2258695cf848b9505f01c9af6e381f285e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Ergaenzung.lean"
       ]
     }
   ]

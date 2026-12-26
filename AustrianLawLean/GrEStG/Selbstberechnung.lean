@@ -70,7 +70,7 @@ nicht gelesen.
 * § 13 Abs 1 Satz 2 bis 6, Abs 2: elektronische Übermittlung, Urkundenarchiv, Verordnungsermächtigung, Angaben in der Anmeldung, Vermerk auf der Urkunde.
 * § 15 Abs 2: Prüfungsbefugnis des Finanzamts.
 * § 16 Abs 1, Abs 3 nF: Mitteilung der richtigen Bemessungsgrundlage an das Grundbuchsgericht (Pflicht der Behörde) und Verordnungsermächtigung.
-* Säumniszuschlag (`BAO/Saeumnis`), Festsetzung nach § 201 BAO (`BAO/SelbstberechneteAbgaben`).
+* Säumniszuschlag (`BAO/Saeumnis`), Festsetzung nach § 201 BAO (`BAO/Selbstberechnet201`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

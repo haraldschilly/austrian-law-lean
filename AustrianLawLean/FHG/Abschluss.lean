@@ -57,7 +57,7 @@ jeweils 0 Treffer.
 * § 17 Abs 1 Satz 3 (im negativen Fall gelten die Regeln für immanente Lehrveranstaltungen; diese in `FHG.Antritte.immanent`).
 * Die Zeugnisse (§ 17 Abs 3, 4; die Frist steht in `FHG.Pruefungen`), Sammelzeugnisse.
 * Ob eine Bachelorarbeit „im Rahmen von Lehrveranstaltungen“ abgefasst ist, die Inhalte der Curricula (§ 3 Abs 2 Z 6 Satz 3) und die
-  Prüfungsteile der Gesamtprüfung (§ 16 Abs 1 und 2, noch nicht modelliert).
+  Prüfungsteile der Gesamtprüfung (§ 16 Abs 1 und 2 in `FHG.Gesamtpruefung`).
 * § 19 Abs 1 (gemeinsame Bearbeitung eines Themas „ist zulässig, wenn die Leistungen … gesondert beurteilbar bleiben“): Ob die
   Bedingung auch notwendig ist, entscheidet der Wortlaut nicht; nicht modelliert.
 * Die Festsetzung der Korrekturfrist nach Abs 2 (Ermessen) und die Übergabe an die Bibliothek selbst.
