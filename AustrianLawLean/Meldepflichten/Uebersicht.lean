@@ -31,6 +31,9 @@ import AustrianLawLean.VersVG.Anzeige
 import AustrianLawLean.VersVG.Doppelversicherung
 import AustrianLawLean.VersVG.Feuer
 import AustrianLawLean.VersVG.Hagel
+import AustrianLawLean.VersVG.Schiff
+import AustrianLawLean.VersVG.Tier
+import AustrianLawLean.VersVG.Transport
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
 
@@ -313,11 +316,12 @@ theorem fund_doppelversicherung :
     VersVG.Doppelversicherung.richtigGemeldet true true false = false := by decide
 
 /-- Verkauf einer versicherten Sache: unverzüglich melden. War die Meldung am 14. September fällig, ist der Schutz bei einem
-    Schaden bis 14. Oktober sicher, danach kann er verloren gehen (VersVG § 71 Abs 1). -/
+    Schaden bis 14. Oktober sicher, danach kann er verloren gehen (VersVG § 71 Abs 1). Ware mit Transportversicherung muss niemand melden (§ 142), beim Tier endet der Vertrag (§ 128). -/
 theorem fund_verkauf :
     VersVG.Veraeusserung.leistung { VersVG.Veraeusserung.vergessen with einfluss := .eintritt, tag := ⟨2026, 10, 14⟩ } = some .voll ∧
     VersVG.Veraeusserung.leistung { VersVG.Veraeusserung.vergessen with einfluss := .eintritt, tag := ⟨2026, 10, 15⟩ }
-      = some .nichts := by decide +kernel
+      = some .nichts ∧
+    VersVG.Transport.mussMelden .verkauf = some false ∧ VersVG.Tier.vertragEndet .kauf false = .ja := by decide +kernel
 
 /-- Brand am Montag, 5. Oktober: Absenden bis Donnerstag genügt, danach nur, wenn man früher nichts wusste (VersVG § 92 Abs 1). -/
 theorem fund_brand :
@@ -330,6 +334,16 @@ theorem fund_hagel :
     VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 10⟩ false = .ja ∧
     VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 13⟩ false = .nein ∧
     VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 13⟩ true = .ja := by decide +kernel
+
+/-- Versichertes Tier: Tod und jede erhebliche Krankheit oder Verletzung melden, sobald man davon weiß (VersVG § 121). -/
+theorem fund_tier :
+    VersVG.Tier.mussMelden true true false = true ∧ VersVG.Tier.mussMelden true false true = true ∧
+    VersVG.Tier.mussMelden true false false = false ∧ VersVG.Tier.mussMelden false true true = false := by decide
+
+/-- Binnenschiff: einen erheblichen Unfall von Schiff oder Ladung melden, auch ohne eigenen Anspruch (VersVG § 146). -/
+theorem fund_schiff :
+    VersVG.Schiff.mussMelden true true false = true ∧ VersVG.Schiff.mussMelden true false false = false ∧
+    VersVG.Schiff.mussMelden false true true = false := by decide
 
 /-- Reisepass oder Personalausweis verloren oder gestohlen (PassG-DV § 3 Abs 2, § 15). -/
 theorem fund_passverlust :
