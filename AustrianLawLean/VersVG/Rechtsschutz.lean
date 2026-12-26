@@ -18,7 +18,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 158j bis 158p (Justiz, VwGH, VfGH
 
 * **OGH 7 Ob 190/14p** (`ECLI:AT:OGH0002:2014:0070OB00190.14P.1126.000`): § 158j Abs 1 ist nicht zwingend. Die freie Wahl nach § 158k Abs 1 Satz 1 »beschränkt sich richtlinienkonform auf die Vertretung in Gerichts- oder Verwaltungsverfahren«. Der Vertrag darf festlegen, wann der Versicherer die Anwaltskosten zahlt.
 * **OGH RS0125556** (`ECLI:AT:OGH0002:2009:RS0125556`), nach EuGH C-199/08: Trotz Ortsklausel kann der Kunde einen Vertreter von auswärts wählen, »jedenfalls wenn dieser verbindlich erklärt, seine Leistungen wie ein ortsansässiger Vertreter zu verrechnen«.
-* **OGH RS0116717** (`ECLI:AT:OGH0002:2002:RS0116717`): Ein Interessenkonflikt liegt nicht schon vor, wenn der Kunde aus demselben Ereignis mehrere Verträge beim selben Versicherer beansprucht. Sein Interesse muss auch im Gegensatz zum wirtschaftlichen Interesse des Versicherers in einem anderen Zweig stehen.
+* **OGH RS0116717** (`ECLI:AT:OGH0002:2002:RS0116717`): Ein Interessenkonflikt liegt nicht schon vor, wenn der Kunde aus demselben Ereignis mehrere Verträge beim selben Versicherer beansprucht. Sein Interesse muss auch im Gegensatz zum wirtschaftlichen Interesse des Versicherers in einem anderen Zweig stehen. Auf diesen Gegensatz kommt es an; einen zweiten Vertrag des Kunden verlangt der Rechtssatz nicht.
 * **OGH RS0116718** (`ECLI:AT:OGH0002:2002:RS0116718`): Ein Selbstbehalt von 20 %, der nur beim Anwalt des Versicherers entfällt, setzt den Kunden so unter Druck, dass die Klausel unzulässig ist.
 * **OGH RS0126928** (`ECLI:AT:OGH0002:2011:RS0126928`), **7 Ob 130/10h**: Der Hinweis auf das Sachverständigenverfahren ist nur nötig, wenn über das Vorgehen gestritten wird, etwa die Erfolgsaussichten, nicht bei grundsätzlicher Ablehnung. Fehlt er, kann sich der Versicherer nur auf fehlenden Bedarf nicht mehr berufen; der Schutz als solcher ist nicht anerkannt.
 * **OGH RS0110865** (`ECLI:AT:OGH0002:1998:RS0110865`), **RS0116837** (`ECLI:AT:OGH0002:2002:RS0116837`): Ist der Kunde durch einen Anwalt vertreten, schadet der fehlende Hinweis dem Versicherer nicht.
@@ -28,7 +28,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 158j bis 158p (Justiz, VwGH, VfGH
 * **OGH RS0124257** (`ECLI:AT:OGH0002:2008:RS0124257`): Wer nicht binnen 14 Tagen antwortet, kann dem Kunden nicht vorwerfen, dass er die übermittelte Klage eingebracht hat.
 * **OGH 7 Ob 33/26t** (`ECLI:AT:OGH0002:2026:0070OB00033.26T.0325.000`): § 158n ändert nichts daran, dass der Kunde den Fall selbst rechtzeitig melden muss.
 * **OGH RS0127809** (`ECLI:AT:OGH0002:2012:RS0127809`): Ein gesetzliches Recht, nach einem Schaden zu kündigen, gibt es in der Rechtsschutzversicherung nicht.
-* **OGH RS0109857** (`ECLI:AT:OGH0002:1998:RS0109857`): Verkauft der Kunde nur eines von mehreren selbständigen Unternehmen, kann sich der Vertrag teilen.
+* **OGH RS0109857** (`ECLI:AT:OGH0002:1998:RS0109857`): Verkauft der Kunde nur eines von mehreren selbständigen Unternehmen, kann sich der Vertrag teilen: Der Schutz für dieses Unternehmen geht mit, der Rest bleibt beim Kunden, mit angepasster Prämie.
 * **VfGH G 176/2025** zu § 12 Abs 3: siehe `VersVG.Verjaehrung`. Mit der Klagefrist endet Ende Mai 2027 auch der Sinn der Hemmung in § 158l Abs 3.
 
 ## Befunde
@@ -40,16 +40,17 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 158j bis 158p (Justiz, VwGH, VfGH
 
 ## Auslegung
 
-* **Nachgeforderte Unterlagen:** Nach § 158n Abs 2 beginnen die zwei Wochen „neu zu laufen“, aber nicht ab wann. Ab der Aufforderung oder ab dem Tag, an dem die Unterlagen kommen: Führen beide Lesarten zum selben Ergebnis, steht es fest, sonst `offen`. Fordert der Versicherer Unnötiges, läuft die erste Frist weiter (Folgerung aus 7 Ob 180/14t).
-* **Verlängerung:** Verlangt der Versicherer mehr als zwei weitere Wochen, bekommt er höchstens zwei. Das Verlangen muss in den ersten zwei Wochen ankommen.
+* **Nachgeforderte Unterlagen:** Nach § 158n Abs 2 beginnen die zwei Wochen „neu zu laufen“, aber nicht ab wann. Ab der Aufforderung oder ab dem Tag, an dem die Unterlagen kommen: Führen beide Lesarten zum selben Ergebnis, steht es fest, sonst `offen`. Fordert der Versicherer Unnötiges, läuft die erste Frist weiter (Folgerung aus 7 Ob 180/14t). Fordert er nötige Unterlagen erst in der verlängerten Zeit nach, ist unklar, ob das noch „binnen der im Abs. 1 genannten Frist“ ist: `offen`, wenn es darauf ankommt.
+* **Verlängerung:** Verlangt der Versicherer mehr als zwei weitere Wochen, bekommt er höchstens zwei. Das Verlangen muss in den ersten zwei Wochen ankommen. Fordert er dann noch nötige Unterlagen nach, fällt die Verlängerung weg und die zwei Wochen beginnen neu (§ 158n Abs 2).
 * **Vertreter von auswärts ohne solche Erklärung:** RS0125556 sagt „jedenfalls“; für die übrigen Fälle `offen`.
 * **Hinweis in geschriebener Form:** bei Verträgen nach dem 1. Juli 2012, davor schriftlich (§ 191c Abs 11).
 * **Hemmung:** Das Sachverständigenverfahren hält die Klagefrist des § 12 Abs 3 höchstens zwei Monate an. Das Modell liefert die Tage für `Verjaehrung.Klagefrist`.
-* **Übernahme eines Unternehmens** vor 1995: § 158o gilt dafür nicht (§ 191b Abs 2), `offen`.
+* **Übernahme eines Unternehmens** vor 1995: § 158o gilt dafür nicht (§ 191b Abs 2), `offen`. Bei Erbschaft und Verschmelzung sagt er nichts (RS0109855): `nichtGeregelt`.
+* **Sammelschäden:** Auch wenn viele Kunden durch dasselbe Ereignis geschädigt sind, darf der Versicherer den Anwalt nicht selbst aussuchen (EuGH C-199/08, auf Vorlage des OGH, **RS0123513**, `ECLI:AT:OGH0002:2008:RS0123513`). `freieWahl` macht dafür keine Ausnahme.
 
 ## Zeitlicher Bereich
 
-§§ 158j bis 158l seit 1. Jänner 1994, §§ 158m bis 158o in dieser Gestalt seit 1. Jänner 1995. Die geänderte Form gilt für Verträge nach dem 1. Juli 2012. 2016 änderte sich in § 158j nur ein Verweis. Anfragen vor 1995 rechnet das Modell nicht.
+§§ 158j bis 158l seit 1. Jänner 1994, §§ 158m bis 158o in dieser Gestalt seit 1. Jänner 1995. Die geänderte Form gilt für Verträge nach dem 1. Juli 2012. 2016 änderte sich in § 158j nur ein Verweis. Nur `vertragGehtUeber` fragt nach dem Tag. Die anderen Funktionen gelten für Fälle seit diesen Tagen: `gedeckt`, `freieWahl`, `darfAblehnen`, `mussAufWahlHinweisen`, `bedarfAnerkannt` und `gehemmteTage` seit 1994, `informiert`, `informationSperrt`, `antwortRechtzeitig`, `ablehnungGueltig` und `zahltWegenVerspaetung` seit 1995. Für ältere Fälle sagen sie nichts.
 
 ## Nicht modelliert
 
@@ -61,7 +62,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 158j bis 158p (Justiz, VwGH, VfGH
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 158j bis 158p VersVG (Rechtsschutzversicherung: Umfang, freie Anwaltswahl, Sachverständigenverfahren, Information, Antwort binnen zwei Wochen, Betrieb), OGH RS0125556, RS0116717, RS0126928, RS0110865, 7 Ob 180/14t | `versvg_rechtsschutz_umfang`, `versvg_rechtsschutz_polizze`, `versvg_rechtsschutz_anwalt`, `versvg_rechtsschutz_ortsklausel`, `versvg_rechtsschutz_anwalt_hinweis`, `versvg_rechtsschutz_hinweis`, `versvg_rechtsschutz_hemmung`, `versvg_rechtsschutz_information`, `versvg_rechtsschutz_antwort`, `versvg_rechtsschutz_unterlagen`, `versvg_rechtsschutz_ablehnung`, `versvg_rechtsschutz_schweigen`, `versvg_rechtsschutz_betrieb`, `versvg_rechtsschutz_klausel`
+-- Modultabelle: §§ 158j bis 158p VersVG (Rechtsschutzversicherung: Umfang, freie Anwaltswahl, Sachverständigenverfahren, Information, Antwort binnen zwei Wochen, Betrieb), OGH RS0125556, RS0116717, RS0126928, RS0110865, 7 Ob 180/14t | `versvg_rechtsschutz_umfang`, `versvg_rechtsschutz_polizze`, `versvg_rechtsschutz_anwalt`, `versvg_rechtsschutz_ortsklausel`, `versvg_rechtsschutz_anwalt_hinweis`, `versvg_rechtsschutz_hinweis`, `versvg_rechtsschutz_hemmung`, `versvg_rechtsschutz_information`, `versvg_rechtsschutz_antwort`, `versvg_rechtsschutz_unterlagen`, `versvg_rechtsschutz_beides`, `versvg_rechtsschutz_ablehnung`, `versvg_rechtsschutz_schweigen`, `versvg_rechtsschutz_betrieb`, `versvg_rechtsschutz_klausel`
 
 namespace AustrianLawLean.VersVG.Rechtsschutz
 
@@ -73,6 +74,7 @@ open AustrianLawLean.VersVG.Form (Abgabe formSeit2012)
 open AustrianLawLean.VersVG.Gefahrerhoehung (Vergleich klauselHaelt)
 open AustrianLawLean.VersVG.Obliegenheit (Verschulden)
 open AustrianLawLean.VersVG.Verjaehrung (tageNach tageZwischen)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Umfang -/
 
@@ -122,10 +124,7 @@ inductive Vertreter where
   | unbefugter
   deriving DecidableEq, Repr
 
-/-- **OGH RS0116717:** Besteht ein Interessenkonflikt? `mehrereVertraege`: Aus demselben Ereignis sind mehrere Verträge beim selben Versicherer betroffen; `gegensatz`: Ein Erfolg des Kunden würde dem Versicherer in einem anderen Zweig schaden, etwa als Haftpflichtversicherer des Gegners. -/
-def konflikt (mehrereVertraege gegensatz : Bool) : Bool := mehrereVertraege && gegensatz
-
-/-- **§ 158k Abs 1:** Darf der Kunde diesen Vertreter selbst wählen?
+/-- **§ 158k Abs 1 mit OGH RS0116717:** Darf der Kunde diesen Vertreter selbst wählen? `interessenkonflikt`: Ein Erfolg des Kunden würde dem Versicherer in einem anderen Zweig schaden, etwa als Haftpflichtversicherer des Gegners. Dass der Kunde aus demselben Ereignis mehrere Verträge beansprucht, genügt nicht und ist auch nicht nötig.
 
 * @key p158k/abs1/satz1
 * @key p158k/abs1/satz2 -/
@@ -149,7 +148,7 @@ inductive Kanzlei where
 def darfAblehnen (klausel : Bool) (anzahl : Nat) (wieOrtsansaessig : Bool) (k : Kanzlei) : Wertung :=
   if !klausel || wieOrtsansaessig || k = .amOrt || (k = .imSprengel && decide (anzahl < 4)) then .nein else .offen
 
-/-- **§ 158k Abs 3:** Muss der Versicherer oder das beauftragte Unternehmen auf die freie Wahl hinweisen? `verlangtVertreter`: Der Kunde will, dass ihm für ein Verfahren ein Vertreter gestellt wird.
+/-- **§ 158k Abs 3:** Muss der Versicherer oder das beauftragte Unternehmen auf die freie Wahl hinweisen? `verlangtVertreter`: Der Kunde will, dass ihm für ein Verfahren ein Vertreter gestellt wird; `interessenkonflikt` wie bei `freieWahl`.
 
 * @key p158k/abs3/satz1
 * @key p158k/abs3/satz2 -/
@@ -200,23 +199,42 @@ def informiert (gemeldet : Datum) (information : Option Datum) (k : Fristkalende
 * @key p158m/abs1/satz2 -/
 def auchAnVertreter (anwalt selbstBeauftragbar : Bool) : Bool := !anwalt && !selbstBeauftragbar
 
-/-- **§ 158m Abs 2:** Kann sich der Versicherer auf eine Obliegenheitsverletzung des Kunden berufen? `informiert`: Er beweist die rechtzeitige Information; `spaeter`: Die Verletzung geschah, nachdem er hätte informieren müssen. Was dann folgt, sagt § 6 (`Obliegenheit.folge`).
+/-- **§ 158m Abs 2:** Darf sich der Versicherer wegen fehlender Information nicht auf eine Obliegenheitsverletzung des Kunden berufen? `informiert`: Er beweist die rechtzeitige Information; `spaeter`: Die Verletzung geschah, nachdem er hätte informieren müssen. Ist er nicht gesperrt, entscheidet § 6 (`Obliegenheit.folge`); bei leichter Fahrlässigkeit nach dem Versicherungsfall bleibt der Schutz schon danach.
 
 * @key p158m/abs2/satz1 -/
-def verletzungZaehlt (informiert : Wertung) (spaeter : Bool) (v : Verschulden) : Wertung :=
-  if spaeter && v.fahrlaessig then informiert else if v = .unverschuldet then .nein else .ja
+def informationSperrt (informiert : Wertung) (spaeter : Bool) (v : Verschulden) : Wertung :=
+  if spaeter && v.fahrlaessig then informiert.nicht else .nein
 
-/-- Was der Versicherer in den ersten zwei Wochen getan hat. -/
-inductive Zwischenschritt where
-  /-- Nichts. -/
-  | keiner
-  /-- Er hat an diesem Tag so viele weitere Tage verlangt. -/
-  | verlaengerung (am : Datum) (tage : Nat)
-  /-- Er hat an diesem Tag Unterlagen nachgefordert. `noetig`: Sie fehlten und waren zur Prüfung erforderlich; `eingelangt`: Tag, an dem sie kamen. -/
-  | unterlagen (am : Datum) (noetig : Bool) (eingelangt : Option Datum)
+/-- Der Versicherer verlangt mehr Zeit. -/
+structure Verlaengerung where
+  /-- Tag, an dem das Verlangen ankam. -/
+  am : Datum
+  /-- So viele weitere Tage verlangt er. -/
+  tage : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 158n Abs 1, 2:** War die Antwort am Tag `antwort` rechtzeitig? `gemeldet`: Tag, an dem der Kunde Deckung verlangt hat.
+/-- Der Versicherer fordert Unterlagen nach. -/
+structure Nachforderung where
+  /-- Tag der Aufforderung. -/
+  am : Datum
+  /-- Die Unterlagen fehlten und waren zur Prüfung erforderlich. -/
+  noetig : Bool
+  /-- Tag, an dem sie kamen; `none`: noch nicht. -/
+  eingelangt : Option Datum
+  deriving DecidableEq, Repr
+
+/-- Was der Versicherer vor seiner Antwort getan hat. Beides zusammen ist möglich. -/
+structure Zwischenschritt where
+  /-- Mehr Zeit verlangt. -/
+  verlaengerung : Option Verlaengerung
+  /-- Unterlagen nachgefordert. -/
+  unterlagen : Option Nachforderung
+  deriving DecidableEq, Repr
+
+/-- Er hat nichts davon getan. -/
+def keinSchritt : Zwischenschritt := ⟨none, none⟩
+
+/-- **§ 158n Abs 1, 2:** War die Antwort am Tag `antwort` rechtzeitig? `gemeldet`: Tag, an dem der Kunde Deckung verlangt hat. Wer nötige Unterlagen rechtzeitig nachfordert, hat neue zwei Wochen, aber keine Verlängerung mehr.
 
 * @key p158n/abs1/satz1
 * @key p158n/abs1/satz2
@@ -224,13 +242,18 @@ inductive Zwischenschritt where
 * @key p158n/abs2/satz2 -/
 def antwortRechtzeitig (gemeldet : Datum) (z : Zwischenschritt) (antwort : Datum) (k : Fristkalender := argKalender) : Wertung :=
   let erste := tageNach gemeldet 14
-  (inFrist k erste antwort).oder (match z with
-    | .keiner => .nein
-    | .verlaengerung am tage => (inFrist k erste am).und (inFrist k (tageNach erste (min tage 14)) antwort)
-    | .unterlagen am noetig eingelangt =>
-      let abAufforderung := inFrist k (tageNach am 14) antwort
-      let abEinlangen := eingelangt.elim .ja fun e => inFrist k (tageNach e 14) antwort
-      (Wertung.ofBool noetig).und ((inFrist k erste am).und (if abAufforderung = abEinlangen then abAufforderung else .offen)))
+  let verlaengert (tag : Datum) : Wertung := z.verlaengerung.elim .nein fun v =>
+    (inFrist k erste v.am).und (inFrist k (tageNach erste (min v.tage 14)) tag)
+  (inFrist k erste antwort).oder (match z.unterlagen with
+    | none => verlaengert antwort
+    | some u =>
+      let abAufforderung := inFrist k (tageNach u.am 14) antwort
+      let abEinlangen := u.eingelangt.elim .ja fun e => inFrist k (tageNach e 14) antwort
+      let neu := if abAufforderung = abEinlangen then abAufforderung else .offen
+      match (Wertung.ofBool u.noetig).und ((inFrist k erste u.am).oder ((verlaengert u.am).und .offen)) with
+      | .ja => neu
+      | .nein => verlaengert antwort
+      | .offen => if neu = verlaengert antwort then neu else .offen)
 
 /-- **§ 158n Abs 1 Satz 1:** Ist die Ablehnung gültig? Sie muss die richtige Form haben und mindestens eine Tatsache und eine Bestimmung nennen.
 
@@ -247,12 +270,12 @@ def zahltWegenVerspaetung (imBereich : Bool) (faellig : Datum) (abgelehnt : Opti
 
 /-! ## Unternehmen und Klauseln -/
 
-/-- **§ 158o:** Geht der Rechtsschutz für einen Betrieb auf den Übernehmer über? Wie in der Haftpflichtversicherung (`Haftpflicht.vertragGehtUeber`). Übernahme vor 1995: `offen`.
+/-- **§ 158o:** Geht der Rechtsschutz für einen Betrieb auf den Übernehmer über? Wie in der Haftpflichtversicherung (`Haftpflicht.vertragGehtUeber`). Übernahme vor 1995: `offen`. Als ganzes Unternehmen zählt auch eines von mehreren selbständigen; der Schutz für die anderen bleibt beim Kunden (OGH RS0109857).
 
 * @key p158o/t1/satz1
 * @key p158o/t1/satz2 -/
-def vertragGehtUeber (tag : Datum) (ganzes : Bool) (u : Haftpflicht.Uebernahme) : Wertung :=
-  if Datum.lt tag ⟨1995, 1, 1⟩ then .offen else Wertung.ofBool (Haftpflicht.vertragGehtUeber ganzes u)
+def vertragGehtUeber (tag : Datum) (ganzes : Bool) (u : Haftpflicht.Uebernahme) : Ausgang :=
+  if Datum.lt tag ⟨1995, 1, 1⟩ then .offen else Haftpflicht.vertragGehtUeber ganzes u
 
 /-- **§ 158p:** Kann sich der Versicherer auf eine Klausel berufen, die von §§ 158j bis 158o abweicht? `umfang`: Sie betrifft nur den Umfang nach § 158j Abs 1; den darf der Vertrag frei regeln.
 
@@ -274,8 +297,7 @@ theorem versvg_rechtsschutz_polizze :
 /-- **Anwaltswahl:** im Verfahren frei, außerhalb nur bei einem Interessenkonflikt und nur einen Rechtsanwalt. -/
 theorem versvg_rechtsschutz_anwalt :
     freieWahl .verfahren false .rechtsanwalt = true ∧ freieWahl .verfahren false .andererBefugter = true ∧ freieWahl .verfahren false .unbefugter = false ∧
-    freieWahl .ausserhalb false .rechtsanwalt = false ∧ freieWahl .ausserhalb true .rechtsanwalt = true ∧ freieWahl .ausserhalb true .andererBefugter = false ∧
-    konflikt true true = true ∧ konflikt true false = false ∧ konflikt false true = false := by decide
+    freieWahl .ausserhalb false .rechtsanwalt = false ∧ freieWahl .ausserhalb true .rechtsanwalt = true ∧ freieWahl .ausserhalb true .andererBefugter = false := by decide
 
 /-- **Ortsklausel:** Ein Vertreter am Ort geht immer. Gibt es dort keine vier, auch einer aus dem Sprengel. Wer wie ein ortsansässiger verrechnet, geht auch von auswärts. -/
 theorem versvg_rechtsschutz_ortsklausel :
@@ -303,28 +325,40 @@ theorem versvg_rechtsschutz_hemmung :
 /-- **Information:** Fall gemeldet am 5. Oktober 2026, Information bis 19. Oktober. Kommt sie nicht, schadet dem Kunden spätere Fahrlässigkeit nicht, Absicht schon. -/
 theorem versvg_rechtsschutz_information :
     informiert ⟨2026, 10, 5⟩ (some ⟨2026, 10, 19⟩) = .ja ∧ informiert ⟨2026, 10, 5⟩ (some ⟨2026, 10, 20⟩) = .nein ∧ informiert ⟨2026, 10, 5⟩ none = .nein ∧ informiert ⟨2026, 10, 6⟩ (some ⟨2026, 10, 20⟩) = .ja ∧
-    verletzungZaehlt .nein true .groberFahrlaessigkeit = .nein ∧ verletzungZaehlt .nein true .leichteFahrlaessigkeit = .nein ∧ verletzungZaehlt .nein true .vorsatz = .ja ∧
-    verletzungZaehlt .ja true .groberFahrlaessigkeit = .ja ∧ verletzungZaehlt .nein false .groberFahrlaessigkeit = .ja ∧ verletzungZaehlt .ja true .unverschuldet = .nein ∧
-    verletzungZaehlt .offen true .groberFahrlaessigkeit = .offen ∧
+    informationSperrt .nein true .groberFahrlaessigkeit = .ja ∧ informationSperrt .nein true .leichteFahrlaessigkeit = .ja ∧ informationSperrt .nein true .vorsatz = .nein ∧
+    informationSperrt .ja true .groberFahrlaessigkeit = .nein ∧ informationSperrt .nein false .groberFahrlaessigkeit = .nein ∧
+    informationSperrt .offen true .groberFahrlaessigkeit = .offen ∧
     auchAnVertreter false false = true ∧ auchAnVertreter true false = false ∧ auchAnVertreter false true = false := by decide +kernel
 
 /-- **Zwei Wochen:** Deckung verlangt am 5. Oktober 2026, Antwort bis 19. Oktober. Verlangt der Versicherer in dieser Zeit zwei Wochen mehr, bis 2. November; eine Woche mehr reicht bis 27. Oktober, weil der 26. ein Feiertag ist. -/
 theorem versvg_rechtsschutz_antwort :
     let t : Datum := ⟨2026, 10, 5⟩
-    antwortRechtzeitig t .keiner ⟨2026, 10, 19⟩ = .ja ∧ antwortRechtzeitig t .keiner ⟨2026, 10, 20⟩ = .nein ∧
-    antwortRechtzeitig ⟨2026, 10, 6⟩ .keiner ⟨2026, 10, 20⟩ = .ja ∧ antwortRechtzeitig ⟨2026, 10, 6⟩ (.verlaengerung ⟨2026, 10, 20⟩ 14) ⟨2026, 11, 3⟩ = .ja ∧
-    antwortRechtzeitig t (.verlaengerung ⟨2026, 10, 19⟩ 14) ⟨2026, 11, 2⟩ = .ja ∧ antwortRechtzeitig t (.verlaengerung ⟨2026, 10, 19⟩ 30) ⟨2026, 11, 3⟩ = .nein ∧
-    antwortRechtzeitig t (.verlaengerung ⟨2026, 10, 19⟩ 7) ⟨2026, 10, 27⟩ = .ja ∧ antwortRechtzeitig t (.verlaengerung ⟨2026, 10, 19⟩ 7) ⟨2026, 10, 28⟩ = .nein ∧ antwortRechtzeitig t (.verlaengerung ⟨2026, 10, 20⟩ 14) ⟨2026, 11, 2⟩ = .nein := by decide +kernel
+    let mehr (am : Datum) (tage : Nat) : Zwischenschritt := ⟨some ⟨am, tage⟩, none⟩
+    antwortRechtzeitig t keinSchritt ⟨2026, 10, 19⟩ = .ja ∧ antwortRechtzeitig t keinSchritt ⟨2026, 10, 20⟩ = .nein ∧
+    antwortRechtzeitig ⟨2026, 10, 6⟩ keinSchritt ⟨2026, 10, 20⟩ = .ja ∧ antwortRechtzeitig ⟨2026, 10, 6⟩ (mehr ⟨2026, 10, 20⟩ 14) ⟨2026, 11, 3⟩ = .ja ∧
+    antwortRechtzeitig t (mehr ⟨2026, 10, 19⟩ 14) ⟨2026, 11, 2⟩ = .ja ∧ antwortRechtzeitig t (mehr ⟨2026, 10, 19⟩ 30) ⟨2026, 11, 3⟩ = .nein ∧
+    antwortRechtzeitig t (mehr ⟨2026, 10, 19⟩ 7) ⟨2026, 10, 27⟩ = .ja ∧ antwortRechtzeitig t (mehr ⟨2026, 10, 19⟩ 7) ⟨2026, 10, 28⟩ = .nein ∧
+    antwortRechtzeitig t (mehr ⟨2026, 10, 20⟩ 14) ⟨2026, 11, 2⟩ = .nein := by decide +kernel
 
 /-- **Unterlagen nachgefordert** am 12. Oktober, eingelangt am 20. Oktober: Antwort bis 27. Oktober ist sicher rechtzeitig (der 26. ist ein Feiertag), danach bis 3. November offen, dann zu spät. War die Forderung unnötig, bleibt es beim 19. Oktober. -/
 theorem versvg_rechtsschutz_unterlagen :
-    let t : Datum := ⟨2026, 10, 5⟩; let z : Zwischenschritt := .unterlagen ⟨2026, 10, 12⟩ true (some ⟨2026, 10, 20⟩)
+    let t : Datum := ⟨2026, 10, 5⟩; let u (am : Datum) (noetig : Bool) (kam : Option Datum) : Zwischenschritt := ⟨none, some ⟨am, noetig, kam⟩⟩
+    let z := u ⟨2026, 10, 12⟩ true (some ⟨2026, 10, 20⟩)
     antwortRechtzeitig t z ⟨2026, 10, 27⟩ = .ja ∧ antwortRechtzeitig t z ⟨2026, 10, 30⟩ = .offen ∧ antwortRechtzeitig t z ⟨2026, 11, 3⟩ = .offen ∧ antwortRechtzeitig t z ⟨2026, 11, 4⟩ = .nein ∧
-    antwortRechtzeitig t (.unterlagen ⟨2026, 10, 12⟩ true none) ⟨2026, 12, 1⟩ = .offen ∧ antwortRechtzeitig t (.unterlagen ⟨2026, 10, 12⟩ true none) ⟨2026, 10, 27⟩ = .ja ∧
-    antwortRechtzeitig t (.unterlagen ⟨2026, 10, 12⟩ false none) ⟨2026, 10, 21⟩ = .nein ∧ antwortRechtzeitig t (.unterlagen ⟨2026, 10, 20⟩ true none) ⟨2026, 10, 21⟩ = .nein ∧
-    antwortRechtzeitig t (.unterlagen ⟨2026, 10, 12⟩ false none) ⟨2026, 10, 19⟩ = .ja ∧
-    antwortRechtzeitig ⟨2026, 10, 12⟩ (.unterlagen ⟨2026, 10, 21⟩ true none) ⟨2026, 11, 4⟩ = .ja ∧
-    antwortRechtzeitig ⟨2026, 10, 12⟩ (.unterlagen ⟨2026, 10, 21⟩ true none) ⟨2026, 11, 5⟩ = .offen := by decide +kernel
+    antwortRechtzeitig t (u ⟨2026, 10, 12⟩ true none) ⟨2026, 12, 1⟩ = .offen ∧ antwortRechtzeitig t (u ⟨2026, 10, 12⟩ true none) ⟨2026, 10, 27⟩ = .ja ∧
+    antwortRechtzeitig t (u ⟨2026, 10, 12⟩ false none) ⟨2026, 10, 21⟩ = .nein ∧ antwortRechtzeitig t (u ⟨2026, 10, 20⟩ true none) ⟨2026, 10, 21⟩ = .nein ∧
+    antwortRechtzeitig t (u ⟨2026, 10, 12⟩ false none) ⟨2026, 10, 19⟩ = .ja ∧
+    antwortRechtzeitig ⟨2026, 10, 12⟩ (u ⟨2026, 10, 21⟩ true none) ⟨2026, 11, 4⟩ = .ja ∧
+    antwortRechtzeitig ⟨2026, 10, 12⟩ (u ⟨2026, 10, 21⟩ true none) ⟨2026, 11, 5⟩ = .offen := by decide +kernel
+
+/-- **Beides:** Der Versicherer verlangt am 8. Oktober zwei Wochen mehr und fordert am 9. Oktober nötige Unterlagen nach. Am selben Tag kommen sie. Die Verlängerung bis 2. November fällt weg, die neue Frist endet am 23. Oktober. Waren die Unterlagen unnötig, bleibt die Verlängerung. Fordert er sie erst in der verlängerten Zeit, ist die neue Frist offen. -/
+theorem versvg_rechtsschutz_beides :
+    let t : Datum := ⟨2026, 10, 5⟩
+    let z (am : Datum) (noetig : Bool) (kam : Option Datum) : Zwischenschritt := { verlaengerung := some ⟨⟨2026, 10, 8⟩, 14⟩, unterlagen := some ⟨am, noetig, kam⟩ }
+    antwortRechtzeitig t (z ⟨2026, 10, 9⟩ true (some ⟨2026, 10, 9⟩)) ⟨2026, 10, 23⟩ = .ja ∧ antwortRechtzeitig t (z ⟨2026, 10, 9⟩ true (some ⟨2026, 10, 9⟩)) ⟨2026, 10, 24⟩ = .nein ∧
+    antwortRechtzeitig t (z ⟨2026, 10, 9⟩ false none) ⟨2026, 11, 2⟩ = .ja ∧ antwortRechtzeitig t (z ⟨2026, 10, 9⟩ false none) ⟨2026, 11, 3⟩ = .nein ∧
+    antwortRechtzeitig t (z ⟨2026, 10, 22⟩ true (some ⟨2026, 10, 22⟩)) ⟨2026, 11, 2⟩ = .ja ∧ antwortRechtzeitig t (z ⟨2026, 10, 22⟩ true (some ⟨2026, 10, 22⟩)) ⟨2026, 11, 5⟩ = .offen ∧
+    antwortRechtzeitig t (z ⟨2026, 10, 22⟩ true (some ⟨2026, 10, 22⟩)) ⟨2026, 11, 6⟩ = .nein ∧ antwortRechtzeitig t (z ⟨2026, 11, 3⟩ true none) ⟨2026, 11, 4⟩ = .nein := by decide +kernel
 
 /-- **Ablehnung:** in Textform mit Namen, mit einer Tatsache und einer Bestimmung. Bei Verträgen bis Juni 2012 mit Unterschrift. -/
 theorem versvg_rechtsschutz_ablehnung :
@@ -341,8 +375,8 @@ theorem versvg_rechtsschutz_schweigen :
 
 /-- **Betrieb:** Wer das ganze Unternehmen kauft oder pachtet, bekommt den Rechtsschutz mit. -/
 theorem versvg_rechtsschutz_betrieb :
-    vertragGehtUeber ⟨2026, 5, 4⟩ true (.erwerb .kauf) = .ja ∧ vertragGehtUeber ⟨2026, 5, 4⟩ true .pacht = .ja ∧ vertragGehtUeber ⟨2026, 5, 4⟩ false .pacht = .nein ∧
-    vertragGehtUeber ⟨1995, 1, 1⟩ true .pacht = .ja ∧ vertragGehtUeber ⟨1994, 12, 31⟩ true .pacht = .offen := by decide
+    vertragGehtUeber ⟨2026, 5, 4⟩ true (.erwerb .kauf) = .besteht ∧ vertragGehtUeber ⟨2026, 5, 4⟩ true .pacht = .besteht ∧ vertragGehtUeber ⟨2026, 5, 4⟩ false .pacht = .nichtGeregelt ∧
+    vertragGehtUeber ⟨2026, 5, 4⟩ true (.erwerb .erbschaft) = .nichtGeregelt ∧ vertragGehtUeber ⟨1995, 1, 1⟩ true .pacht = .besteht ∧ vertragGehtUeber ⟨1994, 12, 31⟩ true .pacht = .offen := by decide
 
 /-- **Klauseln:** Nur den Umfang darf der Vertrag frei regeln, sonst nichts zum Nachteil des Kunden. -/
 theorem versvg_rechtsschutz_klausel :

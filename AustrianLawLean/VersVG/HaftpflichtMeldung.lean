@@ -17,7 +17,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 Abfrage wie in `VersVG.Haftpflicht`.
 
 * **OGH 7 Ob 111/22g** (`ECLI:AT:OGH0002:2022:0070OB00111.22G.1213.000`): Zu melden ist, sobald dem Kunden »klar werden muss, dass zumindest Schadenersatzverpflichtungen erwachsen könnten«, auch wenn noch niemand etwas verlangt. Schaden, Forderung und Klage sind jeweils eigens zu melden. Ergangen zu Versicherungsbedingungen, mit Verweis auf § 153.
-* **OGH RS0080660** (`ECLI:AT:OGH0002:1934:RS0080660`): Es genügt, wenn der Geschädigte den Schaden meldet.
+* **OGH RS0080660** (`ECLI:AT:OGH0002:1934:RS0080660`): Es genügt, wenn der Geschädigte den Schaden meldet. Das betrifft die Meldung des Vorfalls; für Forderung und Klage ist es nicht entschieden (`offen`).
 * **OGH RS0080606** (`ECLI:AT:OGH0002:1995:RS0080606`): Für den Kündigungsmonat zählt schon die erste Zahlung des Versicherers als Anerkenntnis.
 * **OGH RS0117830** (`ECLI:AT:OGH0002:2003:RS0117830`), zur Haftpflichtversicherung: Eine Klausel, die das Kündigungsrecht für beide gleich regelt, ist trotzdem unzulässig, wenn sie den Kunden zu stark einschränkt.
 
@@ -71,19 +71,22 @@ inductive Anlass where
   | verfahren
   deriving DecidableEq, Repr
 
-/-- **§ 153 Abs 1, 2, 4:** Muss der Kunde das noch melden? `gemeldet`: was er schon gemeldet hat. Jeder Anlass zählt für sich.
+/-- **§ 153 Abs 1, 2, 4 mit OGH RS0080660:** Muss der Kunde das noch melden? `gemeldet`: was er schon gemeldet hat; `vomGeschaedigten`: was der Geschädigte dem Versicherer gemeldet hat. Jeder Anlass zählt für sich.
 
 * @key p153/abs1/satz1
-* @key p153/abs2/satz1
-* @key p153/abs4/satz2 -/
-def mussMelden (a : Anlass) (gemeldet : List Anlass) : Bool := !gemeldet.contains a
+* @key p153/abs2/satz1 -/
+def mussMelden (a : Anlass) (gemeldet : List Anlass) (vomGeschaedigten : List Anlass := []) : Wertung :=
+  if gemeldet.contains a then .nein
+  else if vomGeschaedigten.contains a then (if a = .vorfall then .nein else .offen)
+  else .ja
 
 /-- **§ 153:** Ist rechtzeitig gemeldet? `tag`: Tag, an dem dem Kunden seine mögliche Haftung klar sein musste, an dem die Forderung kam oder an dem er vom Verfahren erfuhr; `abgesandt`: Tag, an dem die Meldung abging; `unverzueglich`: Er hat ohne schuldhaftes Zögern gemeldet.
 
 * @key p153/abs1/satz1
 * @key p153/abs2/satz1
 * @key p153/abs3/satz1
-* @key p153/abs4/satz1 -/
+* @key p153/abs4/satz1
+* @key p153/abs4/satz2 -/
 def rechtzeitigGemeldet (a : Anlass) (tag abgesandt : Datum) (unverzueglich : Bool) (k : Fristkalender := argKalender) : Wertung :=
   if a = .verfahren then Wertung.ofBool unverzueglich else inFrist k (tageNach tag 7) abgesandt
 
@@ -163,10 +166,11 @@ def kuendigungsklausel (vertrag : Datum) (gleich inBedingungen zuStreng frei : B
 
 /-! ## Sätze -/
 
-/-- **Jeder Schritt für sich:** Unfall gemeldet, dann kommt die Forderung: wieder melden. Dann die Klage: noch einmal. -/
+/-- **Jeder Schritt für sich:** Unfall gemeldet, dann kommt die Forderung: wieder melden. Dann die Klage: noch einmal. Hat schon der Geschädigte den Unfall gemeldet, genügt das. -/
 theorem versvg_haftpflicht_melden :
-    mussMelden .vorfall [] = true ∧ mussMelden .vorfall [.vorfall] = false ∧ mussMelden .forderung [.vorfall] = true ∧
-    mussMelden .verfahren [.vorfall, .forderung] = true ∧ mussMelden .verfahren [.verfahren] = false := by decide
+    mussMelden .vorfall [] = .ja ∧ mussMelden .vorfall [.vorfall] = .nein ∧ mussMelden .forderung [.vorfall] = .ja ∧
+    mussMelden .verfahren [.vorfall, .forderung] = .ja ∧ mussMelden .verfahren [.verfahren] = .nein ∧ mussMelden .vorfall [] [.vorfall] = .nein ∧
+    mussMelden .forderung [.vorfall] [.forderung] = .offen ∧ mussMelden .verfahren [] [.vorfall] = .ja := by decide
 
 /-- **Eine Woche:** Unfall am Dienstag, 6. Oktober 2026, Absenden bis Dienstag, 13. Oktober. Eine Klage muss sofort gemeldet werden, auch in der ersten Woche. -/
 theorem versvg_haftpflicht_woche :

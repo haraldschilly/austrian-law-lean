@@ -78,7 +78,7 @@ AUS_MODUL = {
     (6, 14): ("fund_tier", "true false true = true", "unverzüglich, sobald Sie davon wissen"),
     (6, 15): ("fund_schiff", "true true false = true", "auch wenn Sie selbst nichts bekommen"),
     (6, 16): ("fund_haftpflicht", "⟨2026, 10, 14⟩ false = .nein", "binnen einer Woche absenden"),
-    (6, 17): ("fund_geschaedigt", "⟨2026, 10, 21⟩ false (.text true) = .nein", "binnen zwei Wochen ankommen"),
+    (6, 17): ("fund_geschaedigt", "⟨2026, 10, 21⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein", "binnen zwei Wochen ankommen"),
 }
 # Zeilen ohne Satz im Übersichtsmodul: nur der RIS-Verweis, ohne Modell.
 SOLL_NUR_RIS = {(5, 2)}
@@ -133,8 +133,8 @@ SOLL_SAETZE = {
     "fund_hagel": "VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 10⟩ false = .ja ∧ VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 13⟩ false = .nein ∧ VersVG.Hagel.rechtzeitigGemeldet ⟨2026, 7, 6⟩ ⟨2026, 7, 13⟩ true = .ja",
     "fund_tier": "VersVG.Tier.mussMelden true true false = true ∧ VersVG.Tier.mussMelden true false true = true ∧ VersVG.Tier.mussMelden true false false = false ∧ VersVG.Tier.mussMelden false true true = false",
     "fund_schiff": "VersVG.Schiff.mussMelden true true false = true ∧ VersVG.Schiff.mussMelden true false false = false ∧ VersVG.Schiff.mussMelden false true true = false",
-    "fund_haftpflicht": "VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .vorfall ⟨2026, 10, 6⟩ ⟨2026, 10, 13⟩ false = .ja ∧ VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .forderung ⟨2026, 10, 6⟩ ⟨2026, 10, 14⟩ false = .nein ∧ VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .verfahren ⟨2026, 10, 5⟩ ⟨2026, 10, 12⟩ false = .nein ∧ VersVG.HaftpflichtMeldung.mussMelden .forderung [.vorfall] = true",
-    "fund_geschaedigt": "VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ false (.text true) = .ja ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ true ⟨2026, 10, 5⟩ ⟨2026, 10, 19⟩ false (.text true) = .nein ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2010, 1, 1⟩ false ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ true (.text true) = .nein",
+    "fund_haftpflicht": "VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .vorfall ⟨2026, 10, 6⟩ ⟨2026, 10, 13⟩ false = .ja ∧ VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .forderung ⟨2026, 10, 6⟩ ⟨2026, 10, 14⟩ false = .nein ∧ VersVG.HaftpflichtMeldung.rechtzeitigGemeldet .verfahren ⟨2026, 10, 5⟩ ⟨2026, 10, 12⟩ false = .nein ∧ VersVG.HaftpflichtMeldung.mussMelden .forderung [.vorfall] = .ja",
+    "fund_geschaedigt": "VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ ⟨2026, 10, 20⟩ false (.text true) = .ja ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ ⟨2026, 10, 21⟩ false (.text true) = .offen ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 21⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ true ⟨2026, 10, 5⟩ ⟨2026, 10, 19⟩ ⟨2026, 10, 19⟩ false (.text true) = .nein ∧ VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2010, 1, 1⟩ false ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ ⟨2026, 10, 6⟩ true (.text true) = .nein",
     "fund_passverlust": "PassG.Meldung.verlustSchritt false = .verlustBekanntgeben ∧ PassG.Meldung.verlustSchritt true = .anzeigebestaetigungVorlegen",
     "verlust_unverzueglich": "FSG.Meldungen.verlustFrist = .unverzueglich ∧ KFG.Meldungen.verlustFrist = .unverzueglich ∧ PassG.Meldung.wiederfindenFrist ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ ⟨2027, 1, 1⟩ = some .unverzueglich ∧ PassG.Meldung.vorlageZurEntwertung true = true ∧ NAG.Meldungen.verlustFrist = .unverzueglich ∧ WaffG.Meldungen.verlustFrist = .unverzueglich",
 }
