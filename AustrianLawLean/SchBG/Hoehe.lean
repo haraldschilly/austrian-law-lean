@@ -250,16 +250,15 @@ hat das SchBG nicht. (3) In § 12 Abs 5 Z 2 werden lit. a und b zusammengezählt
 
 ## Nicht modelliert
 
-* Das Einkommen selbst (§§ 4 bis 6: Einkommen nach § 2 Abs 2 EStG 1988, Hinzurechnungen, Pauschalierungsausgleich,
-  Freibetrag für Ferialarbeit nach § 4 Abs 4), Schätzung (§ 3 Abs 4 und 5) und Nachweis (§ 3 Abs 3).
+* Das Einkommen selbst (§§ 3 bis 6 und 23a) steht in `SchBG/Einkommen.lean`; hier sind die Bemessungsgrundlagen Eingaben.
 * Der Exekutionstitel und die tatsächliche Unterhaltsleistung (§ 12 Abs 5 Z 2 lit. b, Abs 7) und die Halbierung
   der Absetzbeträge bei getrennt lebenden Eltern (Abs 9 vorletzter Satz); der Absetzbetrag für den „zweiten
   Elternteil“ (Abs 9) ist ein Baustein, wie er in die gemeinsame Bemessungsgrundlage eingeht, bleibt offen.
-* Kürzung bei weniger als zehn Unterrichtsmonaten (§ 9 Abs 5, § 11 Abs 6, für die Fahrtkostenbeihilfe § 11a Abs 2),
-  Semester-Sonderformen. Erhöhung während des Jahres (§ 17), Wegfall (§ 18 Abs 2) und Auszahlung (§ 18 Abs 5) stehen in
-  `SchBG/Aenderung.lean`, die Rückzahlung (§ 21) in `SchBG/Rueckzahlung.lean`; die Überweisung (§ 18 Abs 1) ist nicht modelliert. Ob der Zehntelbetrag nach § 18 Abs 2 und 3 nochmals auf volle Euro gerundet wird
-  (§ 9 Abs 3 rundet die Beihilfe): im Modell nicht (Lesart).
-* Was nicht als Einkunft gilt (§ 23a: sonstige Bezüge bis 620 Euro, Zulagen und Zuschläge nach § 68 EStG 1988).
+* Die Kürzung bei weniger als zehn Unterrichtsmonaten (§ 9 Abs 5, § 11 Abs 6, § 11a Abs 2) steht in
+  `SchBG/Unterrichtsmonate.lean`, hier nicht angeschlossen; Semester-Sonderformen. Erhöhung während des Jahres (§ 17),
+  Wegfall (§ 18 Abs 2) und Auszahlung (§ 18 Abs 5) stehen in `SchBG/Aenderung.lean`, die Rückzahlung (§ 21) in
+  `SchBG/Rueckzahlung.lean`; die Überweisung (§ 18 Abs 1) ist nicht modelliert. Ob der Zehntelbetrag nach § 18 Abs 2
+  und 3 nochmals auf volle Euro gerundet wird (§ 9 Abs 3 rundet die Beihilfe): im Modell nicht (Lesart).
 * Besondere Schulbeihilfe siehe `SchBG/Besondere.lean`; Anspruch dem Grunde nach siehe `SchBG/Anspruch.lean`.
 
 Keine Rechtsauskunft. Siehe README.

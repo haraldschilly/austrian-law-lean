@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/KGVG/Auslaender.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Auszug, nicht ausgewertet)"
@@ -109,6 +110,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KGVG/Auslaender.lean",
         "AustrianLawLean/KGVG/Verfahren.lean"
       ],
       "notiz": "Abs 2 bis 5 (Verwendungszweck, Auflagen)"
@@ -257,6 +259,34 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40004065",
+      "hash": "sha256:ba0aa560d0df1f001ff11db945c66f8b0d163bb701f16d264bed650f0e8e5efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KGVG/Auslaender.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40007467",
+      "hash": "sha256:f9240861717521c871339497e1d92189e8e054e220c3c59c54d9276135e0f299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KGVG/Auslaender.lean"
       ]
     }
   ]

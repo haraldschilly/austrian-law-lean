@@ -91,6 +91,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Auslaender.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Begriffe (Kopf, nur Eingabe)"
@@ -137,6 +138,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Auslaender.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ],
       "notiz": "Genehmigungspflicht beim Erwerb durch ausländische Personen"
@@ -152,6 +154,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Auslaender.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ]
     },
@@ -166,6 +169,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Auslaender.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ]
     },
@@ -308,6 +312,20 @@
       "dateien": [
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40012345",
+      "hash": "sha256:652b15ca5b9efee983b9dbc1405f8db2df499590800e2a6dca0fc5ebfe30582a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Auslaender.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -325,6 +343,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ GVG 2007 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Auslaender.lean"
       ]
     }
   ]

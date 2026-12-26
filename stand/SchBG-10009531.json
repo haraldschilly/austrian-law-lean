@@ -54,7 +54,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SchBG/Anspruch.lean"
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Einkommen.lean"
       ],
       "historisch": [
         "NOR12121086",
@@ -73,7 +74,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean",
-        "AustrianLawLean/SchBG/Hoehe.lean"
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Unterrichtsmonate.lean"
       ]
     },
     {
@@ -100,7 +102,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean",
-        "AustrianLawLean/SchBG/Hoehe.lean"
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Unterrichtsmonate.lean"
       ]
     },
     {
@@ -114,7 +117,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean",
-        "AustrianLawLean/SchBG/Hoehe.lean"
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Unterrichtsmonate.lean"
       ]
     },
     {
@@ -170,14 +174,15 @@
     {
       "kurz": "SchBG",
       "gesetzesnummer": "10009531",
-      "art": "§",
+      "art": "Art. 2 §",
       "nummer": "5",
       "dokumentnummer": "NOR12128491",
       "hash": "sha256:fd8b057be2c64d97ec327c5a40ae8e51fb6bac33c3836f439192e6793f62ba86",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchBG/Anspruch.lean"
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Einkommen.lean"
       ]
     },
     {
@@ -312,6 +317,45 @@
       ],
       "historisch": [
         "NOR12121107"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40247489",
+      "hash": "sha256:2d5c9674b97024b462938fa11bebcddb5216db48150a0f3f30c317d299438a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SchBG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR12125571",
+      "hash": "sha256:b07e96f20e6f17e90ce30a3e5051a1439c892127c1be3703b1c81cde78bbc05c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SchBG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40019360",
+      "hash": "sha256:119f95d3be25ca07567733a2ed0ec5b2fc1be6398f901f7aa5e2e73da9855ff4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SchBG/Einkommen.lean"
       ]
     }
   ]

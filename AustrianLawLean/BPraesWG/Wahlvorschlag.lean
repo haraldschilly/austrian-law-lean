@@ -115,16 +115,12 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche ‚Bundespräsidenten
 
 * Der Ausschluss von der Wählbarkeit nach § 41 Abs 1 Satz 2 bis 4 und Abs 2 NRWO (Strafhöhe, Ende nach
   sechs Monaten, Nachsicht) ist eine Tatsache aus der Strafregisterauskunft (§ 8 Abs 1) und hier ein Feld.
-* Die Formerfordernisse der Unterstützungserklärung (§ 7 Abs 2 bis 6: persönliches Erscheinen, Bestätigung
-  der Gemeinde, Auslands-Unterstützungserklärung), der Inhalt des Wahlvorschlags (§ 7 Abs 7 und 8), die
-  Gültigkeit einzelner Erklärungen und die Verwendung derselben Erklärungen bei der Ergänzung (§ 8 Abs 4
-  und 5). Das Modell zählt nur gültige Erklärungen.
-* Bei Tod eines Wahlwerbers (§ 8 Abs 4) nur die Lage des neuen Wahltags; nicht der Auslöser (Tod nach dem
-  Zeitpunkt des § 7 Abs 1 erster Satz), die neue Vorlage durch den Vertreter oder einen Stellvertreter und ihre
-  6 000 Unterstützungen (Satz 3 bis 6); bei Verzicht oder Verlust der Wählbarkeit (§ 8 Abs 5) nur die Frist
-  des 34. Tages, nicht die Ergänzung selbst.
-* Der Stellvertreter des zustellungsbevollmächtigten Vertreters (§ 8 Abs 2), die Wahlbehörden und Wahlkreise
-  (§§ 2, 3), die Wahlwerbungskosten und Spenden (§ 24a), die Kosten der Wahl (§ 25).
+* Die Formerfordernisse der Unterstützungserklärung (§ 7 Abs 2 bis 6), der Inhalt des Wahlvorschlags (§ 7 Abs 7 und 8),
+  die Vertretung (§ 8 Abs 2) und Vorlage und Ergänzung nach Tod oder Verzicht (§ 8 Abs 4 und 5) stehen in
+  `BPraesWG/Unterstuetzung.lean`. Dieses Modell zählt nur gültige Erklärungen; bei Tod eines Wahlwerbers rechnet es
+  nur die Lage des neuen Wahltags.
+* Die Wahlbehörden und Wahlkreise (§§ 2, 3). Die Wahlwerbungskosten und Spenden (§ 24a) stehen in
+  `BPraesWG/Wahlwerbung.lean`, die Kosten der Wahl (§ 25) in `BPraesWG/Kosten.lean`.
 * Wählerverzeichnis (§ 5; die Ausschreibung nach § 1 steht in `BPraesWG/Verfahren.lean`, die Wahlkarten nach
   § 5a in `BPraesWG/Wahlkarte.lean`), die Reihenfolge auf
   dem Stimmzettel (§ 9 Abs 1), mehrere Wahlvorschläge für denselben Wahlwerber.

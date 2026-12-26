@@ -58,7 +58,8 @@ Abs 4. Nach unten wird bei 0 abgeschnitten. (2) Beträge monatlich in Cent.
 ## Nicht modelliert
 
 Berechnung nach Wochen (Abs 2), Teilbeträge bei der Reifeprüfung in Teilen (Abs 3), Auszahlung (§ 18 Abs 4), was
-„Einkünfte im Sinne dieses Bundesgesetzes“ sind (§§ 4 bis 6). § 1a (Anspruchsberechtigte) ist in
+„Einkünfte im Sinne dieses Bundesgesetzes“ sind (§§ 4 bis 6 und 23a, siehe `SchBG/Einkommen.lean`; hier nicht
+angeschlossen). § 1a (Anspruchsberechtigte) ist in
 `SchBG/Anspruch.lean` modelliert, hier nicht angeschlossen; ob § 2 (Bedürftigkeit, Altersgrenze) mit
 „Schulbeihilfen“ auch die besondere Schulbeihilfe meint, ist nicht geprüft.
 

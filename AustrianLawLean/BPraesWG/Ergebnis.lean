@@ -161,8 +161,7 @@ WI6/2022, WI9/2022).
 * Ob eine Rechtswidrigkeit auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und
   nicht modelliert; ebenso, ob eine Anfechtung hinreichend begründet ist (§ 21 Abs 2 Satz 2).
 * Die Fristen getrennt nach Wahlgängen (WI12/2016: Frist für den ersten Wahlgang ab dessen Verlautbarung).
-* Die Stimmabgabe (§ 10a, auch der Wahlkartenwähler und das elektronische Abstimmungsverzeichnis) und die
-  Wahlkuverts (§ 10b), der Ausschluss des Widerspruchs- und des Einschränkungsrechts nach der DSGVO (§ 25a), das
+* Die Stimmabgabe (§ 10a) und die Wahlkuverts (§ 10b) stehen in `BPraesWG/Stimmabgabe.lean`. Der Ausschluss des Widerspruchs- und des Einschränkungsrechts nach der DSGVO (§ 25a), das
   Verbot, mit der Wahl eine andere Wahl oder eine Volksabstimmung zu verbinden (§ 26), § 26b (Überschrift:
   Sonderbestimmungen für die Verschiebung der Wiederholung des zweiten Wahlganges 2016; Abs 7 und 8 regeln die
   gleichzeitige Durchführung mit anderen Wahlen) und die Vollziehung (§ 27). § 23 ist mit Ablauf des 30. Juni

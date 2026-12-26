@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/OoeGVG/Auslaender.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Grundstücksbegriff), Abs 4 (Ausländer, nur Eingabe)"
@@ -230,6 +231,44 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40018980",
+      "hash": "sha256:85dbe997f4b96574b8c579934ef6f32438eb112184c9ae3f8b167cb915cf7113",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Auslaender.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40014437",
+      "hash": "sha256:80827ac774c97a038ee5a4ad2702bc38930fa73712dd85df0f30cc25a023fb1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Auslaender.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. GVG 1994 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Auslaender.lean"
       ]
     }
   ]

@@ -350,6 +350,32 @@
       "dateien": [
         "AustrianLawLean/NRWO/Wahlvorschlag.lean"
       ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40088050",
+      "hash": "sha256:620852d7167b12fd1cf6fbb1af6afdb84cf870d94b683fc56009c63a47057815",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40250851",
+      "hash": "sha256:bacbdbebba1006b3b11677803c9d350867c2cb3edcd396b8f340028b3e1feadf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -54,7 +54,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BPraesWG/Unterstuetzung.lean",
         "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "NOR40245545"
       ]
     },
     {
@@ -67,6 +71,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BPraesWG/Unterstuetzung.lean",
         "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
       ]
     },
@@ -109,6 +114,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean",
         "AustrianLawLean/BPraesWG/Stimmzettel.lean"
       ]
     },
@@ -238,7 +244,8 @@
         "AustrianLawLean/BPraesWG/Briefwahl.lean",
         "AustrianLawLean/BPraesWG/Stimmzettel.lean",
         "AustrianLawLean/BPraesWG/Verfahren.lean",
-        "AustrianLawLean/BPraesWG/Wahlkarte.lean"
+        "AustrianLawLean/BPraesWG/Wahlkarte.lean",
+        "AustrianLawLean/BPraesWG/Wahlwerbung.lean"
       ]
     },
     {
@@ -295,6 +302,64 @@
       "dateien": [
         "AustrianLawLean/BPraesWG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40250962",
+      "hash": "sha256:3a53048678c4b08887d26bafaddbc0a629be79eca205b442a904cfe4f829ccff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "NOR40250972",
+      "hash": "sha256:8fe0f13202e65e97c3bf27fd1a0f8729f3b11d4d503dfb62dbb9883ab286b388",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40250969",
+      "hash": "sha256:a1bf92985efe04b13212b2f880622d9f93b4add4beffa7d2a575377558a270a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlwerbung.lean"
+      ],
+      "historisch": [
+        "NOR40140710"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40250970",
+      "hash": "sha256:1ba5c943bc9f3fcca1e259c6c074e3c3397e357f37259bc8eba86b5fa78b82cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Kosten.lean"
+      ],
+      "historisch": [
+        "NOR40129391"
+      ]
     }
   ],
   "judikatur": [
@@ -304,6 +369,22 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/BPraesWG/Wahlkarte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPräsWG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Unterstuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPräsWG §10a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
       ]
     }
   ]
