@@ -342,4 +342,7 @@ example : restMonate ⟨2031, 3, 1⟩ ⟨2026, 3, 1⟩ 12 = 0 ∧ restMonate ⟨
 
 example : freibetrag 100000 12 = 35000 ∧ freibetrag 100000 0 = 0 := by decide
 
+/-- Am 6. Jänner 2026 wird schon gerechnet. -/
+example : richtsatzErwachsen ⟨2026, 1, 6⟩ 100000 true false false 1 0 none = some 100000 := by decide +kernel
+
 end AustrianLawLean.NOeSHAG.Leistungen

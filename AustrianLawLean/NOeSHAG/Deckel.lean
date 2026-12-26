@@ -177,4 +177,11 @@ theorem untergrenze_ohne_umlegung_sprengt_deckel :
     (gekuerzt ⟨2026, 2, 1⟩ 1000 neun .ja).map summe = some 2500 ∧ gekuerzt ⟨2026, 2, 1⟩ 1000 neun .offen = none ∧
       gekuerzt ⟨2026, 2, 1⟩ 1000 neun .nein = none := by decide +kernel
 
+/-- Am 6. Jänner 2026 wird schon gerechnet; eine ausgenommene Person unter der Grenze lässt den Haushalt unverändert; liegen die Ausgenommenen
+    genau an der Grenze, bleibt den übrigen nur die Untergrenze. -/
+example : gekuerzt ⟨2026, 1, 6⟩ 1000 [⟨600, 400, false⟩] .offen = some [⟨600, 400, false⟩] ∧
+    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨420, 280, true⟩, ⟨420, 280, false⟩] .offen = some [⟨420, 280, true⟩, ⟨420, 280, false⟩] ∧
+    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨1000, 750, true⟩, ⟨420, 280, false⟩] .ja = some [⟨1000, 750, true⟩, ⟨200, 0, false⟩] := by
+  decide +kernel
+
 end AustrianLawLean.NOeSHAG.Deckel

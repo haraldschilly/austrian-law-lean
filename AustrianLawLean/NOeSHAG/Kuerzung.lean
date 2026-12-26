@@ -324,4 +324,8 @@ example : zuKuerzenOderEinzustellen ⟨2026, 3, 1⟩ (.zweckwidrig true false) =
     zuKuerzenOderEinzustellen ⟨2026, 3, 1⟩ (.pflicht false) = some false ∧
     zuKuerzenOderEinzustellen ⟨2026, 1, 5⟩ (.pflicht true) = none := by decide
 
+/-- Am 6. Jänner 2026 wird schon gerechnet. -/
+example : endeNachAms ⟨2026, 1, 6⟩ ⟨2026, 3, 1⟩ none 42 0 = some (⟨2026, 4, 12⟩, none) ∧
+    sperreStehtNichtEntgegen ⟨2026, 1, 6⟩ ⟨2026, 1, 7⟩ true = some .ja := by decide +kernel
+
 end AustrianLawLean.NOeSHAG.Kuerzung

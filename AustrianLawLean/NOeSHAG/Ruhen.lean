@@ -136,4 +136,7 @@ example : bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 1⟩ false = s
     bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 2⟩ true = some .offen ∧
     bescheidAntragRechtzeitig ⟨2019, 3, 31⟩ ⟨2019, 4, 2⟩ false = none := by decide +kernel
 
+/-- Auch ein Eintritt am 1. Jänner 2020 wird gerechnet. -/
+example : ruhtStationaer ⟨2020, 1, 1⟩ ⟨2020, 3, 1⟩ true (monatsZahl ⟨2020, 2, 1⟩) = some true := by decide +kernel
+
 end AustrianLawLean.NOeSHAG.Ruhen

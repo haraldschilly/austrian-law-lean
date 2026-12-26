@@ -203,4 +203,7 @@ theorem ktn_auskunft_grenze :
     auskunftRechtzeitig ⟨2022, 8, 8⟩ ⟨2022, 8, 9⟩ false = none := by
   decide +kernel
 
+/-- Eine Aufforderung, die am 9. August 2022 zugeht, fällt schon unter die modellierte Fassung. -/
+example : auskunftRechtzeitig ⟨2022, 8, 9⟩ ⟨2022, 8, 10⟩ false = some ja := by decide +kernel
+
 end AustrianLawLean.KtnSSchG.Aufsicht

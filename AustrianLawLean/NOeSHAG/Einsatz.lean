@@ -314,4 +314,8 @@ example : arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with arbeitsfaehig := .nein, 
     arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with berechtigt := false, arbeitsfaehig := .offen } = some .nein ∧
     arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with arbeitsfaehig := .offen } = some .offen := by decide +kernel
 
+/-- Am ersten Tag der Fassung wird gerechnet; ein Kind mit Behinderung ist noch nicht 25, die Verfolgung also nicht kraft Abs 4 unzumutbar. -/
+example : mussVerfolgen ⟨2026, 1, 6⟩ ⟨1990, 1, 1⟩ true false false .ja .nein .nein = some .ja ∧
+    mussVerfolgen ⟨2026, 7, 2⟩ ⟨2016, 1, 1⟩ true true true .ja .nein .nein = some .ja := by decide +kernel
+
 end AustrianLawLean.NOeSHAG.Einsatz
