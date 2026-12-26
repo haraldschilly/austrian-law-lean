@@ -2533,6 +2533,390 @@
       "dateien": [
         "AustrianLawLean/VersVG/Schiff.lean"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR12026572",
+      "hash": "sha256:ceadf1ae2a4d80978c9d202e5812ee3a3092c4e31385b3a18f3e6188083c9c45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR12026574",
+      "hash": "sha256:79e9cf9728beb94bbc1e9b2a5bc388a68bd94fb0e235f8c7f576a1e797a46274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR12026573",
+      "hash": "sha256:01c15b9bcb03a0d332056956f2aae25db341538c8f3d4136ac7a238e2c9ae90f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR12037694",
+      "hash": "sha256:c0d24dce92866d59f5be5f8172df4ec8caf0955e82c2634543fee28141459901",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026577"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR12026578",
+      "hash": "sha256:ba27ca8fe1ea88683d7f521119563ad3d9e46f076f493a9d613d2abdaf353eda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR12026575",
+      "hash": "sha256:26b2b1bb0c29128bd15cf514432e42a9570267ec70d2c6fd69fa903d4cfb8ebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158a",
+      "dokumentnummer": "NOR12037696",
+      "hash": "sha256:6c24a31c09f752fd564b5e88c821e103c4753c67adca3b5e75cafd5f38a8e568",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/HaftpflichtMeldung.lean"
+      ],
+      "historisch": [
+        "NOR12026582"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR12026576",
+      "hash": "sha256:62bc4cd3353afb14529baedbbdc422696bc82e3e6bf391ddde005e84be010184",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/HaftpflichtMeldung.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR12037695",
+      "hash": "sha256:f1a2db72238868e8f386ee9c1583dfe07fd651892dce34b735f0d463d9a06d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/HaftpflichtMeldung.lean"
+      ],
+      "historisch": [
+        "NOR12026581"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158i",
+      "dokumentnummer": "NOR12026590",
+      "hash": "sha256:f2cca65c3c5065c81116a1c9f144ae2acea088f656553e9508f6d902cc32eae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR12026579",
+      "hash": "sha256:56fbf956671aa3e0022a1db7bc48ed7d4bb468db649734d6795d686c111127bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158b",
+      "dokumentnummer": "NOR12026583",
+      "hash": "sha256:8924a7522b2745643d534b798642c24ce6ed71b0f51d853820c6b26d27a9a817",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158g",
+      "dokumentnummer": "NOR12026588",
+      "hash": "sha256:b9614e79c900b2fba7c68cc46586fa226e702f5e446eee7150d4e5d23c72e7f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158h",
+      "dokumentnummer": "NOR12026589",
+      "hash": "sha256:56766731547b3228956056ed082b86b24b793444bef4eaca5d06050924d40a91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158e",
+      "dokumentnummer": "NOR40138465",
+      "hash": "sha256:146c3be22beecfba65fd632ea118c665203411a267405ded4c5b658f43dc52df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026586"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40119969",
+      "hash": "sha256:13e383be1f138769bb7344a89e1ff2ebd4963ada056b34de57348e478398de91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026580"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158f",
+      "dokumentnummer": "NOR12026587",
+      "hash": "sha256:b63eb00b29cf26a652693d5e3000e335f01deff5850f51169cf2dacfddb07ecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158d",
+      "dokumentnummer": "NOR40138464",
+      "hash": "sha256:d0ae59ca33374c0275310fd1b6eead59d9039e3351552d1244e43627e62abcbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026585"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158c",
+      "dokumentnummer": "NOR12026584",
+      "hash": "sha256:64a9d9dad895e936019aedee8ffb7fd64e13aed1a6a75eee6c25078ecd1e9913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158p",
+      "dokumentnummer": "NOR12037702",
+      "hash": "sha256:d5fb2d13f75061976932fd3c2067dcf57be14cebb2f668dc081791d45dab5e8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158m",
+      "dokumentnummer": "NOR12037699",
+      "hash": "sha256:ab5d2f110f3a6fb71bc87514c30c48c9e51ae5ddeb20c0a0b16be2b2c22366c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026594"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158k",
+      "dokumentnummer": "NOR12026592",
+      "hash": "sha256:fc59b9e0fc61c9e986db43677be28d178973889c9817e7a4b361d7ad8b49e2d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158o",
+      "dokumentnummer": "NOR12037701",
+      "hash": "sha256:ab51a17c4962268046c4e0a258f6ae2e772ab47a5b5189f585c28c7a9c83ea12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158j",
+      "dokumentnummer": "NOR40168844",
+      "hash": "sha256:8da56c2ae248ffec326561acf9da950b6f8777a646c2b476f471cc2d9faf369e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026591",
+        "NOR12037697"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158n",
+      "dokumentnummer": "NOR40138467",
+      "hash": "sha256:9b290a1deed5d32f5433c1cde3e738cf9551d5439984bfd5c22f15229378b65a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12037700"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "158l",
+      "dokumentnummer": "NOR40138466",
+      "hash": "sha256:ab6660d7ff17a114c10340903928875e92908d778d17557eb307f18a1295d84d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean",
+        "AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12026593",
+        "NOR12037698"
+      ]
     }
   ],
   "judikatur": [
@@ -2565,7 +2949,8 @@
       "norm": "VersVG §158c",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/KHVG/Direktanspruch.lean"
+        "AustrianLawLean/KHVG/Direktanspruch.lean",
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
       ]
     },
     {
@@ -3905,6 +4290,206 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/Schiff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §149",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §150",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §151",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §152",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §154",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §155",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Haftpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §153",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/HaftpflichtMeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/HaftpflichtMeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/HaftpflichtMeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §156",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §157",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geschaedigter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158j",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158k",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158l",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158m",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158n",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158o",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158p",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rechtsschutz.lean"
       ]
     }
   ]
