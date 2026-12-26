@@ -39,8 +39,10 @@ modellierten Bestimmungen in der geltenden Fassung.
 
 ## Nicht modelliert
 
-* § 7 Abs 3 (Anzeigen), Abs 5 und 6 (Tod: `KtnSSchG.Erloeschen`; Gesellschaften nicht modelliert), § 8 Abs 5 bis 7 (Sicherheit, Erste Hilfe).
-* § 9 Abs 4, 5 und § 9a Abs 2a, 3 (Anerkennung, Ersatz des Lehrganges).
+* § 7 Abs 3 (Anzeigen), Abs 5 und 6 (Tod: `KtnSSchG.Erloeschen`; Gesellschaften nach Abs 6 nicht modelliert, § 3a steht in
+  `KtnSSchG.Gesellschaft`), § 8 Abs 5 bis 7 (Sicherheit, Erste Hilfe).
+* § 9 Abs 4, 5 und § 9a Abs 3 (Anerkennung); die Zulassungen und der Ersatz des Lehrganges nach § 9a Abs 2a stehen in
+  `KtnSSchG.Ausbildung`.
 * § 11 Abs 1, 3, 5 (persönliche Leitung, Unfall, Schitouren) und Abs 4.
 * § 7 Abs 1 Satz 2 (die Vertretung endet mit Ablauf der Schisaison): nicht modelliert; das Gesetz nennt nur ihren Beginn (1. Dezember).
 

@@ -46,7 +46,8 @@ nicht übertragen.
 ## Nicht modelliert
 
 * Behördliche Untersagungen (§ 21 Abs 4, § 33 Abs 2) in `befugnis`.
-* Schi- und Snowboardbegleiter (§§ 4, 4a, 22 bis 26b) und damit der zweite Teil des § 6 Abs 2.
+* Schi- und Snowboardbegleiter (§§ 4, 4a, 22 bis 26b) stehen in `SbgSSchG.Begleiter`; der zweite Teil des § 6 Abs 2 ist nicht
+  modelliert.
 * § 3 Abs 3: weitere jährliche Anzeigen (nur relevante Änderungen) und die Beilagen; `anzeigeRechtzeitig` betrifft die erstmalige.
 * § 3 Abs 4 (§§ 13 Abs 3 und 4, 14 gelten sinngemäß, siehe `SbgSSchG.Betrieb`), die Nachweise zur Anzeige
   (Abs 3 lit a bis d), die Vereinbarkeit mit Unionsrecht.
