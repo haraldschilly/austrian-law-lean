@@ -9,7 +9,7 @@ Die Hagelversicherung deckt Schäden an Feldfrüchten, Obst und Wein.
 
 * **Melden:** Vier Tage nach dem Hagel genügen, es zählt das Absenden.
 * **Weiterarbeiten:** Bis der Schaden festgestellt ist, darf man auf dem Feld nur tun, was nicht warten kann.
-* **Zweiter Hagel im selben Jahr:** Gedeckt ist nur noch, was von der Summe übrig ist.
+* **Zweiter Hagel in derselben Versicherungsperiode:** Gedeckt ist nur noch, was von der Summe übrig ist.
 * **Kündigen nach einem Schaden:** beide Seiten, der Versicherer aber nur zum Ende der Versicherungsperiode.
 * **Ernte verkauft oder Feld verpachtet:** Der Vertrag geht mit; wird das nicht gemeldet, kann der Schutz mit dem Ende der Periode wegfallen.
 * **Klauseln:** Wer das Kündigungsrecht nach einem Schaden ändert, muss es für beide Seiten gleich ändern. Das gilt auch in der Feuerversicherung.
@@ -18,19 +18,20 @@ Die Hagelversicherung deckt Schäden an Feldfrüchten, Obst und Wein.
 
 Abfrage am 26. Dezember 2026 nach Norm zu §§ 108 bis 115a (Justiz), dazu Suche in den Entscheidungstexten. Zur Hagelversicherung selbst fand sich nichts.
 
-* **OGH RS0117830** (`ECLI:AT:OGH0002:2003:RS0117830`): Eine Klausel, die das Kündigungsrecht des Kunden zu stark einschränkt, ist »trotz formaler Gleichheit« ungültig (§ 879 Abs 3 ABGB).
+* **OGH RS0117830** (`ECLI:AT:OGH0002:2003:RS0117830`): Eine Klausel, die das Kündigungsrecht des Kunden zu stark einschränkt, ist »trotz formaler Gleichheit« ungültig (§ 879 Abs 3 ABGB). Ergangen zu Bedingungen der Haftpflichtversicherung.
 
 **Materialien:** 1553 BlgNR XVIII. GP zu §§ 108, 113 und 115a.
 
 ## Befunde
 
-* **Gleich ist nicht immer genug** (`versvg_hagel_klausel`): Eine Klausel, die beide Seiten gleich behandelt, kann trotzdem ungültig sein.
-* **Beim Hagel ist die Summe im nächsten Jahr wieder voll** (`versvg_hagel_zweiter`), bei der Feuerversicherung nicht.
+* **Gleich ist nicht immer genug** (`versvg_hagel_klausel`): Steht eine Klausel in den Bedingungen, kann sie auch dann ungültig sein, wenn sie beide Seiten gleich behandelt.
+* **Beim Hagel ist die Summe in der nächsten Versicherungsperiode wieder voll** (`versvg_hagel_zweiter`), bei der Feuerversicherung nicht (Folgerung: § 112 kürzt nur in „derselben Versicherungsperiode“).
 
 ## Auslegung
 
 * **Meldung:** Endet die Frist an einem freien Tag, genügt der nächste Werktag (§ 903 ABGB). Wer erst später vom Hagel erfährt, muss unverzüglich melden (§ 33).
 * **Versicherer erfährt vom Verkauf am letzten Tag der Periode:** Er konnte noch kündigen, der Schutz bleibt (Folgerung; § 114 verlangt keine Kündigungsfrist).
+* **Zu strenge Klauseln:** Was RS0117830 zur Haftpflichtversicherung sagt, überträgt das Modell auf Feuer und Hagel (Analogie; eine Entscheidung dazu fehlt). Für ausgehandelte Klauseln gilt § 879 Abs 3 ABGB nicht.
 * **Erbschaft:** kein Übergang im Sinn des § 114 (Folgerung aus OGH 7 Ob 5/25y zu § 69, siehe `VersVG.Veraeusserung`).
 
 ## Zeitlicher Bereich
@@ -74,11 +75,11 @@ def rechtzeitigGemeldet (hagel abgesandt : Datum) (unverzueglich : Bool) (k : Fr
 * @key p111/t1/satz1 -/
 def darfAendern (festgestellt einwilligung kannNichtWarten : Bool) : Bool := festgestellt || einwilligung || kannNichtWarten
 
-/-- **§ 113:** Kann zu diesem Tag nach einem Schaden gekündigt werden? Der Versicherer nur zum Ende der Periode, in der es gehagelt hat, der Kunde spätestens dann.
+/-- **§ 113:** Kann zu diesem Tag nach einem Schaden gekündigt werden? Nicht vor dem Hagel. Der Versicherer nur zum Ende der Periode, in der es gehagelt hat, der Kunde spätestens dann.
 
 * @key p113/t1/satz1 -/
-def kuendigungZu (versicherer : Bool) (termin periodenende : Datum) : Bool :=
-  if versicherer then termin = periodenende else Datum.le termin periodenende
+def kuendigungZu (versicherer : Bool) (hagel termin periodenende : Datum) : Bool :=
+  Datum.le hagel termin && if versicherer then termin = periodenende else Datum.le termin periodenende
 
 /-- **§ 113 Satz 2 alt, § 40:** Prämie für die laufende Periode, wenn der Kunde nach dem Schaden kündigt. -/
 def praemieNachKuendigung (vertrag : Datum) (praemie vergangen periode : Nat) : Option Nat :=
@@ -86,8 +87,8 @@ def praemieNachKuendigung (vertrag : Datum) (praemie vergangen periode : Nat) : 
 
 /-- Wie jemand anderer zu der Ernte kommt. -/
 inductive Erwerb where
-  /-- Kauf der Ernte. -/
-  | kauf
+  /-- Kauf, Tausch oder Schenkung der Ernte. -/
+  | veraeusserung
   /-- Zwangsversteigerung. -/
   | versteigerung
   /-- Pacht, Fruchtgenuss oder Ähnliches. -/
@@ -121,12 +122,12 @@ def klausel (v : Vergleich) (frei : Bool) : Bool := klauselHaelt v frei
 * @key p115a/abs2/satz1 -/
 def widerspruchsfristErlaubt (tage : Nat) : Bool := decide (7 ≤ tage)
 
-/-- **§ 108 Abs 1, § 115a Abs 3 mit OGH RS0117830:** Gilt eine Klausel, die das Kündigungsrecht nach einem Schaden ändert, in der Feuer- oder Hagelversicherung? `gleich`: Es ist für beide Seiten gleich; `zuStreng`: Sie schränkt den Kunden so stark ein, dass sie ihn gröblich benachteiligt.
+/-- **§ 108 Abs 1, § 115a Abs 3 mit OGH RS0117830:** Gilt eine Klausel, die das Kündigungsrecht nach einem Schaden ändert, in der Feuer- oder Hagelversicherung? `gleich`: Es ist für beide Seiten gleich. `inBedingungen`: Die Klausel steht in Versicherungsbedingungen oder einem Vertragsformblatt, sie ist also nicht ausgehandelt; `zuStreng`: Sie schränkt den Kunden so stark ein, dass sie ihn gröblich benachteiligt. Nur dann, wenn beides zutrifft, greift § 879 Abs 3 ABGB. `frei`: Für diesen Vertrag gelten die zwingenden Regeln nicht (§ 187), etwa bei einer laufenden Versicherung.
 
 * @key p108/abs1/satz1
 * @key p115a/abs3/satz1 -/
-def kuendigungsklausel (vertrag : Datum) (gleich zuStreng frei : Bool) : Bool :=
-  !zuStreng && (gleich || frei || Datum.lt vertrag ⟨1995, 1, 1⟩)
+def kuendigungsklausel (vertrag : Datum) (gleich inBedingungen zuStreng frei : Bool) : Bool :=
+  !(inBedingungen && zuStreng) && (gleich || frei || Datum.lt vertrag ⟨1995, 1, 1⟩)
 
 /-! ## Sätze -/
 
@@ -148,9 +149,11 @@ theorem versvg_hagel_zweiter :
 
 /-- **Kündigen nach dem Schaden:** der Versicherer genau zum Ende der Periode, der Kunde auch früher. In Verträgen vor 1995 zahlt der Kunde trotzdem die ganze Prämie. -/
 theorem versvg_hagel_kuendigung :
+    let h : Datum := ⟨2026, 7, 6⟩
     let e : Datum := ⟨2026, 12, 31⟩
-    kuendigungZu true e e = true ∧ kuendigungZu true ⟨2026, 9, 1⟩ e = false ∧ kuendigungZu false ⟨2026, 9, 1⟩ e = true ∧ kuendigungZu false e e = true ∧
-    kuendigungZu false ⟨2027, 1, 1⟩ e = false ∧ praemieNachKuendigung ⟨1994, 12, 31⟩ 40000 182 364 = some 40000 ∧
+    kuendigungZu true h e e = true ∧ kuendigungZu true h ⟨2026, 9, 1⟩ e = false ∧ kuendigungZu false h ⟨2026, 9, 1⟩ e = true ∧ kuendigungZu false h e e = true ∧
+    kuendigungZu false h h e = true ∧ kuendigungZu false h ⟨2026, 7, 5⟩ e = false ∧ kuendigungZu true ⟨2027, 1, 4⟩ e e = false ∧
+    kuendigungZu false h ⟨2027, 1, 1⟩ e = false ∧ praemieNachKuendigung ⟨1994, 12, 31⟩ 40000 182 364 = some 40000 ∧
     praemieNachKuendigung ⟨1995, 1, 1⟩ 40000 182 364 = some 20000 := by decide
 
 /-- **Ernte verkauft, nicht gemeldet:** Bis zum Ende der Periode bleibt der Schutz, danach nur, wenn der Versicherer noch vor ihrem Ende davon erfuhr. Kündigen kann er dem Käufer oder Pächter nur zum Ende der Periode. -/
@@ -158,14 +161,14 @@ theorem versvg_hagel_verkauf :
     let e : Datum := ⟨2026, 12, 31⟩
     schutzVerloren false e ⟨2027, 6, 14⟩ none = true ∧ schutzVerloren true e ⟨2027, 6, 14⟩ none = false ∧ schutzVerloren false e e none = false ∧
     schutzVerloren false e ⟨2027, 6, 14⟩ (some e) = false ∧ schutzVerloren false e ⟨2027, 6, 14⟩ (some ⟨2027, 1, 1⟩) = true ∧
-    kuendigungErwerber .kauf e e = true ∧ kuendigungErwerber .versteigerung e e = true ∧ kuendigungErwerber .pacht e e = true ∧
+    kuendigungErwerber .veraeusserung e e = true ∧ kuendigungErwerber .versteigerung e e = true ∧ kuendigungErwerber .pacht e e = true ∧
     kuendigungErwerber .pacht ⟨2026, 11, 30⟩ e = false ∧ kuendigungErwerber .erbschaft e e = false := by decide
 
 /-- **Klauseln:** Das Kündigungsrecht nach einem Schaden darf nur für beide Seiten gleich geändert werden und den Kunden nicht zu stark binden. -/
 theorem versvg_hagel_klausel :
-    kuendigungsklausel ⟨2026, 1, 1⟩ true false false = true ∧ kuendigungsklausel ⟨2026, 1, 1⟩ false false false = false ∧
-    kuendigungsklausel ⟨2026, 1, 1⟩ true true false = false ∧ kuendigungsklausel ⟨1995, 1, 1⟩ false false false = false ∧
-    kuendigungsklausel ⟨1994, 12, 31⟩ false false false = true ∧ kuendigungsklausel ⟨2026, 1, 1⟩ false false true = true ∧
+    kuendigungsklausel ⟨2026, 1, 1⟩ true true false false = true ∧ kuendigungsklausel ⟨2026, 1, 1⟩ false true false false = false ∧
+    kuendigungsklausel ⟨2026, 1, 1⟩ true true true false = false ∧ kuendigungsklausel ⟨2026, 1, 1⟩ true false true false = true ∧ kuendigungsklausel ⟨1995, 1, 1⟩ false true false false = false ∧
+    kuendigungsklausel ⟨1994, 12, 31⟩ false true false false = true ∧ kuendigungsklausel ⟨2026, 1, 1⟩ false true false true = true ∧
     klausel .schlechter false = false ∧ klausel .mindestensGleich false = true ∧ widerspruchsfristErlaubt 7 = true ∧ widerspruchsfristErlaubt 6 = false := by decide
 
 end AustrianLawLean.VersVG.Hagel

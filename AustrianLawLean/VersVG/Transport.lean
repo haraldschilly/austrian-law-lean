@@ -47,7 +47,7 @@ Seit 6. April 1959 unverändert.
 ## Nicht modelliert
 
 * Die üblichen Transportbedingungen (AÖTB) über das Verschulden hinaus, und ob eine Klausel gröblich benachteiligt (§ 879 ABGB).
-* Seeversicherung (§ 186); für gemischte Reisen verweist § 147 auf §§ 778 ff UGB.
+* Seeversicherung (§ 186); für gemischte Reisen verweist § 147 auf §§ 778 ff UGB, siehe die Module `UGB.Seeversicherung…` (etwa `UGB.SeeversicherungGefahren`).
 * Auto-Kasko: OGH RS0080397 nennt sie eine »vertragliche Transportversicherung«. Welches Verschulden dort schadet, regelt meist der Vertrag (§ 61 in `VersVG.Rettung`).
 * Haftung des Frächters selbst.
 * Kündigung aus wichtigem Grund.

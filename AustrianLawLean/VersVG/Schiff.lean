@@ -229,7 +229,8 @@ def fahrt : Reise := ⟨some ⟨2026, 6, 1⟩, ⟨2026, 6, 3⟩, ⟨2026, 6, 10�
 theorem versvg_schiff_reise :
     versichert fahrt ⟨2026, 5, 31⟩ = .nein ∧ versichert fahrt ⟨2026, 6, 1⟩ = .offen ∧ versichert fahrt ⟨2026, 6, 2⟩ = .ja ∧ versichert fahrt ⟨2026, 6, 13⟩ = .ja ∧
     versichert fahrt ⟨2026, 6, 14⟩ = .offen ∧ versichert fahrt ⟨2026, 6, 15⟩ = .nein ∧
-    versichert { fahrt with ladebeginn := none } ⟨2026, 6, 2⟩ = .nein ∧ versichert { fahrt with entladen := none } ⟨2026, 6, 11⟩ = .nein := by decide
+    versichert { fahrt with ladebeginn := none } ⟨2026, 6, 2⟩ = .nein ∧ versichert { fahrt with ladebeginn := none } ⟨2026, 6, 3⟩ = .offen ∧
+    versichert { fahrt with ladebeginn := none } ⟨2026, 6, 4⟩ = .ja ∧ versichert { fahrt with entladen := none } ⟨2026, 6, 11⟩ = .nein := by decide
 
 /-- **Entladen verzögert oder neu geladen:** Dann endet der Schutz früher. -/
 theorem versvg_schiff_entladen :

@@ -4,9 +4,9 @@ import AustrianLawLean.VersVG.Praemienverzug
 /-!
 # Feuerversicherung: Schaden, Wert, Meldung, Zinsen (§§ 81 bis 96 VersVG)
 
-Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 81 (`NOR12026501`), § 82 (`NOR12026502`), § 83 (`NOR12026503`), § 84 (`NOR12026504`), § 85 (`NOR12026505`), § 86 (`NOR12026506`), § 87 (`NOR12026507`), § 88 (`NOR12026508`), § 89 (`NOR12026509`), § 90 (`NOR12026510`), § 91 (`NOR12026511`), § 92 (`NOR12026512`), § 93 (`NOR12026513`), § 94 (`NOR12026514`), § 95 (`NOR12026515`). Dazu § 96 Abs 3 in der Fassung bis 1994 (`NOR12026516`); § 96 heute steht in `VersVG.Beendigung`.
+Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 81 (`NOR12026501`), § 82 (`NOR12026502`), § 83 (`NOR12026503`), § 84 (`NOR12026504`), § 85 (`NOR12026505`), § 86 (`NOR12026506`), § 87 (`NOR12026507`), § 88 (`NOR12026508`), § 89 (`NOR12026509`), § 90 (`NOR12026510`), § 92 (`NOR12026512`), § 93 (`NOR12026513`), § 94 (`NOR12026514`), § 95 (`NOR12026515`). § 91 (Mahnfrist bei Gebäuden) steht in `VersVG.Praemienverzug`. Dazu § 96 Abs 3 in der Fassung bis 1994 (`NOR12026516`); § 96 heute steht in `VersVG.Beendigung`.
 
-* **Was gedeckt ist:** Schäden durch Brand, Explosion und Blitz, auch durch das Löschen, Ausräumen oder Verschwinden von Sachen beim Brand. Nicht bei Erdbeben und militärischen Maßnahmen im Krieg.
+* **Was gedeckt ist:** Schäden durch Brand, Explosion und Blitz, auch durch das Löschen, Ausräumen oder Verschwinden von Sachen beim Brand. Nicht bei Erdbeben und militärischen Maßnahmen im Krieg oder nach Erklärung des Kriegszustandes.
 * **Wer mitversichert ist:** Bei einem ganzen Haushalt oder Betrieb auch die Sachen der Familie und der Angestellten, wenn sie mitwohnen oder dort arbeiten.
 * **Wie viel:** Nach dem Gesetz der Zeitwert. Den Neuwert gibt es nur, wenn der Vertrag ihn verspricht.
 * **Melden:** Drei Tage nach dem Brand genügen, es zählt das Absenden.
@@ -19,7 +19,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 81 bis 96 (Justiz), dazu Suche in
 
 * **OGH RS0118379** (`ECLI:AT:OGH0002:2003:RS0118379`): Kein Schadenfeuer ist es, »solange das Feuer entsprechend dem menschlichen Willen innerhalb des dafür bestimmt gewesenen Herdes bleibt«.
 * **OGH RS0080909** (`ECLI:AT:OGH0002:1950:RS0080909`): Haben Kriegsfolgen den Schaden nur vergrößert, entfällt nur dieser Teil.
-* **OGH RS0080806** (`ECLI:AT:OGH0002:1970:RS0080806`): Versichert ist im Zweifel das Interesse des Eigentümers, auch wenn der Kunde nicht der Eigentümer ist.
+* **OGH RS0080806** (`ECLI:AT:OGH0002:1970:RS0080806`): Versichert ist grundsätzlich das Interesse des Eigentümers. Ist das nicht der Kunde, gilt die Versicherung als für ihn genommen, »falls der Wille des Versicherungsnehmers darauf gerichtet ist«.
 * **OGH RS0080919** (`ECLI:AT:OGH0002:1994:RS0080919`): Bei voller Neuwertversicherung gehört die Umsatzsteuer dazu, außer man bekommt sie zurück.
 * **OGH RS0121307** (`ECLI:AT:OGH0002:2006:RS0121307`): § 94 ist »subsidiär«; wer nach einer anderen Regel mehr Zinsen bekommt, bekommt diese. **OGH RS0128573** (`ECLI:AT:OGH0002:2012:RS0128573`): Vor der Fälligkeit gibt es nur die vier Prozent.
 * **OGH RS0080951** (`ECLI:AT:OGH0002:1985:RS0080951`): Dass die Summe nach einem Schaden kleiner wird (§ 95), gilt nur in der Feuerversicherung, nicht in anderen Sachversicherungen.
@@ -30,7 +30,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 81 bis 96 (Justiz), dazu Suche in
 
 ## Befunde
 
-* **Nach dem Brand ist man weniger hoch versichert** (`versvg_feuer_rest`): Vom nächsten Brand ist nur gedeckt, was von der Summe übrig ist. Dafür sinkt auch die Prämie. Bei anderen Schäden am Haus gilt das nach dem Gesetz nicht.
+* **Nach dem Brand ist man nach dem Gesetz weniger hoch versichert** (`versvg_feuer_rest`): Vom nächsten Brand ist nur gedeckt, was von der Summe übrig ist. Dafür sinkt ab der nächsten Periode auch die Prämie. Der Vertrag kann es anders regeln. Bei anderen Schäden am Haus gilt das nach dem Gesetz nicht.
 * **Zinsen vor der Fälligkeit** (`versvg_feuer_zinsen`): Der Versicherer zahlt schon ab dem zweiten Monat nach der Meldung Zinsen, auch wenn er noch prüft.
 * **Drei Tage ab dem Brand, nicht ab dem Entdecken** (`versvg_feuer_melden`): Wer erst später davon erfährt, muss unverzüglich melden.
 
@@ -41,6 +41,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 81 bis 96 (Justiz), dazu Suche in
 * **Antrag auf dem Formular des Versicherers:** Eine längere Frist als sechs Wochen muss dort im Einzelnen ausgehandelt sein (§ 1a, `Abschluss.gebunden`); das prüft `angenommen` nicht.
 * **Blitz und Krieg:** § 84 nennt nur Brand und Explosion. Beim Blitzschlag schließt das Modell darum nichts aus.
 * **Taxe für Möbel und andere bewegliche Sachen:** Sie sagt nur, was die Sache beim Abschluss wert war. Wie daraus der Wert beim Brand folgt, regelt das Gesetz nicht.
+* **Verzögerung durch den Kunden:** Sie hält nur den Monat vor dem Beginn der Zinsen auf (§ 94 Abs 2). Beginnt sie erst danach, laufen die Zinsen weiter.
 * **Zinsen:** nach Tagen, das Jahr mit 365 Tagen, in Cent abgerundet. Ein anderer Zinssatz zählt erst ab der Fälligkeit.
 
 ## Zeitlicher Bereich
@@ -55,7 +56,7 @@ Seit 6. April 1959, § 96 Abs 3 nur für Verträge vor 1995.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 81 bis 95, § 96 Abs 3 alt VersVG (Feuerversicherung: Antrag, gedeckte Schäden, Wert, Anzeige, Zinsen, Restsumme), OGH RS0118379, RS0121307, RS0128573, RS0080951 | `versvg_feuer_antrag`, `versvg_feuer_gedeckt`, `versvg_feuer_krieg`, `versvg_feuer_mitversichert`, `versvg_feuer_wert`, `versvg_feuer_taxe`, `versvg_feuer_mahnfrist`, `versvg_feuer_melden`, `versvg_feuer_veraendern`, `versvg_feuer_zinsen`, `versvg_feuer_rest`, `versvg_feuer_praemie_alt`
+-- Modultabelle: §§ 81 bis 90, 92 bis 95, § 96 Abs 3 alt VersVG (Feuerversicherung: Antrag, gedeckte Schäden, Wert, Anzeige, Zinsen, Restsumme), OGH RS0118379, RS0121307, RS0128573, RS0080951 | `versvg_feuer_antrag`, `versvg_feuer_gedeckt`, `versvg_feuer_krieg`, `versvg_feuer_mitversichert`, `versvg_feuer_wert`, `versvg_feuer_taxe`, `versvg_feuer_melden`, `versvg_feuer_veraendern`, `versvg_feuer_zinsen`, `versvg_feuer_rest`, `versvg_feuer_praemie_alt`
 
 namespace AustrianLawLean.VersVG.Feuer
 
@@ -145,7 +146,7 @@ def gedeckt (u : Ursache) (f : Folge) : Bool :=
 inductive Ausschluss where
   /-- Weder noch. -/
   | keiner
-  /-- Das Ereignis wurde durch ein Erdbeben verursacht oder durch Maßnahmen, die ein militärischer Befehlshaber im Krieg angeordnet hat. -/
+  /-- Das Ereignis wurde durch ein Erdbeben verursacht oder durch Maßnahmen, die ein militärischer Befehlshaber im Krieg oder nach Erklärung des Kriegszustandes angeordnet hat. -/
   | verursacht
   /-- Krieg hat den Schaden nur um diesen Betrag vergrößert. -/
   | vergroessert (mehr : Nat)
@@ -215,13 +216,7 @@ def gewinnErsatz (berechnet : Option Nat) (wirklich : Nat) : Nat := min (berechn
 * @key p90/abs2/satz1 -/
 def zweiteGemeldet (unverzueglich name summe : Bool) : Bool := unverzueglich && name && summe
 
-/-! ## Mahnung, Meldung, Veränderungen -/
-
-/-- **§ 91:** Reicht die Zahlungsfrist in einer Mahnung über eine Folgeprämie? Bei Gebäuden mindestens ein Monat, sonst zwei Wochen (§ 39). `ende`: letzter Tag der gesetzten Frist.
-
-* @key p91/t1/satz1 -/
-def mahnfristReicht (gebaeude : Bool) (zugang ende : Datum) : Bool :=
-  Datum.le (if gebaeude then zugang.plusMonate 1 else tageNach zugang 14) ende
+/-! ## Meldung, Veränderungen -/
 
 /-- **§ 92 Abs 1:** Ist der Brand rechtzeitig gemeldet? `abgesandt`: Tag des Absendens. Auch später genügt es, wenn der Kunde unverzüglich gemeldet hat, nachdem er davon erfuhr (§ 33).
 
@@ -252,14 +247,27 @@ def darfVeraendern (festgestellt einwilligung : Bool) (a : Anlass) : Bool := fes
 
 /-! ## Zinsen -/
 
-/-- **§ 94:** Erster Tag, für den Zinsen zu zahlen sind: nach einem Monat ab der Meldung. `verzoegert`: Tage, an denen der Schaden durch Verschulden des Kunden nicht festgestellt werden konnte.
+/-- Zeit, in der der Schaden durch Verschulden des Kunden nicht festgestellt werden konnte. -/
+structure Verzoegerung where
+  /-- Erster Tag, nach der Meldung. -/
+  ab : Datum
+  /-- Zahl der Tage. -/
+  tage : Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 94:** Erster Tag, für den Zinsen zu zahlen sind: nach einem Monat ab der Meldung. Eine Verzögerung schiebt ihn hinaus, wenn sie beginnt, solange der Monat noch läuft.
 
 * @key p94/abs1/satz1
 * @key p94/abs2/satz1 -/
-def zinsenAb (gemeldet : Datum) (verzoegert : Nat) : Datum := tageNach (gemeldet.plusMonate 1) (verzoegert + 1)
+def zinsenAb (gemeldet : Datum) (verzoegert : Option Verzoegerung) : Datum :=
+  let ende := gemeldet.plusMonate 1
+  let still := match verzoegert with
+    | none => 0
+    | some v => if Datum.le v.ab ende then v.tage else 0
+  tageNach ende (still + 1)
 
 /-- **§ 94 mit OGH RS0121307, RS0128573:** Zinssatz an einem Tag in Hundertstel Prozent. `faellig`: Tag, ab dem die Entschädigung fällig ist; `anderer`: Satz nach einer anderen Regel, etwa bei Verzug zwischen Unternehmern. -/
-def zinssatz (gemeldet : Datum) (verzoegert : Nat) (faellig : Option Datum) (anderer : Nat) (tag : Datum) : Nat :=
+def zinssatz (gemeldet : Datum) (verzoegert : Option Verzoegerung) (faellig : Option Datum) (anderer : Nat) (tag : Datum) : Nat :=
   let grund := if Datum.le (zinsenAb gemeldet verzoegert) tag then 400 else 0
   if faellig.any fun f => Datum.lt f tag then max grund anderer else grund
 
@@ -341,11 +349,6 @@ theorem versvg_feuer_taxe :
     zweiteGemeldet true true true = true ∧ zweiteGemeldet false true true = false ∧ zweiteGemeldet true false true = false ∧ zweiteGemeldet true true false = false := by
   decide
 
-/-- **Mahnung:** Beim Haus muss die Zahlungsfrist einen Monat dauern, beim Hausrat genügen zwei Wochen. -/
-theorem versvg_feuer_mahnfrist :
-    mahnfristReicht true ⟨2026, 10, 6⟩ ⟨2026, 11, 5⟩ = false ∧ mahnfristReicht true ⟨2026, 10, 6⟩ ⟨2026, 11, 6⟩ = true ∧
-    mahnfristReicht false ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ = true ∧ mahnfristReicht false ⟨2026, 10, 6⟩ ⟨2026, 10, 19⟩ = false := by decide
-
 /-- **Melden:** Brand am Montag: Absenden bis Donnerstag genügt immer, später nur, wenn man früher nichts wusste. Endet die Frist am Sonntag, genügt der Montag. Eine kürzere Frist im Vertrag hilft dem Versicherer nicht. -/
 theorem versvg_feuer_melden :
     rechtzeitigGemeldet ⟨2026, 10, 5⟩ ⟨2026, 10, 8⟩ false = .ja ∧ rechtzeitigGemeldet ⟨2026, 10, 5⟩ ⟨2026, 10, 9⟩ false = .nein ∧
@@ -357,12 +360,14 @@ theorem versvg_feuer_veraendern :
     darfVeraendern false false .sonst = false ∧ darfVeraendern false false .rettung = true ∧ darfVeraendern false false .oeffentlich = true ∧
     darfVeraendern true false .sonst = true ∧ darfVeraendern false true .sonst = true := by decide
 
-/-- **Zinsen:** Gemeldet am 5. Oktober: ab 6. November vier Prozent. Ist die Zahlung fällig, gilt ein höherer anderer Satz. 100.000 Euro bringen in 73 Tagen 800 Euro. -/
+/-- **Zinsen:** Gemeldet am 5. Oktober: ab 6. November vier Prozent. Ist die Zahlung fällig, gilt ein höherer anderer Satz. Hält der Kunde die Prüfung im Oktober zehn Tage auf, beginnen die Zinsen zehn Tage später, im Jänner ändert das nichts mehr. 100.000 Euro bringen in 73 Tagen 800 Euro. -/
 theorem versvg_feuer_zinsen :
-    zinsenAb ⟨2026, 10, 5⟩ 0 = ⟨2026, 11, 6⟩ ∧ zinsenAb ⟨2026, 10, 5⟩ 10 = ⟨2026, 11, 16⟩ ∧
-    zinssatz ⟨2026, 10, 5⟩ 0 none 920 ⟨2026, 11, 5⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ 0 none 920 ⟨2026, 11, 6⟩ = 400 ∧
-    zinssatz ⟨2026, 10, 5⟩ 0 (some ⟨2026, 12, 1⟩) 920 ⟨2026, 12, 1⟩ = 400 ∧ zinssatz ⟨2026, 10, 5⟩ 0 (some ⟨2026, 12, 1⟩) 920 ⟨2026, 12, 2⟩ = 920 ∧
-    zinssatz ⟨2026, 10, 5⟩ 0 (some ⟨2026, 12, 1⟩) 0 ⟨2026, 12, 2⟩ = 400 ∧ zinsen 10000000 400 73 = 80000 := by decide
+    zinsenAb ⟨2026, 10, 5⟩ none = ⟨2026, 11, 6⟩ ∧ zinsenAb ⟨2026, 10, 5⟩ (some ⟨⟨2026, 10, 20⟩, 10⟩) = ⟨2026, 11, 16⟩ ∧
+    zinsenAb ⟨2026, 10, 5⟩ (some ⟨⟨2026, 11, 5⟩, 10⟩) = ⟨2026, 11, 16⟩ ∧ zinsenAb ⟨2026, 10, 5⟩ (some ⟨⟨2026, 11, 6⟩, 10⟩) = ⟨2026, 11, 6⟩ ∧
+    zinsenAb ⟨2026, 10, 5⟩ (some ⟨⟨2027, 1, 11⟩, 10⟩) = ⟨2026, 11, 6⟩ ∧
+    zinssatz ⟨2026, 10, 5⟩ none none 920 ⟨2026, 11, 5⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ none none 920 ⟨2026, 11, 6⟩ = 400 ∧
+    zinssatz ⟨2026, 10, 5⟩ none (some ⟨2026, 12, 1⟩) 920 ⟨2026, 12, 1⟩ = 400 ∧ zinssatz ⟨2026, 10, 5⟩ none (some ⟨2026, 12, 1⟩) 920 ⟨2026, 12, 2⟩ = 920 ∧
+    zinssatz ⟨2026, 10, 5⟩ none (some ⟨2026, 12, 1⟩) 0 ⟨2026, 12, 2⟩ = 400 ∧ zinsen 10000000 400 73 = 80000 := by decide
 
 /-- **Rest:** Von 200.000 Euro Summe sind nach 50.000 Euro Brandschaden noch 150.000 übrig, die Prämie sinkt auf drei Viertel. Beim Hagel gilt das nur bis zum Ende der Periode, bei anderen Sachschäden gar nicht. -/
 theorem versvg_feuer_rest :

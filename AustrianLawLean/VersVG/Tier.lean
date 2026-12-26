@@ -108,7 +108,7 @@ def praemieDanach (praemie summe gezahlt : Nat) : Nat := praemie * restsumme sum
 /-- **§ 124:** Zinssatz auf die Entschädigung an einem Tag, wie in der Feuerversicherung (`Feuer.zinssatz`).
 
 * @key p124/t1/satz1 -/
-def zinssatz (gemeldet : Datum) (verzoegert : Nat) (faellig : Option Datum) (anderer : Nat) (tag : Datum) : Nat :=
+def zinssatz (gemeldet : Datum) (verzoegert : Option Feuer.Verzoegerung) (faellig : Option Datum) (anderer : Nat) (tag : Datum) : Nat :=
   Feuer.zinssatz gemeldet verzoegert faellig anderer tag
 
 /-! ## Gewährleistung des Verkäufers -/
@@ -280,8 +280,8 @@ theorem versvg_tier_gewaehrleistung :
 /-- **Nach dem ersten Schaden** ist weniger versichert und weniger zu zahlen. Zinsen laufen wie bei der Feuerversicherung einen Monat nach der Meldung. -/
 theorem versvg_tier_rest :
     restsumme 1000000 400000 = 600000 ∧ praemieDanach 50000 1000000 400000 = 30000 ∧
-    zinssatz ⟨2026, 10, 5⟩ 0 none 0 ⟨2026, 11, 5⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ 0 none 0 ⟨2026, 11, 6⟩ = 400 ∧
-    zinssatz ⟨2026, 10, 5⟩ 3 none 0 ⟨2026, 11, 8⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ 0 (some ⟨2026, 11, 20⟩) 900 ⟨2026, 11, 21⟩ = 900 := by decide
+    zinssatz ⟨2026, 10, 5⟩ none none 0 ⟨2026, 11, 5⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ none none 0 ⟨2026, 11, 6⟩ = 400 ∧
+    zinssatz ⟨2026, 10, 5⟩ (some ⟨⟨2026, 10, 20⟩, 3⟩) none 0 ⟨2026, 11, 8⟩ = 0 ∧ zinssatz ⟨2026, 10, 5⟩ none (some ⟨2026, 11, 20⟩) 900 ⟨2026, 11, 21⟩ = 900 := by decide
 
 /-- **Kosten:** Die erste Untersuchung bei Krankheit wird geteilt, Behandlung und Pflege zahlt der Kunde, Kontrollen der Versicherer. -/
 theorem versvg_tier_kosten :

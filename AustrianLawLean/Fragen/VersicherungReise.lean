@@ -33,11 +33,11 @@ theorem frage_sicherheitsschloss :
 open VersVG.Praemienverzug in
 /-- **Frage:** Die Versicherung hat Ihnen schriftlich zehn Tage Zeit gegeben, die offene Folgeprämie zu zahlen, und auf die Folgen
     hingewiesen. Zwei Tage nach Ablauf gibt es einen Schaden. Muss sie zahlen? **Antwort:** Ja, die Frist war zu kurz: Sie muss
-    mindestens zwei Wochen betragen, sonst bleibt der Schutz bestehen. Mit 14 Tagen müsste die Versicherung nicht zahlen, außer Sie
+    mindestens zwei Wochen betragen (in der Feuerversicherung für ein Gebäude einen Monat), sonst bleibt der Schutz bestehen. Mit 14 Tagen müsste die Versicherung nicht zahlen, außer Sie
     waren ohne Ihre Schuld an der Zahlung verhindert oder es fehlt nur ein kleiner Rest von höchstens zehn Prozent der Jahresprämie
     und höchstens 60 Euro. Endet die Frist an einem Samstag, Sonntag oder Feiertag, haben Sie bis zum nächsten Werktag Zeit. -/
 theorem frage_zahlungsfrist_zehn_tage :
-    let m (tage : Nat) (zugang : AustrianLawLean.Grundlagen.Datum) : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, tage, true, .richtig, zugang, none⟩
+    let m (tage : Nat) (zugang : AustrianLawLean.Grundlagen.Datum) : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, tage, true, .richtig, zugang, none, false⟩
     leistungsfreiFolge (m 10 ⟨2026, 10, 6⟩) ⟨2026, 10, 18⟩ ⟨false, false⟩ = some .nein ∧
     leistungsfreiFolge (m 14 ⟨2026, 10, 6⟩) ⟨2026, 10, 22⟩ ⟨false, false⟩ = some .ja ∧
     leistungsfreiFolge (m 14 ⟨2026, 10, 6⟩) ⟨2026, 10, 22⟩ ⟨true, false⟩ = some .nein ∧

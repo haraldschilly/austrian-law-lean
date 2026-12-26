@@ -1609,7 +1609,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/VersVG/Feuer.lean"
+        "AustrianLawLean/VersVG/Praemienverzug.lean"
       ]
     },
     {
@@ -3429,7 +3429,7 @@
       "norm": "VersVG §91",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/VersVG/Feuer.lean"
+        "AustrianLawLean/VersVG/Praemienverzug.lean"
       ]
     },
     {
