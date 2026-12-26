@@ -57,7 +57,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
-        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
+        "AustrianLawLean/OeZG/Wochengrenze.lean"
       ],
       "historisch": [
         "NOR40042361"

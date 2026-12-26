@@ -209,7 +209,162 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/FHG/Antritte.lean"
+        "AustrianLawLean/FHG/Antritte.lean",
+        "AustrianLawLean/FHG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "NOR40225381",
+      "hash": "sha256:57624d48859ea7fc34ba7199c43c073c5c4f1d941ac79a7a9dbf1102cc90c115",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40196358",
+      "hash": "sha256:02b6135bff2292315718c5561f3d8781456793294c143d629886776a75012260",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Studienberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40225383",
+      "hash": "sha256:1ca907113844f17ed26d4d5087f8b2a0a0f4b29db47297530e2662eaff048d16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Grade.lean"
+      ],
+      "historisch": [
+        "NOR40129967"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40225384",
+      "hash": "sha256:e215d3bf001812e88857c21d4ecf425090cec8a9c23751cb8237e49743c465ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Akkreditierung.lean"
+      ],
+      "historisch": [
+        "NOR40129968"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40278444",
+      "hash": "sha256:7f60c36310c50dbb74e3aea0956519f4909500804651cf68d2f6eacf6311fd72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Akkreditierung.lean"
+      ],
+      "historisch": [
+        "NOR40261605"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40261606",
+      "hash": "sha256:95c7580c90a680122086705a66d10453a5626198731d56204d554ab6818a2509",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Hochschullehrgang.lean"
+      ],
+      "historisch": [
+        "NOR40129970",
+        "NOR40237276"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40278445",
+      "hash": "sha256:a6bff87f4595514ab06faab3bfcb8b00e7ee48385faba6a0b656a9c39472bfa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Kollegium.lean"
+      ],
+      "historisch": [
+        "NOR40261607"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40225388",
+      "hash": "sha256:4ddeb4ecf94d8c8a03c10fcbf2513c3632c1c855416aa94ea7083cfc90c109bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Aufnahme.lean"
+      ],
+      "historisch": [
+        "NOR40129975"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40278447",
+      "hash": "sha256:fa2dd13958059c902ba458df3b29bf9143eefa884ef5806f142eed7a879a7020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Gesamtpruefung.lean"
+      ],
+      "historisch": [
+        "NOR40225391"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40278449",
+      "hash": "sha256:d0f34d8847c57d71746a4d7157f4869d34db0b29508abd76f5d5d53e0586d7b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FHG/Akkreditierung.lean",
+        "AustrianLawLean/FHG/Hochschullehrgang.lean",
+        "AustrianLawLean/FHG/Kollegium.lean"
       ]
     }
   ]

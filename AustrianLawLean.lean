@@ -1594,10 +1594,17 @@ import AustrianLawLean.FamZeitbG.Personenkreis
 import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.FeiertagsruheG.Vergleich
 import AustrianLawLean.FHG.Abschluss
+import AustrianLawLean.FHG.Akkreditierung
 import AustrianLawLean.FHG.Anerkennung
 import AustrianLawLean.FHG.Antritte
+import AustrianLawLean.FHG.Aufnahme
 import AustrianLawLean.FHG.Beitrag
+import AustrianLawLean.FHG.Gesamtpruefung
+import AustrianLawLean.FHG.Grade
+import AustrianLawLean.FHG.Hochschullehrgang
+import AustrianLawLean.FHG.Kollegium
 import AustrianLawLean.FHG.Pruefungen
+import AustrianLawLean.FHG.Studienberechtigung
 import AustrianLawLean.FHG.Studium
 import AustrianLawLean.FHG.Zugang
 import AustrianLawLean.FinStrG.Abstimmung
@@ -1861,6 +1868,7 @@ import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.FeuerwehrVertiefung
+import AustrianLawLean.Fragen.FHGOrganisation
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.FinanzstrafrechtBeweise
@@ -2058,6 +2066,7 @@ import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.Fragen.Landesabgabenuebersicht
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
+import AustrianLawLean.Fragen.LandesOeffnungszeitenWoche
 import AustrianLawLean.Fragen.LandesParteienfoerderung
 import AustrianLawLean.Fragen.LandesParteienfoerderungAusbau
 import AustrianLawLean.Fragen.Landespolizeistrafrecht
@@ -3583,6 +3592,7 @@ import AustrianLawLean.NOeMSchG.Foerderung2027
 import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeMSchG.Statut
 import AustrianLawLean.NOeNSchG.Draussen
+import AustrianLawLean.NOeOeffnV.Ergaenzung
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOePolStG.Draussen
 import AustrianLawLean.NOeProstG.Querschnitt
@@ -3623,6 +3633,7 @@ import AustrianLawLean.NVG.Pension
 import AustrianLawLean.OeZG.Geltung
 import AustrianLawLean.OeZG.Landesverbund
 import AustrianLawLean.OeZG.Offenhaltezeiten
+import AustrianLawLean.OeZG.Wochengrenze
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Haftentschaedigung
 import AustrianLawLean.OFG.Leistungen
@@ -3913,6 +3924,7 @@ import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOBG.Verfahren
+import AustrianLawLean.SbgOeffnV.Ergaenzung
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgPFG.Fraktionen
@@ -4248,6 +4260,7 @@ import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
+import AustrianLawLean.StmkOeffnV.Ergaenzung
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
@@ -5063,6 +5076,7 @@ import AustrianLawLean.VbgLSG.Draussen
 import AustrianLawLean.VbgLSG.Hundehaltung
 import AustrianLawLean.VbgLTWG.Wahlrecht
 import AustrianLawLean.VbgNatSchG.Baeume
+import AustrianLawLean.VbgOeffnV.Ergaenzung
 import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgPFG.Sanktionen

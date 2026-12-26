@@ -97,10 +97,9 @@ Abfrage im RIS am 23. Dezember 2026 (Vwgh, Vfgh, Justiz in Rechtssätzen und Ent
 
 ## Nicht modelliert
 
-* **§ 1 Abs 1 bis 3 (Wochen-Gesamtzeit 87,5 Stunden):** Wochensummen, kein Zeitpunkt.
+* **§ 1 Abs 1 bis 3 (Wochen-Gesamtzeit 87,5 Stunden) und § 10 (Beschäftigung):** in `StmkOeffnV.Ergaenzung`.
 * **§ 8 (Erzeugerverkauf):** Die sinngemäße Geltung der §§ 2 bis 6 betrifft Erzeuger, die das ÖZG nicht als
   Verkaufsstelle erfasst; kein eigenes Zeitfenster.
-* **§ 10 (Beschäftigung):** nicht Offenhalten.
 
 ## Befunde
 

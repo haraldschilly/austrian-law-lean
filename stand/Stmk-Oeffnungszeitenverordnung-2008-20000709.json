@@ -17,7 +17,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
-        "AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean"
+        "AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean",
+        "AustrianLawLean/StmkOeffnV/Ergaenzung.lean"
       ],
       "notiz": "Abs 1 (Bäckereien werktags ab 5.30 Uhr) zitiert (Issue #51)"
     },
@@ -159,6 +160,20 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Öffnungszeitenverordnung 2008",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000709",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40010256",
+      "hash": "sha256:5a528bf11d46f84e854e81d549df52b467efe3042d733499173ed4e0338ce549",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkOeffnV/Ergaenzung.lean"
       ]
     }
   ]
