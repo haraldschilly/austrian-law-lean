@@ -1,0 +1,149 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000034",
+  "indizes": [
+    "51 Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40009955",
+      "hash": "sha256:d8c0d4052bfc90f832faed49fe76bcb8f3e1c57d2801f91b23d90c8bbc3f7f93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40009956",
+      "hash": "sha256:fa7d45a6cd65ce709bc8cf71c93bc515749ac48c7b43e452ae7f106f6326f225",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40010799",
+      "hash": "sha256:390adb17d265043af4dc9d559145422eff3bcaea026d8c9913ee7bf3f42c993c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40010800",
+      "hash": "sha256:c0f3b19c6feea1aa5a22cd1cece6c19ebd040720d945a3915e3263d7c72e7152",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40002252",
+      "hash": "sha256:3b15f989f482c713cadd945aaf5926bc6286b58875f96bbd98c28ce02cf5dd74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40002253",
+      "hash": "sha256:93e8aa07b176f3ba2d26ac7d21fc3e19b91e7ff0671da792fbe179ba9df7c1b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40002254",
+      "hash": "sha256:8a2ed14f18c647af05199ca2acfb68ac70972558509f02564d8edb7315a608c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40002257",
+      "hash": "sha256:3825d1780a1770a857a59c2a24c59b2f64457277b8fea148e2be408ce4182b31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Fachschule.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40014870",
+      "hash": "sha256:ddbd970423423f80191d019243ae7e587b7a93320d9f9f97c2d5ef49fcd1fe62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Fachschule.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSchG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000034",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LKT40010852",
+      "hash": "sha256:892384139479c25901a20d52c0c82601c68b9702e7c7d15c8f38ec48b53ba084",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    }
+  ]
+}

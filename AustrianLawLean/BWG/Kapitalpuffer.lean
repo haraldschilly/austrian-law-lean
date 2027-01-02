@@ -190,6 +190,18 @@ in diesem Drittland“ an. Z 4 regelt die Drittländer. So steht es auch im Bund
 **Modell:** `anzuwendendeQuote` wendet die Grenze von 2,5 vH bei jedem Rechtsraum außerhalb Österreichs an; für Mitgliedstaat und
 Drittland ergibt sich dasselbe.
 
+### Weitere Erhöhung von über 5 vH aus (§ 23c Abs 8)
+
+**Art:** Wortlaut
+
+**Wortlaut:** Satz 2 verlangt das Verfahren, wenn die Summe „erstmalig oder erneut 5 vH“ übersteigt. Satz 3 nimmt aus, was „unverändert“
+bleibt oder „abgesenkt“ wird. Steigt eine Summe, die schon über 5 vH liegt, weiter an, trifft keiner der beiden Sätze genau zu. Für das
+Verfahren spricht, dass Satz 3 nur Gleichbleiben und Senken ausnimmt; dagegen, dass die Schwelle nicht neu überschritten wird.
+
+**Rechtsprechung:** Keine.
+
+**Modell:** `verfahrenUeberFuenf` gibt dafür `offen`.
+
 ## Befunde
 
 Keine.
@@ -424,20 +436,25 @@ def gsriStufenZulaessig (l : List Nat) : Bool :=
 
 /-- § 23c Abs 8 Satz 2 und 3: Muss die FMA das Verfahren nach § 23d Abs 6 anwenden, weil Systemrisikopuffer und
     Systemrelevanz-Puffer zusammen erstmals oder erneut über 5 vH steigen? Unverändert oder gesenkt über 5 vH nicht. Eine weitere
-    Erhöhung von über 5 vH aus nennt keiner der beiden Sätze; sie zählt hier mit, weil Satz 3 nur Gleichbleiben und Senken ausnimmt.
+    Erhöhung von über 5 vH aus nennt keiner der beiden Sätze: `offen` (Spannung).
     * @key p23c/abs8/satz2
     * @key p23c/abs8/satz3 -/
-def verfahrenUeberFuenf (summeAlt summeNeu : Nat) : Bool := decide (500 < summeNeu) && decide (summeAlt < summeNeu)
+def verfahrenUeberFuenf (summeAlt summeNeu : Nat) : Wertung :=
+  if summeNeu ≤ 500 then .nein
+  else if summeAlt ≤ 500 then .ja
+  else if summeNeu ≤ summeAlt then .nein else .offen
 
 /-- **Stufen und Verfahren:** Die Werte 100, 150, 200, 250, 350 passen; vier Stufen, Start bei 150, ein Schritt von 40 oder eine
-    ungleiche erste Stufe nicht. Über 5 vH zählt nur der Anstieg. -/
+    ungleiche erste Stufe nicht. Das Überschreiten von 5 vH löst das Verfahren aus, Gleichbleiben und Senken darüber nicht; eine
+    weitere Erhöhung bleibt offen. -/
 theorem bwg_gsri_stufen :
     gsriStufenZulaessig [100, 150, 200, 250, 350] = true ∧ gsriStufenZulaessig [100, 150, 200, 250] = false ∧
     gsriStufenZulaessig [150, 200, 250, 300, 400] = false ∧ gsriStufenZulaessig [100, 150, 200, 250, 290] = false ∧
     gsriStufenZulaessig [100, 160, 210, 260, 360] = false ∧ gsriStufenZulaessig [100, 150, 210, 260, 360] = false ∧
     gsriStufenZulaessig [100, 150, 200, 260, 360] = false ∧ gsriStufenZulaessig [100, 200, 300, 400, 450, 500] = true ∧
-    verfahrenUeberFuenf 450 500 = false ∧ verfahrenUeberFuenf 450 501 = true ∧ verfahrenUeberFuenf 600 700 = true ∧
-    verfahrenUeberFuenf 600 600 = false ∧ verfahrenUeberFuenf 700 600 = false ∧
+    verfahrenUeberFuenf 450 500 = .nein ∧ verfahrenUeberFuenf 450 501 = .ja ∧ verfahrenUeberFuenf 500 501 = .ja ∧
+    verfahrenUeberFuenf 501 502 = .offen ∧ verfahrenUeberFuenf 600 700 = .offen ∧
+    verfahrenUeberFuenf 600 600 = .nein ∧ verfahrenUeberFuenf 700 600 = .nein ∧
     gsriStufenZulaessig [100, 149, 198, 247, 300] = false ∧ gsriStufenZulaessig [100, 160, 210, 260, 310] = false ∧
     gsriStufenZulaessig [100, 150, 210, 260, 320] = false ∧ gsriStufenZulaessig [100, 150, 200, 260, 320] = false := by
   decide

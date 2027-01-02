@@ -27,8 +27,10 @@ Abgefragt am 2. Jänner 2027 (VwGH, Rechtssätze unter „GehG §76“: 4 Treffe
 ## Spannungen
 
 **Bloße Wortlautfragen:**
-* § 77 Abs 9 nennt die „Ergänzungszulage nach Abs. 2“; Abs 2 regelt nur das Erlöschen, die Bemessung steht in Abs 1. Gerechnet ist der Satz als Bemessungsregel für Abs 1.
-* § 77 Abs 8 ordnet die Anwendung des § 32 an, den das geltende Gesetz nicht mehr enthält (aufgehoben mit 1. Jänner 2003). Die Prozentsätze sind als Funktion geführt, ihre
+* § 77 Abs 9 nennt die „Ergänzungszulage nach Abs. 2“; Abs 2 regelt nur das Erlöschen, die Bemessung steht in Abs 1. So schon die Kundmachung
+  BGBl. I Nr. 7/2003, offenbar nach dem Muster des § 36 Abs 8. Gerechnet ist der Satz als Bemessungsregel für Abs 1.
+* § 77 Abs 8 ordnet die Anwendung des § 32 an, den das geltende Gesetz nicht mehr enthält (in Kraft bis 31. Dezember 2002). Abs 8 trat mit
+  diesem Tag in Kraft; § 74b in derselben Novelle verweist ausdrücklich auf § 32 ‚in der am 31. 12. 2002 geltenden Fassung‘, Abs 8 nicht. Die Prozentsätze sind als Funktion geführt, ihre
   Anwendung hängt an der Eingabe, ob § 32 weiterwirkt.
 
 ## Annahmen

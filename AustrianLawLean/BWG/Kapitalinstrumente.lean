@@ -80,7 +80,9 @@ Keine.
 
 **Annahmen:** Beträge in Cent. Gelten die §§ 26 bis 27 nach § 3 für ein Institut nicht, ist das Ergebnis `offen`: Dann entscheidet anderes
 Recht. Das Vielfache, die Börsenkurse und ob die Lage angespannt oder die Verwässerung unangemessen ist, sind Eingaben. Bei der Zuzahlung ist eine negative Kursdifferenz als 0 gerechnet. „Innerhalb von sechs Monaten vor der
-Bekanntmachung“ zählt den Tag sechs Monate davor mit und den Tag der Bekanntmachung nicht.
+Bekanntmachung“ zählt den Tag sechs Monate davor mit und den Tag der Bekanntmachung nicht. Die Zustimmung nach § 26b Abs 1 Satz 4
+verlangt das Modell auch, wenn aus FinStaG-Kapital nur ein Teil einer Emission oder Tranche eingezogen wird; der Satz nennt
+ausdrücklich nur „einzelner Tranchen“, man kann ihn also enger lesen.
 
 ## Nicht modelliert
 

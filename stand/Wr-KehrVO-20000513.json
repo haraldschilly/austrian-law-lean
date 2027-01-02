@@ -1,0 +1,52 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000513",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/20 Brand- und Katastrophenschutz, Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WrKehrVO",
+      "gesetzesnummer": "20000513",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40011169",
+      "hash": "sha256:1f8f3bbfcc1adad0e9be9d4004639d8cb87423165f57d9742a08f50f83be735a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrFeuerpolG/Kehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "WrKehrVO",
+      "gesetzesnummer": "20000513",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40011170",
+      "hash": "sha256:5081a3daafc18a7e534109a6d62b776e44784102b232727d69451343941c6961",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrFeuerpolG/Kehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "WrKehrVO",
+      "gesetzesnummer": "20000513",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40011184",
+      "hash": "sha256:579efe022ce6f1a02102a918ba4deef94188b76b5b4c4b1845c2a57136ad9dbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrFeuerpolG/Kehrpflicht.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000194",
+  "indizes": [
+    "2610 Land- und forstwirtschaftliche Lehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk LLDAG 2013",
+      "gesetzesnummer": "20000194",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40028147",
+      "hash": "sha256:b877bfd939def4cf94cca5f25d6eb95ef64176e13b1e30db26f144757592565e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Gesetz.lean"
+      ],
+      "notiz": "Fassung ab 17. 8. 2021; die Fassung 2013 bis 2021 (LST40003022) ist in Abs 1 und 6 wortgleich.",
+      "historisch": [
+        "LST40003022"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAG 2013",
+      "gesetzesnummer": "20000194",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40003025",
+      "hash": "sha256:c7c0e785e90e2349e229500a8c092abcda5cfd021eb63a8080f91e4826b2a6ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Gesetz.lean"
+      ]
+    }
+  ]
+}
