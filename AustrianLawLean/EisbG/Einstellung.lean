@@ -12,7 +12,14 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §28`, `§29`, `§30`, `§30a` (VwGH, VfGH) und `EisbG §…` (OGH).
+
+* **Einstellung, Partei ist nur das antragstellende Unternehmen** (VwGH 2011/03/0190, `ECLI:AT:VWGH:2011:2011030190.X01`; 2012/03/0030, `ECLI:AT:VWGH:2012:2012030030.X02`): auch ein Interessent mit verbindlichem Angebot nicht. Voraussetzung der dauernden Einstellung ist »lediglich, dass die Weiterführung des Betriebs dem Unternehmen wirtschaftlich nicht mehr zumutbar ist« (VwGH 2011/03/0190, `ECLI:AT:VWGH:2011:2011030190.X02`). Eine Standortgemeinde kann nach dem UVP-G Partei sein (VwGH 2008/03/0046, `ECLI:AT:VWGH:2011:2008030046.X02`; nicht gerechnet).
+* **Nachnutzung statt Auflassung** (VwGH Ra 2021/03/0156, `ECLI:AT:VWGH:2022:RA2021030156.L02`): Seit der Novelle BGBl I 124/2011 muss nicht aufgelassen werden, was weiter Eisenbahnzwecken dienen soll. Die Rechtsprechung zur früheren, ausnahmslosen Auflassungspflicht (VwGH 2011/03/0131) ist insoweit überholt.
+* **§ 29 Abs 2 nur für Sicherheit und Schäden** (VwGH Ro 2020/03/0043, `ECLI:AT:VWGH:2021:RO2020030043.J01`): Ungefährliche Hinweisschilder müssen nicht weg. Was zu beseitigen ist, richtet sich nach Sicherheitserfordernissen (VwGH 2010/03/0030, `ECLI:AT:VWGH:2012:2010030030.X02`).
+* **Keine Parteistellung von Nachbarn und Gemeinde** im Einstellungs- und Auflassungsverfahren (VwGH 2004/03/0080, `ECLI:AT:VWGH:2006:2004030080.X02`; 94/03/0194; 87/03/0169; 1488/67).
+
+Nicht übernommen: VwGH 2008/03/0046 X03 (Zuständigkeit für Anschlussbahnen), 2005/03/0219 X04 (kein gesondertes Baugenehmigungsverfahren für den Abtrag), 2002/03/0303 (Zustellung) und die Beschlüsse zur aufschiebenden Wirkung betreffen keine hier gerechnete Frage.
 
 ## Spannungen
 

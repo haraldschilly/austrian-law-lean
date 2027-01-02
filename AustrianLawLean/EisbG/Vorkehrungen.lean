@@ -13,7 +13,14 @@ Rechte Dritter aus § 19 gegen die Bahn auf Schadenersatz (Verkehrssicherungspfl
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §19`, `§19b`, `§19d`, `§20`, `§20a` (VwGH, VfGH) und `EisbG §…` (OGH).
+
+* **Sicherungspflicht bis zur Auflassung** (VwGH Ra 2025/03/0012, `ECLI:AT:VWGH:2025:RA2025030012.L05`): »Diese Sicherungspflicht besteht solange, bis eine Eisenbahn aufgelassen ist«. Sie gilt auch während einer Einstellung nach § 19b oder § 28, dann bezogen auf den Bestand, nicht auf den Betrieb; ebenso VwGH Ro 2021/03/0031 (`ECLI:AT:VWGH:2022:RO2021030031.J01`), auch zum Schutz von Leben und Gesundheit.
+* **Schutz auch vor Immissionen, keine Parteistellung daraus** (VwGH 2008/03/0108, `ECLI:AT:VWGH:2009:2008030108.X02`; 95/03/0017, `ECLI:AT:VWGH:1995:1995030017.X02`): Nach VwGH 95/03/0017 ist aus § 19 Abs 2 »keine Parteistellung im eisenbahnrechtlichen Baugenehmigungsverfahren ableitbar«; Auflagen sind von Amts wegen vorzuschreiben (VwGH 90/03/0038).
+* **§ 20, Vereinbarung zuerst** (VwGH 2012/03/0003, `ECLI:AT:VWGH:2014:2012030003.X01`): Die Behörde entscheidet über die Übernahme erst, wenn keine Vereinbarung besteht und die Übernahme verweigert wird; die Baugenehmigung hängt davon nicht ab.
+* **§ 20a** (VwGH 95/03/0215, `ECLI:AT:VWGH:1999:1995030215.X02`, zum gleichlautenden früheren § 20 Abs 3): Eine Abweichung vom bestehenden Zustand nimmt das Eisenbahnunternehmen vor; »die Kosten der Herstellung, Erhaltung und Erneuerung sind« bei erforderlicher Abweichung vom Verursacher zu tragen. Landesrecht über Weidezäune verpflichtet die Bahn nicht weiter (VwGH 1911/75).
+
+Nicht übernommen: Die Entscheidungen des OGH zur verschuldensunabhängigen Haftung und zum Ausschluss der §§ 364 ff ABGB (RS0121183, RS0037960, RS0130587) betreffen den früheren Haftungssatz des § 19 oder das Nachbarrecht; der heutige Wortlaut enthält keine Haftung. Entscheidungen zum Lärmschutz nach der SchIV, zu Abgaben (VfGH B116/2012), zum Anschlussbahnvertrag und zu Verfahrensfragen betreffen keine hier gerechnete Pflicht.
 
 ## Annahmen
 

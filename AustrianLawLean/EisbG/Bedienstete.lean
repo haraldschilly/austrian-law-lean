@@ -11,7 +11,12 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §21a`, `§21c` (VwGH, VfGH) und `EisbG §…` (OGH).
+
+* **Nur Anordnungen im Sinn des Abs 1 sind genehmigungsfähig** (VwGH 2010/03/0069, `ECLI:AT:VWGH:2011:2010030069.X01`): Sie müssen »sich im Rahmen bestehender Rechtsvorschriften halten«; daneben sind öffentliche Verkehrsinteressen zu prüfen (`anordnungGenehmigen`).
+* **Dienstvorschrift, keine Arbeitnehmerschutzvorschrift** (OGH 10ObS2338/96p, `ECLI:AT:OGH0002:1996:RS0106716`, zum früheren § 21 Abs 3): Genehmigte allgemeine Anordnungen sind Dienstvorschriften ohne Verwaltungsstrafe. Nicht gerechnet.
+
+Nicht übernommen: VwGH 2010/03/0097 (Zuständigkeit nach § 12, Begriff Eisenbahnverkehrsunternehmen) betrifft keine hier gerechnete Frage.
 
 ## Annahmen
 
@@ -87,11 +92,13 @@ theorem eisbg_anordnung_genehmigung_grenze :
     anordnungspflicht .nurAnschlussbahnenOhneEigenbetrieb false = .nichtVerpflichtet ∧
     anordnungspflicht .sonstiges true = .bereitsGeregelt := by decide
 
-/-- § 21a Abs 3: Die Genehmigung ist zu erteilen, wenn öffentliche Verkehrsinteressen nicht entgegenstehen; stehen sie entgegen, ordnet der Satz nichts an. -/
-def anordnungGenehmigen (verkehrsinteressenStehenEntgegen : Wertung) : Wertung :=
-  if verkehrsinteressenStehenEntgegen = .nein then .ja else .offen
+/-- § 21a Abs 3: Die Genehmigung ist zu erteilen, wenn öffentliche Verkehrsinteressen nicht entgegenstehen; stehen sie entgegen, ordnet der Satz nichts an. Genehmigungsfähig sind nur Anordnungen im Sinn des Abs 1, die sich im Rahmen der Rechtsvorschriften halten (VwGH 2010/03/0069). -/
+def anordnungGenehmigen (anordnungImSinnDesAbs1 verkehrsinteressenStehenEntgegen : Wertung) : Wertung :=
+  if anordnungImSinnDesAbs1 = .nein then .nein
+  else if anordnungImSinnDesAbs1 = .ja && verkehrsinteressenStehenEntgegen = .nein then .ja else .offen
 
-example : anordnungGenehmigen .nein = .ja ∧ anordnungGenehmigen .ja = .offen ∧ anordnungGenehmigen .offen = .offen := by decide
+example : anordnungGenehmigen .ja .nein = .ja ∧ anordnungGenehmigen .ja .ja = .offen ∧ anordnungGenehmigen .ja .offen = .offen ∧
+    anordnungGenehmigen .nein .nein = .nein ∧ anordnungGenehmigen .offen .nein = .offen := by decide
 
 /-! ## Auskunft aus dem Register (§ 21c Abs 2) -/
 

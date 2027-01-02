@@ -15,7 +15,13 @@ Fahrgastrechte (Entschädigung bei Verspätung) regeln das EisbBFG und die Veror
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §22`, `§22a`, `§22b`, `§22c`, `§23`, `§24`, `§25`, `§26`, `§27` (VwGH, VfGH) und `EisbG §…` (OGH).
+
+* **Entschädigungsbedingungen** (VwGH 2013/03/0105, `ECLI:AT:VWGH:2013:2013030105.X01` und `X03`): Ein Ausschluss der Fahrpreisentschädigung bei höherer Gewalt ist mit Art 17 VO (EG) 1371/2007 nicht vereinbar; die Behörde kann Bedingungen für unwirksam erklären, ihren Inhalt aber nicht anordnen. Unionsrecht, nicht gerechnet.
+* **Genehmigung der Veräußerung** (OGH 10ObS283/90, `ECLI:AT:OGH0002:1990:RS0058025`, zum früheren § 26 Abs 3): Sie ist zu erteilen, wenn die Voraussetzungen vorliegen (`genehmigungErteilen`). VwGH 99/03/0302 (nur die Bahn oder Strecke als Ganzes, nicht Anlagen) ist zum früheren Wortlaut ergangen; § 25 nennt heute auch Teile.
+* **Parteistellung des Käufers** (VwGH 97/03/0180, `ECLI:AT:VWGH:1998:1997030180.X02`): Er ist im Genehmigungsverfahren Partei. Nicht gerechnet.
+
+Nicht übernommen: VwGH 2011/03/0077 (Vorlage an den EuGH), 0559/67 (Mitbenützung), 93/03/0023, 99/03/0301 (ohne Rechtssatz) und 1357/80 (Statistikfragebogen).
 
 ## Annahmen
 
@@ -142,7 +148,7 @@ def bekanntgabepflichtig (art : Bahnart) (personenverkehr eisenbahnunternehmen v
 
 example : bekanntgabepflichtig .hauptbahn true true false = true ∧ bekanntgabepflichtig .vernetzteNebenbahn true false true = true ∧
     bekanntgabepflichtig .strassenbahn true true true = false ∧ bekanntgabepflichtig .hauptbahn false true false = false ∧
-    bekanntgabepflichtig .hauptbahn true false false = false := by decide
+    bekanntgabepflichtig .hauptbahn true false false = false ∧ bekanntgabepflichtig .nichtVernetzteNebenbahn true true false = false := by decide
 
 /-- § 22b Abs 1: „vor deren Veröffentlichung“: am Tag vorher rechtzeitig, am selben Tag offen (keine Uhrzeit), danach nicht. -/
 def bekanntgabeVorher (bekanntgegeben veroeffentlicht : Datum) : Wertung :=
@@ -160,7 +166,7 @@ def feststellungInFrist (vorgelegt festgestelltAm : Datum) : Wertung :=
 
 /-- Am 70. Tag rechtzeitig, am 71. nicht (Vorlage am 1. März 2027, Fristende Montag 10. Mai). -/
 example : feststellungInFrist ⟨2027, 3, 1⟩ ⟨2027, 5, 10⟩ = .ja ∧ feststellungInFrist ⟨2027, 3, 1⟩ ⟨2027, 5, 11⟩ = .nein ∧
-    feststellungInFrist ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen := by decide +kernel
+    feststellungInFrist ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧ feststellungInFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 /-! ## Direkte Abfertigung (§ 23) -/
 
@@ -237,6 +243,6 @@ example : erleichterung .strassenbahn 22 .nein .nein = .ja ∧ erleichterung .ha
     erleichterung .anschlussbahn 28 .nein .nein = .offen ∧ erleichterung .anschlussbahn 30 .nein .nein = .ja ∧
     erleichterung .materialbahn 19 .ja .nein = .offen ∧ erleichterung .materialbahn 18 .nein .nein = .offen ∧
     erleichterung .vernetzteNebenbahn 26 .nein .nein = .ja ∧ erleichterung .vernetzteNebenbahn 27 .nein .nein = .offen ∧
-    erleichterung .vernetzteNebenbahn 25 .offen .nein = .offen := by decide
+    erleichterung .vernetzteNebenbahn 25 .offen .nein = .offen ∧ erleichterung .materialbahn 19 .nein .nein = .ja := by decide
 
 end AustrianLawLean.EisbG.Tarife
