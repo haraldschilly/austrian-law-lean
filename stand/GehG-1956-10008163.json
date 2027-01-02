@@ -317,6 +317,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/KrankenpflegeGehalt.lean",
         "AustrianLawLean/VBG/Krankenpflege.lean"
       ]
     },
@@ -330,6 +331,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/KrankenpflegeGehalt.lean",
         "AustrianLawLean/VBG/Krankenpflege.lean"
       ]
     },
@@ -358,6 +360,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean",
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
@@ -371,6 +374,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean",
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
@@ -438,6 +442,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean",
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
@@ -1948,6 +1953,318 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40274407",
+      "hash": "sha256:964e4d44b675f4a294d96d55fc329eb3109dc79ee791ab5224a22968eb4f046d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40274408",
+      "hash": "sha256:d12be328163f466d0bcf1195c34ae6a615348328b2240b2155dc93585e664fb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40274409",
+      "hash": "sha256:b92958759da204a0cd82d3cd4d6741e4989c23cd4389e0b638bfd5a0db155a4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40274410",
+      "hash": "sha256:5b02ad7e8e80dc9a3fb7c44addaa0ebc1a360357f17af56155bbb1d5101137d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40089009",
+      "hash": "sha256:c1c7756f7be08060acfe6c08b2298ea08b0bf153ffaba536dd48aa8143db819d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "90a",
+      "dokumentnummer": "NOR40265643",
+      "hash": "sha256:2645798f068259201b4eeb24555dd5abdf90b86b8920de37e3c9ff1e85c9c0ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40189545",
+      "hash": "sha256:944d4a0a72ae7d41b8abedb2f44380322276d26ce36fc92633032c312c00f241",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40189546",
+      "hash": "sha256:1c4d2bce4f44c287cfdcf424ccb20284bec7049b4e7432903e2c420209e53ddd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40274411",
+      "hash": "sha256:1fd1fdb1e5ce0628bcd57270bcf5be8148ad5641b614e36742160345e87b7e0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40274412",
+      "hash": "sha256:126af243ee221abdef44347dac407ada5b93aa1aa94a27213b7f164ca796d809",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40189542",
+      "hash": "sha256:d796860d848434ee4b72658b5219fb220240aebd9cc18d9c5aa9a8073aa00a01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40189543",
+      "hash": "sha256:cd9c6f97f6ddd383fc9414e4bcb1e45f0b082c75456e7d8c6b3790d3649a3c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40010738",
+      "hash": "sha256:6440d646ff709d2ce92d5c09c274faab4a5239a35f7d115a11479fe669de83f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40249947",
+      "hash": "sha256:f2ef98af458ce72df60d0bfc4025574c2eb785888e2c114e99427152a48a7627",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40189541",
+      "hash": "sha256:8345815de01f0e694ba297de192c63162f47240155c6c1c59d909f5de4e2aa41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "94a",
+      "dokumentnummer": "NOR40274340",
+      "hash": "sha256:ea22e5bede696ba5809055cee0fa2c9e260af24383ee336617f8eecbb92c3721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/MilitaerAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40185686",
+      "hash": "sha256:f9f4d0362c5f2d964626e432d42794afe669f214ca1476125cd8c640fa61be6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/PostBeamte.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40172421",
+      "hash": "sha256:ce485ed01d8c259c742e5e217551de3a9157568904e0febdf8c967dc1ec7f6cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/PostBeamte.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40172443",
+      "hash": "sha256:6687de759334d9f685a9e1254cc2021eb32d360d6a6f9c2b0a7ed27aafb55afe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/PostBeamte.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "105a",
+      "dokumentnummer": "NOR40047611",
+      "hash": "sha256:de4b95cf655836eeacbbf955603bff1aa857c80104ab2a80873d722f9c636b68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/PostBeamte.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40185687",
+      "hash": "sha256:20e1d2b2cd4e9aa723343be6066f7d6e4a36741923da8738372feeab7a5056bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/PostBeamte.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR12109236",
+      "hash": "sha256:5835711ae319b4c18bd1bafc4c3073016cb499ba2ab0323887f37c94c9e5e0b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/KrankenpflegeGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40274416",
+      "hash": "sha256:7a2a19575e6d470afc16cbe9f05510efab6d21b2665832a01bb00396c3d872e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/KrankenpflegeGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40274417",
+      "hash": "sha256:ec07f533ba4a74a23d1349f759cf0414f87d5eebee13279dcd3e89bad776f9c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/KrankenpflegeGehalt.lean"
       ]
     }
   ],
