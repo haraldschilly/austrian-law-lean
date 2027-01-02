@@ -251,7 +251,7 @@ def hoehererAnteil (versicherungPromille bankPromille : Nat) : Option Bool :=
 theorem bwg_verbund_entsteht :
     bildbar true true .ja = .ja ∧ bildbar false true .ja = .nein ∧ bildbar true false .ja = .nein ∧ bildbar true true .offen = .offen ∧
     entstanden true true true = .ja ∧ entstanden false true true = .nein ∧ entstanden true false true = .nein ∧
-    entstanden true true false = .nein ∧ bewilligungPflicht .ja = .ja ∧ bewilligungPflicht .nein = .offen ∧
+    entstanden true true false = .nein ∧ bewilligungPflicht .ja = .ja ∧ bewilligungPflicht .nein = .offen ∧ bewilligungPflicht .offen = .offen ∧
     allenZugestellt true = .ja ∧ allenZugestellt false = .offen ∧ bewilligungFingiert true = .ja ∧ bewilligungFingiert false = .offen := by
   decide
 
@@ -266,7 +266,7 @@ theorem bwg_verbund_frist :
 /-- **Austritt und Wirkungen.** -/
 theorem bwg_verbund_austritt :
     austrittZulaessig true true = .ja ∧ austrittZulaessig false true = .nein ∧ austrittZulaessig true false = .nein ∧
-    austrittBewilligen .ja = .ja ∧ austrittBewilligen .nein = .offen ∧ wegfallFeststellen true false = .ja ∧
+    austrittBewilligen .ja = .ja ∧ austrittBewilligen .nein = .offen ∧ austrittBewilligen .offen = .offen ∧ wegfallFeststellen true false = .ja ∧
     wegfallFeststellen false true = .ja ∧ wegfallFeststellen false false = .offen ∧ abs6Vorschrift false false = .offen ∧
     abs6Vorschrift true true = .ja ∧ abs6Vorschrift true false = .offen ∧ abs6Vorschrift false true = .offen ∧
     alsEinKreditinstitut true = .ja ∧ alsEinKreditinstitut false = .offen ∧ weisungsgebunden false true = .ja ∧
@@ -276,7 +276,7 @@ theorem bwg_verbund_austritt :
 /-- **Freistellungen und Finanzholding.** -/
 theorem bwg_verbund_freistellung :
     wirkt .institutsebene false = .nein ∧ wirkt .liquiditaetsuntergruppe true = .ja ∧ erteilen .institutsebene .ja = .ja ∧
-    erteilen .liquiditaetsuntergruppe .nein = .offen ∧ entziehen .institutsebene .ja = .ja ∧ entziehen .institutsebene .nein = .offen ∧
+    erteilen .liquiditaetsuntergruppe .nein = .offen ∧ erteilen .institutsebene .offen = .offen ∧ entziehen .institutsebene .ja = .ja ∧ entziehen .institutsebene .nein = .offen ∧ entziehen .institutsebene .offen = .offen ∧
     fkgAllein .ja true = .offen ∧ fkgAllein .nein true = .nein ∧ fkgAllein .ja false = .nein ∧
     hoehererAnteil 600 400 = some true ∧ hoehererAnteil 400 600 = some false ∧ hoehererAnteil 500 500 = none := by
   decide
