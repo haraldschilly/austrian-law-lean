@@ -134,7 +134,8 @@
       "dateien": [
         "AustrianLawLean/BWG/Ausnahmen.lean",
         "AustrianLawLean/BWG/Geltungsausnahme.lean",
-        "AustrianLawLean/BWG/PufferGeltung.lean"
+        "AustrianLawLean/BWG/PufferGeltung.lean",
+        "AustrianLawLean/BWG/SorgfaltGeltung.lean"
       ]
     },
     {
@@ -1072,6 +1073,266 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BWG/Ausschuettung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40281359",
+      "hash": "sha256:1f6ab0e85183bfc0cd3984f4a6eee2bdc9823a73f596fe52938afd15bd0b0fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Kreditinstitutsgruppe.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40234580",
+      "hash": "sha256:cc22da9314f7b369caaf99f1def1c6c25cb2af6791240786231a5b074ce38817",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbund.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40156203",
+      "hash": "sha256:160e53992006265d0afba84521a7726d0a0ef42bae1810cffdef7a6173ef0189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbund.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR40156204",
+      "hash": "sha256:9bd3bcdabab98d598f9bb1e55748af2522f488b3f50c245aa3475ffc8264de5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbund.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "NOR40234581",
+      "hash": "sha256:044378f782132a48deefaf2e044281034dd8c2a1f83bb55b5fcfc9db67c24335",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbund.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40198732",
+      "hash": "sha256:36825ff49c53abb5cfdbe8239880009c180ebd80aa83bed74fd700452a254efc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Ausschuesse.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39c",
+      "dokumentnummer": "NOR40198736",
+      "hash": "sha256:9a97cb4558f050a7a06f99996737fda820a9fff911ef51502f67873e1c3e793b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Ausschuesse.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39d",
+      "dokumentnummer": "NOR40281363",
+      "hash": "sha256:ec82d56532848e2cddee80ecf1a608151c269cd59cd583999cd8fb67dc4265ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Ausschuesse.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40268764",
+      "hash": "sha256:ee08610e41382ff05d79664d4a931e3ac11de665952b18acfb110756a4b8b70d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbraucher.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40278039",
+      "hash": "sha256:5ad43157cfc6d16abb84f464b489e5fe9fac588923062943913f507a9eb5ca91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbraucher.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40200732",
+      "hash": "sha256:59fc8b413f091197abeae0edc7b0f2aa1a50d94e9f8bfcc52125c6fa08d10a31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbraucher.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40214180",
+      "hash": "sha256:103f067706c20938fcc215daacb2554c7c657541d0ca614f20a58937cc5db275",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verbraucher.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40014743",
+      "hash": "sha256:90a036b6771e2741a35867797874772b1209f0c11a34825792a5daa5057ad01e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/JugendWertstellung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40200733",
+      "hash": "sha256:2ee2cf960c4500b2088d9c625589130181cdebd5e45731c114ded318ed4d4f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/JugendWertstellung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40174436",
+      "hash": "sha256:5da4e53603408ab888d5f64c77a194f07f89d1564661a8e68cef1a55d07f5391",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/JugendWertstellung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40281360",
+      "hash": "sha256:1d1d3e56800874eaa620db8f9d09bff254656c36c6a7876b07c6f89724815cbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Sorgfaltsorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40281361",
+      "hash": "sha256:a8fc7e1836489f95343b9a876d656c09dfd74bd9533cfb92b4937d405381d0e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Sorgfaltsorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39e",
+      "dokumentnummer": "NOR40189840",
+      "hash": "sha256:65f0669cef127d3d8e6735f90b0ca7161dcdcf906a9879b7e044cf1bba7b6c64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Sorgfaltsorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39f",
+      "dokumentnummer": "NOR40281401",
+      "hash": "sha256:b01160925c6084f4f8759ddbb6dabad395bf927cf7c98c96cd41b689bd43601f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Sorgfaltsorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "39b",
+      "dokumentnummer": "NOR40281362",
+      "hash": "sha256:09a6c3d9e3ba1fcc17b2f20bce26ef38b381720e02f77b34617b44b18f04df04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verguetung.lean"
       ]
     }
   ],
