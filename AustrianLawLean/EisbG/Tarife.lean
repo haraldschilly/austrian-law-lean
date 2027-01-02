@@ -134,6 +134,7 @@ theorem eisbg_strassenbahn_aushang :
     pflichten ⟨.anschlussbahn, true, false, true, false⟩ = [.bedingungenAufstellenUndAushaengen] ∧
     pflichten ⟨.anschlussbahn, false, false, false, false⟩ = [] ∧
     pflichten ⟨.nichtVernetzteNebenbahn, true, false, false, false⟩ = [.nachTarifUndFahrplan, .eisenbahnbefoerderungsrecht] ∧
+    pflichten ⟨.nichtVernetzteNebenbahn, true, false, false, true⟩ = pflichten ⟨.nichtVernetzteNebenbahn, true, false, false, false⟩ ∧
     pflichten ⟨.vernetzteNebenbahn, false, true, false, true⟩ = [.eisenbahnbefoerderungsrecht] := by decide
 
 /-- § 22 Abs 3 Satz 1: Das Infrastrukturunternehmen bietet den Zugang an und stellt die Infrastruktur zur Verfügung.
