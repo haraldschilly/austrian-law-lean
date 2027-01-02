@@ -174,7 +174,8 @@ def anteilLitE (tage monatsbetragZ1Oder2 : Nat) : Option (Nat × Nat) :=
 example : anteilLitE 8 3000 = some (2000, 2000) ∧ anteilLitE 10 3000 = some (2000, 2000) ∧ anteilLitE 7 3000 = some (1000, 1000) ∧
     anteilLitE 4 3001 = some (1000, 1001) ∧ anteilLitE 3 3000 = none ∧ anteilLitE 11 3000 = none ∧ anteilLitE 9 3001 = some (2000, 2001) := by decide
 
-/-- § 20b Abs 1: Anspruchsbeginn: der Tag der Abgabe der Erklärung bei der Dienstbehörde, frühestens der 1. Jänner 2008.
+/-- § 20b Abs 1: Anspruchsbeginn: der Tag der Abgabe der Erklärung bei der Dienstbehörde, frühestens der 1. Jänner 2008. Rückwirkend nach § 113i Abs 6 und 7 rechnet
+    das Modul `GehG.UebergangBezuege`.
     @key 10008163/p20b/abs1 -/
 def beginn (abgabe : Datum) : Datum := if Datum.lt abgabe ⟨2008, 1, 1⟩ then ⟨2008, 1, 1⟩ else abgabe
 

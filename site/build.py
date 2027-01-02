@@ -2049,12 +2049,14 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "EisenbahnVorhaben": 6,  # AustrianLawLean/Fragen/EisenbahnVorhaben.lean (Bahnbau, Zaun, Stilllegung, Unfallzeugen; §§ 19 bis 31e EisbG)
     "GehaltBeamteBezuege": 2,  # AustrianLawLean/Fragen/GehaltBeamteBezuege.lean
     "GehaltBeamteZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteZulagen.lean
     "GehaltBeamteExekutive": 2,  # AustrianLawLean/Fragen/GehaltBeamteExekutive.lean
     "GehaltBeamteNebengebuehren": 2,  # AustrianLawLean/Fragen/GehaltBeamteNebengebuehren.lean
     "GehaltBeamteLehreUndSchule": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehreUndSchule.lean
     "GehaltBeamteLehrerZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehrerZulagen.lean
+    "GehaltBeamteUebergang": 2,  # AustrianLawLean/Fragen/GehaltBeamteUebergang.lean
     "BankKonzession": 4,  # AustrianLawLean/Fragen/BankKonzession.lean (Bankgeschäft, Konzession, EU-Pass; §§ 1 bis 9 BWG)
     "BankBeteiligung": 4,  # AustrianLawLean/Fragen/BankBeteiligung.lean (Bankanteile, Verschmelzung, Versicherung; §§ 20 bis 21 BWG)
     "BankOrganeUndKapital": 4,  # AustrianLawLean/Fragen/BankOrganeUndKapital.lean (Organkredite, Aufsichtsrat, Dividende, Wohnkredit; §§ 23h bis 28b BWG)
@@ -2745,6 +2747,13 @@ FRAGEN_GRUPPE = {
     "Bedienstetenschutz": 6,  # AustrianLawLean/Fragen/Bedienstetenschutz.lean (Präventionszeit, Aufbewahrung, Bildschirmarbeit: OÖ und Salzburg)
     "RisikoaverseFinanzgebarung": 7,  # AustrianLawLean/Fragen/RisikoaverseFinanzgebarung.lean (Salzburg, NÖ, Burgenland)
     "UnfallfuersorgeWien": 2,  # AustrianLawLean/Fragen/UnfallfuersorgeWien.lean (Versehrtenrente der Wiener Beamten)
+    "VolksbefragungKaernten": 7,  # AustrianLawLean/Fragen/VolksbefragungKaernten.lean (K-VbefrG, Bauschbetrag-Verordnung)
+    "PetitionenWien": 7,  # AustrianLawLean/Fragen/PetitionenWien.lean (Wiener Petitionsgesetz)
+    "WrOelG": 3,  # AustrianLawLean/Fragen/WrOelG.lean (Wiener Ölfeuerungsgesetz: Lagerung im Freien, § 10, Übergang § 24)
+    "WienADG": 7,  # AustrianLawLean/Fragen/WienADG.lean (Wiener Antidiskriminierungsgesetz, Schadenersatz und Klage)
+    "WrFeuerpolG": 3,  # AustrianLawLean/Fragen/WrFeuerpolG.lean (WFPolG 2015: Kehr- und Überprüfungsfristen, Befund, Strafe)
+    "StmkLehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/StmkLehrerDiensthoheit.lean (Schulleitung, Musiklehrer)
+    "LandwirtschaftsschulenKrntOoe": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenKrntOoe.lean (Berufs- und Fachschulen)
 }
 
 

@@ -68,26 +68,26 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Stellen
 
-* @key 20000171/p4/abs1/satz1
-* @key 20000171/p4/abs1/satz2
-* @nicht-modelliert 20000171/p4/abs1/satz3: Nummer je Gebäudeteil mit eigenem Eingang: nicht gerechnet.
-* @key 20000171/p4/abs1/satz4
-* @nicht-modelliert 20000171/p4/abs2/satz1: Reihenfolge nach der Errichtung: keine Rechnung.
-* @nicht-modelliert 20000171/p4/abs2/satz2: Reihenfolge nach der Errichtung: keine Rechnung.
-* @nicht-modelliert 20000171/p4/abs3/satz1: Ausgangspunkt benannte Verkehrsfläche: wird von `seitenNummer` vorausgesetzt.
-* @key 20000171/p4/abs3/satz2
-* @nicht-modelliert 20000171/p4/abs3/satz3: Plätze und vorbehaltene Nummern: nicht gerechnet; Folge: dort passt `seitenNummer` nicht.
-* @nicht-modelliert 20000171/p4/abs3/satz4: Plätze und vorbehaltene Nummern: nicht gerechnet; Folge: dort passt `seitenNummer` nicht.
-* @nicht-modelliert 20000171/p4/abs4: Anderes System durch Verordnung: Ermessen der Gemeinde.
-* @nicht-modelliert 20000171/p4/abs5/satz1: Ziffern und Buchstabenzusatz: keine Rechnung.
-* @nicht-modelliert 20000171/p4/abs5/satz2: Ziffern und Buchstabenzusatz: keine Rechnung.
-* @nicht-modelliert 20000171/p4/abs6/satz1: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
-* @nicht-modelliert 20000171/p4/abs6/satz2: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
-* @nicht-modelliert 20000171/p4/abs6/satz3: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
-* @nicht-modelliert 20000171/p4/abs7/satz1: Verordnung der Gemeinde: Eingabe `verordnung`; ihr Inhalt (Art, Zeitpunkt) ist nicht gelesen.
-* @nicht-modelliert 20000171/p4/abs7/satz2: Verordnung der Gemeinde: Eingabe `verordnung`; ihr Inhalt (Art, Zeitpunkt) ist nicht gelesen.
-* @key 20000171/p4/abs8/satz1
-* @nicht-modelliert 20000171/p4/abs8/satz2: Planliche Darstellung unverzüglich auf Aufforderung: nicht gerechnet; Folge: dazu gibt es kein Ergebnis.
+* @key 20000171/p4@LTI40049604/abs1/satz1
+* @key 20000171/p4@LTI40049604/abs1/satz2
+* @nicht-modelliert 20000171/p4@LTI40049604/abs1/satz3: Nummer je Gebäudeteil mit eigenem Eingang: nicht gerechnet.
+* @key 20000171/p4@LTI40049604/abs1/satz4
+* @nicht-modelliert 20000171/p4@LTI40049604/abs2/satz1: Reihenfolge nach der Errichtung: keine Rechnung.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs2/satz2: Reihenfolge nach der Errichtung: keine Rechnung.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs3/satz1: Ausgangspunkt benannte Verkehrsfläche: wird von `seitenNummer` vorausgesetzt.
+* @key 20000171/p4@LTI40049604/abs3/satz2
+* @nicht-modelliert 20000171/p4@LTI40049604/abs3/satz3: Plätze und vorbehaltene Nummern: nicht gerechnet; Folge: dort passt `seitenNummer` nicht.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs3/satz4: Plätze und vorbehaltene Nummern: nicht gerechnet; Folge: dort passt `seitenNummer` nicht.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs4: Anderes System durch Verordnung: Ermessen der Gemeinde.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs5/satz1: Ziffern und Buchstabenzusatz: keine Rechnung.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs5/satz2: Ziffern und Buchstabenzusatz: keine Rechnung.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs6/satz1: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs6/satz2: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs6/satz3: Umnummerierung: Ermessen und Erforderlichkeit, nicht gerechnet.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs7/satz1: Verordnung der Gemeinde: Eingabe `verordnung`; ihr Inhalt (Art, Zeitpunkt) ist nicht gelesen.
+* @nicht-modelliert 20000171/p4@LTI40049604/abs7/satz2: Verordnung der Gemeinde: Eingabe `verordnung`; ihr Inhalt (Art, Zeitpunkt) ist nicht gelesen.
+* @key 20000171/p4@LTI40049604/abs8/satz1
+* @nicht-modelliert 20000171/p4@LTI40049604/abs8/satz2: Planliche Darstellung unverzüglich auf Aufforderung: nicht gerechnet; Folge: dazu gibt es kein Ergebnis.
 * @nicht-modelliert 20000171/p5/abs1: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
 * @nicht-modelliert 20000171/p5/abs2/satz1: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.
 * @nicht-modelliert 20000171/p5/abs2/satz2: Anbringung, Inhalt und Duldung der Nummernschilder: ohne Frist und Zahl gerechnet.

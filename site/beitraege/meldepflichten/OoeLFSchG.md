@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie beschäftigen in Oberösterreich einen Lehrling, der in der Land- und Forstwirtschaft berufsschulpflichtig ist, und die Beschäftigung beginnt oder endet. | Schulbehörde | Pflicht: binnen zwei Wochen. | Lehrberechtigte | [§ 8 Abs 3 Oö. LFSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40023584/LOO40023584.html) · [Modell](AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean) |

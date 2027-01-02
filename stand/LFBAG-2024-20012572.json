@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20012572",
+  "indizes": [
+    "71 Land- und forstwirtschaftliche Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "LFBAG 2024",
+      "gesetzesnummer": "20012572",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40261402",
+      "hash": "sha256:35e89f5240b0aa2fa962f4bd69f89aac15868ad714a5252ca0b7b630830f01f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "notiz": "nur Abs 1 verwendet",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Berufsschulpflicht.lean"
+      ]
+    }
+  ]
+}

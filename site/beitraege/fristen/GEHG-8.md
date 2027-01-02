@@ -1,0 +1,2 @@
+## Arbeit
+| Beamtinnen und Beamte des Bundes: das Pendlerpauschale beim Arbeitgeber erklären oder den Einkommensteuerbescheid vorlegen, damit der Fahrtkostenzuschuss rückwirkend gebührt (frühestens ab 2013) | 2 Jahre | Ende des Jahres, in dem die Voraussetzungen vorlagen | nicht sicher, früher handeln | Keine Rückwirkung (bei Erklärung gilt der Tag der Abgabe) | [§ 113i GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172424/NOR40172424.html) · [Modell](AustrianLawLean/GehG/UebergangBezuege.lean) |
