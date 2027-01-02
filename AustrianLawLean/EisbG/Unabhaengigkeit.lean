@@ -24,6 +24,7 @@ Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `E
 ## Annahmen
 
 * Die Pflichten, von denen § 54a ausnimmt, werden mit `ausgenommen` und dem Profil der Bahn geprüft; ohne Profil (`ohneAusnahme`) gelten alle.
+* Ist eine Bestimmung nach § 54a ausgenommen, heißt „zulässig“, „erfüllt“ oder „in Ordnung“ nur, dass sie nicht entgegensteht; andere Regeln (Gesellschafts-, Beihilfen-, Steuerrecht) sind nicht geprüft.
 * Die Monatsfristen nach § 55b Abs 4, § 55g Abs 4 und § 55i sind Fristen für Handlungen: Fällt der letzte Tag auf einen freien Tag, ist der nächste Werktag offen.
 * Der Wortlaut „zu nicht zu Marktsätzen“ in § 55f Abs 3 wird als „nicht zu Marktsätzen“ gelesen (offenbar ein Schreibfehler).
 * § 55a, § 55e Abs 4 und § 55h Abs 1 gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14).
@@ -74,10 +75,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
-open EisbG.Zugangsausnahmen (Bestimmung Profil ausgenommen)
+open EisbG.Zugangsausnahmen (Bestimmung Profil Rolle ausgenommen)
 
-/-- Gilt eine Pflicht, von der § 54a ausnehmen kann, für dieses Profil? -/
-def gilt (p : Profil) (b : Bestimmung) : Bool := !ausgenommen p b
+/-- Gilt eine Pflicht, von der § 54a ausnehmen kann, für dieses Profil? § 55 Abs 2 bis 5 wird aus der Rolle des Verkehrsunternehmens gefragt (§ 54a Abs 1), alles andere aus der des Infrastrukturunternehmens. -/
+def gilt (p : Profil) (b : Bestimmung) : Bool := !ausgenommen p (if b = .s55Abs2bis5 then .verkehr else .infrastruktur) b
 
 /-! ## Trennungsmaßnahmen (§ 55) -/
 
@@ -154,8 +155,8 @@ structure Finanzierungsvertrag where
     * @key 10011302/p55b/abs1/satz1
     * @key 10011302/p55b/abs1/satz2
     * @key 10011302/p55b/abs1/satz3 -/
-def finanzierungsvertragEntspricht (v : Finanzierungsvertrag) : Bool :=
-  v.anhangVInhalte && v.kostenanreize && decide (5 ≤ v.laufzeitJahre) && v.bedingungenImVoraus
+def finanzierungsvertragEntspricht (p : Profil) (v : Finanzierungsvertrag) : Bool :=
+  !gilt p .s55b || (v.anhangVInhalte && v.kostenanreize && decide (5 ≤ v.laufzeitJahre) && v.bedingungenImVoraus)
 
 /-- § 55b Abs 2, 6 und 7: Pflichten des Infrastrukturunternehmens. -/
 inductive Vertragspflicht where
@@ -177,28 +178,35 @@ def vertragspflichten (p : Profil) (vertragAbgeschlossen : Bool) : List Vertrags
 /-- § 55b Abs 3: Hat die Behörde vor Abschluss Gelegenheit zur Information und Äußerung gegeben (Inhalt im Internet, angemessene Frist)?
     * @key 10011302/p55b/abs3/satz1
     * @key 10011302/p55b/abs3/satz2 -/
-def anhoerungVorAbschluss (inhaltImInternet fristFestgelegt aeusserungMoeglich : Bool) : Bool := inhaltImInternet && fristFestgelegt && aeusserungMoeglich
+def anhoerungVorAbschluss (p : Profil) (inhaltImInternet fristFestgelegt aeusserungMoeglich : Bool) : Bool :=
+  !gilt p .s55b || (inhaltImInternet && fristFestgelegt && aeusserungMoeglich)
 
 /-- § 55b Abs 4: Wurde der Vertrag binnen eines Monats nach Abschluss auf der Internetseite veröffentlicht (und während der Laufzeit)?
     * @key 10011302/p55b/abs4 -/
-def vertragRechtzeitigVeroeffentlicht (abschluss veroeffentlicht : Datum) (ganzeLaufzeit : Bool) : Wertung :=
-  if !ganzeLaufzeit then .nein
+def vertragRechtzeitigVeroeffentlicht (p : Profil) (abschluss veroeffentlicht : Datum) (ganzeLaufzeit : Bool) : Wertung :=
+  if !gilt p .s55b then .ja
+  else if !ganzeLaufzeit then .nein
   else if Datum.lt veroeffentlicht abschluss then .offen
   else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate abschluss 1) veroeffentlicht
 
-example : finanzierungsvertragEntspricht ⟨true, true, 5, true⟩ = true ∧ finanzierungsvertragEntspricht ⟨true, true, 4, true⟩ = false ∧
-    finanzierungsvertragEntspricht ⟨false, true, 5, true⟩ = false ∧ finanzierungsvertragEntspricht ⟨true, false, 5, true⟩ = false ∧
-    finanzierungsvertragEntspricht ⟨true, true, 5, false⟩ = false ∧ vertragspflichten EisbG.Zugangsausnahmen.ohneAusnahme true = [.kohaerenz, .anlagenverzeichnis, .kostenzurechnung] ∧
+example : finanzierungsvertragEntspricht EisbG.Zugangsausnahmen.ohneAusnahme ⟨true, true, 5, true⟩ = true ∧ finanzierungsvertragEntspricht EisbG.Zugangsausnahmen.ohneAusnahme ⟨true, true, 4, true⟩ = false ∧
+    finanzierungsvertragEntspricht EisbG.Zugangsausnahmen.ohneAusnahme ⟨false, true, 5, true⟩ = false ∧ finanzierungsvertragEntspricht EisbG.Zugangsausnahmen.ohneAusnahme ⟨true, false, 5, true⟩ = false ∧
+    finanzierungsvertragEntspricht EisbG.Zugangsausnahmen.ohneAusnahme ⟨true, true, 5, false⟩ = false ∧ vertragspflichten EisbG.Zugangsausnahmen.ohneAusnahme true = [.kohaerenz, .anlagenverzeichnis, .kostenzurechnung] ∧
     vertragspflichten EisbG.Zugangsausnahmen.ohneAusnahme false = [.anlagenverzeichnis, .kostenzurechnung] ∧
     vertragspflichten { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } true = [] ∧
-    anhoerungVorAbschluss true true true = true ∧ anhoerungVorAbschluss false true true = false ∧ anhoerungVorAbschluss true false true = false ∧
-    anhoerungVorAbschluss true true false = false := by decide
+    anhoerungVorAbschluss EisbG.Zugangsausnahmen.ohneAusnahme true true true = true ∧ anhoerungVorAbschluss EisbG.Zugangsausnahmen.ohneAusnahme false true true = false ∧ anhoerungVorAbschluss EisbG.Zugangsausnahmen.ohneAusnahme true false true = false ∧
+    anhoerungVorAbschluss EisbG.Zugangsausnahmen.ohneAusnahme true true false = false := by decide
 
-example : vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ true = .ja ∧ vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ true = .nein ∧
-    vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ false = .nein ∧ vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ true = .offen := by decide +kernel
+example : vertragRechtzeitigVeroeffentlicht EisbG.Zugangsausnahmen.ohneAusnahme ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ true = .ja ∧ vertragRechtzeitigVeroeffentlicht EisbG.Zugangsausnahmen.ohneAusnahme ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ true = .nein ∧
+    vertragRechtzeitigVeroeffentlicht EisbG.Zugangsausnahmen.ohneAusnahme ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ false = .nein ∧ vertragRechtzeitigVeroeffentlicht EisbG.Zugangsausnahmen.ohneAusnahme ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ true = .offen := by decide +kernel
+
+/-- Für eine nach § 54a Abs 2 ausgenommene Nebenbahn steht § 55b nicht entgegen. -/
+example : finanzierungsvertragEntspricht { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } ⟨false, false, 1, false⟩ = true ∧
+    anhoerungVorAbschluss { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } false false false = true ∧
+    vertragRechtzeitigVeroeffentlicht { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ false = .ja := by decide +kernel
 
 /-- Veröffentlichung am Tag des Abschlusses ist rechtzeitig. -/
-example : vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = .ja := by decide +kernel
+example : vertragRechtzeitigVeroeffentlicht EisbG.Zugangsausnahmen.ohneAusnahme ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = .ja := by decide +kernel
 
 /-! ## Unabhängigkeit (§§ 55c, 55d, 55e) -/
 
@@ -248,20 +256,24 @@ theorem eisbg_vorstand_unvereinbar :
     unvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .vorstandBeider = true ∧
     unvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .aufsichtsratMutterUndInfrastrukturvorstand = false := by decide
 
-/-- § 55c Abs 5: Leistungsbezogene Vergütungen von anderen Einheiten und Boni, die im Wesentlichen an der Leistung einzelner Verkehrsunternehmen hängen, sind Vorstand und Entscheidungsträgern eines vertikal integrierten Unternehmens verboten.
+/-- § 55c Abs 5: Leistungsbezogene Vergütungen von anderen Einheiten und Boni, die im Wesentlichen an der Leistung einzelner Verkehrsunternehmen hängen, sind Vorstand und Entscheidungsträgern in einem vertikal integrierten Unternehmen verboten; außerhalb eines solchen sagt Abs 5 nichts.
     * @key 10011302/p55c/abs5 -/
-def verguetungZulaessig (p : Profil) (leistungsbezogenVonAndererEinheit bonusAnEinzelnesVerkehrsunternehmen : Bool) : Bool :=
-  !gilt p .s55c || (!leistungsbezogenVonAndererEinheit && !bonusAnEinzelnesVerkehrsunternehmen)
+def verguetungZulaessig (p : Profil) (vertikalIntegriert leistungsbezogenVonAndererEinheit bonusAnEinzelnesVerkehrsunternehmen : Bool) : Bool :=
+  !gilt p .s55c || !vertikalIntegriert || (!leistungsbezogenVonAndererEinheit && !bonusAnEinzelnesVerkehrsunternehmen)
 
-/-- § 54a Abs 5 Satz 2: Bei ausgelagerten Funktionen gelten § 55c Abs 4 Z 1 und Abs 5 sinngemäß für die Bereichsleiter.
+/-- § 54a Abs 5 Satz 2: Bei ausgelagerten Funktionen gelten § 55c Abs 4 Z 1 und Abs 5 sinngemäß für die Bereichsleiter. Ist § 55c insgesamt ausgenommen, gilt auch das nicht (Lesart).
     * @key 10011302/p54a/abs5/satz2 -/
-def bereichsleiterUnvereinbar (p : Profil) (leitetBeideBereiche : Bool) : Bool := p.zuweisungUndEntgeltUebertragen && leitetBeideBereiche
+def bereichsleiterUnvereinbar (p : Profil) (leitetBeideBereiche : Bool) : Bool := p.zuweisungUndEntgeltUebertragen && gilt p .s55c && leitetBeideBereiche
 
-/-- § 55c Abs 6: Bei gemeinsamen Informationssystemen ist der Zugang zu sensiblen Informationen auf befugtes Personal beschränkt, und sie dürfen nicht an andere Einheiten gehen.
+/-- § 54a Abs 5 Satz 2 mit § 55c Abs 5: Darf der Bereichsleiter diese Vergütung erhalten? -/
+def bereichsleiterVerguetungZulaessig (p : Profil) (leistungsbezogenVonAndererEinheit bonusAnEinzelnesVerkehrsunternehmen : Bool) : Bool :=
+  !p.zuweisungUndEntgeltUebertragen || verguetungZulaessig p true leistungsbezogenVonAndererEinheit bonusAnEinzelnesVerkehrsunternehmen
+
+/-- § 55c Abs 6: Nur in einem vertikal integrierten Unternehmen. Bei gemeinsamen Informationssystemen ist der Zugang zu sensiblen Informationen auf befugtes Personal beschränkt (Satz 1), und sie dürfen nicht an andere Einheiten gehen (Satz 2).
     * @key 10011302/p55c/abs6/satz1
     * @key 10011302/p55c/abs6/satz2 -/
-def sensibleInformationZulaessig (p : Profil) (befugtesPersonal weitergabeAnAndereEinheit : Bool) : Bool :=
-  !gilt p .s55c || (befugtesPersonal && !weitergabeAnAndereEinheit)
+def sensibleInformationZulaessig (p : Profil) (vertikalIntegriert gemeinsameSysteme befugtesPersonal weitergabeAnAndereEinheit : Bool) : Bool :=
+  !gilt p .s55c || !vertikalIntegriert || ((!gemeinsameSysteme || befugtesPersonal) && !weitergabeAnAndereEinheit)
 
 example : organisationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .ja = .nein ∧ organisationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .offen = .offen ∧
     organisationZulaessig { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .ja = .ja ∧
@@ -269,10 +281,20 @@ example : organisationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .ja = .nein 
     handelnInOrdnung { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .nein .ja = .ja ∧
     rechtlicheTrennungErfuellt EisbG.Zugangsausnahmen.ohneAusnahme false = false ∧ rechtlicheTrennungErfuellt EisbG.Zugangsausnahmen.ohneAusnahme true = true ∧
     rechtlicheTrennungErfuellt { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } false = true ∧
-    verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme false false = true ∧ verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true false = false ∧
-    verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme false true = false ∧ bereichsleiterUnvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } true = true ∧
-    bereichsleiterUnvereinbar EisbG.Zugangsausnahmen.ohneAusnahme true = false ∧ sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true false = true ∧
-    sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme false false = false ∧ sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true true = false := by decide
+    verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true false false = true ∧ verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true true false = false ∧
+    verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true false true = false ∧ bereichsleiterUnvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } true = true ∧
+    bereichsleiterUnvereinbar EisbG.Zugangsausnahmen.ohneAusnahme true = false ∧ sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true true true false = true ∧
+    sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true true false false = false ∧ sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true true true true = false := by decide
+
+/-- Vergütung und Informationszugang sind nur im vertikal integrierten Unternehmen beschränkt, der Zugang nur bei gemeinsamen Systemen. -/
+example : verguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme false true true = true ∧ sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme false true false true = true ∧
+    sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true false false false = true ∧ sensibleInformationZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true false false true = false ∧
+    bereichsleiterUnvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } false = false ∧
+    bereichsleiterUnvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true, nebenbahn := .nurStadtVorortPersonen } true = false ∧
+    bereichsleiterVerguetungZulaessig { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } true false = false ∧
+    bereichsleiterVerguetungZulaessig { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } false true = false ∧
+    bereichsleiterVerguetungZulaessig { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } false false = true ∧
+    bereichsleiterVerguetungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme true true = true := by decide
 
 /-- § 55d Abs 1: Die wesentlichen Funktionen des Infrastrukturunternehmens.
     * @key 10011302/p55d/abs1 -/
@@ -298,7 +320,7 @@ inductive Managementmangel where
   | unparteilichkeit
   /-- Abs 2: bei Störungen kein umfassender und rechtzeitiger Informationszugang, oder weiterer Zugang nicht transparent und diskriminierungsfrei. -/
   | stoerungsinformation
-  /-- Abs 3: bei größeren Arbeiten die Fahrwegkapazitätsberechtigten nicht konsultiert. -/
+  /-- Abs 3: bei langfristiger Planung größerer Arbeiten die Fahrwegkapazitätsberechtigten nicht konsultiert oder ihren Anliegen nicht im bestmöglichen Umfang Rechnung getragen. -/
   | konsultation
   /-- Abs 5: Planung der Instandhaltung nicht diskriminierungsfrei. -/
   | instandhaltungsplanung
@@ -310,23 +332,34 @@ inductive Managementmangel where
     * @key 10011302/p55e/abs2/satz2
     * @key 10011302/p55e/abs3
     * @key 10011302/p55e/abs5 -/
-def managementmaengel (p : Profil) (unparteiisch stoerungsinformationUmfassend groessereArbeitenKonsultiert planungDiskriminierungsfrei : Bool) : List Managementmangel :=
+def managementmaengel (p : Profil) (unparteiisch stoerungsinformationUmfassend groessereArbeitenGeplant konsultiertUndBeruecksichtigt planungDiskriminierungsfrei : Bool) : List Managementmangel :=
   if gilt p .s55e then
     (if unparteiisch then [] else [.unparteilichkeit]) ++ (if stoerungsinformationUmfassend then [] else [.stoerungsinformation]) ++
-    (if groessereArbeitenKonsultiert then [] else [.konsultation]) ++ (if planungDiskriminierungsfrei then [] else [.instandhaltungsplanung])
+    (if !groessereArbeitenGeplant || konsultiertUndBeruecksichtigt then [] else [.konsultation]) ++ (if planungDiskriminierungsfrei then [] else [.instandhaltungsplanung])
   else []
+
+/-- Die Begriffe des § 55e Abs 4. -/
+inductive Arbeitsart where
+  /-- Erhaltung des Zustandes und der Kapazität der bestehenden Infrastruktur. -/
+  | instandhaltung
+  /-- Umfangreicher Austausch bestehender Infrastruktur, der die Gesamtleistung nicht verändert. -/
+  | erneuerung
+  /-- Weder noch, etwa ein Ausbau. -/
+  | keineVonBeiden
+  deriving DecidableEq, Repr
 
 /-- Welche Art Arbeit nach § 55e Abs 4.
     * @key 10011302/p55e/abs4 -/
-def arbeitsart (aendertGesamtleistung umfangreicherAustausch erhaeltZustandUndKapazitaet : Bool) : Option Bool :=
-  if erhaeltZustandUndKapazitaet && !umfangreicherAustausch then some true
-  else if umfangreicherAustausch && !aendertGesamtleistung then some false
-  else none
+def arbeitsart (aendertGesamtleistung umfangreicherAustausch erhaeltZustandUndKapazitaet : Bool) : Arbeitsart :=
+  if erhaeltZustandUndKapazitaet && !umfangreicherAustausch then .instandhaltung
+  else if umfangreicherAustausch && !aendertGesamtleistung then .erneuerung
+  else .keineVonBeiden
 
-example : managementmaengel EisbG.Zugangsausnahmen.ohneAusnahme true true true true = [] ∧
-    managementmaengel EisbG.Zugangsausnahmen.ohneAusnahme false false false false = [.unparteilichkeit, .stoerungsinformation, .konsultation, .instandhaltungsplanung] ∧
-    managementmaengel { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } false false false false = [] ∧
-    arbeitsart false false true = some true ∧ arbeitsart false true false = some false ∧ arbeitsart true true false = none ∧ arbeitsart false false false = none := by decide
+example : managementmaengel EisbG.Zugangsausnahmen.ohneAusnahme true true true true true = [] ∧ managementmaengel EisbG.Zugangsausnahmen.ohneAusnahme true true false false true = [] ∧
+    managementmaengel EisbG.Zugangsausnahmen.ohneAusnahme false false true false false = [.unparteilichkeit, .stoerungsinformation, .konsultation, .instandhaltungsplanung] ∧
+    managementmaengel { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } false false true false false = [] ∧
+    arbeitsart false false true = .instandhaltung ∧ arbeitsart false true false = .erneuerung ∧ arbeitsart true true false = .keineVonBeiden ∧
+    arbeitsart false false false = .keineVonBeiden ∧ arbeitsart false true true = .erneuerung := by decide
 
 /-! ## Finanzielle Transparenz (§ 55f) -/
 
@@ -381,11 +414,11 @@ theorem eisbg_darlehensverbot (m : Bool) :
 /-- § 55f Abs 3 Schlussteil: Altdarlehen vor dem 24. Dezember 2016 zwischen rechtlichen Einheiten sind sofort fällig, wenn sie nicht zu Marktsätzen abgeschlossen wurden oder nicht bedient werden (Satz 1); nicht ausgezahlte dürfen nicht mehr ausgezahlt werden (Satz 2).
     * @key 10011302/p55f/abs3/s1/satz1
     * @key 10011302/p55f/abs3/s1/satz2 -/
-def altdarlehenSofortFaellig (gewaehrt : Datum) (zuMarktsaetzen wirdBedient : Bool) : Bool :=
-  Datum.lt gewaehrt ⟨2016, 12, 24⟩ && (!zuMarktsaetzen || !wirdBedient)
+def altdarlehenSofortFaellig (p : Profil) (gewaehrt : Datum) (zuMarktsaetzen wirdBedient : Bool) : Bool :=
+  gilt p .s55f && Datum.lt gewaehrt ⟨2016, 12, 24⟩ && (!zuMarktsaetzen || !wirdBedient)
 
-/-- Darf ein nicht ausgezahltes Altdarlehen noch ausgezahlt werden? -/
-def altdarlehenAuszahlbar (gewaehrt : Datum) : Bool := !Datum.lt gewaehrt ⟨2016, 12, 24⟩
+/-- Darf ein nicht ausgezahltes Darlehen zwischen rechtlichen Einheiten noch ausgezahlt werden? `true` heißt: Der Schlussteil des Abs 3 steht nicht entgegen; das Verbot des Abs 2 und die Marktbedingungen prüft `darlehenZulaessig`. -/
+def altdarlehenAuszahlbar (p : Profil) (gewaehrt : Datum) : Bool := !gilt p .s55f || !Datum.lt gewaehrt ⟨2016, 12, 24⟩
 
 example : einnahmenVerwendungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .eigeneTaetigkeit = true ∧ einnahmenVerwendungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme (.dividende false) = true ∧
     einnahmenVerwendungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme (.dividende true) = false ∧ einnahmenVerwendungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .andere = false ∧
@@ -393,8 +426,10 @@ example : einnahmenVerwendungZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .eige
     darlehenZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .andereEinheiten true = true ∧ darlehenZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .andereEinheiten false = false ∧
     darlehenZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .andereBereiche true = true ∧ darlehenZulaessig EisbG.Zugangsausnahmen.ohneAusnahme .andereBereiche false = false := by decide
 
-example : altdarlehenSofortFaellig ⟨2016, 12, 23⟩ false true = true ∧ altdarlehenSofortFaellig ⟨2016, 12, 23⟩ true false = true ∧ altdarlehenSofortFaellig ⟨2016, 12, 23⟩ true true = false ∧
-    altdarlehenSofortFaellig ⟨2016, 12, 24⟩ false false = false ∧ altdarlehenAuszahlbar ⟨2016, 12, 23⟩ = false ∧ altdarlehenAuszahlbar ⟨2016, 12, 24⟩ = true := by decide
+example : altdarlehenSofortFaellig EisbG.Zugangsausnahmen.ohneAusnahme ⟨2016, 12, 23⟩ false true = true ∧ altdarlehenSofortFaellig EisbG.Zugangsausnahmen.ohneAusnahme ⟨2016, 12, 23⟩ true false = true ∧ altdarlehenSofortFaellig EisbG.Zugangsausnahmen.ohneAusnahme ⟨2016, 12, 23⟩ true true = false ∧
+    altdarlehenSofortFaellig EisbG.Zugangsausnahmen.ohneAusnahme ⟨2016, 12, 24⟩ false false = false ∧ altdarlehenAuszahlbar EisbG.Zugangsausnahmen.ohneAusnahme ⟨2016, 12, 23⟩ = false ∧ altdarlehenAuszahlbar EisbG.Zugangsausnahmen.ohneAusnahme ⟨2016, 12, 24⟩ = true ∧
+    altdarlehenSofortFaellig { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } ⟨2016, 12, 23⟩ false false = false ∧
+    altdarlehenAuszahlbar { EisbG.Zugangsausnahmen.ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } ⟨2016, 12, 23⟩ = true := by decide
 
 /-- § 55f Abs 4 und 5: Dienstleistungen anderer Einheiten oder Bereiche. Vertrag (Abs 4) oder Schriftform samt Entgelt (Abs 5) und Entgelt nach Kosten plus Gewinnspanne oder Marktpreisen.
     * @key 10011302/p55f/abs4/satz1
@@ -454,11 +489,22 @@ def arbeitenAuslagerbar (interessenkonflikt geheimnisGewahrt schriftlich : Bool)
   else if a.istVerkehrsunternehmen || a.kontrolliertVerkehrsunternehmen || a.wirdVonVerkehrsunternehmenKontrolliert then .ja
   else .offen
 
+/-- Was nach einer Auslagerung gilt. -/
+structure Auslagerungsfolgen where
+  /-- Satz 1: Dem Vertrag fehlt eine ausreichende Aufsichtsbefugnis. -/
+  vertragMangelhaft : Bool
+  /-- Satz 2: Das Infrastrukturunternehmen haftet für den verschuldeten Schaden. -/
+  haftetFuerSchaden : Bool
+  /-- Satz 3: Es bleibt nach außen für seine Zuständigkeiten nach § 18 Abs 1 verantwortlich. -/
+  nachAussenVerantwortlich : Bool
+  deriving DecidableEq, Repr
+
 /-- § 55g Abs 3: Aufsichtsbefugnis im Vertrag (Satz 1), Haftung des Infrastrukturunternehmens für verschuldete Schäden seiner Vertragspartner (Satz 2), endgültige Verantwortung nach außen (Satz 3).
     * @key 10011302/p55g/abs3/satz1
     * @key 10011302/p55g/abs3/satz2
     * @key 10011302/p55g/abs3/satz3 -/
-def unternehmenHaftet (schadenBeiAuslagerungVerschuldet : Bool) : Bool × Bool := (schadenBeiAuslagerungVerschuldet, true)
+def auslagerungsfolgen (ausreichendeAufsichtsbefugnis schadenVomVertragspartnerVerschuldet : Bool) : Auslagerungsfolgen :=
+  ⟨!ausreichendeAufsichtsbefugnis, schadenVomVertragspartnerVerschuldet, true⟩
 
 /-- § 55g Abs 4: Verträge nach Abs 1 und 2 sind binnen eines Monats nach Abschluss der Schienen-Control Kommission vorzulegen. Ebenso Kooperationsvereinbarungen nach § 55i.
     * @key 10011302/p55g/abs4
@@ -473,7 +519,7 @@ example : funktionenAuslagerbar false true true true ⟨false, false, false⟩ =
     arbeitenAuslagerbar false true true ⟨true, false, false⟩ = .ja ∧ arbeitenAuslagerbar false true true ⟨false, true, false⟩ = .ja ∧
     arbeitenAuslagerbar false true true ⟨false, false, true⟩ = .ja ∧ arbeitenAuslagerbar false true true ⟨false, false, false⟩ = .offen ∧
     arbeitenAuslagerbar true true true ⟨true, false, false⟩ = .nein ∧ arbeitenAuslagerbar false false true ⟨true, false, false⟩ = .nein ∧
-    arbeitenAuslagerbar false true false ⟨true, false, false⟩ = .nein ∧ unternehmenHaftet true = (true, true) ∧ unternehmenHaftet false = (false, true) := by decide
+    arbeitenAuslagerbar false true false ⟨true, false, false⟩ = .nein ∧ auslagerungsfolgen true true = ⟨false, true, true⟩ ∧ auslagerungsfolgen false false = ⟨true, false, true⟩ := by decide
 
 example : vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
     vorlageRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
@@ -493,10 +539,18 @@ def mehrereUnternehmenZulaessig (schriftlicherKooperationsvertrag alleGenuegen55
 def istPpp (verbindlich mitOeffentlicherStelle anderesAlsHauptunternehmen bauOderFinanzierungOderBetrieb befristet : Bool) : Bool :=
   verbindlich && mitOeffentlicherStelle && anderesAlsHauptunternehmen && bauOderFinanzierungOderBetrieb && befristet
 
+/-- Ergebnis der Prüfung einer Kooperationsvereinbarung nach § 55i. -/
+structure Kooperationspruefung where
+  /-- Satz 1: diskriminierungsfrei abgeschlossen. -/
+  abschlussGesetzmaessig : Wertung
+  /-- Satz 2: Die Kommission hat zur Beendigung zu raten. -/
+  beendigungAnzuraten : Wertung
+  deriving DecidableEq, Repr
+
 /-- § 55i Satz 1 und 2: Kooperationsvereinbarungen mit Verkehrsunternehmen sind diskriminierungsfrei abzuschließen; in begründeten Fällen hat die Kommission zur Beendigung zu raten.
     * @key 10011302/p55i/t1/satz1
     * @key 10011302/p55i/t1/satz2 -/
-def beendigungAnzuraten (begruendeterFall : Wertung) : Wertung := oder begruendeterFall .nein
+def kooperationspruefung (diskriminierungsfrei begruendeterFall : Wertung) : Kooperationspruefung := ⟨diskriminierungsfrei, begruendeterFall⟩
 
 /-- § 55j Abs 1: Das Haupteisenbahninfrastrukturunternehmen hat einmal pro Jahr mit den Fahrwegkapazitätsberechtigten zu koordinieren.
     * @key 10011302/p55j/abs1/satz1 -/
@@ -511,7 +565,7 @@ def koordinierungspflichtenErfuellt (kommissionEingeladen leitfadenNachKonsultat
 
 example : mehrereUnternehmenZulaessig true true = true ∧ mehrereUnternehmenZulaessig false true = false ∧ mehrereUnternehmenZulaessig true false = false ∧
     istPpp true true true true true = true ∧ istPpp false true true true true = false ∧ istPpp true false true true true = false ∧ istPpp true true false true true = false ∧
-    istPpp true true true false true = false ∧ istPpp true true true true false = false ∧ beendigungAnzuraten .ja = .ja ∧ beendigungAnzuraten .nein = .nein ∧
+    istPpp true true true false true = false ∧ istPpp true true true true false = false ∧ kooperationspruefung .ja .nein = ⟨.ja, .nein⟩ ∧ kooperationspruefung .nein .ja = ⟨.nein, .ja⟩ ∧
     koordinierungErfuellt 1 = true ∧ koordinierungErfuellt 0 = false ∧ koordinierungspflichtenErfuellt true true true = true ∧
     koordinierungspflichtenErfuellt false true true = false ∧ koordinierungspflichtenErfuellt true false true = false ∧ koordinierungspflichtenErfuellt true true false = false := by decide
 

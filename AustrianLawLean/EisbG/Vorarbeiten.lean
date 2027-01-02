@@ -9,7 +9,7 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 * **Vorarbeiten** für einen Bauentwurf darf der Bauherr auf fremden Liegenschaften vornehmen; er muss den verursachten Schaden ersetzen und Eigentümer oder Nutzungsberechtigte mindestens vier Wochen vorher nachweislich verständigen. Wird ihm der Zutritt verwehrt, entscheidet die Behörde.
 * **Einlösung:** Der Bund kann eine Haupt- oder Nebenbahn einlösen, wenn es aus öffentlichen Verkehrsinteressen erforderlich ist und keine andere Vereinbarung besteht.
-* **Ausländische Rechtsakte** aus EU, EWR und der Schweiz mit gleichem Inhalt gelten, außer den drei genannten Arten.
+* **Ausländische Rechtsakte** aus EU, EWR und der Schweiz mit gleichem Inhalt gelten wie inländische, außer den drei genannten Arten; andere kann die Behörde auf Antrag anerkennen.
 
 Zitate:
 * **§ 40a Abs 1 EisbG:** „Zur Durchführung von Vorarbeiten zur Ausarbeitung eines Bauentwurfes für neue oder für die Veränderung bestehender Eisenbahnen oder Eisenbahnanlagen erhält der Bauherr das Recht, auf fremden Liegenschaften die zur Vorbereitung des Bauvorhabens erforderlichen Arbeiten unter möglichster Schonung fremder Rechte und Interessen vorzunehmen oder von einem Beauftragten vornehmen zu lassen. Er hat den hiedurch verursachten Schaden zu ersetzen.“
@@ -26,9 +26,15 @@ Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `E
 * **Nicht übernommen:** § 40 VwGH 2000/03/0149 (alte Fassung zu Dampftriebfahrzeugen, heute § 43a); die 21 VwGH-Treffer und der VfGH-Treffer (B2528/94) zu § 41 betreffen den früheren § 41 (Beseitigung, heute §§ 44, 45) oder Baumschutzrecht und
   sind für die heutigen ausländischen Rechtsakte ohne Bezug.
 
+## Spannungen
+
+* **Ausgenommene Arten in § 41:** Satz 1 nimmt die Sicherheitsbescheinigung, das Inverkehrbringen und die Typengenehmigung „davon“ aus, also von der Gleichhaltung. Satz 2 lässt „darüber hinaus“ ausländische Rechtsakte durch Bescheid anerkennen und
+  wiederholt die Ausnahme nicht. Ob für die drei Arten eine Anerkennung möglich ist, sagt § 41 nicht klar; ohne Bescheid gibt das Modell offen.
+
 ## Annahmen
 
 * „Mindestens vier Wochen vorher“ sind hier 28 Tage zwischen dem Tag der Verständigung und dem Tag des Beginns (Tag der Verständigung = Tag, an dem sie zugeht). Ein freier Tag verlängert die Zeit nicht.
+* § 41 Satz 2: Ein erteilter Anerkennungsbescheid wirkt, auch wenn er zu Unrecht ergangen ist; ob er erteilt werden durfte, ist eine andere Frage.
 * Die Verständigung und der Schadenersatz sind Pflichten des Bauherrn. Ob ihr Fehlen das Betretungsrecht selbst beseitigt, sagt § 40a nicht; `betretenHeute` gibt dann offen.
 * § 41 gilt in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14). Vor dem 1. November 2025 war zusätzlich die Sicherheitsbescheinigung Teil B ausgenommen (§ 243a Abs 3).
 
@@ -159,9 +165,9 @@ inductive Auslandsakt where
   | anerkannt
   /-- Anerkennung durch Bescheid auf Antrag möglich (Satz 2), aber noch nicht erteilt. -/
   | anerkennungMoeglich
-  /-- § 41 gibt keinen Weg: eine der ausgenommenen Arten; ob anderes Recht sie anerkennt, regelt § 41 nicht. -/
+  /-- Nach § 41 weder gleichgehalten noch anzuerkennen: Der gleichwertige Sicherheitsstandard ist nicht belegt. -/
   | nichtNachParagraf41
-  /-- Nicht entschieden, ob Inhalt oder Sicherheitsstandard gleichwertig sind. -/
+  /-- Nicht entschieden: Inhalt oder Sicherheitsstandard, eine staatsvertragliche Regelung oder die Anerkennung einer ausgenommenen Art (Spannung). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -170,24 +176,28 @@ inductive Auslandsakt where
     * @key 10011302/p41/t1/satz2
     * @key 10011302/p41/t1/satz3 -/
 def auslandsakt (h : Herkunft) (a : Aktart) (inhaltlichEntsprechend standardBelegt : Wertung) (staatsvertrag bescheid : Bool) : Auslandsakt :=
-  if ausgenommeneArt a then .nichtNachParagraf41
-  else if h = .euEwrSchweiz ∧ inhaltlichEntsprechend = .ja then .gleichgehalten
-  else if staatsvertrag then .offen
+  let gleich : Wertung := if h = .euEwrSchweiz ∧ ausgenommeneArt a = false then inhaltlichEntsprechend else .nein
+  if gleich = .ja then .gleichgehalten
+  else if bescheid then .anerkannt
+  else if gleich = .offen ∨ staatsvertrag = true ∨ ausgenommeneArt a = true then .offen
   else match standardBelegt with
-    | .ja => if bescheid then .anerkannt else .anerkennungMoeglich
+    | .ja => .anerkennungMoeglich
     | .nein => .nichtNachParagraf41
     | .offen => .offen
 
-/-- **Drei Arten nie gleichgehalten:** Für Sicherheitsbescheinigung, Inverkehrbringen und Typengenehmigung gibt § 41 keinen Weg, auch nicht aus der EU. -/
+/-- **Drei Arten nie von Gesetzes wegen gleichgehalten:** Sicherheitsbescheinigung, Inverkehrbringen und Typengenehmigung gelten auch aus der EU nicht ohne Weiteres. -/
 theorem eisbg_auslaendisch_ausgenommene_arten (h : Herkunft) (w s : Wertung) (v b : Bool) :
-    auslandsakt h .sicherheitsbescheinigung w s v b = .nichtNachParagraf41 ∧ auslandsakt h .inverkehrbringen w s v b = .nichtNachParagraf41 ∧
-    auslandsakt h .fahrzeugtypengenehmigung w s v b = .nichtNachParagraf41 := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [auslandsakt, ausgenommeneArt]
+    auslandsakt h .sicherheitsbescheinigung w s v b ≠ .gleichgehalten ∧ auslandsakt h .inverkehrbringen w s v b ≠ .gleichgehalten ∧
+    auslandsakt h .fahrzeugtypengenehmigung w s v b ≠ .gleichgehalten := by
+  cases h <;> cases w <;> cases s <;> cases v <;> cases b <;> decide
 
 example : auslandsakt .euEwrSchweiz .andere .ja .offen false false = .gleichgehalten ∧ auslandsakt .drittstaat .andere .ja .ja false true = .anerkannt ∧
-    auslandsakt .drittstaat .andere .ja .ja false false = .anerkennungMoeglich ∧ auslandsakt .drittstaat .andere .ja .nein false true = .nichtNachParagraf41 ∧
-    auslandsakt .drittstaat .andere .ja .offen false true = .offen ∧ auslandsakt .drittstaat .andere .ja .ja true true = .offen ∧
-    auslandsakt .euEwrSchweiz .andere .nein .ja false true = .anerkannt := by decide
+    auslandsakt .drittstaat .andere .ja .ja false false = .anerkennungMoeglich ∧ auslandsakt .drittstaat .andere .ja .nein false false = .nichtNachParagraf41 ∧
+    auslandsakt .drittstaat .andere .ja .offen false false = .offen ∧ auslandsakt .drittstaat .andere .ja .ja true false = .offen ∧
+    auslandsakt .euEwrSchweiz .andere .nein .ja false true = .anerkannt ∧ auslandsakt .euEwrSchweiz .andere .nein .nein false false = .nichtNachParagraf41 ∧
+    auslandsakt .euEwrSchweiz .andere .offen .nein false false = .offen ∧ auslandsakt .euEwrSchweiz .andere .offen .ja false false = .offen ∧
+    auslandsakt .euEwrSchweiz .inverkehrbringen .ja .nein false false = .offen ∧ auslandsakt .drittstaat .andere .ja .nein false true = .anerkannt ∧
+    auslandsakt .drittstaat .sicherheitsbescheinigung .ja .ja false false = .offen := by decide
 
 /-! ## Bewertungsstelle (§ 41b) -/
 

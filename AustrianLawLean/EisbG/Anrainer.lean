@@ -44,7 +44,7 @@ Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `E
 ## Nicht modelliert
 
 * @nicht-modelliert 10011302/p43a/abs1/satz3: Zuständigkeit der Behörde zur Entscheidung über die Bauweise der zündungssicheren Herstellung, ohne eigene Rechtsfolge für die Beteiligten.
-* Wer die Kosten der Beseitigung nach § 45 trägt, sagt die Bestimmung nicht.
+* Die Haftung des Eigentümers für Schäden durch einen umstürzenden Baum (§ 1319b ABGB, siehe `ABGB/WohnungBaumHaftung.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

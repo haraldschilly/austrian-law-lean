@@ -38,7 +38,7 @@ Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `E
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 53a bis 53f EisbG: Anschluss, Mitbenützung, Prüffahrten, Beschwerde nach drei Monaten, Vorlage der Verträge, Aufsicht | `eisbg_beschwerde_nach_drei_monaten`, `eisbg_pruefhahrt_nur_kostenersatz`
+-- Modultabelle: §§ 53a bis 53f EisbG: Anschluss, Mitbenützung, Prüffahrten, Beschwerde nach drei Monaten, Vorlage der Verträge, Aufsicht | `eisbg_beschwerde_nach_drei_monaten`, `eisbg_prueffahrt_nur_kostenersatz`
 
 namespace AustrianLawLean.EisbG.Verknuepfung
 
@@ -86,7 +86,7 @@ def einraeumungspflicht (f : Anschlussfall) (istInfrastrukturunternehmen : Bool)
   | .sonstiges => none
 
 /-- **Prüffahrten:** Nur Kostenersatz, kein Entgelt, und nur vom Infrastrukturunternehmen. -/
-theorem eisbg_pruefhahrt_nur_kostenersatz :
+theorem eisbg_prueffahrt_nur_kostenersatz :
     einraeumungspflicht .pruefFahrtErzeuger true = some .kostenersatz ∧ einraeumungspflicht .pruefFahrtAntragsteller true = some .kostenersatz ∧
     einraeumungspflicht .pruefFahrtEisenbahnunternehmen true = some .kostenersatz ∧ einraeumungspflicht .pruefFahrtErzeuger false = none := by decide
 
@@ -133,19 +133,19 @@ example : antwortInForm true .vertrag = true ∧ antwortInForm true .ablehnungSc
 
 /-! ## Beschwerde an die Schienen-Control Kommission (§ 53c) -/
 
-/-- § 53c Abs 1 Satz 1: Kann der Berechtigte heute Beschwerde erheben? Nach Ablehnung sofort, sonst erst, wenn die drei Monate ab Einlangen des Begehrens ohne Einigung verstrichen sind.
+/-- § 53c Abs 1 Satz 1: Kann der Berechtigte heute Beschwerde erheben? `berechtigt`: Er ist Anschluss- oder Mitbenützungsberechtigter und hat den Abschluss eines schriftlichen Vertrages begehrt. Nach Ablehnung sofort, sonst erst, wenn die drei Monate ab Einlangen des Begehrens ohne Einigung verstrichen sind.
     * @key 10011302/p53c/abs1/satz1 -/
-def beschwerdeMoeglich (einlangen heute : Datum) (abgelehnt einigungErzielt : Bool) : Bool :=
-  !einigungErzielt && Datum.le einlangen heute && (abgelehnt || Datum.lt (Datum.plusMonate einlangen 3) heute)
+def beschwerdeMoeglich (berechtigt : Bool) (einlangen heute : Datum) (abgelehnt einigungErzielt : Bool) : Bool :=
+  berechtigt && !einigungErzielt && Datum.le einlangen heute && (abgelehnt || Datum.lt (Datum.plusMonate einlangen 3) heute)
 
 /-- **Drei Monate abwarten:** Bei Einlangen am 15. Februar 2027 ist die Beschwerde ohne Ablehnung am 15. Mai noch nicht, am 16. Mai schon möglich. -/
 theorem eisbg_beschwerde_nach_drei_monaten :
-    beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 5, 15⟩ false false = false ∧ beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 5, 16⟩ false false = true ∧
-    beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 2, 20⟩ true false = true ∧ beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 5, 16⟩ false true = false ∧
-    beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 2, 14⟩ true false = false := by decide +kernel
+    beschwerdeMoeglich true ⟨2027, 2, 15⟩ ⟨2027, 5, 15⟩ false false = false ∧ beschwerdeMoeglich true ⟨2027, 2, 15⟩ ⟨2027, 5, 16⟩ false false = true ∧
+    beschwerdeMoeglich true ⟨2027, 2, 15⟩ ⟨2027, 2, 20⟩ true false = true ∧ beschwerdeMoeglich true ⟨2027, 2, 15⟩ ⟨2027, 5, 16⟩ false true = false ∧
+    beschwerdeMoeglich true ⟨2027, 2, 15⟩ ⟨2027, 2, 14⟩ true false = false := by decide +kernel
 
 /-- Beschwerde am Tag des Einlangens bei Ablehnung möglich. -/
-example : beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ true false = true := by decide +kernel
+example : beschwerdeMoeglich true ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ true false = true ∧ beschwerdeMoeglich false ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ true false = false := by decide +kernel
 
 /-- § 53c Abs 1 Satz 2: Die Beschwerde ist schriftlich und enthält einen Antrag samt dem wesentlichen Inhalt des angestrebten Vertrages.
     * @key 10011302/p53c/abs1/satz2 -/
@@ -175,13 +175,13 @@ inductive Verwendungszweck where
     * @key 10011302/p53c/abs3 -/
 def unterlagenVerwendungZulaessig (z : Verwendungszweck) : Bool := z == .beschwerdeEntscheidung
 
-/-- § 53c Abs 4 und 5: Die Kommission hört das Unternehmen und die Berechtigten an, entscheidet mit Bescheid und gibt der Beschwerde bei Vorliegen der gesetzlichen Voraussetzungen statt; der Bescheid ersetzt den schriftlichen Vertrag und enthält alle Bedingungen.
+/-- § 53c Abs 4 und 5: Entspricht ein stattgebender Bescheid dem Gesetz? Die Kommission hört das Unternehmen und die Berechtigten an, entscheidet mit Bescheid und gibt der Beschwerde bei Vorliegen der gesetzlichen Voraussetzungen statt; der Bescheid ersetzt den schriftlichen Vertrag und enthält alle Bedingungen. `false` sagt nichts über die Wirkung eines fehlerhaften Bescheids.
     * @key 10011302/p53c/abs4
     * @key 10011302/p53c/abs5 -/
-def bescheidErsetztVertrag (angehoert voraussetzungenLiegenVor alleBedingungen : Bool) : Bool := angehoert && voraussetzungenLiegenVor && alleBedingungen
+def stattgebungGesetzmaessig (angehoert voraussetzungenLiegenVor alleBedingungen : Bool) : Bool := angehoert && voraussetzungenLiegenVor && alleBedingungen
 
-example : unterlagenVerwendungZulaessig .andererZweck = false ∧ unterlagenVerwendungZulaessig .beschwerdeEntscheidung = true ∧ bescheidErsetztVertrag true true true = true ∧
-    bescheidErsetztVertrag false true true = false ∧ bescheidErsetztVertrag true false true = false ∧ bescheidErsetztVertrag true true false = false := by decide
+example : unterlagenVerwendungZulaessig .andererZweck = false ∧ unterlagenVerwendungZulaessig .beschwerdeEntscheidung = true ∧ stattgebungGesetzmaessig true true true = true ∧
+    stattgebungGesetzmaessig false true true = false ∧ stattgebungGesetzmaessig true false true = false ∧ stattgebungGesetzmaessig true true false = false := by decide
 
 /-! ## Vorlage der Verträge (§ 53d) und Aufsicht (§ 53f) -/
 

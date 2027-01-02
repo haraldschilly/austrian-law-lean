@@ -20,6 +20,8 @@ Die 21 betreffen den Zweck des 6. Teiles bei der Auslegung der Wettbewerbsaufsic
 
 * Bahnmerkmale (örtlich, regional, eigenständig, vernetzt, schwaches Verkehrsaufkommen, Alleinnutzung) sind Eingaben; Wertungen trifft der Aufrufer.
 * Die Listen der Bestimmungen folgen dem Wortlaut der Absätze 2, 3, 4, 6, 8. „§§ 63 bis 64a“ umfasst die Paragraphen 63, 63a, 63b, 64 und 64a.
+* Abs 2 und 3 nehmen die Bahn selbst aus, also jede Rolle; Abs 1 und 7 das Verkehrsunternehmen, Abs 5, 6 und 8 das Infrastrukturunternehmen, Abs 4 den Betreiber der Serviceeinrichtung (`Rolle`).
+* Ist ein ganzer Paragraf ausgenommen, sind es auch seine Teile (§ 55c mit Abs 3 und Abs 4 Z 3 und 4, §§ 63 bis 64a mit § 63 Abs 5).
 * Abs 3 setzt eine Entscheidung der Europäischen Kommission voraus (Schlussteil Satz 1); ohne sie gilt keine Ausnahme.
 
 ## Nicht modelliert
@@ -304,18 +306,48 @@ example : ohneAusnahme.verkehr = .anderes ∧ ohneAusnahme.kontrolliertVonAndere
     ohneAusnahme.zuweisungUndEntgeltUebertragen = false ∧ ohneAusnahme.gueterbahn = ⟨false, 0, false, false, false⟩ ∧
     ohneAusnahme.weitererBegehrtGueterkapazitaet = false ∧ ohneAusnahme.personenbahn = ⟨false, false, false, false, false⟩ := by decide
 
-/-- § 54a: Ist die Bestimmung für dieses Profil ausgenommen? Eine der Ausnahmen genügt. -/
-def ausgenommen (p : Profil) (b : Bestimmung) : Bool :=
-  ausgenommenAbs1 p.verkehr p.kontrolliertVonAnderemVerkehrsunternehmen b || ausgenommenAbs2 p.nebenbahn b ||
-    ausgenommenAbs3 p.art p.kommissionEntschieden b || ausgenommenAbs4 p.serviceAnAnschlussbahn p.serviceAnAnschlussbahn p.serviceAnAnschlussbahn b ||
-    ausgenommenAbs5 p.zuweisungUndEntgeltUebertragen p.zuweisungUndEntgeltUebertragen b || ausgenommenAbs6 p.gueterbahn b ||
-    ausgenommenAbs7 p.gueterbahn p.weitererBegehrtGueterkapazitaet b || ausgenommenAbs8 p.personenbahn b
+/-- In welcher Rolle ein Unternehmen nach seiner Pflicht fragt. -/
+inductive Rolle where
+  | infrastruktur
+  | verkehr
+  | serviceeinrichtung
+  deriving DecidableEq, Repr
 
-example : ausgenommen ohneAusnahme .s55b = false ∧ ausgenommen { ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .s55b = true ∧
-    ausgenommen { ohneAusnahme with verkehr := .nurAufStadtverkehrsNebenbahnen } .s55Abs2bis5 = true ∧
-    ausgenommen { ohneAusnahme with art := .oertlich, kommissionEntschieden := true } .s55aAbs4 = true ∧
-    ausgenommen { ohneAusnahme with serviceAnAnschlussbahn := true } .s58b = true ∧ ausgenommen { ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .s55cAbs3 = true ∧
-    ausgenommen { ohneAusnahme with gueterbahn := musterGueterbahn } .s55f = true ∧ ausgenommen { ohneAusnahme with gueterbahn := musterGueterbahn } .s74a = true ∧
-    ausgenommen { ohneAusnahme with personenbahn := musterPersonenbahn } .s55d = true := by decide
+/-- Ist genau diese Bestimmung in einem der Absätze für diese Rolle aufgezählt? -/
+def aufgezaehlt (p : Profil) (r : Rolle) (b : Bestimmung) : Bool :=
+  ausgenommenAbs2 p.nebenbahn b || ausgenommenAbs3 p.art p.kommissionEntschieden b ||
+    (match r with
+     | .verkehr => ausgenommenAbs1 p.verkehr p.kontrolliertVonAnderemVerkehrsunternehmen b || ausgenommenAbs7 p.gueterbahn p.weitererBegehrtGueterkapazitaet b
+     | .infrastruktur => ausgenommenAbs5 p.zuweisungUndEntgeltUebertragen p.zuweisungUndEntgeltUebertragen b || ausgenommenAbs6 p.gueterbahn b || ausgenommenAbs8 p.personenbahn b
+     | .serviceeinrichtung => ausgenommenAbs4 p.serviceAnAnschlussbahn p.serviceAnAnschlussbahn p.serviceAnAnschlussbahn b)
+
+/-- § 54a: Ist die Bestimmung für dieses Profil in dieser Rolle ausgenommen? Eine der Ausnahmen genügt, auch die des ganzen Paragrafen. -/
+def ausgenommen (p : Profil) (r : Rolle) (b : Bestimmung) : Bool :=
+  aufgezaehlt p r b || (match b with
+    | .s55cAbs3 | .s55cAbs4Z3und4 => aufgezaehlt p r .s55c
+    | .s63Abs5 => aufgezaehlt p r .s63bis64a
+    | _ => false)
+
+example : ausgenommen ohneAusnahme .infrastruktur .s55b = false ∧ ausgenommen { ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .infrastruktur .s55b = true ∧
+    ausgenommen { ohneAusnahme with verkehr := .nurAufStadtverkehrsNebenbahnen } .verkehr .s55Abs2bis5 = true ∧
+    ausgenommen { ohneAusnahme with art := .oertlich, kommissionEntschieden := true } .infrastruktur .s55aAbs4 = true ∧
+    ausgenommen { ohneAusnahme with serviceAnAnschlussbahn := true } .serviceeinrichtung .s58b = true ∧
+    ausgenommen { ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .infrastruktur .s55cAbs3 = true ∧
+    ausgenommen { ohneAusnahme with gueterbahn := musterGueterbahn } .infrastruktur .s55f = true ∧
+    ausgenommen { ohneAusnahme with gueterbahn := musterGueterbahn } .verkehr .s74a = true ∧
+    ausgenommen { ohneAusnahme with personenbahn := musterPersonenbahn } .infrastruktur .s55d = true := by decide
+
+/-- Die Ausnahme hilft nur der genannten Rolle: § 74a entfällt für das einzige Güterverkehrsunternehmen, nicht für das Infrastrukturunternehmen. -/
+example : ausgenommen { ohneAusnahme with gueterbahn := musterGueterbahn } .infrastruktur .s74a = false ∧
+    ausgenommen { ohneAusnahme with serviceAnAnschlussbahn := true } .verkehr .s74 = false ∧
+    ausgenommen { ohneAusnahme with verkehr := .nurAufStadtverkehrsNebenbahnen } .infrastruktur .s55Abs2bis5 = false ∧
+    ausgenommen { ohneAusnahme with personenbahn := musterPersonenbahn } .verkehr .s55d = false ∧
+    ausgenommen { ohneAusnahme with gueterbahn := musterGueterbahn } .verkehr .s55f = false := by decide
+
+/-- Der ganze Paragraf umfasst seine Teile. -/
+example : ausgenommen { ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .infrastruktur .s55cAbs3 = true ∧
+    ausgenommen { ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .infrastruktur .s55cAbs4Z3und4 = true ∧
+    ausgenommen { ohneAusnahme with nebenbahn := .nurStadtVorortPersonen } .verkehr .s63Abs5 = true ∧
+    ausgenommen ohneAusnahme .infrastruktur .s55cAbs3 = false ∧ ausgenommen ohneAusnahme .verkehr .s63Abs5 = false := by decide
 
 end AustrianLawLean.EisbG.Zugangsausnahmen

@@ -28,7 +28,7 @@ theorem frage_gartenhuette :
 open AustrianLawLean.EisbG.Vorarbeiten in
 /-- **Frage:** Darf die Bahn in Österreich auf meinem Grund für einen Bauentwurf vermessen, ohne eine Bewilligung zu haben, wenn sie mich am 8. März 2027 nachweislich für den 5. April 2027 verständigt hat?
     **Antwort:** Ja, wenn die Arbeiten zur Vorbereitung des Bauvorhabens erforderlich sind (§ 40a Abs 1 EisbG); vier Wochen Vorlauf sind eingehalten (§ 40a Abs 2). Widersprechen Sie, darf die Bahn
-    erst weitermachen, wenn die Bezirksverwaltungsbehörde auf Antrag eines Beteiligten entschieden hat (§ 40a Abs 3; VwGH Ra 2017/03/0069). Schäden durch die Arbeiten muss die Bahn Ihnen ersetzen.
+    erst weitermachen, wenn die Behörde auf Antrag eines Beteiligten entschieden hat (§ 40a Abs 3; VwGH Ra 2017/03/0069); bei Hauptbahnen ist das der Verkehrsminister, bei anderen Bahnen der Landeshauptmann (§ 12). Schäden durch die Arbeiten muss die Bahn Ihnen ersetzen.
     Halten Sie den Zustand Ihres Grundstücks vorher fest. -/
 theorem frage_vermessung :
     verstaendigtRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ true = true ∧ betretenHeute .ja .ja (verstaendigtRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ true) = .zuDulden ∧
@@ -40,7 +40,7 @@ theorem frage_vermessung :
 open AustrianLawLean.EisbG.Anrainer in
 /-- **Frage:** Muss ich in Österreich einen von selbst gewachsenen Baum auf meinem Grund selbst fällen, wenn er auf die Bahnstrecke nebenan zu stürzen droht und den Betrieb gefährdet? **Antwort:** Nein.
     Gefährdungen durch Naturereignisse wie natürlichen Pflanzenwuchs hat das Eisenbahnunternehmen zu beseitigen (§ 45 EisbG); Sie müssen das dulden und bekommen sonst einen Duldungsauftrag der Behörde.
-    Die Beseitigung geht auf Kosten des Unternehmens (VwGH Ra 2022/03/0044); für Selbstgepflanztes gilt das nicht (VwGH 2004/03/0024). Melden Sie die Gefahr sofort dem Eisenbahnunternehmen. -/
+    Die Beseitigung geht auf Kosten des Unternehmens (VwGH Ra 2022/03/0044); für Selbstgepflanztes gilt das nicht (VwGH 2004/03/0024). Ob Sie haften, wenn der Baum Schaden anrichtet, richtet sich nach § 1319b ABGB. Melden Sie die Gefahr sofort dem Eisenbahnunternehmen. -/
 theorem frage_baum :
     naturgefahr true .ja .ja false false = .unternehmenBeseitigt ∧ naturgefahr true .ja .ja true true = .unternehmenBeseitigtUndDuldungsauftrag := by
   decide
@@ -60,9 +60,9 @@ theorem frage_abkuerzung :
 open AustrianLawLean.EisbG.Bahnbereich in
 /-- **Frage:** Darf in Österreich ein Bild von mir gespeichert bleiben, wenn mich eine Kamera am Bahnübergang erfasst hat, obwohl ich korrekt gehalten habe? **Antwort:** Nein.
     Personen, die keine Verwaltungsübertretung begangen haben, sind ohne unnötigen Verzug so unkenntlich zu machen, dass man sie nicht mehr erkennen kann (§ 50 Abs 2 EisbG). Fotografieren darf die
-    Behörde zur Feststellung eines Rotlichtverstoßes, zu schnellen Fahrens und des Missachtens von „Halt“ (§ 50 Abs 1). Bei Zweifeln wenden Sie sich an die Bezirksverwaltungsbehörde, die die Anlage verwendet. -/
+    Behörde zur Feststellung eines Rotlichtverstoßes, zu schnellen Fahrens und des Missachtens von „Halt“ (§ 50 Abs 1). Bei Zweifeln wenden Sie sich an die Behörde, die die Anlage verwendet: die Bezirksverwaltungsbehörde, in manchen Städten die Landespolizeidirektion. -/
 theorem frage_kamera :
-    personendaten true false = .unkenntlichMachen ∧ kameraErlaubt .bezirksverwaltungsbehoerde true true .rotlicht false false = true := by
+    personendaten true false = .unkenntlichMachen ∧ kameraErlaubt .bezirksverwaltungsbehoerde false true true .rotlicht false false = true := by
   decide
 
 end AustrianLawLean.Fragen.EisenbahnAnrainer

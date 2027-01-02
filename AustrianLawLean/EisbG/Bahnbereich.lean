@@ -127,11 +127,11 @@ def betreten (imStrassenVerkehrsraum bestimmteStelle erlaubniskarte ohneKarteBer
 
 example : betreten false false false false = false ∧ betreten false false false true = true ∧ betreten false true false false = true ∧ betreten true false false false = true := by decide
 
-/-- § 47 Abs 3: Wer ohne Erlaubniskarte betreten darf, muss sich durch Dienstlegitimation oder Bescheinigung der Dienststelle ausweisen. Gibt die Ausweisungspflicht wieder.
+/-- § 47 Abs 3: Wer ohne Erlaubniskarte betreten darf, muss sich durch Dienstlegitimation oder Bescheinigung der Dienststelle ausweisen. `true`: Er muss sich noch ausweisen. Im Verkehrsraum einer öffentlichen Straße gilt das nicht (Abs 5).
     * @key 10011302/p47/abs3 -/
-def ausweisungspflicht (ohneKarteBerechtigt ausgewiesen : Bool) : Bool := ohneKarteBerechtigt && !ausgewiesen
+def ausweisungspflicht (ohneKarteBerechtigt imStrassenVerkehrsraum ausgewiesen : Bool) : Bool := ohneKarteBerechtigt && !imStrassenVerkehrsraum && !ausgewiesen
 
-example : ausweisungspflicht true false = true ∧ ausweisungspflicht true true = false ∧ ausweisungspflicht false false = false := by decide
+example : ausweisungspflicht true false false = true ∧ ausweisungspflicht true false true = false ∧ ausweisungspflicht false false false = false ∧ ausweisungspflicht true true false = false := by decide
 
 /-! ## Haftung gegenüber den ohne Karte Berechtigten (§ 47 Abs 4) -/
 
@@ -242,20 +242,22 @@ inductive Zweck where
 /-- Wer die Einrichtung verwendet. -/
 inductive Anwender where
   | bezirksverwaltungsbehoerde
-  /-- In Gemeinden, in denen sie Sicherheitsbehörde erster Instanz ist. -/
-  | landespolizeidirektionImEigenenGebiet
+  | landespolizeidirektion
   | andere
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 1: Darf diese Behörde die Einrichtung für diesen Zweck am schienengleichen Eisenbahnübergang verwenden? `verordnungsverstoss`: Es geht um die Feststellung eines Verstoßes gegen eine Verordnung nach § 49 Abs 3 durch Verkehrsteilnehmer; `punktmessung`: bei Z 2 wird die Geschwindigkeit an einem Punkt gemessen; `stellenAnhaltenFest`: bei Z 3 wird festgestellt, ob angehalten wurde. `false` heißt: § 50 Abs 1 erlaubt es nicht; andere Rechtsgrundlagen sind nicht geprüft.
+/-- § 50 Abs 1: Darf diese Behörde die Einrichtung für diesen Zweck am schienengleichen Eisenbahnübergang verwenden? `lpdGebiet`: Der Übergang liegt in einer Gemeinde, für die die Landespolizeidirektion Sicherheitsbehörde erster Instanz ist; dort darf nur sie, sonst nur die Bezirksverwaltungsbehörde. `verordnungsverstoss`: Es geht um die Feststellung eines Verstoßes gegen eine Verordnung nach § 49 Abs 3 durch Verkehrsteilnehmer; `punktmessung`: bei Z 2 wird die Geschwindigkeit an einem Punkt gemessen; `stellenAnhaltenFest`: bei Z 3 wird festgestellt, ob angehalten wurde. `false` heißt: § 50 Abs 1 erlaubt es nicht; andere Rechtsgrundlagen sind nicht geprüft.
     * @key 10011302/p50/abs1/satz1
     * @key 10011302/p50/abs1/z1
     * @key 10011302/p50/abs1/z2
     * @key 10011302/p50/abs1/z3
     * @key 10011302/p50/abs1/s1/satz1
     * @key 10011302/p50/abs1/s1/satz2 -/
-def kameraErlaubt (a : Anwender) (anUebergang verordnungsverstoss : Bool) (z : Zweck) (punktmessung stellenAnhaltenFest : Bool) : Bool :=
-  a != .andere && anUebergang && verordnungsverstoss &&
+def kameraErlaubt (a : Anwender) (lpdGebiet anUebergang verordnungsverstoss : Bool) (z : Zweck) (punktmessung stellenAnhaltenFest : Bool) : Bool :=
+  (match a with
+   | .bezirksverwaltungsbehoerde => !lpdGebiet
+   | .landespolizeidirektion => lpdGebiet
+   | .andere => false) && anUebergang && verordnungsverstoss &&
     (match z with
      | .rotlicht => true
      | .tempo => punktmessung
@@ -263,13 +265,14 @@ def kameraErlaubt (a : Anwender) (anUebergang verordnungsverstoss : Bool) (z : Z
      | .anderes => false)
 
 /-- **Kameras nur für drei Übertretungen:** Für andere Zwecke gibt § 50 nichts her, und Tempo nur mit punktueller Messung. -/
-theorem eisbg_kamera_nur_drei_zwecke (a : Anwender) (u v p s : Bool) : kameraErlaubt a u v .anderes p s = false := by
+theorem eisbg_kamera_nur_drei_zwecke (a : Anwender) (g u v p s : Bool) : kameraErlaubt a g u v .anderes p s = false := by
   simp [kameraErlaubt]
 
-example : kameraErlaubt .bezirksverwaltungsbehoerde true true .rotlicht false false = true ∧ kameraErlaubt .landespolizeidirektionImEigenenGebiet true true .tempo true false = true ∧
-    kameraErlaubt .bezirksverwaltungsbehoerde true true .tempo false false = false ∧ kameraErlaubt .bezirksverwaltungsbehoerde true true .halt false true = true ∧
-    kameraErlaubt .bezirksverwaltungsbehoerde true true .halt false false = false ∧ kameraErlaubt .andere true true .rotlicht false false = false ∧
-    kameraErlaubt .bezirksverwaltungsbehoerde false true .rotlicht false false = false ∧ kameraErlaubt .bezirksverwaltungsbehoerde true false .rotlicht false false = false := by decide
+example : kameraErlaubt .bezirksverwaltungsbehoerde false true true .rotlicht false false = true ∧ kameraErlaubt .landespolizeidirektion true true true .tempo true false = true ∧
+    kameraErlaubt .bezirksverwaltungsbehoerde false true true .tempo false false = false ∧ kameraErlaubt .bezirksverwaltungsbehoerde false true true .halt false true = true ∧
+    kameraErlaubt .bezirksverwaltungsbehoerde false true true .halt false false = false ∧ kameraErlaubt .andere false true true .rotlicht false false = false ∧
+    kameraErlaubt .bezirksverwaltungsbehoerde false false true .rotlicht false false = false ∧ kameraErlaubt .bezirksverwaltungsbehoerde false true false .rotlicht false false = false ∧
+    kameraErlaubt .bezirksverwaltungsbehoerde true true true .rotlicht false false = false ∧ kameraErlaubt .landespolizeidirektion false true true .rotlicht false false = false := by decide
 
 /-- § 50 Abs 2 Satz 1: Daten, die zur Identifizierung geeignet sind, dürfen nur bei einer festgestellten Übertretung ermittelt werden.
     * @key 10011302/p50/abs2/satz1 -/

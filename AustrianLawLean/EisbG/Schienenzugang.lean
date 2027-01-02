@@ -26,11 +26,17 @@ Viele betreffen die Fassung vor BGBl. I Nr. 137/2015 (Serviceleistungen in § 58
 * **VwGH Ro 2020/03/0042, Ro 2021/03/0001, Ro 2019/03/0029** (§§ 54, 56): Schienennetz-Nutzungsbedingungen sichern Transparenz und diskriminierungsfreien Zugang. **2011/03/0152** (§ 56): Bei Engpässen ist nach §§ 56, 63 diskriminierungsfrei zuzuweisen.
 * **Nicht übernommen:** die übrigen Rechtssätze zur früheren Fassung der Serviceleistungen und zur Wettbewerbsaufsicht (2012/03/0026, 2012/03/0087, 2012/03/0141, 2013/03/0034, 2013/03/0092, 2013/03/0112, 2013/03/0150, Ro 2014/03/0007, Ro 2015/03/0045, AW 2011/03/0019, 2010/03/0004), 93/10/0239 (Landesrecht) und alte Strafsachen zu § 54 (Eisenbahnkreuzungs-Verordnung).
 
+## Spannungen
+
+* **Durchschnittsgeschwindigkeit in § 57c Abs 4:** „mit dieser Geschwindigkeit“ kann die 250 km/h meinen oder die höhere Geschwindigkeit, für die die Strecke gebaut ist. Liegt der Durchschnitt dazwischen, gibt das Modell offen.
+
 ## Annahmen
 
 * „Zugang zur Eisenbahninfrastruktur der Haupt- und vernetzten Nebenbahnen“ heißt: Auf anderen Bahnarten gibt § 56 keinen Anspruch.
+* Die Rechte von Unternehmen mit Sitz in der Schweiz aus dem Landverkehrsabkommen mit der Union sind nicht geprüft; § 57 selbst nennt nur EU und EWR.
 * Die Vergünstigung nach § 54a wird mit `ausgenommen` geprüft (`58a Abs 2` und `58b`).
 * Die Monatsfrist nach § 57c Abs 5 ist eine Frist für eine Handlung; ein freier Tag am Ende verschiebt sie auf den nächsten Werktag.
+* § 57c Abs 1 sagt „eingeschränkt“, nicht „ausgeschlossen“; wie weit, lässt er offen. Bei Gefährdung gibt `personenverkehrszugang` deshalb offen.
 * Ob ein Verkehrsdienst das wirtschaftliche Gleichgewicht gefährdet, ist eine Wertung; die näheren Regeln stehen im Durchführungsrechtsakt nach Art. 11 Abs. 4 der Richtlinie 2012/34/EU.
 
 ## Nicht modelliert
@@ -137,6 +143,16 @@ structure Dienstlage where
 def zugangEingeschraenkt (l : Dienstlage) (gefaehrdetGleichgewicht : Wertung) : Wertung :=
   if l.ortAufOderErreichbarUeberAlternative && l.gemeinwirtschaftlicherAuftrag then gefaehrdetGleichgewicht else .nein
 
+/-- §§ 56, 57 und 57c Abs 1 zusammen: Besteht auf dieser Bahn ein Zugangsrecht für den begehrten Personenverkehr? Ohne Gefährdung ja; bei Gefährdung ist es eingeschränkt, das Ausmaß ist offen. -/
+def personenverkehrszugang (bahn : Bahnart) (berechtigt : Bool) (l : Dienstlage) (gefaehrdetGleichgewicht : Wertung) : Wertung :=
+  if !zuweisungsanspruch bahn ⟨berechtigt, false⟩ then .nein
+  else if zugangEingeschraenkt l gefaehrdetGleichgewicht = .nein then .ja
+  else .offen
+
+example : personenverkehrszugang .hauptbahn true ⟨true, true⟩ .nein = .ja ∧ personenverkehrszugang .hauptbahn true ⟨true, true⟩ .ja = .offen ∧
+    personenverkehrszugang .hauptbahn false ⟨true, true⟩ .nein = .nein ∧ personenverkehrszugang .strassenbahn true ⟨true, true⟩ .nein = .nein ∧
+    personenverkehrszugang .hauptbahn true ⟨true, false⟩ .ja = .ja := by decide
+
 /-- Wer nach § 57c Abs 2 eine Entscheidung beantragen darf; Abs 5 nennt dieselben Betroffenen und zusätzlich den Begehrenden. -/
 inductive Beteiligter where
   | auftragsVertragspartei
@@ -171,10 +187,12 @@ def mitteilungsEmpfaenger : Beteiligter → Bool
 def mitteilungRechtzeitig (veroeffentlicht mitgeteilt : Datum) : Wertung :=
   if Datum.lt mitgeteilt veroeffentlicht then .offen else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate veroeffentlicht 1) mitgeteilt
 
-/-- § 57c Abs 4: Ist es ein Hochgeschwindigkeits-Personenverkehrsdienst? Ohne fahrplanmäßigen Zwischenhalt, mindestens 200 km, eigens gebaute Bahn, Auslegung mindestens 250 km/h, im Durchschnitt mit dieser Geschwindigkeit betrieben.
+/-- § 57c Abs 4: Ist es ein Hochgeschwindigkeits-Personenverkehrsdienst? Ohne fahrplanmäßigen Zwischenhalt, mindestens 200 km, eigens gebaute Bahn, Auslegung mindestens 250 km/h, im Durchschnitt mit dieser Geschwindigkeit betrieben (zwischen 250 km/h und der Auslegung offen, siehe Spannungen).
     * @key 10011302/p57c/abs4 -/
-def hochgeschwindigkeitsDienst (ohneZwischenhalt eigensGebaut : Bool) (entfernungKm auslegungKmh durchschnittKmh : Nat) : Bool :=
-  ohneZwischenhalt && eigensGebaut && decide (200 ≤ entfernungKm) && decide (250 ≤ auslegungKmh) && decide (auslegungKmh ≤ durchschnittKmh)
+def hochgeschwindigkeitsDienst (ohneZwischenhalt eigensGebaut : Bool) (entfernungKm auslegungKmh durchschnittKmh : Nat) : Wertung :=
+  if !ohneZwischenhalt || !eigensGebaut || decide (entfernungKm < 200) || decide (auslegungKmh < 250) || decide (durchschnittKmh < 250) then .nein
+  else if auslegungKmh ≤ durchschnittKmh then .ja
+  else .offen
 
 /-- § 57c Abs 3: Hat die Kommission auf mögliche Änderungen hinzuweisen? Bei Hochgeschwindigkeitsdienst und festgestellter Gefährdung.
     * @key 10011302/p57c/abs3 -/
@@ -189,9 +207,9 @@ example : zugangEingeschraenkt ⟨true, true⟩ .ja = .ja ∧ zugangEingeschraen
     antragsberechtigt .auftragsVertragspartei = true ∧ antragsberechtigt .betroffenesInfrastrukturunternehmen = true ∧
     antragsberechtigt .erfuellendesVerkehrsunternehmen = true ∧ antragsberechtigt .begehrendesVerkehrsunternehmen = false ∧
     antragsberechtigt .sonstige = false ∧ mitteilungsEmpfaenger .begehrendesVerkehrsunternehmen = true ∧ mitteilungsEmpfaenger .sonstige = false ∧
-    hochgeschwindigkeitsDienst true true 200 250 250 = true ∧ hochgeschwindigkeitsDienst false true 200 250 250 = false ∧
-    hochgeschwindigkeitsDienst true false 200 250 250 = false ∧ hochgeschwindigkeitsDienst true true 199 250 250 = false ∧
-    hochgeschwindigkeitsDienst true true 200 249 249 = false ∧ hochgeschwindigkeitsDienst true true 200 300 299 = false ∧
+    hochgeschwindigkeitsDienst true true 200 250 250 = .ja ∧ hochgeschwindigkeitsDienst false true 200 250 250 = .nein ∧
+    hochgeschwindigkeitsDienst true false 200 250 250 = .nein ∧ hochgeschwindigkeitsDienst true true 199 250 250 = .nein ∧
+    hochgeschwindigkeitsDienst true true 200 249 249 = .nein ∧ hochgeschwindigkeitsDienst true true 200 300 299 = .offen ∧ hochgeschwindigkeitsDienst true true 200 300 250 = .offen ∧ hochgeschwindigkeitsDienst true true 200 300 249 = .nein ∧
     aenderungenAufzuzeigen true true = true ∧ aenderungenAufzuzeigen true false = false ∧ aenderungenAufzuzeigen false true = false ∧
     entscheidungFormgerecht true .ja = .ja ∧ entscheidungFormgerecht false .ja = .nein := by decide
 
@@ -239,7 +257,7 @@ def istServiceeinrichtung (anlage speziellHergerichtet : Bool) : Bool := anlage 
 /-- § 58a Abs 2: Muss die Eigentümerin die ungenutzte Einrichtung ausschreiben? Mindestens zwei aufeinanderfolgende Jahre ungenutzt, Interesse von Verkehrsunternehmen mit nachgewiesenem Bedarf, kein Nachweis der Umstellung.
     * @key 10011302/p58a/abs2 -/
 def ausschreibungspflicht (p : Profil) (einrichtungNachAbs1 : Bool) (ungenutzteJahre : Nat) (interesseMitBedarf umstellungNachgewiesen : Bool) : Bool :=
-  !ausgenommen p .s58aAbs2 && einrichtungNachAbs1 && decide (2 ≤ ungenutzteJahre) && interesseMitBedarf && !umstellungNachgewiesen
+  !ausgenommen p .serviceeinrichtung .s58aAbs2 && einrichtungNachAbs1 && decide (2 ≤ ungenutzteJahre) && interesseMitBedarf && !umstellungNachgewiesen
 
 /-- Die Leistungen des § 58b: die neun Einrichtungen (Abs 1), die Zusatzleistungen (Abs 2) und die Nebenleistungen (Abs 3).
     * @key 10011302/p58b/abs1/z1
@@ -300,7 +318,7 @@ def gruppe : Leistung → Gruppe
     * @key 10011302/p58b/abs2/satz1
     * @key 10011302/p58b/abs3/satz1 -/
 def gewaehrungspflicht (p : Profil) (l : Leistung) (angeboten verkehrsunternehmenBegehrt : Bool) : Bool :=
-  !ausgenommen p .s58b && verkehrsunternehmenBegehrt && (decide (gruppe l = .einrichtung) || angeboten)
+  !ausgenommen p .serviceeinrichtung .s58b && verkehrsunternehmenBegehrt && (decide (gruppe l = .einrichtung) || angeboten)
 
 /-- **Nebenleistung nur, wenn angeboten:** Fahrscheinverkauf in Personenbahnhöfen muss ein Betreiber nicht anbieten. -/
 theorem eisbg_nebenleistung_nur_wenn_angeboten :
