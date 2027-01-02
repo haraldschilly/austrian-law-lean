@@ -356,7 +356,7 @@ def untergrenzeEinzeln (konsolidiertEingehalten : Bool) : Wertung := if konsolid
 
 /-- Muss das verantwortliche Unternehmen der FMA anzeigen, dass die übergeordnete Holding ihre Informationspflicht nicht erfüllt?
     * @key p30/abs8/satz2 -/
-def anzeigeHolding (holdingErfuelltNicht : Bool) : Wertung := if holdingErfuelltNicht then .ja else .nein
+def anzeigeHolding (holdingErfuelltNicht : Bool) : Wertung := if holdingErfuelltNicht then .ja else .offen
 
 /-- Darf das übergeordnete Institut eine konsolidierungspflichtige Beteiligung erwerben, was die Auskünfte angeht? `nein`, wenn
     deren Übermittlung nicht sichergestellt ist; sonst offen, weil andere Regeln entscheiden (§ 20c).
@@ -367,11 +367,19 @@ def beteiligungErwerbbar (auskuenfteSichergestellt : Bool) : Wertung := if ausku
     * @key p30/abs12 -/
 def holdingMitglied (ausgenommen7bAbs6a : Bool) (sonstMitglied : Bool) : Bool := sonstMitglied && !ausgenommen7bAbs6a
 
+/-- Wie die Anforderungen an Geschäftsleiter und Aufsichtsrat auf eine Holding anzuwenden sind. -/
+inductive Anwendung where
+  /-- Unmittelbar. -/
+  | unmittelbar
+  /-- Nur entsprechend. -/
+  | entsprechend
+  deriving DecidableEq, Repr
+
 /-- Gelten die Anforderungen an Geschäftsleiter und Aufsichtsrat (§ 5 Abs 1 Z 6 bis 9a, Abs 1a, 1b, § 28a Abs 3, 5, 6 bis 6d)
     auch bei einer (gemischten) Finanzholding? `konzessioniert`: nach § 7b oder Art 21a RL 2013/36/EU; sonst sind
-    § 5 Abs 1 Z 6 bis 9a und § 28a Abs 3 und 5 nur entsprechend anzuwenden (`entsprechend`).
+    § 5 Abs 1 Z 6 bis 9a und § 28a Abs 3 und 5 nur entsprechend anzuwenden (`.entsprechend`).
     * @key p30/abs7a -/
-def organanforderungenHolding (konzessioniert : Bool) : Wertung × Bool := (.ja, !konzessioniert)
+def organanforderungenHolding (konzessioniert : Bool) : Anwendung := if konzessioniert then .unmittelbar else .entsprechend
 
 /-! ## FMA als konsolidierende Behörde (Abs 11) -/
 
@@ -493,10 +501,10 @@ theorem bwg_gruppe_verantwortung :
 theorem bwg_gruppe_pflichten :
     verfahrenPflicht true .ja = .ja ∧ verfahrenPflicht false .ja = .nein ∧ verfahrenPflicht false .nein = .ja ∧
     verfahrenPflicht false .offen = .offen ∧ branchenanforderungenEinzeln false = .ja ∧ branchenanforderungenEinzeln true = .offen ∧
-    untergrenzeEinzeln true = .nein ∧ untergrenzeEinzeln false = .offen ∧ anzeigeHolding true = .ja ∧ anzeigeHolding false = .nein ∧
+    untergrenzeEinzeln true = .nein ∧ untergrenzeEinzeln false = .offen ∧ anzeigeHolding true = .ja ∧ anzeigeHolding false = .offen ∧
     beteiligungErwerbbar false = .nein ∧ beteiligungErwerbbar true = .offen ∧ holdingMitglied true true = false ∧
     holdingMitglied false true = true ∧ holdingMitglied false false = false ∧
-    organanforderungenHolding true = (.ja, false) ∧ organanforderungenHolding false = (.ja, true) := by
+    organanforderungenHolding true = .unmittelbar ∧ organanforderungenHolding false = .entsprechend := by
   decide
 
 end AustrianLawLean.BWG.Kreditinstitutsgruppe

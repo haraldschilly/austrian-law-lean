@@ -148,7 +148,7 @@ def entstanden (vertrag alleVersammlungenZugestimmt bewilligt : Bool) : Wertung 
 /-- Muss die FMA bewilligen? Ja, wenn die Voraussetzungen des Abs 1 vorliegen. Nennt der Satz keinen Weg ohne sie, bleibt es
     bei fehlenden Voraussetzungen beim Nein zur Pflicht.
     * @key p30a/abs4/satz1 -/
-def bewilligungPflicht (voraussetzungen : Wertung) : Wertung := voraussetzungen
+def bewilligungPflicht (voraussetzungen : Wertung) : Wertung := match voraussetzungen with | .ja => .ja | .nein => .offen | .offen => .offen
 
 /-- Letzter Tag der Entscheidungsfrist: drei Monate ab vollständiger Übermittlung.
     * @key p30a/abs4/satz3 -/
@@ -156,7 +156,7 @@ def entscheidungsfristEnde (vollstaendig : Datum) : Datum := Datum.plusMonate vo
 
 /-- Gilt der Bescheid als allen Mitgliedern zugestellt? Ja ab der Zustellung an die Zentralorganisation.
     * @key p30a/abs4/satz5 -/
-def allenZugestellt (anZentralorganisationZugestellt : Bool) : Wertung := if anZentralorganisationZugestellt then .ja else .nein
+def allenZugestellt (anZentralorganisationZugestellt : Bool) : Wertung := if anZentralorganisationZugestellt then .ja else .offen
 
 /-! ## Wegfall und Austritt (Abs 5, 5a) -/
 
@@ -164,7 +164,7 @@ def allenZugestellt (anZentralorganisationZugestellt : Bool) : Wertung := if anZ
     der Verbund dauerhaft den Aufsichtsanforderungen des Abs 7 nicht genügen kann.
     * @key p30a/abs5/satz2 -/
 def wegfallFeststellen (voraussetzungenWeg dauerhaftUnfaehig : Bool) : Wertung :=
-  if voraussetzungenWeg || dauerhaftUnfaehig then .ja else .nein
+  if voraussetzungenWeg || dauerhaftUnfaehig then .ja else .offen
 
 /-- Ist der Bewilligungsantrag des austretenden Instituts rechtzeitig gestellt? Innerhalb eines Jahres vor dem geplanten Austritt.
     * @key p30a/abs5a/satz1 -/
@@ -178,7 +178,7 @@ def austrittZulaessig (kuendigungsfristEingehalten bewilligt : Bool) : Wertung :
 
 /-- Muss die Austrittsbewilligung erteilt werden? Wenn die Aufsichtsanforderungen auch nach dem Austritt gesichert sind.
     * @key p30a/abs5a/satz2 -/
-def austrittBewilligen (anforderungenNachherGesichert : Wertung) : Wertung := anforderungenNachherGesichert
+def austrittBewilligen (anforderungenNachherGesichert : Wertung) : Wertung := match anforderungenNachherGesichert with | .ja => .ja | .nein => .offen | .offen => .offen
 
 /-! ## Wirkungen im Verbund (Abs 6, 7, 10, 13) -/
 
@@ -187,7 +187,7 @@ def austrittBewilligen (anforderungenNachherGesichert : Wertung) : Wertung := an
     * @key p30a/abs6/satz1
     * @key p30a/abs6/satz5 -/
 def abs6Vorschrift (paragraph69Abs3 bausparkasse : Bool) : Wertung :=
-  if paragraph69Abs3 && bausparkasse then .ja else .nein
+  if paragraph69Abs3 && bausparkasse then .ja else .offen
 
 /-- Gilt der Verbund als ein Kreditinstitut? Für die Zwecke der §§ 38, 39, 42, 69 Abs 3, 93a, des § 2 Abs 3 EKEG und der
     Datenverarbeitung; für andere Zwecke sagt der Satz nichts.
@@ -203,7 +203,7 @@ def weisungsgebunden (zentralorganisationsLeitung aufgabeNachBwgOderCrr : Bool) 
 
 /-- Gilt die Bewilligung als erteilt, weil der Verbund § 30a in der Fassung vor BGBl. I Nr. 184/2013 genutzt hat?
     * @key p30a/abs13 -/
-def bewilligungFingiert (altesRechtGenutzt : Bool) : Wertung := if altesRechtGenutzt then .ja else .nein
+def bewilligungFingiert (altesRechtGenutzt : Bool) : Wertung := if altesRechtGenutzt then .ja else .offen
 
 /-! ## Freistellungen (§§ 30b, 30c) -/
 
@@ -224,12 +224,12 @@ def wirkt (_ : Freistellung) (bewilligt : Bool) : Wertung := if bewilligt then .
     nachgewiesen ist.
     * @key p30b/abs4
     * @key p30c/abs4 -/
-def erteilen (_ : Freistellung) (ausreichendNachgewiesen : Wertung) : Wertung := ausreichendNachgewiesen
+def erteilen (_ : Freistellung) (ausreichendNachgewiesen : Wertung) : Wertung := match ausreichendNachgewiesen with | .ja => .ja | .nein => .offen | .offen => .offen
 
 /-- Muss die FMA die Bewilligung entziehen? Wenn eine Voraussetzung nicht mehr vorliegt.
     * @key p30b/abs5/satz2
     * @key p30c/abs5/satz2 -/
-def entziehen (_ : Freistellung) (eineVoraussetzungFehlt : Wertung) : Wertung := eineVoraussetzungFehlt
+def entziehen (_ : Freistellung) (eineVoraussetzungFehlt : Wertung) : Wertung := match eineVoraussetzungFehlt with | .ja => .ja | .nein => .offen | .offen => .offen
 
 /-! ## Gemischte Finanzholding (§ 30d) -/
 
@@ -251,8 +251,8 @@ def hoehererAnteil (versicherungPromille bankPromille : Nat) : Option Bool :=
 theorem bwg_verbund_entsteht :
     bildbar true true .ja = .ja ∧ bildbar false true .ja = .nein ∧ bildbar true false .ja = .nein ∧ bildbar true true .offen = .offen ∧
     entstanden true true true = .ja ∧ entstanden false true true = .nein ∧ entstanden true false true = .nein ∧
-    entstanden true true false = .nein ∧ bewilligungPflicht .ja = .ja ∧ bewilligungPflicht .nein = .nein ∧
-    allenZugestellt true = .ja ∧ allenZugestellt false = .nein ∧ bewilligungFingiert true = .ja ∧ bewilligungFingiert false = .nein := by
+    entstanden true true false = .nein ∧ bewilligungPflicht .ja = .ja ∧ bewilligungPflicht .nein = .offen ∧
+    allenZugestellt true = .ja ∧ allenZugestellt false = .offen ∧ bewilligungFingiert true = .ja ∧ bewilligungFingiert false = .offen := by
   decide
 
 set_option maxRecDepth 8192 in
@@ -266,9 +266,9 @@ theorem bwg_verbund_frist :
 /-- **Austritt und Wirkungen.** -/
 theorem bwg_verbund_austritt :
     austrittZulaessig true true = .ja ∧ austrittZulaessig false true = .nein ∧ austrittZulaessig true false = .nein ∧
-    austrittBewilligen .ja = .ja ∧ austrittBewilligen .nein = .nein ∧ wegfallFeststellen true false = .ja ∧
-    wegfallFeststellen false true = .ja ∧ wegfallFeststellen false false = .nein ∧ abs6Vorschrift false false = .nein ∧
-    abs6Vorschrift true true = .ja ∧ abs6Vorschrift true false = .nein ∧ abs6Vorschrift false true = .nein ∧
+    austrittBewilligen .ja = .ja ∧ austrittBewilligen .nein = .offen ∧ wegfallFeststellen true false = .ja ∧
+    wegfallFeststellen false true = .ja ∧ wegfallFeststellen false false = .offen ∧ abs6Vorschrift false false = .offen ∧
+    abs6Vorschrift true true = .ja ∧ abs6Vorschrift true false = .offen ∧ abs6Vorschrift false true = .offen ∧
     alsEinKreditinstitut true = .ja ∧ alsEinKreditinstitut false = .offen ∧ weisungsgebunden false true = .ja ∧
     weisungsgebunden true true = .nein ∧ weisungsgebunden false false = .offen := by
   decide
@@ -276,7 +276,7 @@ theorem bwg_verbund_austritt :
 /-- **Freistellungen und Finanzholding.** -/
 theorem bwg_verbund_freistellung :
     wirkt .institutsebene false = .nein ∧ wirkt .liquiditaetsuntergruppe true = .ja ∧ erteilen .institutsebene .ja = .ja ∧
-    erteilen .liquiditaetsuntergruppe .nein = .nein ∧ entziehen .institutsebene .ja = .ja ∧ entziehen .institutsebene .nein = .nein ∧
+    erteilen .liquiditaetsuntergruppe .nein = .offen ∧ entziehen .institutsebene .ja = .ja ∧ entziehen .institutsebene .nein = .offen ∧
     fkgAllein .ja true = .offen ∧ fkgAllein .nein true = .nein ∧ fkgAllein .ja false = .nein ∧
     hoehererAnteil 600 400 = some true ∧ hoehererAnteil 400 600 = some false ∧ hoehererAnteil 500 500 = none := by
   decide

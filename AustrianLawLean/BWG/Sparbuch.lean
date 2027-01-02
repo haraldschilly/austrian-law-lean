@@ -363,10 +363,10 @@ theorem vorschusszinsen_beispiel :
 
 /-! ## Sparurkunde: Wer darf sie ausgeben und wie darf sie heißen (§ 31 Abs 1, 2, 5) -/
 
-/-- Darf die Sparurkunde auf eine andere Bezeichnung als den Namen des identifizierten Kunden lauten? Ein anderer **Name** ist
-    jedenfalls unzulässig; die eigene Bezeichnung oder der Name des identifizierten Kunden nicht.
+/-- Darf die Sparurkunde auf diesen Namen lauten? Ein anderer Name als der des identifizierten Kunden ist unzulässig; ohne ihn
+    ist nur dieser Verbotsgrund verneint.
     * @key 10004827/p31/abs1/satz2 -/
-def bezeichnungZulaessig (andererNameAlsKunde : Bool) : Wertung := if andererNameAlsKunde then .nein else .ja
+def bezeichnungZulaessig (andererNameAlsKunde : Bool) : Wertung := if andererNameAlsKunde then .nein else .offen
 
 /-- Gilt etwas als Spareinlage? Geldeinlage bei einem Kreditinstitut, die der Anlage und nicht dem Zahlungsverkehr dient und nur gegen
     Ausfolgung einer Sparurkunde entgegengenommen werden darf (VwGH 2013/17/0242: ohne Sparurkunde keine Spareinlage).
@@ -407,13 +407,14 @@ def vorbehaltVermerkt (inUrkunde inAufzeichnungen : Bool) : Bool := inUrkunde &&
 
 /-- Ist die Verlustmeldung wirksam? Sie muss Name, Anschrift und Geburtsdatum des Verlustträgers angeben.
     * @key 10004827/p31/abs4 -/
-def verlustmeldungWirksam (name anschrift geburtsdatum : Bool) : Bool := name && anschrift && geburtsdatum
+def verlustmeldungWirksam (name anschrift geburtsdatum : Bool) : Wertung := if name && anschrift && geburtsdatum then .ja else .offen
 
-/-- Darf aus dieser Spareinlage wegen der Verlustmeldung am Tag `tag` ausgezahlt werden? Innerhalb von vier Wochen nach einer
-    wirksamen Meldung nicht. Danach hemmt die Meldung nicht mehr (andere Hemmungen bleiben).
+/-- Sperrt die Verlustmeldung die Auszahlung am Tag `tag`? Innerhalb von vier Wochen nach einer wirksamen Meldung ja; außerhalb
+    dieser Wochen nicht aus diesem Grund (andere Hemmungen bleiben). Fehlt eine Angabe der Meldung, ist es innerhalb der Wochen
+    `offen`, weil das Gesetz die Folge nicht nennt.
     * @key 10004827/p31/abs4 -/
-def nachVerlustmeldungGesperrt (wirksam : Bool) (meldung tag : Datum) : Bool :=
-  wirksam && Datum.le meldung tag && Datum.le tag (verlustmeldungSperreBis meldung)
+def nachVerlustmeldungGesperrt (wirksam : Wertung) (meldung tag : Datum) : Wertung :=
+  if Datum.le meldung tag && Datum.le tag (verlustmeldungSperreBis meldung) then wirksam else .nein
 
 /-- Darf die Sparurkunde am Tag `tag` durch Rechtsgeschäft übertragen oder erworben werden? Nach dem 30. Juni 2002 nicht, solange
     keine Identität nach dem FM-GwG festgestellt ist; sonst regelt Abs 5 nichts.
@@ -503,7 +504,7 @@ theorem bwg_sparbuch_ohne_losungswort :
 set_option maxRecDepth 8192 in
 /-- **Sparurkunde:** Bezeichnungen, Losungswortpflicht, Verlustmeldung, Übertragung. -/
 theorem bwg_sparurkunde :
-    bezeichnungZulaessig true = .nein ∧ bezeichnungZulaessig false = .ja ∧ istSpareinlage true true true = true ∧
+    bezeichnungZulaessig true = .nein ∧ bezeichnungZulaessig false = .offen ∧ istSpareinlage true true true = true ∧
     istSpareinlage true true false = false ∧ istSpareinlage true false true = false ∧ istSpareinlage false true true = false ∧
     bezeichnungErlaubt true false false .sparWort = true ∧ bezeichnungErlaubt false true true .sparWort = false ∧
     bezeichnungErlaubt true false false .sparkassenbuch = false ∧ bezeichnungErlaubt true true false .sparkassenbuch = true ∧
@@ -512,12 +513,12 @@ theorem bwg_sparurkunde :
     losungswortPflicht ⟨1499999, false⟩ = true ∧ losungswortPflicht ⟨1500000, false⟩ = false ∧
     losungswortPflicht ⟨100, true⟩ = false ∧ vorbehaltVermerkt true true = true ∧ vorbehaltVermerkt true false = false ∧
     vorbehaltVermerkt false true = false ∧
-    verlustmeldungWirksam true true true = true ∧ verlustmeldungWirksam true true false = false ∧
-    verlustmeldungWirksam true false true = false ∧ verlustmeldungWirksam false true true = false ∧
-    nachVerlustmeldungGesperrt true ⟨2026, 12, 1⟩ ⟨2026, 12, 29⟩ = true ∧
-    nachVerlustmeldungGesperrt true ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = false ∧
-    nachVerlustmeldungGesperrt true ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ = false ∧
-    nachVerlustmeldungGesperrt false ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = false ∧
+    verlustmeldungWirksam true true true = .ja ∧ verlustmeldungWirksam true true false = .offen ∧
+    verlustmeldungWirksam true false true = .offen ∧ verlustmeldungWirksam false true true = .offen ∧
+    nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 29⟩ = .ja ∧
+    nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .nein ∧
+    nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ = .nein ∧
+    nachVerlustmeldungGesperrt .offen ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .offen ∧
     uebertragbar false ⟨2002, 7, 1⟩ = .nein ∧ uebertragbar false ⟨2002, 6, 30⟩ = .offen ∧
     uebertragbar true ⟨2027, 1, 1⟩ = .offen := by
   decide
