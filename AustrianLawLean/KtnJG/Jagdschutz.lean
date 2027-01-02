@@ -34,16 +34,16 @@ gesichtet) und sieben Entscheidungen des LVwG.
 * **VwGH Ra 2015/03/0041** (3. 7. 2015, ECLI:AT:VWGH:2015:RA2015030041.L03, zur zweijährigen Dauer): Das Organ hat ein Recht auf Einhaltung
   der Bestellungsdauer; die Bestellung gilt aber nur als verlängert, wenn kein anderer Vorschlag im genannten Zeitraum erfolgt.
 * **VwGH 2003/03/0212** (14. 11. 2006, ECLI:AT:VWGH:2006:2003030212.X01): Die Verjährungsbestimmungen des VStG sind im Disziplinarverfahren
-  nicht anzuwenden (§ 90 Abs 8). Maßgeblich ist daher nur die Frist des Abs 1.
+  nicht anzuwenden (§ 90 Abs 8). Folgerung für das Modell (eigene): Es rechnet nur mit der Frist des Abs 1.
 
 ## Befunde
 
 * **Das Vorschlagsfenster ist nur im mittleren Monat sicher (`ktnjg_fenster_grenzen`):** „drittletzten oder vorletzten Monat“ lässt sich als
   Zeitraum vor dem Ablauftag oder als Kalendermonate zählen; wo die Zählweisen verschieden antworten, sagt das Modell `offen`.
-* **Wer aus der Jägerschaft ausscheidet, gewinnt keine Zeit (`pause_verlaengert`):** Zeiten ohne Mitgliedschaft (höchstens zehn Jahre)
-  zählen nicht in die fünf Jahre.
-* **Freie Tage ändern beim Vorschlagsfenster nichts:** Verschöbe sich ein Rand auf den nächsten oder vorigen Werktag, bliebe er im Bereich, den
-  das Modell ohnehin `offen` nennt.
+* **Ein Austritt lässt die Frist ruhen (`pause_verlaengert`):** Zeiten ohne Mitgliedschaft zählen nicht in die fünf Jahre, jedoch höchstens
+  zehn Jahre lang.
+* **Freie Tage an den Rändern (`ktnjg_fenster_freie_raender`):** Ob ein Rand des Fensters auf einen Werktag rückt, sagt das Gesetz nicht; ein
+  Vorschlag unmittelbar daneben ist `offen`.
 
 ## Nicht modelliert
 
@@ -120,11 +120,31 @@ def monatsZahl (d : Datum) : Nat := 12 * d.jahr + d.monat
 /-- Fällt `tag` in den drittletzten oder vorletzten Monat vor dem Ablauf `ende`? Drei Zählweisen: Zeiträume vor dem Ablauftag
     (ab drei Monate davor bis vor einem Monat davor), die zwei Kalendermonate vor dem Ablaufmonat, oder der Ablaufmonat als nicht
     mitgezählt (dritter und zweiter Kalendermonat davor). `ja` nach allen, `nein` nach keiner, sonst `offen`. -/
-def imFenster (ende tag : Datum) : Wertung :=
+def imFensterRechnerisch (ende tag : Datum) : Wertung :=
   let a := Datum.le ende (Datum.plusMonate tag 3) && Datum.lt (Datum.plusMonate tag 1) ende
   let b := decide (monatsZahl tag + 2 = monatsZahl ende) || decide (monatsZahl tag + 1 = monatsZahl ende)
   let c := decide (monatsZahl tag + 3 = monatsZahl ende) || decide (monatsZahl tag + 2 = monatsZahl ende)
   if a && b && c then ja else if a || b || c then offen else nein
+
+/-- Die freien Tage (§ 33 Abs 2 AVG) unmittelbar vor oder nach `tag`, je nach Schritt `weiter`. -/
+def freieNachbarn (weiter : Datum → Datum) (tag : Datum) : List Datum :=
+  ([weiter tag, weiter (weiter tag), weiter (weiter (weiter tag)), weiter (weiter (weiter (weiter tag))),
+    weiter (weiter (weiter (weiter (weiter tag))))]).takeWhile (fun d => fristendeAvg33 d != d)
+
+/-- Das Fenster samt der offenen Lesart, dass ein Rand auf einem freien Tag auf den nächsten (Ende) oder vorigen (Beginn) Werktag rückt:
+    Ein rechnerisches `nein` wird `offen`, wenn ein unmittelbar angrenzender freier Tag nicht sicher außerhalb liegt. -/
+def imFenster (ende tag : Datum) : Wertung :=
+  match imFensterRechnerisch ende tag with
+  | .nein =>
+    if (freieNachbarn Datum.vortag tag ++ freieNachbarn Datum.folgetag tag).any (fun d => decide (imFensterRechnerisch ende d ≠ Wertung.nein))
+    then offen else nein
+  | x => x
+
+/-- Ablauf 15. Jänner 2034: Montag, 2. Jänner 2034 (nach dem freien 31. Dezember) und Freitag, 30. September 2033 (vor dem freien
+    1. Oktober) sind `offen`, Dienstag, 3. Jänner und Donnerstag, 29. September `nein`. -/
+theorem ktnjg_fenster_freie_raender :
+    imFenster ⟨2034, 1, 15⟩ ⟨2034, 1, 2⟩ = offen ∧ imFenster ⟨2034, 1, 15⟩ ⟨2034, 1, 3⟩ = nein ∧
+      imFenster ⟨2034, 1, 15⟩ ⟨2033, 9, 30⟩ = offen ∧ imFenster ⟨2034, 1, 15⟩ ⟨2033, 9, 29⟩ = nein := by decide +kernel
 
 /-- Bestellt am 15. Jänner 2027, Ablauf 15. Jänner 2032: November 2031 ist nach jeder Zählung im Fenster; Oktober und Dezember sind offen,
     September 2031 und Jänner 2032 außerhalb. -/
@@ -150,15 +170,19 @@ theorem ktnjg_verlaengerung_beispiele :
 /-! ## Ende und Fortdauer (§ 45 Abs 2 Satz 4 bis 6) -/
 
 /-- § 45 Abs 2 Satz 4: Endet die Bestellung vorzeitig? Wechsel des Jagdausübungsberechtigten (bei der Gemeindejagd: Ende des Pachtverhältnisses),
-    Verzicht oder Widerruf.
+    Verzicht oder Widerruf. `none` vor dem 18. März 2025 (der Satz lautete anders).
     @key 20000013/p45/abs2/satz4 -/
-def endetVorzeitig (gemeindejagd wechselJagdberechtigter pachtverhaeltnisBeendet verzicht widerruf : Bool) : Bool :=
-  (if gemeindejagd then pachtverhaeltnisBeendet else wechselJagdberechtigter) || verzicht || widerruf
+def endetVorzeitig (tag : Datum) (gemeindejagd wechselJagdberechtigter pachtverhaeltnisBeendet verzicht widerruf : Bool) : Option Bool :=
+  if Datum.lt tag ⟨2025, 3, 18⟩ then none
+  else some ((if gemeindejagd then pachtverhaeltnisBeendet else wechselJagdberechtigter) || verzicht || widerruf)
 
 theorem ktnjg_ende_beispiele :
-    endetVorzeitig true true false false false = false ∧ endetVorzeitig true false true false false = true ∧
-      endetVorzeitig false true false false false = true ∧ endetVorzeitig false false true false false = false ∧
-      endetVorzeitig false false false true false = true ∧ endetVorzeitig true false false false true = true := by decide
+    endetVorzeitig ⟨2027, 1, 10⟩ true true false false false = some false ∧ endetVorzeitig ⟨2027, 1, 10⟩ true false true false false = some true ∧
+      endetVorzeitig ⟨2027, 1, 10⟩ false true false false false = some true ∧
+      endetVorzeitig ⟨2027, 1, 10⟩ false false true false false = some false ∧
+      endetVorzeitig ⟨2027, 1, 10⟩ false false false true false = some true ∧
+      endetVorzeitig ⟨2027, 1, 10⟩ true false false false true = some true ∧
+      endetVorzeitig ⟨2025, 3, 17⟩ true false true false false = none := by decide +kernel
 
 /-- § 45 Abs 2 Satz 5: Ist zu widerrufen? Nachträglich ein Umstand, der die Bestellung ausgeschlossen hätte, oder wiederholte
     Gesetzesverletzung.

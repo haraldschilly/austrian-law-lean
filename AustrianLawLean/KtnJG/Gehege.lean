@@ -34,7 +34,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 2. 1. 2027 (Norm „JagdG Krnt 2000 §8“): 11 Rechtssätze des VwGH, kein Treffer beim LVwG.
 * **VwGH 2011/03/0126** (26. 6. 2013, ECLI:AT:VWGH:2013:2011030126.X01): Aus § 8 Abs 6 lit a ergibt sich, dass die Gehegefläche bei der
   Mindestgröße eines Eigenjagdgebietes nicht einzurechnen ist. Das Modell führt deshalb die verbleibende Fläche als Eingabe.
-* **VwGH 2012/03/0088** (21. 12. 2012, ECLI:AT:VWGH:2012:2012030088.X01): Lücken, durch die Haarwild ein- oder auswechseln kann,
+* **VwGH 2012/03/0088** (21. 12. 2012, ECLI:AT:VWGH:2012:2012030088.X01 zum Abschlussgebot, .X03 zur Auflassung): Lücken, durch die Haarwild ein- oder auswechseln kann,
   widersprechen dem Abschlussgebot des Abs 2, und eine solche Einfriedung trägt als nachträglicher Untersagungsgrund die Auflassung.
 * **VwGH 2007/03/0242** (21. 10. 2010, ECLI:AT:VWGH:2010:2007030242.X01) erging zu § 8 Abs 5 in der Fassung LGBl. Nr. 53/2006 (Fleischgehege:
   nur die Einfriedung). Die seit 2010 geltende Fassung enthält diese Einschränkung nicht; das Modell folgt dem Wortlaut.
@@ -50,7 +50,7 @@ Abgefragt am 2. 1. 2027 (Norm „JagdG Krnt 2000 §8“): 11 Rechtssätze des Vw
 
 * § 8 Abs 1 (Begriff) und der Lageplan im Einzelnen; Abs 8 Satz 2 (Aussetzen in fremden Gebieten nach § 73) und Satz 4 und 6
   (Prognose und Anhörung bei der Genehmigung).
-* Die Zustellung der Untersagung als Rechtsfrage: Der Aufrufer nennt den Tag, an dem sie erfolgt ist. Strafen: § 98 (`KtnJG.Abschuss`).
+* Die Zustellung der Untersagung als Rechtsfrage: Der Aufrufer nennt den Tag, an dem sie erfolgt ist. Die Straftatbestände zu § 8 (§ 98) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -181,7 +181,7 @@ def freigabe (v : Verfahren) (tag : Datum) : Wertung :=
 def baubeginn (v : Verfahren) (tag : Datum) : Option Baubeginn :=
   if Datum.lt v.eingelangt geltungsbeginn then none
   else some (match und v.anzeigeVollstaendig (freigabe v tag) with
-    | .nein => .nein
+    | .nein => if v.anzeigeVollstaendig = .nein ∧ v.freigestellt.isSome then .offen else .nein
     | .offen => (match lageErlaubt v.lage tag with
       | .ja => .offen
       | x => x)
@@ -194,7 +194,8 @@ theorem unvollstaendig_nie_ja (v : Verfahren) (tag : Datum) (h : v.anzeigeVollst
   rw [h]
   split
   · simp
-  · simp [und]
+  · simp only [und]
+    split <;> simp
 
 /-- Muster: Anzeige am Montag, 4. Jänner 2027 eingelangt und am selben Tag weitergegeben, Eigenjagd mit ausreichendem Rest. -/
 def musterVerfahren : Verfahren :=
@@ -275,16 +276,17 @@ theorem ktnjg_adressat_beispiele :
     adressat false true = .anzeigerOderNachfolger ∧ adressat true true = .veranlasser ∧ adressat true false = .grundeigentuemer := by decide
 
 /-- § 8 Abs 8 Satz 3 und 5: Steht der Entlassung von Schalenwild aus dem Gehege die Genehmigungspflicht entgegen? Ohne Genehmigung ja; bei
-    Rotwild darf sie nur für Kern- oder Randzonen erteilt werden. `true` heißt nur: diese beiden Sätze hindern nicht.
+    Rotwild darf sie nur für Kern- oder Randzonen erteilt werden. `true` heißt nur: diese beiden Sätze hindern nicht. Rotwild ist
+    Schalenwild; die Eingabe „Rotwild, kein Schalenwild“ ist unmöglich (`none`).
     @key 20000013/p8/abs8/satz3
     @key 20000013/p8/abs8/satz5 -/
-def entlassungNichtGehindert (schalenwild rotwild genehmigt rotwildzone : Bool) : Bool :=
-  !schalenwild || (genehmigt && (!rotwild || rotwildzone))
+def entlassungNichtGehindert (schalenwild rotwild genehmigt rotwildzone : Bool) : Option Bool :=
+  if rotwild && !schalenwild then none else some (!schalenwild || (genehmigt && (!rotwild || rotwildzone)))
 
 theorem ktnjg_entlassung_beispiele :
-    entlassungNichtGehindert true false false false = false ∧ entlassungNichtGehindert true false true false = true ∧
-      entlassungNichtGehindert true true true false = false ∧ entlassungNichtGehindert true true true true = true ∧
-      entlassungNichtGehindert false false false false = true := by decide
+    entlassungNichtGehindert true false false false = some false ∧ entlassungNichtGehindert true false true false = some true ∧
+      entlassungNichtGehindert true true true false = some false ∧ entlassungNichtGehindert true true true true = some true ∧
+      entlassungNichtGehindert false false false false = some true ∧ entlassungNichtGehindert false true false false = none := by decide
 
 /-! ## Nicht modellierte Stellen
 

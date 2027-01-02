@@ -42,7 +42,7 @@ Abgefragt am 2. 1. 2027: „JagdG Krnt 2000 §54a“ kein Rechtssatz des VwGH, e
 
 * § 54a Abs 5 (Art und Zahl der Vögel im Bescheid), Abs 6 (Mitteilung von Veränderungen), Abs 9 (Vordrucke); die Mitteilungen nach dem
   Schlüpfen im Einzelnen.
-* § 54c Abs 2 Satz 3 (Akteneinsicht) und Abs 3 Satz 3 (§ 22 Abs 1 VwGVG). Strafen und Verfall: § 98 (`KtnJG.Abschuss`) und § 99.
+* § 54c Abs 2 Satz 3 (Akteneinsicht) und Abs 3 Satz 3 (§ 22 Abs 1 VwGVG). Straftatbestände (§ 98) und Verfall (§ 99) zu diesen Paragraphen sind nicht modelliert.
 * Die COVID-19-Fristenregeln von 2020 betreffen die Anzeigefrist der Züchter nach Abs 7 nicht sicher (materiellrechtliche Meldepflicht) und
   sind nicht eingerechnet.
 
@@ -159,7 +159,8 @@ def eiablageRechtzeitig (gelegt angezeigt : Datum) : Option Wertung :=
   else if Datum.lt angezeigt gelegt then some offen
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage gelegt 3) angezeigt)
 
-/-- Gelegt Montag, 3. Mai 2027: bis 6. Mai ja (Christi Himmelfahrt: rechtzeitig nach beiden Lesarten), am 7. Mai offen, am 8. Mai nein. -/
+/-- Gelegt Montag, 12. April 2027: am 15. April ja, am 16. April nein. Gelegt Mittwoch, 14. April: die drei Tage enden am Samstag, am Montag,
+    19. April, ist die Antwort `offen`. Eine Anzeige vor der Eiablage ist `offen`. -/
 theorem eiablage_grenze :
     eiablageRechtzeitig ⟨2027, 4, 12⟩ ⟨2027, 4, 15⟩ = some ja ∧ eiablageRechtzeitig ⟨2027, 4, 12⟩ ⟨2027, 4, 16⟩ = some nein ∧
       eiablageRechtzeitig ⟨2027, 4, 14⟩ ⟨2027, 4, 19⟩ = some offen ∧ eiablageRechtzeitig ⟨2027, 4, 12⟩ ⟨2027, 4, 11⟩ = some offen := by
@@ -227,6 +228,7 @@ def zugestellt (bereitgestellt : Datum) : Datum := Datum.plusTage bereitgestellt
     @key 20000013/p54c/abs3/satz1 -/
 def beschwerdeRechtzeitig (bereitgestellt eingebracht : Datum) : Option Wertung :=
   if Datum.lt bereitgestellt geltungsbeginnBeschwerde then none
+  else if Datum.lt eingebracht bereitgestellt then some offen
   else
     let frueh := fristendeAvg33 (Datum.plusTage (zugestellt bereitgestellt) 28)
     let spaet := fristendeAvg33 (Datum.plusTage (fristendeAvg33 (zugestellt bereitgestellt)) 28)
@@ -239,13 +241,14 @@ theorem ktnjg_beschwerde_grenze :
   decide +kernel
 
 /-- Bereitgestellt Dienstag, 12. Oktober 2027: die zwei Wochen enden am Nationalfeiertag (26. Oktober). Ohne Verschiebung ist der letzte Tag
-    der 23. November, mit Verschiebung der 24. November; dazwischen `offen`. Fällt die Zustellfiktion auf ein Wochenende, ergeben beide
-    Rechnungen dasselbe Ende. -/
+    der 23. November, mit Verschiebung der 24. November; dazwischen `offen`. Auch ein Wochenende kann zwei Enden ergeben, wenn danach
+    ein Feiertag folgt: Bereitstellung 13. März 2027, letzter sicherer Tag 26. April. -/
 theorem beschwerde_feiertag :
     beschwerdeRechtzeitig ⟨2027, 10, 12⟩ ⟨2027, 11, 23⟩ = some ja ∧ beschwerdeRechtzeitig ⟨2027, 10, 12⟩ ⟨2027, 11, 24⟩ = some offen ∧
-      beschwerdeRechtzeitig ⟨2027, 10, 12⟩ ⟨2027, 11, 25⟩ = some nein := by decide +kernel
+      beschwerdeRechtzeitig ⟨2027, 10, 12⟩ ⟨2027, 11, 25⟩ = some nein ∧
+      beschwerdeRechtzeitig ⟨2027, 3, 13⟩ ⟨2027, 4, 26⟩ = some ja ∧ beschwerdeRechtzeitig ⟨2027, 3, 13⟩ ⟨2027, 4, 27⟩ = some offen := by decide +kernel
 
-/-- § 54c Abs 2 Satz 4: Darf der Bescheid am Tag `tag` von der Plattform entfernt werden (frühestens sechs Wochen nach der Bereitstellung)?
+/-- § 54c Abs 2 Satz 4: Darf der Bescheid am Tag `tag` von der Plattform entfernt werden (frühestens sechs Wochen nach der Bereitstellung; Lesart: ab dem 42. Tag danach)?
     @key 20000013/p54c/abs2/satz4 -/
 def entfernenErlaubt (bereitgestellt tag : Datum) : Option Bool :=
   if Datum.lt bereitgestellt geltungsbeginnBeschwerde then none

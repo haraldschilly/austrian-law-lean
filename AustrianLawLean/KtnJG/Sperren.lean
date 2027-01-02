@@ -46,8 +46,8 @@ Entscheidungen des LVwG (nicht ausgewertet außer den Überschriften); „JagdG 
 ## Nicht modelliert
 
 * § 63 Abs 3 und 4 (Überlassung an den Nachfolger, Entschädigung); § 70 Abs 3 (Tafeln) und die Anhörungen.
-* Die Zahl der Tage einer Sperre ist Eingabe; ob eine Sperre „unbedingt erforderlich“ ist, bleibt beim Aufrufer. Strafen: § 98
-  (`KtnJG.Abschuss`). Die Kärntner Hundehaltungs- und Wildschutzverordnung betrifft die Hundehaltung, nicht diese Sperren (nicht gelesen).
+* Die Zahl der Tage einer Sperre ist Eingabe; ob eine Sperre „unbedingt erforderlich“ ist, bleibt beim Aufrufer. Die Straftatbestände zu
+  diesen Paragraphen (§ 98) sind nicht modelliert. Die Kärntner Hundehaltungs- und Wildschutzverordnung ist nicht gelesen; ob sie hierher reicht, ist offen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -235,7 +235,8 @@ theorem ktnjg_schwellen :
       nurBehoerde { musterSperre with quadratmeter := 200001 } = true ∧ nurBehoerde { musterSperre with wildschutzgebiet := true } = true ∧
       nurBehoerde { musterSperre with verlaengerungOderWiederholung := true } = true := by decide
 
-/-- Anlass einer Sperre durch den Jagdausübungsberechtigten. -/
+/-- Anlass einer Sperre durch den Jagdausübungsberechtigten. Vorausgesetzt ist, dass die außerordentlichen Gründe bzw. Verhältnisse vorliegen
+    und die Sperre auf das unbedingt erforderliche Ausmaß beschränkt bleibt. -/
 inductive Anlass where
   /-- Abschüsse aus außerordentlichen Gründen; `umstaendeBedingenSperre`: die besonderen Umstände, insbesondere Sicherheit (Satz 1). -/
   | abschuss (umstaendeBedingenSperre : Wertung)
