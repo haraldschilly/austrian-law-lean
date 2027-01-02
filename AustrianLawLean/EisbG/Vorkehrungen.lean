@@ -59,7 +59,7 @@ structure Berechtigung where
   stillgelegtNichtAufgelassen : Bool
   deriving DecidableEq, Repr
 
-/-- Die Pflichten aus § 19 Abs 1 bis 3; jede hat auch das „notwendige Vorkehrungen treffen“. -/
+/-- Die Pflichten aus § 19 Abs 1 bis 3; jede hat auch das ‚notwendige Vorkehrungen treffen‘. -/
 inductive Pflicht where
   /-- Abs 1 Z 1: die Eisenbahn mit Anlagen und Betriebsmitteln sicher bauen, erhalten, ergänzen und nach den Genehmigungen betreiben. -/
   | bahnBauenErhaltenBetreiben

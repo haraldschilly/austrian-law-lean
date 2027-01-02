@@ -112,6 +112,13 @@ für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwer
 * @nicht-modelliert 10011302/p19c/t1/satz2: Verordnungsermächtigung zu Umfang und Form der Meldungen.
 * Der Gefährdungsbereich außerhalb von Hochspannungsleitungen (§ 43 Abs 1 und 3, Bewilligungspflicht; § 43 Abs 4: Einigung), die Beseitigung (§ 44), Naturereignisse (§ 45) und die
   Bahnhofsgrenze im Bauverbotsbereich.
+* @nicht-modelliert 10011302/p40/abs1/satz2: Pflicht, das Verzeichnis im Internet bereitzustellen.
+* @nicht-modelliert 10011302/p40/abs3/satz2: Die Bestätigung des Unternehmens ist nur ein Beweismittel für die Eingabe `rechtskenntnis`.
+* @nicht-modelliert 10011302/p40/abs5: Gleichstellung weiterer Stellen; wer die Leitung durch eine Verzeichnisperson eingibt, zählt sie mit.
+* @nicht-modelliert 10011302/p42/abs3/satz1: Ob die Behörde die Ausnahme erteilt, ist Ermessen; `bauverbot` rechnet nur die Folge einer Ausnahme.
+* @nicht-modelliert 10011302/p43/abs1: Gefährdungsverbot, Beurteilung im Einzelfall.
+* @nicht-modelliert 10011302/p43/abs3: Bewilligungspflicht im Gefährdungsbereich, nicht gerechnet.
+* @nicht-modelliert 10011302/p43/abs4: Entfall der Bewilligungspflicht durch Einigung, nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -387,7 +394,10 @@ inductive Eintragung where
   | erfordernisseFehlen
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1 bis 3. -/
+/-- § 40 Abs 1 bis 3. Der Antrag eines Eisenbahnunternehmens (Abs 1) ist vorausgesetzt.
+    * @key 10011302/p40/abs1/satz1
+    * @key 10011302/p40/abs2
+    * @key 10011302/p40/abs3/satz1 -/
 def eintragung (q : Qualifikation) : Eintragung :=
   if !q.eisenbahnbediensteter || !q.rechtskenntnis || q.bedenken then .erfordernisseFehlen
   else if q.studium && decide (84 ≤ q.praxisMonate) && decide (36 ≤ q.fachgebietMonate) then .einzutragen
@@ -410,7 +420,8 @@ theorem verzeichnis_grenze :
 /-- § 40 Abs 4: Eine im Verzeichnis geführte Person darf Prüfungen nach § 19a nur durchführen, wenn sie vor weniger als fünf Jahren (weniger als 60 Monate, Lesart) eingetragen wurde (Z 1)
     oder wenn in einem Zeitraum von weniger als fünf Jahren vor der Prüfung dem Bundesminister nachgewiesen wurde, dass sie die Voraussetzungen noch erfüllt (Z 2;
     `monateSeitNachweis`, `none`: kein Nachweis). Die Bestätigung des Bundesministers (Z 2 zweiter Halbsatz) ist nicht modelliert. Die anderen Prüfberechtigten des § 19a Abs 2
-    fallen nicht unter § 40 Abs 4. -/
+    fallen nicht unter § 40 Abs 4.
+    * @key 10011302/p40/abs4 -/
 def darfPruefen (monateSeitEintragung : Nat) (monateSeitNachweis : Option Nat) : Bool :=
   decide (monateSeitEintragung < 60) || (match monateSeitNachweis with
     | some m => decide (m < 60)
@@ -496,7 +507,10 @@ inductive Bauverbot where
   deriving DecidableEq, Repr
 
 /-- § 42: Gilt das Bauverbot und was folgt? `abstandCm` ist der Abstand von der Mitte des äußersten Gleises in Zentimetern. Hauptbahn, Nebenbahn und nicht-öffentliche Bahn:
-    immer; Straßenbahn nur auf eigenem Bahnkörper in unverbautem Gebiet. -/
+    immer; Straßenbahn nur auf eigenem Bahnkörper in unverbautem Gebiet.
+    * @key 10011302/p42/abs1
+    * @key 10011302/p42/abs2
+    * @key 10011302/p42/abs3/satz2 -/
 def bauverbot (art : Bahnart) (strassenbahnEigenerBahnkoerperUnverbaut bahnfremd : Bool) (abstandCm : Nat) (ausnahmeOderEinigung : Bool) : Bauverbot :=
   let erfasst := match art with
     | .strassenbahn => strassenbahnEigenerBahnkoerperUnverbaut
@@ -527,7 +541,8 @@ inductive Leitung where
   | verkabelt
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 2: Der Gefährdungsbereich von Hochspannungsleitungen beträgt in der Regel beiderseits der Leitungsachse 25 m (Freileitung) oder 5 m (verkabelt), in Metern. -/
+/-- § 43 Abs 2: Der Gefährdungsbereich von Hochspannungsleitungen beträgt in der Regel beiderseits der Leitungsachse 25 m (Freileitung) oder 5 m (verkabelt), in Metern.
+    * @key 10011302/p43/abs2 -/
 def gefaehrdungsbereichRegelM : Leitung → Nat
   | .freileitung => 25
   | .verkabelt => 5
