@@ -1,0 +1,55 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000418",
+  "indizes": [
+    "52 Familie, Jugend und Frauen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg Pflegekindergeld-V",
+      "gesetzesnummer": "20000418",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045559",
+      "hash": "sha256:004bb5207d8bb3c6797addcd7c9748f82d61fcb81a37a7de8d66533d9c999da6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgPflegekindergeldV/Pflegekindergeld.lean"
+      ],
+      "historisch": [
+        "LVB40044875",
+        "LVB40043859"
+      ]
+    },
+    {
+      "kurz": "Vlbg Pflegekindergeld-V",
+      "gesetzesnummer": "20000418",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40026734",
+      "hash": "sha256:ed1b93054b3c2e5a16ba386f580fa3e9d0223f214f460c2002c2bc1ed3deda59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgPflegekindergeldV/Pflegekindergeld.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg Pflegekindergeld-V",
+      "gesetzesnummer": "20000418",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40045560",
+      "hash": "sha256:ea5e4e22e0ad3e9cc7a0e747cd771657e78a0442e7ca073a8fa78b54af35b558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgPflegekindergeldV/Pflegekindergeld.lean"
+      ]
+    }
+  ]
+}

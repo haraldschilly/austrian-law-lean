@@ -3602,6 +3602,38 @@
         "AustrianLawLean/VlbgSchulerhaltungsG/Beitraege.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "gesichtet": [],
+      "norm": "DienstrechtsG Krnt 1994 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Ruhestand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DienstrechtsG Krnt 1994 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DienstrechtsG Krnt 1994 §149",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Jubilaeum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DienstrechtsG Krnt 1994 §165",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Jubilaeum.lean"
+      ]
     }
   ]
 }

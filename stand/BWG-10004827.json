@@ -132,7 +132,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
-        "AustrianLawLean/BWG/Ausnahmen.lean"
+        "AustrianLawLean/BWG/Ausnahmen.lean",
+        "AustrianLawLean/BWG/Geltungsausnahme.lean"
       ]
     },
     {
@@ -250,6 +251,438 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/BWG/Mutterunternehmen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40281348",
+      "hash": "sha256:075d5ba826a24eab55cb7b3b8e7bf290b731534b065162c0150b19d1fa1cd1ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Beteiligung.lean",
+        "AustrianLawLean/BWG/Beurteilungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40281388",
+      "hash": "sha256:5b4e1c658ec5526725b5fb8168dc04ac84f684ae410a9efb60222def45692502",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Beurteilungsverfahren.lean",
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20m",
+      "dokumentnummer": "NOR40281397",
+      "hash": "sha256:200334c2353075836b1cc76e351138373baeb73c6cb14c2a145c0a6a3a66386b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Beurteilungsverfahren.lean",
+        "AustrianLawLean/BWG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40281347",
+      "hash": "sha256:3ae5ce0e01de8cb28508692ca5aaf5c14de0485851156b1a69240544713a4188",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Beteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40281349",
+      "hash": "sha256:7cc575fa6159484d36e99e28ac73600e63d07fc5bbb7cddb427e496a35a84a63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Beteiligung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20c",
+      "dokumentnummer": "NOR40281387",
+      "hash": "sha256:8e7f70a7747709e90cc9189a6628ac43ce376178409858cc49784140bdadc475",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20e",
+      "dokumentnummer": "NOR40281389",
+      "hash": "sha256:d392e005ba46595caf6fcefa53ac1f1185e9ddd9962de0c0aba096ddaeba12c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20f",
+      "dokumentnummer": "NOR40281390",
+      "hash": "sha256:3180d3e70ef31f6b782d1484e92f225f40c774a0d2dc1b60e6f8d5e35506f2ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20g",
+      "dokumentnummer": "NOR40281391",
+      "hash": "sha256:f5fb2321615dc19401335e3eb7d30fabe653a7d2afab004625502581d9e8cb61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20h",
+      "dokumentnummer": "NOR40281392",
+      "hash": "sha256:03c67dc6427b00290a13899f8dae7121b7e7c0ed58e9c49e6e972e82804fa944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20i",
+      "dokumentnummer": "NOR40281393",
+      "hash": "sha256:6a2b07a62fc64e0d8e7586d6fc7aa9af03f92f4cf191ad40053163afeedff531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20j",
+      "dokumentnummer": "NOR40281394",
+      "hash": "sha256:51fa2b4f2961f7110e553039e2d6f5b5cb55808020973beebb02cef34dcaa0ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Transaktionen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20k",
+      "dokumentnummer": "NOR40281395",
+      "hash": "sha256:8b48259f196eb9c9fb978d7a3816c527d181f74f0459aab471683e3822bd8996",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20l",
+      "dokumentnummer": "NOR40281396",
+      "hash": "sha256:3a46af2316bca01e899bfa779d038a99ce8d7bc959b69280438a4d48a0544fef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20n",
+      "dokumentnummer": "NOR40281398",
+      "hash": "sha256:d3f413c9240f55cf78298a9907389afa2f0b320a5ac5ce4e793cf78cf868d0b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20o",
+      "dokumentnummer": "NOR40281399",
+      "hash": "sha256:490f3efbf919e2a52df34c60222e2660ec7115a92d8d941e989bcab806c1605c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "20p",
+      "dokumentnummer": "NOR40281400",
+      "hash": "sha256:7687c087f0247892fdaafa501bcc242b98d646ec0216f7f988d4d442201bfbbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40281350",
+      "hash": "sha256:be797e8c6eeb59792069baf4d028dd6e37450fb6b43e531166a19ab0fdbab916",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Bewilligungen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40281351",
+      "hash": "sha256:096977c2ba1514edde1517e3664d8c7672ca0801b035e0aa4e889e5d5a7342ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Bewilligungen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "21b",
+      "dokumentnummer": "NOR40281352",
+      "hash": "sha256:dbaf685f0da1d28d0683112929bad373e59f5347e1b30978f7689f6efa424d24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Bewilligungen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "103x",
+      "dokumentnummer": "NOR40234609",
+      "hash": "sha256:d728704c3da73f68c93dff31e4ac140ce566b553ae515c024960bf70498b560e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Bewilligungen.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40163704",
+      "hash": "sha256:3957da3ed0c214a0e79f4325141cb0983b729943f0b05fafa2a45df67dd459eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Auslandstaetigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40254328",
+      "hash": "sha256:6b93bc52f41a24b9dcdeb896cd535b3a0663fdc1c9a5cd678703669344821862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Auslandstaetigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40263585",
+      "hash": "sha256:0965c60553a21c00a8f319a89e4c4bdc90e28235b683b7c5062baf942a2c3546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Finanzinstitute.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40263586",
+      "hash": "sha256:e4d7b7d09a70e585ec2db1b2b92d1916337b0d474c3ace8ab62ab35902c88b8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Finanzinstitute.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40234619",
+      "hash": "sha256:2241ff2523e6d2dd7ddf223dbc01299a4c3efbcd36232226bae017109a2df462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Finanzinstitute.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40234620",
+      "hash": "sha256:b12fd6568cb37c3534ad46c1cf1c12ad9cafffb3e5feec052e179b0981a23c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Finanzinstitute.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40195801",
+      "hash": "sha256:c5cbe08e337e104f67cef575d63b9580c7b780604e0654abf19365f7e2b778b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Zweigstellenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234564",
+      "hash": "sha256:affcf2a3ca35ae5c896794c5225c56df94facc9e03cbff5498f155de8bdf623d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Zweigstellenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40195802",
+      "hash": "sha256:36364f0174a4e3dba1d9e6f2f252a35c0f25ad1be62e14e943b04971f741950f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Zweigstellenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40156128",
+      "hash": "sha256:c99bea5b1daf05a2cf52282d276104b7554a5a78bdc08759d1ef593106182ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Zweigstellenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12052384",
+      "hash": "sha256:756a4058abe730f67504199be4d2fe835c0f99784d8947ea5ff4c0e8a97bf7c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Zweigstellenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "19f",
+      "dokumentnummer": "NOR40281293",
+      "hash": "sha256:38959cf55c333fada4672237c0f371c0b486a1ec9c305cb20f15e750b60dbd41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Zweigstellenaufsicht.lean"
       ]
     }
   ],

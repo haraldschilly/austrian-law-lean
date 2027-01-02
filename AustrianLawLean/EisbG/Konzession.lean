@@ -231,15 +231,15 @@ theorem eisbg_verlaengerung_fiktion_nur_ohne_entscheidung :
 def entziehungZulaessig (ermahnungen : Nat) (keineOrdnungsgemaesseFuehrung sicherheitWesentlichBeeintraechtigt : Wertung) : Wertung :=
   und (.ofBool (2 ≤ ermahnungen)) (und keineOrdnungsgemaesseFuehrung sicherheitWesentlichBeeintraechtigt)
 
-/-- § 14e: „Die Behörde kann“: Die Konzession ist erst entzogen, wenn die Voraussetzungen erfüllt sind **und** die Behörde entschieden hat. -/
-def entzogen (zulaessig : Wertung) (behoerdeEntzieht : Bool) : Wertung := und zulaessig (.ofBool behoerdeEntzieht)
+/-- § 14e: „Die Behörde kann“: Rechtmäßig entzogen ist die Konzession erst, wenn die Voraussetzungen erfüllt sind **und** die Behörde entschieden hat. Ein Bescheid ohne die Voraussetzungen ist rechtswidrig (`nein`); er wirkt trotzdem, solange er nicht aufgehoben ist. -/
+def rechtmaessigEntzogen (zulaessig : Wertung) (behoerdeEntzieht : Bool) : Wertung := und zulaessig (.ofBool behoerdeEntzieht)
 
 /-- **Entzug:** Eine Ermahnung genügt nicht, und ohne Bescheid bleibt die Konzession bestehen. -/
 theorem eisbg_entziehung_braucht_alle_voraussetzungen :
     entziehungZulaessig 2 .ja .ja = .ja ∧ entziehungZulaessig 1 .ja .ja = .nein ∧ entziehungZulaessig 2 .nein .ja = .nein ∧
     entziehungZulaessig 2 .ja .nein = .nein ∧ entziehungZulaessig 2 .offen .ja = .offen ∧
-    entzogen (entziehungZulaessig 3 .ja .ja) false = .nein ∧ entzogen (entziehungZulaessig 3 .ja .ja) true = .ja ∧
-    entzogen (entziehungZulaessig 1 .ja .ja) true = .nein := by decide
+    rechtmaessigEntzogen (entziehungZulaessig 3 .ja .ja) false = .nein ∧ rechtmaessigEntzogen (entziehungZulaessig 3 .ja .ja) true = .ja ∧
+    rechtmaessigEntzogen (entziehungZulaessig 1 .ja .ja) true = .nein := by decide
 
 /-- Ein Grund des Erlöschens (§ 14f). -/
 inductive Erloeschensgrund where

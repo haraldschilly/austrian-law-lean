@@ -130,7 +130,7 @@ inductive Fahrgast where
   | gueter
   deriving DecidableEq, Repr
 
-/-- § 17b Abs 2 und 3: Deckt die Zulassung die Beförderung? `entgelt`: Es wird ein Entgelt eingehoben. `vomBescheidErfasst`: Die Person oder das Gut gehört zu dem Umfang, den der Bescheid zulässt (beim erweiterten Werksverkehr die zugelassenen Personen, beim beschränkt-öffentlichen Verkehr der abgegrenzte Kreis). Werksverkehr ist unentgeltlich; der beschränkt-öffentliche geht über ihn hinaus und darf etwas kosten. `false` heißt: von dieser Zulassung nicht gedeckt.
+/-- § 17b Abs 2 und 3: Deckt die Zulassung die Beförderung? `entgelt`: Es wird ein Entgelt eingehoben. `vomBescheidErfasst`: Die Person oder das Gut gehört zu dem Umfang, den der Bescheid zulässt (beim erweiterten Werksverkehr die zugelassenen Personen, beim beschränkt-öffentlichen Verkehr der abgegrenzte Kreis). Werksverkehr ist unentgeltlich; der beschränkt-öffentliche geht über ihn hinaus und darf etwas kosten. **Lesart:** Er schließt den unentgeltlichen Werksverkehr der eigenen Arbeitskräfte ein; gegen Entgelt sind auch sie nur gedeckt, wenn sie zum abgegrenzten Kreis gehören. `false` heißt: von dieser Zulassung nicht gedeckt.
     * @key 10011302/p17b/abs2/satz1
     * @key 10011302/p17b/abs2/satz2
     * @key 10011302/p17b/abs3/satz1
@@ -143,7 +143,7 @@ def gedeckt (z : Zulassung) (f : Fahrgast) (entgelt vomBescheidErfasst : Bool) :
   | .erweiterterWerksverkehr, .oeffentlichesInteresse => !entgelt && vomBescheidErfasst
   | .erweiterterWerksverkehr, .besucher gast => !entgelt && !gast && vomBescheidErfasst
   | .erweiterterWerksverkehr, _ => false
-  | .beschraenktOeffentlich, .arbeitskraftFuerBahnOderUnternehmen => true
+  | .beschraenktOeffentlich, .arbeitskraftFuerBahnOderUnternehmen => !entgelt || vomBescheidErfasst
   | .beschraenktOeffentlich, _ => vomBescheidErfasst
 
 /-- **Gäste eines Gasthauses** fallen auch nicht unter den erweiterten Werksverkehr, zugelassene Besucher des Unternehmens schon; Werksverkehr ist immer unentgeltlich. -/
@@ -156,10 +156,11 @@ theorem eisbg_werksverkehr_gaeste_ausgenommen :
     gedeckt .erweiterterWerksverkehr .oeffentlichesInteresse false true = true ∧ gedeckt .erweiterterWerksverkehr .oeffentlichesInteresse true true = false ∧
     gedeckt .erweiterterWerksverkehr .oeffentlichesInteresse false false = false ∧ gedeckt .erweiterterWerksverkehr .gueter false true = false := by decide
 
-/-- **Beschränkt-öffentlicher Verkehr** ist auch gegen Entgelt möglich, aber nur im abgegrenzten Umfang; die eigenen Arbeitskräfte sind immer erfasst. -/
+/-- **Beschränkt-öffentlicher Verkehr** ist auch gegen Entgelt möglich, aber nur im abgegrenzten Umfang; die eigenen Arbeitskräfte sind unentgeltlich immer erfasst. -/
 theorem eisbg_beschraenkt_oeffentlich_nur_abgegrenzt :
     gedeckt .beschraenktOeffentlich .gueter true true = true ∧ gedeckt .beschraenktOeffentlich .sonstigePerson true true = true ∧
-    gedeckt .beschraenktOeffentlich .sonstigePerson false false = false ∧ gedeckt .beschraenktOeffentlich .arbeitskraftFuerBahnOderUnternehmen true false = true := by decide
+    gedeckt .beschraenktOeffentlich .sonstigePerson false false = false ∧ gedeckt .beschraenktOeffentlich .arbeitskraftFuerBahnOderUnternehmen false false = true ∧
+    gedeckt .beschraenktOeffentlich .arbeitskraftFuerBahnOderUnternehmen true false = false ∧ gedeckt .beschraenktOeffentlich .arbeitskraftFuerBahnOderUnternehmen true true = true := by decide
 
 /-- § 17b Abs 3 Satz 1: Beschränkt-öffentlicher Verkehr setzt einen abgrenzbaren Kreis und eine Ausstattung wie eine öffentliche Bahn voraus.
     Fehlt eines, ist die Zulassung ausgeschlossen. Entfällt die Ermittlung zur Ausstattung nach Abs 4 (`ermittlungEntfaellt`), ist `ausstattungWieOeffentlich` mit `ja` einzugeben. -/

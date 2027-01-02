@@ -2051,7 +2051,12 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "GehaltBeamteBezuege": 2,  # AustrianLawLean/Fragen/GehaltBeamteBezuege.lean
     "GehaltBeamteNebengebuehren": 2,  # AustrianLawLean/Fragen/GehaltBeamteNebengebuehren.lean
+    "GehaltBeamteLehreUndSchule": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehreUndSchule.lean
     "BankKonzession": 4,  # AustrianLawLean/Fragen/BankKonzession.lean (Bankgeschäft, Konzession, EU-Pass; §§ 1 bis 9 BWG)
+    "BankBeteiligung": 4,  # AustrianLawLean/Fragen/BankBeteiligung.lean (Bankanteile, Verschmelzung, Versicherung; §§ 20 bis 21 BWG)
+    "OoeFahrrad": 2,  # AustrianLawLean/Fragen/OoeFahrrad.lean (Oö. Fahrrad-Verordnung: Zulassung, Betragsgrenzen, §§ 2 bis 4)
+    "KtnDienstrechtEnde": 2,  # AustrianLawLean/Fragen/KtnDienstrechtEnde.lean
+    "KinderJugendhilfeGremien": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeGremien.lean (Pflegekindergeld, Zuständigkeit, Beiräte; Vorarlberg, Tirol)
     "TirolKrankenfuersorge": 2,  # AustrianLawLean/Fragen/TirolKrankenfuersorge.lean
     "FleischuntersuchungLaender": 3,  # AustrianLawLean/Fragen/FleischuntersuchungLaender.lean
     "AerzteAusbildung": 1,  # AustrianLawLean/Fragen/AerzteAusbildung.lean (Turnus, Facharztausbildung, Anerkennung; §§ 1 bis 15 ÄrzteG)

@@ -301,7 +301,7 @@ inductive Aenderung where
 def aenderungszulaessigkeit (erheblich vorherFestgestellt : Bool) : Aenderung :=
   if !erheblich then .ohneBescheidNachAbs2 else if vorherFestgestellt then .mitBescheidFrei else .verboten
 
-/-- § 15h Abs 3 Satz 1, erster Fall: Sind die Verkehrsdienste seit `eingestelltSeit` länger als sechs Monate eingestellt? Dann ist das der Behörde anzuzeigen. -/
+/-- § 15h Abs 3 Satz 1, erster Fall: Sind die Verkehrsdienste sechs Monate lang eingestellt? `eingestelltSeit` ist der Tag der Einstellung; die sechs Monate enden am gleichen Monatstag (wie § 32 Abs 2 AVG). Dann ist das der Behörde anzuzeigen. -/
 def anzeigeStillstand (eingestelltSeit heute : Datum) : Bool := Datum.lt (eingestelltSeit.plusMonate 6) heute
 
 /-- § 15h Abs 3 Satz 1, zweiter Fall: Sind sechs Monate ab Erlassung der Genehmigung (oder die erstreckte Frist `erstrecktBis`) ohne Verkehrsdienste verstrichen?

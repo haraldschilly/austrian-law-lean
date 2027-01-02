@@ -81,7 +81,7 @@ Materialbahnen ohne beschränkt-öffentlichen Verkehr, die Bestandteil eines Ber
 gilt das Gesetz nach § 8 Abs 2 nicht, und dann ist auch keine Genehmigung nach § 17 erforderlich; das prüft das Modell nicht (kein Parameter), `erforderlich` liefert dort
 `.genehmigungNichtOeffentlich`. Dasselbe gilt für alle Aussagen der Module des Pakets zur Materialbahn.
 (6) Die ÖBB-Infrastruktur AG braucht für Bau und Betrieb von Haupt- und Nebenbahnen nach § 51 Bundesbahngesetz keine Konzession (VwGH 2012/03/0148), obwohl ihre Bahnen nach diesem
-Erkenntnis nicht mehr „bundeseigen“ im Sinn des § 14 Abs 2 sind. Diese Ausnahme steht außerhalb des Eisenbahngesetzes; `erforderlich` rechnet sie nicht.
+Erkenntnis nicht mehr „bundeseigen“ im Sinn des § 14 Abs 2 sind. Diese Ausnahme steht außerhalb des Eisenbahngesetzes; `erforderlich` rechnet sie nicht, `erforderlichMitBBG51` schon.
 
 ## Nicht modelliert
 
@@ -204,6 +204,22 @@ def erforderlich (art : Bahnart) (bundeseigen inlaendisch : Bool) : Taetigkeit �
     | .strassenbahn => .konzession
     | .anschlussbahn => .genehmigungNichtOeffentlich
     | .materialbahn => .genehmigungNichtOeffentlich
+
+/-- Wie `erforderlich`, mit § 51 Bundesbahngesetz: Zum Bau und zum Betrieb von Haupt- und Nebenbahnen braucht die ÖBB-Infrastruktur AG
+    (`oebbInfrastruktur`) keine Konzession. Für Straßenbahnen, nicht-öffentliche Bahnen und Verkehrsdienste ändert sich nichts. -/
+def erforderlichMitBBG51 (oebbInfrastruktur : Bool) (art : Bahnart) (bundeseigen inlaendisch : Bool) (t : Taetigkeit) : Erlaubnis :=
+  match t, art with
+  | .bauUndBetrieb, .hauptbahn | .bauUndBetrieb, .vernetzteNebenbahn | .bauUndBetrieb, .nichtVernetzteNebenbahn =>
+    if oebbInfrastruktur then .keineKonzession else erforderlich art bundeseigen inlaendisch t
+  | _, _ => erforderlich art bundeseigen inlaendisch t
+
+example : erforderlichMitBBG51 true .hauptbahn false true .bauUndBetrieb = .keineKonzession ∧
+    erforderlichMitBBG51 false .hauptbahn false true .bauUndBetrieb = .konzession ∧
+    erforderlichMitBBG51 true .vernetzteNebenbahn false true .bauUndBetrieb = .keineKonzession ∧
+    erforderlichMitBBG51 true .nichtVernetzteNebenbahn false true .bauUndBetrieb = .keineKonzession ∧
+    erforderlichMitBBG51 true .strassenbahn false true .bauUndBetrieb = .konzession ∧
+    erforderlichMitBBG51 true .anschlussbahn false true .bauUndBetrieb = .genehmigungNichtOeffentlich ∧
+    erforderlichMitBBG51 true .hauptbahn false true (.verkehrsdienste .gueterSonstige) = .verkehrsgenehmigung := by decide
 
 /-- Befund (§ 14 Abs 1 Z 1): Für Straßenbahnen ist immer eine Konzession erforderlich, ob bundeseigen oder nicht, für Bau, Betrieb und
     Verkehrsdienste. -/

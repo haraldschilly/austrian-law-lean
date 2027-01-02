@@ -260,6 +260,226 @@
       "hash": "sha256:99bdb9c2d0ed93a3db30761c0bb9459b68b6b8ddc729dc5bdac9900a07ef48c3",
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-01"
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40015346",
+      "hash": "sha256:4ff15ae0b66198957a5888bbc80988dbd4a8d0c01abc4e6a64a02c49e563d146",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Ruhestand.lean"
+      ],
+      "historisch": [
+        "LKT40013373",
+        "LKT40018551"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40015347",
+      "hash": "sha256:86560250f1cea6734681b9e0e1916e5d277d338b32bc1f7ec8a48235913bbee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Ruhestand.lean"
+      ],
+      "historisch": [
+        "LKT40013374"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LKT40013376",
+      "hash": "sha256:61b6c9b63b6f53ab795c0c7b5dfabb03546ecc32c4cec09b9ba8bf243a57af1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "LKT40020702",
+      "hash": "sha256:5c754bc293e5cdc2640e82cf706d0cad590635c61a8430bf243ec43d4622b65a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Ruhestand.lean"
+      ],
+      "historisch": [
+        "LKT40013377",
+        "LKT40015349",
+        "LKT40018553"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40013378",
+      "hash": "sha256:06ed40f129ba09cb0752d2caca034575b474bdf09c7d6f5e738a2ae0d77daf2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40013382",
+      "hash": "sha256:b72e331663ec4062ece1fd6d4db8cd46bad3bbd00df85d4754aaa3aef2db7463",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40013383",
+      "hash": "sha256:d00fed67816b298d314be87885d7538a07f4b550329842e112c7a079a366f33d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40013384",
+      "hash": "sha256:b5c43f5794474b569d04226e74c82186f86f71ea276f3e005df4a8bede54f56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "LKT40013542",
+      "hash": "sha256:db816213028aaaec265454820c0a5e824537ae48ba09df536a3a952cd3053e30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Jubilaeum.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "LKT40018565",
+      "hash": "sha256:4968fb507d3aef695d55a1f7396a322c9356c29195aafee9d73ac869d9da8540",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Jubilaeum.lean"
+      ],
+      "historisch": [
+        "LKT40013558"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "165a",
+      "dokumentnummer": "LKT40018566",
+      "hash": "sha256:26018518c48bd79496ed3e853ec8eb4228b9a0253259bf795c3218b277e5a030",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Jubilaeum.lean"
+      ],
+      "historisch": [
+        "LKT40013559"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "170a",
+      "dokumentnummer": "LKT40015366",
+      "hash": "sha256:42ac637287918bce24a5d7cde10a7457a14b1751f263808d0edd6654e54c7d2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Jubilaeum.lean"
+      ],
+      "historisch": [
+        "LKT40013571"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "LKT40013572",
+      "hash": "sha256:b68ec07725c0e430fbd2139458e14b736a56f17ffdc78d163265e1a94b49334d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-DRG",
+      "gesetzesnummer": "20000360",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "LKT40018569",
+      "hash": "sha256:3ccf78bfe585958b5be5344be5addb556d96dcbf1fdf7af3f30d931e1b639165",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnDRG/Abfertigung.lean"
+      ],
+      "historisch": [
+        "LKT40013573"
+      ]
     }
   ]
 }
