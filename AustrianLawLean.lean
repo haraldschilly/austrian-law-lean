@@ -2242,7 +2242,9 @@ import AustrianLawLean.EisbBFG.Entschaedigung
 import AustrianLawLean.EisbBFG.Geltung
 import AustrianLawLean.EisbBFG.Schlichtung
 import AustrianLawLean.EisbBFG.ZeitkarteAllaussagen
+import AustrianLawLean.EisbG.Anrainer
 import AustrianLawLean.EisbG.Bahnarten
+import AustrianLawLean.EisbG.Bahnbereich
 import AustrianLawLean.EisbG.Bauartgenehmigung
 import AustrianLawLean.EisbG.Baugenehmigung
 import AustrianLawLean.EisbG.Bedienstete
@@ -2253,14 +2255,19 @@ import AustrianLawLean.EisbG.Genehmigung
 import AustrianLawLean.EisbG.Konzession
 import AustrianLawLean.EisbG.Kreuzung
 import AustrianLawLean.EisbG.NichtOeffentlich
+import AustrianLawLean.EisbG.Schienenzugang
 import AustrianLawLean.EisbG.Strafen
 import AustrianLawLean.EisbG.Tarife
+import AustrianLawLean.EisbG.Unabhaengigkeit
 import AustrianLawLean.EisbG.Unternehmensrechte
 import AustrianLawLean.EisbG.Verhalten
 import AustrianLawLean.EisbG.VerhaltenAllaussagen
 import AustrianLawLean.EisbG.Verkehrsgenehmigung
 import AustrianLawLean.EisbG.Verkehrskonzession
+import AustrianLawLean.EisbG.Verknuepfung
+import AustrianLawLean.EisbG.Vorarbeiten
 import AustrianLawLean.EisbG.Vorkehrungen
+import AustrianLawLean.EisbG.Zugangsausnahmen
 import AustrianLawLean.EisbG.Zustaendigkeit
 import AustrianLawLean.EisbuchG.Verfahren
 import AustrianLawLean.EKBFG.Beitrag
@@ -3245,6 +3252,7 @@ import AustrianLawLean.Fragen.EinforstungElementarholz
 import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
+import AustrianLawLean.Fragen.EisenbahnAnrainer
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
 import AustrianLawLean.Fragen.EisenbahnVorhaben
 import AustrianLawLean.Fragen.EisenbahnZulassung
