@@ -466,6 +466,7 @@ theorem bwg_gruppe_klein :
     darfUnangewendetBleiben true true 1000000000 200000000000 .nein .nein = .nein ∧
     darfUnangewendetBleiben true true 1000000000 200000000000 .ja .nein = .ja ∧
     darfUnangewendetBleiben true true 2000000000 200000000000 .ja .nein = .nein ∧
+    darfUnangewendetBleiben true true 1999000000 200000000000 .ja .nein = .ja ∧
     darfUnangewendetBleiben true true 999999999 200000000000 .nein .ja = .nein ∧
     darfUnangewendetBleiben true true 999999999 200000000000 .nein .offen = .offen ∧
     darfUnangewendetBleiben false true 1 200000000000 .ja .nein = .nein ∧
