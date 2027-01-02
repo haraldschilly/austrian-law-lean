@@ -471,7 +471,7 @@ inductive Ende where
     @key p101a/abs10/satz1 @key p101a/abs10/z1 @key p101a/abs10/z2 -/
 def keinBedarf (einheitNichtMehrFestgelegt funktionOhneBedarf : Bool) : Bool := einheitNichtMehrFestgelegt || funktionOhneBedarf
 
-/-- § 101a Abs 8, 11 und 11a: Verliert die Militärperson die Vergütung ab dem Ende des letzten Auslandseinsatzes? Nur bei Ende nach Abs 8 Z 1 oder 2, wenn während der
+/-- § 101a Abs 8, 11 und 11a: Verliert die Militärperson die Vergütung, ohne jeden Einsatz zur Gänze (Abs 11 Z 1), sonst ab dem Ende des letzten Auslandseinsatzes (Z 2)? Nur bei Ende nach Abs 8 Z 1 oder 2, wenn während der
     Bereitschaft nicht Einsätze von insgesamt mindestens sechs Monaten geleistet wurden (`einsatzMonate`); nicht bei Eignungsmangel wegen Dienstunfalls.
     @key p101a/abs8/satz1 @key p101a/abs8/z1 @key p101a/abs8/z2 @key p101a/abs8/z3 @key p101a/abs11/satz1 @key p101a/abs11/z1 @key p101a/abs11/z2
     @key p101a/abs11/s1 @key p101a/abs11a -/

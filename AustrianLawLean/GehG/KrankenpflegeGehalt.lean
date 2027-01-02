@@ -130,11 +130,13 @@ def ruhenszeitraum (beginn letzterTag : Datum) (ausgenommeneTage : Nat) : Option
 example : ruhenszeitraum ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ 0 = none ∧ ruhenszeitraum ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ 0 = some (⟨2027, 3, 31⟩, ⟨2027, 4, 1⟩) := by decide +kernel
 
 /-- § 112 Abs 3a Satz 1 bis 3: Wirksam mit dem auf den maßgebenden Tag (Tag des Ereignisses) folgenden Monatsersten oder diesem, wenn es ein Monatserster ist;
-    liegt der Tag nicht nach dem ersten Arbeitstag des Monats, mit dem Monatsersten.
+    liegt der Tag nicht nach dem ersten Arbeitstag des Monats, mit dem Monatsersten, das aber nur beim Anfall (`anfall`), nicht bei Änderung oder Einstellung.
     @key p112/abs3a/satz1 @key p112/abs3a/satz2 @key p112/abs3a/satz3 -/
-def wirksamAb (massgebend : Datum) (nichtNachErstemArbeitstag : Bool) : Datum := GehG.Bezuege.anspruchsbeginn massgebend nichtNachErstemArbeitstag
+def wirksamAb (massgebend : Datum) (anfall nichtNachErstemArbeitstag : Bool) : Datum :=
+  GehG.Bezuege.anspruchsbeginn massgebend (anfall && nichtNachErstemArbeitstag)
 
-example : wirksamAb ⟨2027, 3, 1⟩ false = ⟨2027, 3, 1⟩ ∧ wirksamAb ⟨2027, 3, 2⟩ false = ⟨2027, 4, 1⟩ ∧ wirksamAb ⟨2027, 1, 4⟩ true = ⟨2027, 1, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2027, 3, 1⟩ true false = ⟨2027, 3, 1⟩ ∧ wirksamAb ⟨2027, 3, 2⟩ true false = ⟨2027, 4, 1⟩ ∧ wirksamAb ⟨2027, 1, 4⟩ true true = ⟨2027, 1, 1⟩ ∧
+    wirksamAb ⟨2027, 1, 4⟩ false true = ⟨2027, 2, 1⟩ := by decide +kernel
 
 /-- § 112 Abs 4: Bei herabgesetzter Wochendienstzeit (§§ 50a, 50b, 50e, 50f, 50g BDG) oder Teilzeit nach MSchG oder VKG im Ausmaß der Arbeitszeit, für den Zeitraum der Maßnahme.
     @key p112/abs4/satz1 @key p112/abs4/z1 @key p112/abs4/z2 @key p112/abs4/z3 @key p112/abs4/s1/satz1 @key p112/abs4/s1/satz2 -/

@@ -286,8 +286,8 @@ example : nachAbs6 true false true = true ∧ nachAbs6 false true true = true �
     @key p92/abs1/satz1 @key p92/abs1/satz2 @key p92/abs1/satz3 @key p92/abs1a @key p97/abs2 @key p92/abs2/satz1 @key p92/abs2/satz2 @key p92/abs3 @key p92/abs4 -/
 def verwendungszulage (v : Verwendung) : Option Nat :=
   if !(v.dauernd || v.abs6) || v.ausbildungsphaseGesperrt || !(rang v.eigene < rang v.arbeitsplatz) then none
-  else if v.fg7bis9 && (v.arbeitsplatz == .mbo1 || v.arbeitsplatz == .mzo1) then some (rundeKaufm (v.fixgehalt - v.gehaltMitZulagen) 2)
   else if v.eigene == .mzo3 && v.arbeitsplatz != .mzo1 then none
+  else if v.fg7bis9 && (v.arbeitsplatz == .mbo1 || v.arbeitsplatz == .mzo1) then some (rundeKaufm (v.fixgehalt - v.gehaltMitZulagen) 2)
   else if (v.eigene == .mbuo || v.eigene == .mzuo) && v.arbeitsplatz == .mzo3 then none
   else
     (tabellenBetrag v.uebergeleitetVorZielstufe v.eigene v.stufe).map (fun basis =>
@@ -309,6 +309,7 @@ example : verwendungszulage musterVerwendung = some 16460 ∧ verwendungszulage 
     verwendungszulage { musterVerwendung with ausbildungsphaseGesperrt := true } = none ∧ verwendungszulage { musterVerwendung with arbeitsplatz := .mbuo } = none ∧
     verwendungszulage { musterVerwendung with eigene := .mzo3, arbeitsplatz := .mzo1 } = some 19660 ∧
     verwendungszulage { musterVerwendung with eigene := .mzo3, arbeitsplatz := .mbo1 } = none ∧
+    verwendungszulage { musterVerwendung with eigene := .mzo3, arbeitsplatz := .mbo1, fg7bis9 := true, gehaltMitZulagen := 800000, fixgehalt := 1206250 } = none ∧
     verwendungszulage { musterVerwendung with arbeitsplatz := .mzo3 } = none ∧
     verwendungszulage { musterVerwendung with eigene := .mbo1, arbeitsplatz := .mbo1 } = none ∧
     verwendungszulage { musterVerwendung with eigeneFunktionszulage := 5000, zulageBeiErnennung := 2000 } = some 14960 ∧
@@ -453,20 +454,20 @@ example : halbeFuerGruppen .mbuo .mbo2 = some 2 ∧ halbeFuerGruppen .mbuo .mbo1
 /-- § 96 Abs 1, 5, 5a Satz 1, 6 und 9 und § 97 Abs 2 und 5: Die Verwendungsabgeltung in Cent. `hoechstensVerwendungszulage`: die Verwendungszulage, die bei dauernder Verwendung
     gebührte (Abs 6). `some 0`: kein Anspruch; `none`: nicht dem Militärischen Dienst zugeordnet oder keine höhere Gruppe.
     @key p96/abs1/satz1 @key p96/abs1/satz2 @key p96/abs5 @key p96/abs5a/satz1 @key p96/abs6 @key p96/abs9 -/
-def verwendungsabgeltung (f : Funktionsfall) (verwendungszulage92Abs6 beruecksichtigteStellvertretung : Bool)
+def verwendungsabgeltung (f : Funktionsfall) (verwendungszulage92Abs6 : Bool)
     (vorrueckungsbetrag hoechstensVerwendungszulage : Nat) : Option Nat :=
   if !f.militaerischerArbeitsplatz then none
-  else if !f.voruebergehend || !GehG.Abgeltungen.mindestdauer f.von f.bis || verwendungszulage92Abs6 || beruecksichtigteStellvertretung || f.ausbildungsphaseGesperrt then some 0
+  else if !f.voruebergehend || !GehG.Abgeltungen.mindestdauer f.von f.bis || verwendungszulage92Abs6 || f.beruecksichtigteStellvertretung || f.ausbildungsphaseGesperrt then some 0
   else (halbeFuerGruppen f.eigene f.arbeitsplatz).map (fun h => min (abgeltungVorDeckel h vorrueckungsbetrag) hoechstensVerwendungszulage)
 
 def musterVerwendungsfall : Funktionsfall := { musterFunktionsfall with eigene := .mbuo, arbeitsplatz := .mbo2 }
 
-example : verwendungsabgeltung musterVerwendungsfall false false 1000 5000 = some 1000 ∧ verwendungsabgeltung musterVerwendungsfall false false 1000 700 = some 700 ∧
-    verwendungsabgeltung musterVerwendungsfall true false 1000 5000 = some 0 ∧ verwendungsabgeltung musterVerwendungsfall false true 1000 5000 = some 0 ∧
-    verwendungsabgeltung { musterVerwendungsfall with voruebergehend := false } false false 1000 5000 = some 0 ∧
-    verwendungsabgeltung { musterVerwendungsfall with ausbildungsphaseGesperrt := true } false false 1000 5000 = some 0 ∧
-    verwendungsabgeltung { musterVerwendungsfall with militaerischerArbeitsplatz := false } false false 1000 5000 = none ∧
-    verwendungsabgeltung { musterVerwendungsfall with arbeitsplatz := .mbuo } false false 1000 5000 = none := by decide +kernel
+example : verwendungsabgeltung musterVerwendungsfall false 1000 5000 = some 1000 ∧ verwendungsabgeltung musterVerwendungsfall false 1000 700 = some 700 ∧
+    verwendungsabgeltung musterVerwendungsfall true 1000 5000 = some 0 ∧ verwendungsabgeltung { musterVerwendungsfall with beruecksichtigteStellvertretung := true } false 1000 5000 = some 0 ∧
+    verwendungsabgeltung { musterVerwendungsfall with voruebergehend := false } false 1000 5000 = some 0 ∧
+    verwendungsabgeltung { musterVerwendungsfall with ausbildungsphaseGesperrt := true } false 1000 5000 = some 0 ∧
+    verwendungsabgeltung { musterVerwendungsfall with militaerischerArbeitsplatz := false } false 1000 5000 = none ∧
+    verwendungsabgeltung { musterVerwendungsfall with arbeitsplatz := .mbuo } false 1000 5000 = none := by decide +kernel
 
 /-- § 97 Abs 1: Bei vorübergehender Verwendung auf einem höherwertigen Arbeitsplatz des Allgemeinen Verwaltungsdienstes oder Exekutivdienstes sind Funktions- und Verwendungsabgeltung
     nach den Kriterien der §§ 95 und 96 zu ermitteln; `.offen` sonst.

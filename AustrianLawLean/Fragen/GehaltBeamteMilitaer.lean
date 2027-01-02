@@ -16,8 +16,8 @@ namespace AustrianLawLean.Fragen.GehaltBeamteMilitaer
 /-! ## Militär -/
 
 open GehG.MilitaerGehalt in
-/-- **Frage:** Ich bin Militärperson auf Zeit in Österreich, mein befristeter Vertrag läuft nach sechs Jahren ab. Bekomme ich eine Abfertigung?
-    **Antwort:** Ja, drei Monatsbezüge, wenn Sie daneben nicht bei einer anderen Gebietskörperschaft angestellt sind (§ 90 Gehaltsgesetz). Nehmen Sie binnen 36 Monaten keine Berufsförderung in Anspruch und sind Sie nicht im öffentlichen Dienst, wird es das Doppelte. Werden Sie binnen sechs Monaten als Beamtin oder Beamter aufgenommen, müssen Sie die Abfertigung zurückzahlen. -/
+/-- **Frage:** Ich bin Militärperson auf Zeit in Österreich, mein befristetes Dienstverhältnis läuft nach sechs Jahren ab. Bekomme ich eine Abfertigung?
+    **Antwort:** Ja, drei Monatsbezüge, wenn Sie zu diesem Zeitpunkt in keinem weiteren Dienstverhältnis zu einer Gebietskörperschaft stehen (§ 90 Gehaltsgesetz). Nehmen Sie binnen 36 Monaten nach dem Ausscheiden keine Berufsförderung in Anspruch und stehen Sie in keinem Dienstverhältnis zu einer Gebietskörperschaft, wird es das Doppelte. Werden Sie binnen sechs Monaten als Beamtin oder Beamter aufgenommen, müssen Sie die Abfertigung zurückzahlen. -/
 theorem gehg_frage_abfertigung_zeitsoldat :
     abfertigung true false .ablauf 6 300000 none = some 900000 ∧ abfertigung true false .ablauf 6 300000 (some (false, false)) = some 1800000 ∧
     abfertigung true true .ablauf 6 300000 none = some 0 ∧ rueckzuerstatten ⟨2027, 3, 31⟩ ⟨2027, 9, 30⟩ = .ja := by
@@ -25,7 +25,7 @@ theorem gehg_frage_abfertigung_zeitsoldat :
 
 open GehG.MilitaerAenderung in
 /-- **Frage:** Ich bin Berufsoffizier der Verwendungsgruppe M BO 1 in Österreich. Mein Posten wird umorganisiert und ich bekomme einen schlechter bewerteten, ohne dass ich zugestimmt habe. Verliere ich meine Funktionszulage?
-    **Antwort:** Nicht ganz. Hatten Sie mindestens Funktionsgruppe 2, bleibt Ihnen mindestens die Zulage dieser Gruppe (§ 93 Gehaltsgesetz). Liegt Ihr neuer Posten darunter, kommt eine Ergänzungszulage von 90, 75 und 50 Prozent des Unterschieds dazu, höchstens drei Jahre lang (§ 94). -/
+    **Antwort:** Nicht ganz. Hatten Sie mindestens Funktionsgruppe 2, bleibt Ihnen mindestens die Zulage dieser Gruppe (§ 93 Gehaltsgesetz). Dazu kommt höchstens drei Jahre lang eine Ergänzungszulage von 90, dann 75, dann 50 Prozent des Unterschieds zwischen alter und neuer Zulage (§ 94). Waren mit der alten Zulage alle Mehrleistungen abgegolten und sind sie es jetzt nicht mehr, zählt dabei nur ein Teil von ihr. Die Ergänzungszulage kann auch früher enden, etwa wenn Sie sich trotz Aufforderung nicht auf einen passenden Posten bewerben. -/
 theorem gehg_frage_organisationsaenderung :
     gewahrteGruppe .mbo1 4 (some 1) false false (vertretenNach93 .organisationsaenderung) = some 2 ∧
     ergaenzungszulage94 .nein musterAusschluss false 0 100000 20000 = some 72000 ∧ ergaenzungszulage94 .nein musterAusschluss false 24 100000 20000 = some 40000 ∧
@@ -43,7 +43,7 @@ theorem gehg_frage_vertretung_kurz :
 
 open GehG.PostBeamte in
 /-- **Frage:** Ich bin Beamtin bei der Österreichischen Post, Verwendungsgruppe PT 5, und seit sechs Jahren in der höchsten Gehaltsstufe. Was bekomme ich zusätzlich?
-    **Antwort:** Die große außerordentliche Vorrückung von 147 Euro und die kleine Dienstalterszulage von 111 Euro im Monat (§ 104 Gehaltsgesetz). Nach weiteren zwei Jahren steigt die Dienstalterszulage auf 222 Euro. Für Leitungsfunktionen nach § 103 Abs 5 gilt das nicht. -/
+    **Antwort:** Die große außerordentliche Vorrückung von 147 Euro und die kleine Dienstalterszulage von 111 Euro im Monat (§ 104 Gehaltsgesetz). Nach weiteren zwei Jahren in dieser Stufe steigt die Dienstalterszulage auf 222 Euro. Für Leitungsfunktionen nach § 103 Abs 5 gilt das nicht. -/
 theorem gehg_frage_post_daz :
     avo .post 5 72 false = some 14700 ∧ daz .post 5 72 false = some 11100 ∧ daz .post 5 96 false = some 22200 ∧ daz .post 5 96 true = some 0 := by
   decide

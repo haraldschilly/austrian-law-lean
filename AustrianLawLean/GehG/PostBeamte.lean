@@ -25,13 +25,16 @@ Zusagen); die übrigen Treffer sind nicht gelesen.
 
 ## Spannungen
 
-### § 104 Postbus: große Dienstalterszulage in PT 1 kleiner als in PT 2
+### § 106 Abs 1b: „dauernde Verwendung in der Verwendungsgruppe PT 2“
 **Art:** Wortlaut.
-**Wortlaut:** Der Betrag für PT 1 ist 251,5 Euro, für PT 2 282 Euro; in den Tabellen für Post und Telekom steigt er von PT 2 auf PT 1.
+**Wortlaut:** Nach dem Wortsinn geht es um einen Arbeitsplatz in PT 2 (also Beamte aus PT 3 oder darunter). Man kann den Satz auch auf Beamte
+beziehen, die in PT 2 ernannt sind und in PT 1 verwendet werden.
 **Rechtsprechung:** nicht gesehen.
-**Modell:** Gerechnet wie kundgemacht (`tabelle104`).
+**Modell:** Bei einem Arbeitsplatz in PT 2 zieht `verwendungszulage` die halbe Differenz ab; bei Ernennung in PT 2 und einer Differenz ist das Ergebnis offen (`none`).
 
 **Bloße Wortlautfragen:**
+* § 104 Abs 2 Z 2 (Postbus): Die große Dienstalterszulage ist in PT 1 (251,5 Euro) kleiner als in PT 2 (282 Euro). Das ist kein Versehen: BGBl. I Nr. 65/2015
+  senkte sie von 290 um 38,5 Euro; um denselben Betrag erhöht § 105 Abs 1 Z 2 die Dienstzulage in PT 1 nach acht Jahren in der höchsten Gehaltsstufe.
 * § 105 Abs 2 nennt im Schlussteil „Funktionsstufe“, obwohl es um die Zulagenstufe geht.
 * § 105 Abs 2 nennt keine Schwellen für PT 6 bis PT 9; gerechnet ist Stufe 1.
 
@@ -246,20 +249,21 @@ example : leiterVertretung false [29] 600000 700000 = 50000 ∧ leiterVertretung
 
 /-- § 106 Abs 1, 1a, 2 und 1b: Die Verwendungszulage bei dauernder Verwendung auf einem Arbeitsplatz der Verwendungsgruppe PT `arbeitsplatz` über der ernannten PT `ernannt`.
     `betrag k`: Verordnungsbetrag der Gruppe PT `k` in der eigenen Gehaltsstufe (bei Überleitung bis zur Zielstufe aus der Übergangstabelle); addiert werden die Beträge
-    von der ernannten Gruppe bis unter die Gruppe des Arbeitsplatzes. `dzUeberschuss`: in PT 2 die eigene über der bei Ernennung gebührenden Dienstzulage; halb abgezogen.
-    `some 0`: keine.
+    von der ernannten Gruppe bis unter die Gruppe des Arbeitsplatzes. `dzUeberschuss`: eigene Dienstzulage über der bei Ernennung in die Gruppe des Arbeitsplatzes gebührenden; bei
+    Verwendung in PT 2 halb abgezogen (Abs 1b), bei Ernennung in PT 2 und Arbeitsplatz PT 1 offen (Spannung). `some 0`: keine; `none`: offen.
     @key p106/abs1/satz1 @key p106/abs1/satz2 @key p106/abs1b @key p106/abs2 -/
-def verwendungszulage (dauernd inGruppeErnannt leiterNachAbs5 : Bool) (ernannt arbeitsplatz dzUeberschuss : Nat) (betrag : Nat → Nat) : Nat :=
-  if !dauernd || inGruppeErnannt || !zulagenAnwendbar leiterNachAbs5 || ernannt ≤ arbeitsplatz then 0
+def verwendungszulage (dauernd inGruppeErnannt leiterNachAbs5 : Bool) (ernannt arbeitsplatz dzUeberschuss : Nat) (betrag : Nat → Nat) : Option Nat :=
+  if !dauernd || inGruppeErnannt || !zulagenAnwendbar leiterNachAbs5 || ernannt ≤ arbeitsplatz then some 0
   else
     let summe := ((List.range (ernannt - arbeitsplatz)).map (fun i => betrag (ernannt - i))).sum
-    if ernannt == 2 then summe - rundeKaufm dzUeberschuss 2 else summe
+    if arbeitsplatz == 2 then some (summe - rundeKaufm dzUeberschuss 2)
+    else if ernannt == 2 && dzUeberschuss != 0 then none else some summe
 
 private def muster : Nat → Nat := fun k => k * 100
 
-example : verwendungszulage true false false 6 5 0 muster = 600 ∧ verwendungszulage true false false 6 3 0 muster = 1500 ∧ verwendungszulage false false false 6 5 0 muster = 0 ∧
-    verwendungszulage true true false 6 5 0 muster = 0 ∧ verwendungszulage true false true 6 5 0 muster = 0 ∧ verwendungszulage true false false 5 5 0 muster = 0 ∧
-    verwendungszulage true false false 2 1 100 muster = 150 ∧ verwendungszulage true false false 3 2 100 muster = 300 := by decide
+example : verwendungszulage true false false 6 5 0 muster = some 600 ∧ verwendungszulage true false false 6 3 0 muster = some 1500 ∧ verwendungszulage false false false 6 5 0 muster = some 0 ∧
+    verwendungszulage true true false 6 5 0 muster = some 0 ∧ verwendungszulage true false true 6 5 0 muster = some 0 ∧ verwendungszulage true false false 5 5 0 muster = some 0 ∧
+    verwendungszulage true false false 2 1 100 muster = none ∧ verwendungszulage true false false 2 1 0 muster = some 200 ∧ verwendungszulage true false false 3 2 100 muster = some 250 ∧ verwendungszulage true false false 3 1 100 muster = some 500 := by decide
 
 /-- § 106 Abs 3: Statt der Verwendungszulage eine Verwendungsabgeltung in derselben Höhe für mindestens 29 aufeinanderfolgende Kalendertage, vermindert um die Hälfte der eigenen
     Dienstzulage und einer allfälligen Verwendungszulage.
