@@ -155,7 +155,7 @@ theorem ktnjg_fenster_grenzen :
 
 /-- § 45 Abs 2 Satz 3: Gilt die Bestellung als um fünf Jahre verlängert? Nur ein anderer Vorschlag im Fenster hindert das; ein Vorschlag
     außerhalb (oder keiner) lässt die Verlängerung eintreten. `none` für Bestellungen vor dem 1. März 2018.
-    @key 20000013/p45/abs2/satz3 -/
+    @key 20000013/p45/abs2/satz3 `bestellt` ist der Beginn des laufenden Fünfjahreszeitraums; spätere Verlängerungen rechnet ein neuer Aufruf mit diesem Beginn. -/
 def verlaengert (bestellt : Datum) (andererVorschlag : Option Datum) : Option Wertung :=
   (ablauf bestellt).map (fun ende =>
     match andererVorschlag with

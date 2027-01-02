@@ -26,6 +26,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Diese Stichtage gelten für die Funktionen, die ein Datum nehmen; die übrigen prüfen keinen Stichtag.
+
 ## Rechtsprechung
 
 Abgefragt am 2. 1. 2027: „JagdG Krnt 2000 §54a“ kein Rechtssatz des VwGH, eine Entscheidung des LVwG; „§54c“ sechs Entscheidungen des LVwG.

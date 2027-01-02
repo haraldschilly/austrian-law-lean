@@ -28,9 +28,11 @@ Geltungsbeginn der gerechneten Fassung: 1. 1. 2014 (§ 3, § 4, § 6). Vor diese
 
 * **„ist beschlußfähig, wenn“ (§ 3 Abs 4, § 4 Abs 3):** Gelesen als Definition: Sind die genannten Personen alle anwesend, ist die
   Kommission beschlussfähig (`ja`); fehlt eine, ist sie es nicht (`nein`).
-* **Zuzählung beim Strafausmaß (§ 4 Abs 5 vierter Satz):** „einfache Mehrheit“ heißt mehr als die Hälfte der abgegebenen Stimmen.
+* **Zuzählung beim Strafausmaß (§ 4 Abs 5 dritter Satz):** „einfache Mehrheit“ heißt mehr als die Hälfte der abgegebenen Stimmen.
   Die Stimmen werden für die strengste Strafe, dann für die nächstmildere zugezählt, bis eine Strafe mehr als die Hälfte hat.
-  Die Liste enthält die Strafen ohne Entlassung; die Entlassung hat eine eigene Regel (Einstimmigkeit).
+  Die Liste enthält die Strafen ohne Entlassung; die Entlassung ist die strengste Strafe und hat eine eigene Regel
+  (Einstimmigkeit). Haben höchstens die Hälfte für sie gestimmt, werden ihre Stimmen der strengsten Strafe der Liste zugezählt.
+  Hat sie die Mehrheit, aber nicht alle Stimmen, ist das Ergebnis offen.
 * **Wichtiger Grund (§ 6 Abs 5a):** Die Liste nennt, wann ein wichtiger Grund vorliegt. Die Abberufung selbst ist Ermessen
   („hat das Recht“); das Modell gibt nur den Grund an.
 * **Funktionsperiode (§ 6 Abs 1):** Vier Jahre ab der Bestellung gelesen (`funktionsEndeStmk`); der Tag des Beginns ist Eingabe.
@@ -40,15 +42,16 @@ Geltungsbeginn der gerechneten Fassung: 1. 1. 2014 (§ 3, § 4, § 6). Vor diese
 * **Zwei Gremien, zwei Regeln bei Stimmengleichheit.** Die Leistungsfeststellungskommission entscheidet bei Gleichstand mit der Stimme
   des Vorsitzes (§ 3 Abs 6); die Disziplinarkommission lehnt ab (§ 4 Abs 4). Die Funktionen heißen getrennt (`beschlussLf`, `beschlussDk`),
   damit die Regeln nicht vermischt werden.
-* **Die Entlassung ist nie ein sicheres Ja.** Einstimmigkeit ist eine notwendige Bedingung (`entlassung_nie_ja`). Ob die Strafe
-  verhängt wird, folgt erst aus dem Beschluss selbst.
-* **Zuzählung ohne Entlassung.** Die Zuzählung geht nur über die milderen Strafen; ob sie bei einer Entlassung, die nicht einstimmig
-  beschlossen wird, auf die nächstmildere Strafe übergeht, sagt der Text nicht: Das bleibt offen (im Modell nicht entschieden).
+* **Eine Gegenstimme schließt die Entlassung aus** (`entlassung_mit_gegenstimme_nein`). Ohne Gegenstimme folgt die Strafe erst
+  aus dem Beschluss selbst.
+* **Mehrheit ohne Einstimmigkeit für die Entlassung.** Ob deren Stimmen dann auf die nächstmildere Strafe übergehen, ist im
+  Modell nicht entschieden (`offen`).
 
 ## Rechtsprechung
 
-Abfrage zu § 3, § 4, § 6 (Leistungsfeststellungskommission, Disziplinarkommission, Stimmengleichheit, Zuzählung) steht aus; siehe
-`RIS-WANT.md`. Nichts davon ist hier zitiert.
+Abgefragt am 2. Jänner 2027: Suche nach dem Gesetzesnamen in den Entscheidungstexten des VwGH und der Landesverwaltungsgerichte
+(beim VfGH nach ‚Landeslehrer-Diensthoheitsgesetz‘ mit ‚forstwirtschaftlich‘): keine Entscheidung gefunden. Nicht je Paragraph
+abgefragt.
 
 ## Nicht modelliert
 
@@ -61,11 +64,13 @@ Abfrage zu § 3, § 4, § 6 (Leistungsfeststellungskommission, Disziplinarkommis
   bis dritter Satz (getrennte Abstimmung über Schuld und Strafausmaß, Mitstimmen des Schuldverneiners): Verfahrensregeln, keine Zahl.
 * § 6 Abs 2 bis 4, 5 (Erlöschen: Tod, Verlust der Voraussetzungen, Disziplinarstrafe), Abs 6 und 7 (Nachbesetzung, Vertretung),
   Abs 3a (Weisungsfreiheit, Aufsicht).
+* Die Dreimonats-Grenze des § 2 für Zuweisungen gehört zum Bericht des Dienststellenleiters und ist nicht gerechnet.
 * § 7 (personenbezogene Bezeichnungen), § 8 (Inkrafttreten der Novellen).
 * Verordnung 20000558 (Ausführung des Dienstrechts-Gesetzes, Punkte für Schulleitungen: eigenes Modul des Dienstrechts-Ausführungsgesetzes) und Verordnung 20000561 (Überleitung der Dienstbeurteilung): nicht gerechnet.
 
 -/
 
+-- Modultabelle: Steiermärkisches Land- und forstwirtschaftliches Landeslehrer-Diensthoheitsgesetz: Kommissionen, Beschluss, Strafausmaß | `entlassung_mit_gegenstimme_nein`
 namespace AustrianLawLean.StmkLFDHG.Kommission
 
 open AustrianLawLean.Grundlagen
@@ -106,7 +111,8 @@ example : beschlussLf true 4 2 2 true = .ja := by decide
 /-- Ausgewiesen: Bei Stimmengleichheit mit Nein des Vorsitzes nicht. -/
 example : beschlussLf true 4 2 2 false = .nein := by decide
 
-/-- Beschluss der Disziplinarkommission (§ 4 Abs 4): Einfache Stimmenmehrheit; bei Stimmengleichheit gilt der Antrag als abgelehnt.
+/-- Beschluss der Disziplinarkommission (§ 4 Abs 4; nicht für die Strafe der Entlassung, dafür `entlassungStmk`): Einfache
+    Stimmenmehrheit; bei Stimmengleichheit gilt der Antrag als abgelehnt.
     Ohne Beschlussfähigkeit kein Beschluss (`nein`), unvollständige Stimmzahl ist unmöglich (`offen`). -/
 def beschlussDk (beschlussfaehig : Bool) (anwesend ja nein : Nat) : Wertung :=
   if !beschlussfaehig || anwesend < 3 then .nein
@@ -133,7 +139,13 @@ theorem entlassung_nie_ja (n : Nat) : entlassungStmk n ≠ .ja := by
   unfold entlassungStmk
   split <;> intro h <;> cases h
 
-/-- Zuzählung beim Strafausmaß (§ 4 Abs 5 vierter Satz): `stimmen` sind die Stimmen je Strafe, von der strengsten zur mildesten
+/-- Eine Gegenstimme schließt die Entlassung immer aus (§ 4 Abs 5 vierter Satz). -/
+theorem entlassung_mit_gegenstimme_nein (n : Nat) (h : 0 < n) : entlassungStmk n = .nein := by
+  simp [entlassungStmk, h]
+
+example : entlassungStmk 2 = .nein := entlassung_mit_gegenstimme_nein 2 (by decide)
+
+/-- Zuzählung beim Strafausmaß (§ 4 Abs 5 dritter Satz): `stimmen` sind die Stimmen je Strafe, von der strengsten zur mildesten
     (ohne die Entlassung). Die Stimmen werden für die strengste Strafe, dann für die nächstmildere zugezählt, bis eine Strafe mehr
     als die Hälfte aller Stimmen hat. Ergebnis ist der Platz der Strafe in der Liste (0 ist die strengste); `none`, wenn keine Stimme
     abgegeben ist. Die Laufzahl `acc` ist die Summe der bisher zugezählten Stimmen. -/
@@ -143,10 +155,12 @@ def zuzaehlenAb (total : Nat) : List Nat → Nat → Nat → Option Nat
     if total < 2 * (acc + s) then some i
     else zuzaehlenAb total rest (i + 1) (acc + s)
 
-/-- Strafausmaß nach Zuzählung (§ 4 Abs 5 vierter Satz), siehe `zuzaehlenAb`. Gibt es Stimmen für die Entlassung, die nicht einstimmig
-    ist (`entlassungStimmen > 0`), sagt der Text nicht, wie sie zu zählen sind: dann `none` (offen). -/
+/-- Strafausmaß nach Zuzählung (§ 4 Abs 5 dritter und vierter Satz), siehe `zuzaehlenAb`. `entlassungStimmen` sind die Stimmen
+    für die Entlassung: Haben höchstens die Hälfte für sie gestimmt, werden sie der nächstmilderen Strafe zugezählt (Lesart); bei
+    einer Mehrheit für die Entlassung (auch einstimmig) und bei mehr als fünf Stimmen gibt es hier kein Ergebnis (`none`). -/
 def strafeZuzaehlung (entlassungStimmen : Nat) (stimmen : List Nat) : Option Nat :=
-  if 0 < entlassungStimmen then none else zuzaehlenAb stimmen.sum stimmen 0 0
+  let total := entlassungStimmen + stimmen.sum
+  if 5 < total || total < 2 * entlassungStimmen then none else zuzaehlenAb total stimmen 0 entlassungStimmen
 
 /-- Ausgewiesen: Drei Stimmen auf drei Strafen: erst die zweite Strafe hat mehr als die Hälfte (Platz 1). -/
 example : strafeZuzaehlung 0 [1, 1, 1] = some 1 := by decide
@@ -154,30 +168,35 @@ example : strafeZuzaehlung 0 [1, 1, 1] = some 1 := by decide
 /-- Ausgewiesen: Zwei von drei Stimmen für die strengste Strafe genügen auf Platz 0. -/
 example : strafeZuzaehlung 0 [2, 0, 1] = some 0 := by decide
 
-/-- Ausgewiesen: Ohne Stimme gibt es kein Ergebnis. -/
-example : strafeZuzaehlung 0 [0, 0] = none := by decide
+/-- Ausgewiesen: Ohne Stimme oder mit mehr als fünf Stimmen gibt es kein Ergebnis. -/
+example : strafeZuzaehlung 0 [0, 0] = none ∧ strafeZuzaehlung 0 [10, 10] = none := by decide
 
-/-- Ausgewiesen: Eine nicht einstimmige Entlassung macht die Zählung offen (`none`). -/
-example : strafeZuzaehlung 1 [1, 2] = none := by decide
+/-- Ausgewiesen: Eine Entlassungsstimme ohne Mehrheit zählt bei der nächstmilderen Strafe mit (3 von 5 auf Platz 0). -/
+example : strafeZuzaehlung 1 [2, 2] = some 0 := by decide
+
+/-- Ausgewiesen: Eine Mehrheit für die Entlassung ohne Einstimmigkeit lässt das Ergebnis offen. -/
+example : strafeZuzaehlung 3 [1, 1] = none := by decide
 
 /-- Ausgewiesen: Eine gleiche Verteilung auf zwei Strafen (1 zu 1) ergibt erst bei der milderen die Mehrheit von über der Hälfte
     der Stimmen, also Platz 1. -/
 example : strafeZuzaehlung 0 [1, 1] = some 1 := by decide
 
-/-- Vier Jahre Funktionsdauer (§ 6 Abs 1, Lesart: ab der Bestellung). -/
+/-- Vier Jahre Funktionsdauer (§ 6 Abs 1). `bestellt` ist der Beginn der Funktionsperiode (Lesart: die Bestellung der Kommission);
+    wer nachbestellt wird, ist nur für den Rest dieser Periode bestellt (§ 6 Abs 6). -/
 def funktionsEndeStmk (bestellt : Datum) : Datum :=
   Datum.vortag (Datum.plusJahre bestellt 4)
 
 /-- Ausgewiesen: Eine Bestellung am 1. September 2025 gilt bis 31. August 2029, dem letzten Tag (Lesart). -/
 example : funktionsEndeStmk ⟨2025, 9, 1⟩ = ⟨2029, 8, 31⟩ := by decide
 
-/-- Lehrervertreterin bzw. Lehrervertreter (§ 6 Abs 1 Buchstabe b): Nur wer ein definitiv gewordenes Dienstverhältnis hat, kann
-    bestellt werden. Ohne das (`nein`), sonst `offen`. -/
-def lehrervertreterWaehlbar (definitiv : Bool) : Wertung :=
-  if definitiv then .offen else .nein
+/-- Lehrervertreterin bzw. Lehrervertreter (§ 6 Abs 1 Buchstabe b, Abs 3): Nur wer ein definitiv gewordenes Dienstverhältnis hat
+    und disziplinär unbescholten ist, kann bestellt werden. Fehlt eines (`nein`), sonst `offen`. -/
+def lehrervertreterWaehlbar (definitiv unbescholten : Bool) : Wertung :=
+  if definitiv && unbescholten then .offen else .nein
 
-/-- Ausgewiesen: Ein nicht definitives Dienstverhältnis schließt aus. -/
-example : lehrervertreterWaehlbar false = .nein := by decide
+/-- Ausgewiesen: Ein nicht definitives Dienstverhältnis oder eine Disziplinarstrafe schließt aus. -/
+example : lehrervertreterWaehlbar false true = .nein ∧ lehrervertreterWaehlbar true false = .nein ∧
+    lehrervertreterWaehlbar true true = .offen := by decide
 
 /-- Wichtiger Grund zur Abberufung (§ 6 Abs 5a): Liegt einer der Fälle vor, ist der Grund da (`ja`). `verstoss` ist die
     Wertung für ‚gröblich oder wiederholt gegen die Pflichten verstoßen oder unvereinbares Verhalten‘ (Buchstabe a), `gesundheit`
@@ -192,6 +211,9 @@ example : wichtigerGrundStmk .offen false true = .ja := by decide
 
 /-- Ausgewiesen: Ohne einen der Fälle bleibt der Grund bei der Wertung von Buchstabe a. -/
 example : wichtigerGrundStmk .nein false false = .nein := by decide
+
+/-- Ausgewiesen: Ist nur der Verstoß offen, bleibt der Grund offen. -/
+example : wichtigerGrundStmk .offen false false = .offen := by decide
 
 /-- Stichtag: Die Antwort gilt für die Fassung ab `geltungsbeginn`. Für einen früheren Tag sagt das Modell nichts, dort
     steht `offen`. Die übrigen Funktionen prüfen den Stichtag nicht; der Aufrufer legt ihre Antwort damit auf den Tag. -/

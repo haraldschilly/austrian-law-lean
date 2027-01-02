@@ -40,7 +40,9 @@ nur in § 130 Abs 32 (Inkrafttreten). Die Beträge der Dienstklasse VII nur vom 
   zweite Grenze, `offen`.
 * **Abs 4:** Ohne eine der genannten Verwendungen oder Ausbildungen gibt es in der Gruppe d keine Beförderung (Lesart von
   ‚können bei Vorliegen‘).
-* **Abs 3:** ‚sechs Monate zurückliegend‘ wird vom Tag der Entscheidung gerechnet.
+* **Abs 3:** ‚sechs Monate zurückliegend‘ wird vom Tag der Entscheidung gerechnet. Der ‚Zeitpunkt‘ der Wirksamkeit wird als
+  einer der beiden Termine gelesen; nach dem Wortlaut ist auch die Lesart möglich, dass rückwirkend ein anderer Tag gewählt
+  werden darf (etwa am 1. Juli mit Wirkung vom 1. April).
 * **Abs 7:** Die Zahl ist die Obergrenze, nicht ein Anspruch.
 
 ## Rechtsprechung
@@ -275,13 +277,14 @@ inductive HDGruppe where
   | p45
   deriving DecidableEq, Repr
 
-/-- § 83: Gruppe nach dem Beginn des Dienstverhältnisses und der Zugehörigkeit zu p4/p5. -/
-def hdGruppe (p4oder5 : Bool) (beginn : Datum) : HDGruppe :=
-  if p4oder5 then .p45 else if Datum.lt beginn ⟨2008, 1, 1⟩ then .p123Alt else .p123Neu
+/-- § 83: Gruppe nach dem Beginn des Dienstverhältnisses und der Zugehörigkeit zu p4/p5.  `ausPflegehilfe`: aus der Pflegehilfe nach der Anlage (2. Abschnitt, Entlohnungsgruppe p3) überstellt; für sie
+sind „die Beförderungsbestimmungen des § 83 Abs 1“ weiter anzuwenden. Das Ergebnis `.p45` heißt dann: Tabelle des Abs 1. -/
+def hdGruppe (p4oder5 ausPflegehilfe : Bool) (beginn : Datum) : HDGruppe :=
+  if p4oder5 || ausPflegehilfe then .p45 else if Datum.lt beginn ⟨2008, 1, 1⟩ then .p123Alt else .p123Neu
 
-example : hdGruppe false ⟨2007, 12, 31⟩ = .p123Alt := by decide +kernel
-example : hdGruppe false ⟨2008, 1, 1⟩ = .p123Neu := by decide +kernel
-example : hdGruppe true ⟨2020, 1, 1⟩ = .p45 := by decide +kernel
+example : hdGruppe false false ⟨2007, 12, 31⟩ = .p123Alt := by decide +kernel
+example : hdGruppe false false ⟨2008, 1, 1⟩ = .p123Neu := by decide +kernel
+example : hdGruppe true false ⟨2020, 1, 1⟩ = .p45 := by decide +kernel
 
 /-- § 83 Abs 1 und 2: höchste Erfahrungsstufe, in die nach dem Besoldungsdienstalter `bda` (Monate) befördert werden kann.
 `none`: noch keine.
@@ -309,6 +312,9 @@ example : hdStufe .p123Neu 192 = some 18 := by decide
 example : hdStufe .p123Neu 264 = some 20 := by decide
 example : hdStufe .p123Neu 336 = some 21 := by decide
 example : hdStufe .p123Neu 408 = some 22 := by decide
+
+/- Aus der Pflegehilfe nach p3 überstellt: Die Stufen richten sich weiter nach Abs 1. -/
+example : hdStufe (hdGruppe false true ⟨2008, 1, 1⟩) 228 = some 13 := by decide +kernel
 
 /-- Wer ab 2008 in p1 bis p3 begonnen hat, kann schon nach sechs Jahren in eine höhere Stufe befördert werden als wer früher
 begonnen hat (Stufe 9 statt 6). -/

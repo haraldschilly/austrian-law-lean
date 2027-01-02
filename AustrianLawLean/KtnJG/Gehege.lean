@@ -42,7 +42,8 @@ Abgefragt am 2. 1. 2027 (Norm „JagdG Krnt 2000 §8“): 11 Rechtssätze des Vw
 ## Befunde
 
 * **Schweigen gilt nur bei vollständiger Anzeige (`unvollstaendig_nie_ja`):** Die acht Wochen laufen ab dem Einlangen der vollständigen
-  Anzeige; ist sie unvollständig, entsteht kein Recht zum Baubeginn.
+  Anzeige; ist sie unvollständig, entsteht kein Recht zum Baubeginn (liegt trotzdem eine Feststellung vor, sagt das Modell
+  `offen`).
 * **Verpachtetes Revier (`gemeindejagd_vor_pachtende`):** Im Gemeindejagdgebiet braucht der Bau vor Ablauf der Pachtzeit die Zustimmung des
   Pächters und eine ausreichende Restfläche.
 
@@ -161,7 +162,7 @@ def lageErlaubt (l : Lage) (tag : Datum) : Baubeginn :=
   | .gemeindejagd ende zu bleibt => if Datum.lt ende tag || (zu && bleibt) then .ja else .nein
 
 /-- Die Freigabe: durch rechtzeitige Feststellung oder durch Ablauf der acht Wochen ohne Untersagung (`ja`). Eine Untersagung in der Frist
-    schließt sie aus; eine spätere Untersagung oder eine Feststellung vor Ende der Anhörung lässt sie `offen` (Lesarten). -/
+    schließt sie aus (nach schon ergangener Feststellung: `offen`, Lesart); eine spätere Untersagung oder eine Feststellung vor Ende der Anhörung lässt sie `offen` (Lesarten). -/
 def freigabe (v : Verfahren) (tag : Datum) : Wertung :=
   let frist (d : Datum) := behoerdenfrist v.eingelangt (Datum.plusTage v.eingelangt 56) d
   let abgelaufen := nicht (frist tag)
@@ -174,6 +175,7 @@ def freigabe (v : Verfahren) (tag : Datum) : Wertung :=
   match v.untersagt with
   | none => erteilt
   | some u => if Datum.lt tag u then erteilt
+              else if (v.freigestellt.map (Datum.lt · u)).getD false && durchBescheid = ja then offen
               else if frist u = ja then nein else und erteilt offen
 
 /-- § 8 Abs 6: Darf am Tag `tag` mit der Errichtung begonnen werden? `none` für Anzeigen vor dem 8. Juni 2010.
@@ -181,7 +183,8 @@ def freigabe (v : Verfahren) (tag : Datum) : Wertung :=
 def baubeginn (v : Verfahren) (tag : Datum) : Option Baubeginn :=
   if Datum.lt v.eingelangt geltungsbeginn then none
   else some (match und v.anzeigeVollstaendig (freigabe v tag) with
-    | .nein => if v.anzeigeVollstaendig = .nein ∧ v.freigestellt.isSome then .offen else .nein
+    | .nein => if v.anzeigeVollstaendig = .nein ∧ (v.freigestellt.map (Datum.le · tag)).getD false
+        ∧ (v.untersagt.map (Datum.lt tag)).getD true ∧ lageErlaubt v.lage tag ≠ .nein then .offen else .nein
     | .offen => (match lageErlaubt v.lage tag with
       | .ja => .offen
       | x => x)
@@ -217,6 +220,14 @@ theorem feststellung_kuerzt_ab :
     baubeginn { musterVerfahren with freigestellt := some ⟨2027, 2, 1⟩ } ⟨2027, 2, 1⟩ = some .ja ∧
       baubeginn { musterVerfahren with freigestellt := some ⟨2027, 2, 1⟩ } ⟨2027, 1, 31⟩ = some .nein ∧
       baubeginn { musterVerfahren with freigestellt := some ⟨2027, 1, 20⟩ } ⟨2027, 2, 1⟩ = some .offen := by decide +kernel
+
+/-- Unvollständige Anzeige: vor dem Tag einer Feststellung `nein`, ab ihm `offen`; eine Untersagung nach ergangener Feststellung
+    lässt die Frage `offen`. -/
+theorem feststellung_und_mangel :
+    baubeginn { musterVerfahren with anzeigeVollstaendig := .nein, freigestellt := some ⟨2027, 6, 1⟩ } ⟨2027, 1, 5⟩ = some .nein ∧
+      baubeginn { musterVerfahren with anzeigeVollstaendig := .nein, freigestellt := some ⟨2027, 2, 1⟩ } ⟨2027, 2, 1⟩ = some .offen ∧
+      baubeginn { musterVerfahren with freigestellt := some ⟨2027, 2, 1⟩, untersagt := some ⟨2027, 2, 15⟩ } ⟨2027, 2, 20⟩
+        = some .offen := by decide +kernel
 
 theorem gemeindejagd_vor_pachtende :
     baubeginn { musterVerfahren with lage := .gemeindejagd ⟨2030, 12, 31⟩ false true } ⟨2027, 6, 1⟩ = some .nein ∧

@@ -43,8 +43,8 @@ Gesetzes nennen, ist es § 120 Abs 9; zu § 73 ist keine Entscheidung gefunden.
 
 ## Befunde
 
-* Die im Gesetzestext stehende Leiterzulage (80 € bis 350 €) ist überholt; gezahlt wird nach der Verordnung das rund
-  Eineinhalbfache (`verordnung_ueber_gesetz`).
+* Die im Gesetzestext stehende Leiterzulage (80 € bis 350 €) ist überholt; gezahlt wird nach der Verordnung um
+  mindestens 35,70 € mehr (`verordnung_ueber_gesetz`).
 
 ## Nicht modelliert
 

@@ -23,8 +23,8 @@ Geltungsbeginn der gerechneten Fassung: 1. 9. 2025 (§ 7). Vor diesem Tag gibt `
 
 ## Lesarten
 
-* **Zeiträume in Monaten (§ 4 Abs 1 Z 2):** „bis zu zwei Monaten“ wird als Kalendermonate gelesen: Das Ende des Zeitraums darf
-  höchstens den Tag erreichen, den `Datum.plusMonate` vom Beginn aus liefert. Das ist eine Lesart, der Text nennt keine Tageszahl.
+* **Zeiträume in Monaten (§ 4 Abs 1 Z 2):** „bis zu zwei Monaten“ wird als Kalendermonate gelesen: Der letzte Tag des Zeitraums muss
+  vor dem Tag liegen, den `Datum.plusMonate` vom Beginn aus liefert. Das ist eine Lesart, der Text nennt keine Tageszahl.
 * **Fristende (§ 7 Abs 4):** Das Ende der Viermonatsfrist rechnet der Aufrufer mit `Grundlagen.Fristende`; das Modell bekommt nur,
   ob es verstrichen ist (`fristVorbei`). Nicht von Hand gerechnet.
 * **Wirkung am 1. August (§ 7 Abs 5):** Der Satz nennt nur den Tag. Das Jahr der Wirkung ist Eingabe.
@@ -39,8 +39,10 @@ Geltungsbeginn der gerechneten Fassung: 1. 9. 2025 (§ 7). Vor diesem Tag gibt `
 
 ## Rechtsprechung
 
-Abfrage zu § 7, § 10, § 11 im RIS (Landesverwaltungsgericht Niederösterreich, Verwaltungsgerichtshof) steht aus; siehe `RIS-WANT.md`.
-Nichts davon ist hier zitiert.
+Abgefragt am 2. Jänner 2027: Suche nach dem Gesetzesnamen in den Entscheidungstexten des VwGH und der Landesverwaltungsgerichte
+(beim VfGH nach ‚Landeslehrer-Diensthoheitsgesetz‘ mit ‚forstwirtschaftlich‘): keine Entscheidung gefunden. Nicht je Paragraph
+abgefragt. Die Suche nach der Norm ‚L-DHG NÖ 2014‘ ergibt beim LVwG Treffer zu §§ 5, 9 und 14, keinen zu §§ 4, 7, 10
+und 11.
 
 ## Nicht modelliert
 
@@ -56,10 +58,12 @@ Nichts davon ist hier zitiert.
 * § 11 Abs 3 bis 5 (Mitwirkung der Laienrichter, Nominierung, einheitlicher Senat), § 11 Abs 8 (Mitteilungspflicht).
 * § 12 (Anhängige Verfahren, Übergangsbestimmungen 2019), § 13 Abs 2 (Inkrafttreten § 7 Abs 7 und 8).
 * Das Fristende nach § 7 Abs 4 und § 10 Abs 1 (Fristen des Aufrufers, siehe Lesarten).
+* Die Vorfassung des § 7 (1. 1. 2019 bis 31. 8. 2025) ist nicht verglichen.
 * Verordnung 20000503 über die Beschäftigung von Berufsschullehrpersonen als Erzieher (§ 2 Z 2): nicht modelliert; sie bestimmt, wer Erzieher sein darf, und setzt keine Frist oder Rechtsfolge, die hier gerechnet wird.
 
 -/
 
+-- Modultabelle: NÖ Landeslehrpersonen-Diensthoheitsgesetz: Vertretung, Bestellung und Funktionsdauer der Disziplinarkommission, Senat, Einladung | `senat_sonstige_offen`, `ungebunden_nur_ohne_vorschlag`
 namespace AustrianLawLean.NoeLLDHG.Kommission
 
 open AustrianLawLean.Grundlagen
@@ -122,7 +126,7 @@ example : nominellesEnde 2022 = ⟨2027, 7, 31⟩ := by decide
 
 /-- Im Amt (§ 7 Abs 5 zweiter Satz, § 8 Abs 1): Vor dem Beginn und nach einem Erlöschen (Tatsache) ist das Mitglied nicht im Amt (`nein`).
     Innerhalb der Periode ist es im Amt (`ja`). Danach bleibt es im Amt, bis eine neue Kommission bestellt ist: ohne Neubestellung `ja`,
-    mit Neubestellung `nein`. -/
+    mit Neubestellung `nein`. `erloschen` meint die Gründe des § 8 außer dem Ablauf der Bestellungsdauer. -/
 def imAmt (beginn heute ende : Datum) (erloschen neubestellt : Bool) : Wertung :=
   if erloschen || Datum.lt heute beginn then .nein
   else if Datum.le heute ende then .ja
@@ -134,6 +138,10 @@ example : imAmt ⟨2022, 8, 1⟩ ⟨2027, 7, 31⟩ (nominellesEnde 2022) false f
 
 /-- Ausgewiesen: Nach dem nominellen Ende und ohne Neubestellung bleibt es im Amt. -/
 example : imAmt ⟨2022, 8, 1⟩ ⟨2027, 9, 1⟩ (nominellesEnde 2022) false false = .ja := by decide
+
+/-- Ausgewiesen: Nach dem Ende und mit Neubestellung, oder nach einem Erlöschen, ist es nicht im Amt. -/
+example : imAmt ⟨2022, 8, 1⟩ ⟨2027, 9, 1⟩ (nominellesEnde 2022) false true = .nein ∧
+    imAmt ⟨2022, 8, 1⟩ ⟨2025, 1, 1⟩ (nominellesEnde 2022) true false = .nein := by decide
 
 /-- Ausgewiesen: Vor dem Beginn der Wirkung ist das Mitglied nicht im Amt. -/
 example : imAmt ⟨2022, 8, 1⟩ ⟨2022, 7, 31⟩ (nominellesEnde 2022) false false = .nein := by decide
@@ -174,10 +182,11 @@ example : senatPflichtig .disziplinaranwaltBeschwerde = .ja := by decide
     der Berufserfahrung, `heute` der Stichtag) und ohne anhängiges Disziplinarverfahren oder Kündigungsverfahren. Eine Verletzung
     schließt die Wahl aus (`nein`). Sonst `offen`. -/
 def laienrichterWertung (beginn heute : Datum) (disziplinarverfahren kuendigungsverfahren : Bool) : Wertung :=
-  if Datum.lt heute (Datum.plusJahre beginn 5) || disziplinarverfahren || kuendigungsverfahren then .nein else .offen
+  if Datum.lt heute (Datum.vortag (Datum.plusJahre beginn 5)) || disziplinarverfahren || kuendigungsverfahren then .nein else .offen
 
-/-- Ausgewiesen: Am Tag vor dem fünften Jahrestag fehlt noch ein Tag der Berufserfahrung. -/
-example : laienrichterWertung ⟨2020, 1, 1⟩ ⟨2024, 12, 31⟩ false false = .nein := by decide
+/-- Ausgewiesen: Zwei Tage vor dem fünften Jahrestag sind fünf Jahre noch nicht voll, am Tag davor (beide Endtage gezählt) schon. -/
+example : laienrichterWertung ⟨2020, 1, 1⟩ ⟨2024, 12, 30⟩ false false = .nein ∧
+    laienrichterWertung ⟨2020, 1, 1⟩ ⟨2024, 12, 31⟩ false false = .offen := by decide
 
 /-- Ausgewiesen: Am fünften Jahrestag ohne Verfahren ist die Voraussetzung erfüllt (`offen`: weitere Voraussetzungen fehlen). -/
 example : laienrichterWertung ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ false false = .offen := by decide
@@ -192,9 +201,10 @@ example : ruhtFestgestellt true false = true := by decide
 
 /-- Einladung zur Disziplinarkommission (§ 10 Abs 1): Mindestens eine Woche vorher, nachweislich. In dringenden Fällen kann die
     Einladung kurzfristig, auch mündlich, erfolgen: dann sagt der Satz nichts zur Frist (`offen`). Unterschreitet eine nicht dringende
-    Einladung die sieben Tage, ist sie nicht gesetzmäßig (`nein`). -/
+    Einladung die sieben Tage oder fehlt ihr der Nachweis, ist sie nicht gesetzmäßig (`nein`). Ob auch die dringende Einladung
+    nachweislich sein muss, sagt der Satz nicht (`offen`). -/
 def einladungWertung (tageVorSitzung : Nat) (dringend nachweislich : Bool) : Wertung :=
-  if (!dringend && tageVorSitzung < 7) || !nachweislich then .nein else .offen
+  if !dringend && (tageVorSitzung < 7 || !nachweislich) then .nein else .offen
 
 /-- Ausgewiesen: Sechs Tage vorher reicht nicht, wenn die Sitzung nicht dringend ist. -/
 example : einladungWertung 6 false true = .nein := by decide
@@ -205,8 +215,8 @@ example : einladungWertung 7 false true = .offen := by decide
 /-- Ausgewiesen: Eine dringende Sitzung kann auch am selben Tag einberufen werden. -/
 example : einladungWertung 0 true true = .offen := by decide
 
-/-- Ausgewiesen: Ohne Nachweis ist die Einladung nicht gesetzmäßig, auch bei Dringlichkeit. -/
-example : einladungWertung 0 true false = .nein := by decide
+/-- Ausgewiesen: Ohne Nachweis ist die nicht dringende Einladung nicht gesetzmäßig; bei der dringenden bleibt es offen. -/
+example : einladungWertung 9 false false = .nein ∧ einladungWertung 0 true false = .offen := by decide
 
 /-- Stichtag: Die Antwort gilt für die Fassung ab `geltungsbeginn`. Für einen früheren Tag sagt das Modell nichts, dort
     steht `offen`. Die übrigen Funktionen prüfen den Stichtag nicht; der Aufrufer legt ihre Antwort damit auf den Tag. -/

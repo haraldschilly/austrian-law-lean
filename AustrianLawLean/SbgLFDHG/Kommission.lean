@@ -33,25 +33,27 @@ Geltungsbeginn der gerechneten Fassung: 5. 8. 2011 (§ 7). Vor diesem Tag gibt `
   zulässig: Ja- und Nein-Stimmen ergeben die Anwesenden, sonst `offen`.
 * **Urlaub von mehr als drei Monaten (§ 7 Abs 4):** Kalendermonate (`Datum.plusMonate`). Drei Monate genau sind nicht mehr als drei Monate.
 * **Abberufung (§ 7 Abs 5):** „sind … abzuberufen, wenn“ wird als Pflicht gelesen, wenn einer der vier Fälle vorliegt. Der Text nennt
-  diese vier Fälle; weitere Gründe (§ 7 Abs 9, grobe Pflichtverletzung) sind nicht gerechnet, daher bleibt es ohne Fall bei `offen`.
+  diese vier Fälle, Abs 9 zwei weitere (gesundheitliche Unfähigkeit, grobe Pflichtverletzung). Ohne Fall bleibt es bei `offen`.
 
 ## Befunde
 
 * **Die Besetzung ist fest.** Vorsitz und drei weitere Mitglieder, davon eine rechtskundige Person, eine mit Technikstudium und eine mit
-  Medizinstudium (`besetzungSbg`). Mehr oder weniger als vier Mitglieder ist nie richtig.
-* **Abberufung nur mit Grund aus Abs 5.** Die vier Fälle des Abs 5 schreiben die Abberufung vor; Abs 9 (grobe Pflichtverletzung, gesundheitliche Gründe) ist nicht gerechnet (`abberufung_nur_mit_grund`).
+  Medizinstudium (`besetzungSbg`). Mehr oder weniger als vier Mitglieder ist nie richtig (`besetzung_nicht_vier`).
+* **Abberufung.** Sechs Fälle aus Abs 5 und Abs 9 schreiben sie vor; ohne einen davon sagt das Modell nie `ja` (`abberufung_nur_mit_grund`).
 * **Ruhen ist keine Abberufung.** Ein ruhendes Mitglied bleibt Mitglied; der Ersatz tritt nur an seine Stelle (§ 7 Abs 3 vierter Satz),
   `ruhtFestgestellt` sagt nur, dass das Ruhen vorliegt.
 
 ## Rechtsprechung
 
-Abfrage zu § 7 und § 8 (Kommission für den Schutz, Beschluss, Abberufung, Ruhen) steht aus; siehe `RIS-WANT.md`. Nichts davon ist hier zitiert.
+Abgefragt am 2. Jänner 2027: Suche nach dem Gesetzesnamen in den Entscheidungstexten des VwGH und der Landesverwaltungsgerichte
+(beim VfGH nach ‚Landeslehrer-Diensthoheitsgesetz‘ mit ‚forstwirtschaftlich‘): keine Entscheidung gefunden. Nicht je Paragraph
+abgefragt.
 
 ## Nicht modelliert
 
 * § 1 (Zuständigkeit der Landesregierung, Schulfestigkeit durch Verordnung nach Anhörung, Verwendung der Geldstrafen), § 2 (Leistungsfeststellung
   durch das Amt der Landesregierung, Religionslehrer: Anhörung der Kirche), § 4 (Disziplinarverfahren vor der Dienstbehörde, Disziplinaranwalt,
-  Untersuchungskommissäre), § 5 (Koordination der Sozialversicherung: Dachverband, Zugangsstelle), § 3, § 5 und § 6 (aufgehoben seit 2014, § 12 Abs 6).
+  Untersuchungskommissäre), § 5 (Koordination der Sozialversicherung: Dachverband, Zugangsstelle), § 3 und § 6 (aufgehoben seit 2014, § 12 Abs 6).
 * § 7 Abs 1 (Überprüfung der Einhaltung der Schutzpflichten), Abs 3 (Bestellung für die Dauer der Personalvertretung, Ersatzmitglieder
   und das Zentralausschuss-Mitglied: Verfahren), Abs 6 (Erlöschen: rechtskräftige Disziplinarstrafe, Ausscheiden aus dem Dienststand), Abs 7
   (Nachbesetzung), Abs 8 (Weisungsfreiheit), Abs 9 erster Satz (Unterrichtungsrecht der Landesregierung).
@@ -62,6 +64,7 @@ Abfrage zu § 7 und § 8 (Kommission für den Schutz, Beschluss, Abberufung, Ruh
 
 -/
 
+-- Modultabelle: Salzburger land- und forstwirtschaftliches Landeslehrerdiensthoheitsgesetz: Kommission für Schutz und Gesundheit, Abberufung, Beschluss | `besetzung_nicht_vier`, `beschluss_unter_drei_nie_ja`
 namespace AustrianLawLean.SbgLFDHG.Kommission
 
 open AustrianLawLean.Grundlagen
@@ -78,6 +81,12 @@ example : besetzungSbg 4 true true true true = .offen := by decide
 
 /-- Ausgewiesen: Ohne Technikstudium ist die Besetzung nicht richtig. -/
 example : besetzungSbg 4 true true false true = .nein := by decide
+
+/-- Eine andere Zahl als vier Mitglieder ist nie richtig (§ 7 Abs 2). -/
+theorem besetzung_nicht_vier (n : Nat) (a b c d : Bool) (h : n ≠ 4) : besetzungSbg n a b c d = .nein := by
+  simp [besetzungSbg, h]
+
+example : besetzungSbg 5 true true true true = .nein := besetzung_nicht_vier 5 _ _ _ _ (by decide)
 
 /-- Urlaub von mehr als drei Monaten (§ 7 Abs 4): Beginn und Ende zählen mit. Der Urlaub ist mehr als drei Monate, wenn das Ende den Tag
     erreicht, der drei Kalendermonate nach Beginn liegt (`plusMonate`). -/
@@ -102,25 +111,31 @@ example : ruhtFestgestellt false false false true false = true := by decide
 /-- Ausgewiesen: Ohne einen der Fälle ruht nichts. -/
 example : ruhtFestgestellt false false false false false = false := by decide
 
-/-- Abberufung (§ 7 Abs 5): Die Mitglieder sind abzuberufen, wenn sie es verlangen (`verlangt`), ihre Eignung weggefallen ist
-    (`eignungWeg`), sie an zwei aufeinander folgenden Sitzungen trotz ordnungsgemäßer Einladung unentschuldigt fehlten
-    (`aufeinanderfolgendUnentschuldigt` zählt diese Sitzungen) oder die Voraussetzungen der Bestellung entfallen sind
-    (`voraussetzungWeg`). Ein Fall genügt (`ja`). Ohne Fall bleibt es `offen`, weil weitere Gründe (§ 7 Abs 9) nicht gerechnet sind. -/
-def abberufungGeboten (verlangt eignungWeg voraussetzungWeg : Bool) (aufeinanderfolgendUnentschuldigt : Nat) : Wertung :=
-  if verlangt || eignungWeg || voraussetzungWeg || 2 ≤ aufeinanderfolgendUnentschuldigt then .ja else .offen
+/-- Abberufung (§ 7 Abs 5 und Abs 9): Die Mitglieder sind abzuberufen, wenn sie es verlangen (`verlangt`), ihre Eignung
+    weggefallen ist (`eignungWeg`), die Voraussetzungen der Bestellung entfallen sind (`voraussetzungWeg`), sie die Funktion aus
+    gesundheitlichen Gründen nicht mehr ausüben können (`gesundheit`), die Pflichten grob verletzt oder vernachlässigt haben
+    (`grobVerletzt`) oder an zwei aufeinander folgenden Sitzungen trotz ordnungsgemäßer Einladung unentschuldigt fehlten
+    (`aufeinanderfolgendUnentschuldigt` zählt diese Sitzungen). Ein Fall genügt (`ja`), sonst `offen`. -/
+def abberufungGeboten (verlangt eignungWeg voraussetzungWeg gesundheit grobVerletzt : Bool)
+    (aufeinanderfolgendUnentschuldigt : Nat) : Wertung :=
+  if verlangt || eignungWeg || voraussetzungWeg || gesundheit || grobVerletzt || 2 ≤ aufeinanderfolgendUnentschuldigt then .ja
+  else .offen
 
 /-- Ausgewiesen: Zwei unentschuldigte Sitzungen nacheinander verpflichten zur Abberufung. -/
-example : abberufungGeboten false false false 2 = .ja := by decide
+example : abberufungGeboten false false false false false 2 = .ja := by decide
+
+/-- Ausgewiesen: Eine grobe Pflichtverletzung genügt auch ohne Fehlsitzung. -/
+example : abberufungGeboten false false false false true 0 = .ja := by decide
 
 /-- Ausgewiesen: Eine unentschuldigte Sitzung allein reicht nicht. -/
-example : abberufungGeboten false false false 1 = .offen := by decide
+example : abberufungGeboten false false false false false 1 = .offen := by decide
 
-/-- Ausgewiesen: Die Abberufung ist nur vorgeschrieben, wenn einer der Fälle vorliegt: ohne Fall nie ein Ja. -/
-theorem abberufung_nur_mit_grund (a e v : Bool) (n : Nat) (h : a = false) (h2 : e = false) (h3 : v = false) (h4 : n < 2) :
-    abberufungGeboten a e v n ≠ .ja := by
-  subst h; subst h2; subst h3
-  unfold abberufungGeboten
-  simp [h4]
+/-- Ausgewiesen: Ohne einen der Fälle nie ein Ja. -/
+theorem abberufung_nur_mit_grund (n : Nat) (h : n < 2) : abberufungGeboten false false false false false n ≠ .ja := by
+  have hn : ¬ 2 ≤ n := by omega
+  simp [abberufungGeboten, hn]
+
+example : abberufungGeboten false false false false false 0 ≠ .ja := abberufung_nur_mit_grund 0 (by decide)
 
 /-- Beschlussfähigkeit (§ 8 Abs 2, Lesart notwendige Bedingung): Bei weniger als drei Mitgliedern nicht beschlussfähig (`nein`),
     sonst `offen`. -/
@@ -134,15 +149,19 @@ example : beschlussfaehigSbg 2 = .nein := by decide
 example : beschlussfaehigSbg 3 = .offen := by decide
 
 /-- Beschluss (§ 8 Abs 3; `vertreter` sind Vertreter eines privaten Schulerhalters mit Stimmrecht, sie zählen nicht zur Beschlussfähigkeit): Stimmenmehrheit, das heißt mehr Ja- als Nein-Stimmen; Gleichstand beschließt nicht. Unter drei Anwesenden
-    gibt es keinen Beschluss (`nein`). Stimmenthaltung ist unzulässig: Ja- und Nein-Stimmen müssen die Anwesenden ergeben, sonst `offen`. -/
+    gibt es keinen Beschluss (`nein`). Stimmenthaltung ist unzulässig: Ja- und Nein-Stimmen müssen die Anwesenden ergeben, sonst `offen`; mehr als vier Mitglieder
+    oder mehr als ein Vertreter sind unmöglich (`offen`). Ein `ja` setzt voraus, dass außer der Anwesenheit nichts fehlt (Lesart). -/
 def beschlussSbg (anwesend vertreter ja nein : Nat) : Wertung :=
   if anwesend < 3 then .nein
-  else if ja + nein ≠ anwesend + vertreter then .offen
+  else if 4 < anwesend || 1 < vertreter || ja + nein ≠ anwesend + vertreter then .offen
   else if nein < ja then .ja
   else .nein
 
 /-- Ausgewiesen: Drei zu eins beschließen. -/
 example : beschlussSbg 4 0 3 1 = .ja := by decide
+
+/-- Ausgewiesen: Vierzig Anwesende gibt es nicht. -/
+example : beschlussSbg 40 0 30 10 = .offen ∧ beschlussSbg 4 5 9 0 = .offen := by decide
 
 /-- Ausgewiesen: Zwei zu zwei beschließen nicht. -/
 example : beschlussSbg 4 0 2 2 = .nein := by decide

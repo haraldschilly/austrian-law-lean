@@ -20,8 +20,9 @@ Geltungsbeginn der gerechneten Fassung: 1. 9. 2019 (§ 2 bis § 2b, § 1c). Vor 
   (Vorfassungen) sind nicht verglichen: Die Regeln der Kommission
   (Zusammensetzung, Beschluss) sind hier nur für die Fassung ab 1. 9. 2019 gerechnet.
 * § 1c Abs 1 Z 1 lit a (Sonderurlaub bis drei Tage je Schuljahr) ist seit 1. 9. 2019 in Kraft (LOO40019920).
-* § 5 Abs 6 (Pensionsbehörde) gilt seit 1. 1. 2027 in der Fassung LGBl. Nr. 62/2026: Bis 31. 12. 2026 ist die Landesregierung
-  Behörde nach dem Pensionsgesetz 1965, ab 1. 1. 2027 die Bildungsdirektion. Das Geltungsdatum ist die Grenze der Funktion.
+* § 5 Abs 6 (Pensionsbehörde) gilt seit 1. 1. 2027 in der Fassung LGBl. Nr. 62/2026: Für den Personenkreis des Abs 3 (am 1. 9. 2019 im
+  Ruhestand, samt Hinterbliebenen) ist bis 31. 12. 2026 die Landesregierung Behörde nach dem Pensionsgesetz 1965, ab 1. 1. 2027 die
+  Bildungsdirektion. Das Geltungsdatum ist die Grenze der Funktion.
 
 ## Lesarten
 
@@ -34,7 +35,7 @@ Geltungsbeginn der gerechneten Fassung: 1. 9. 2019 (§ 2 bis § 2b, § 1c). Vor 
 
 ## Befunde
 
-* **Ohne Beschlussfähigkeit kein `ja`.** Die Zusammensetzung nach Abs 3 geht in die Beschlussfähigkeit nicht ein; sie wird nur gezählt (`zusammensetzungFestgestellt`). Ohne Beschlussfähigkeit gibt der Beschluss nie `ja` (`beschluss_ohne_faehigkeit_nie_ja`).
+* **Ohne Beschlussfähigkeit kein `ja`.** Die Beschlussfähigkeit prüft nur die Zahl der Anwesenden, nicht die Personen; die Zusammensetzung nach Abs 3 wird getrennt gezählt (`zusammensetzungFestgestellt`). Ohne Beschlussfähigkeit gibt der Beschluss nie `ja` (`beschluss_ohne_faehigkeit_nie_ja`).
 * **Keine Tie-Regel für andere Gremien.** Die Regel der Stimmengleichheit gilt nur für dieses Gremium. Die Steiermark
   (`StmkLFDHG.beschlussDk`) lehnt bei Gleichstand ab; Zahlen aus einem anderen Gesetz werden hier nicht übertragen.
 * **Der Sonderurlaub ist an den Grund gebunden.** Ohne plötzlichen und unaufschiebbaren Grund gibt die Schulleitung ihn nicht
@@ -42,7 +43,9 @@ Geltungsbeginn der gerechneten Fassung: 1. 9. 2019 (§ 2 bis § 2b, § 1c). Vor 
 
 ## Rechtsprechung
 
-Abfrage zu § 2 (Kommission, Beschluss) und § 1c steht aus; siehe `RIS-WANT.md`. Nichts davon ist hier zitiert.
+Abgefragt am 2. Jänner 2027: Suche nach dem Gesetzesnamen in den Entscheidungstexten des VwGH und der Landesverwaltungsgerichte
+(beim VfGH nach ‚Landeslehrer-Diensthoheitsgesetz‘ mit ‚forstwirtschaftlich‘): keine Entscheidung gefunden. Nicht je Paragraph
+abgefragt.
 
 ## Nicht modelliert
 
@@ -55,12 +58,14 @@ Abfrage zu § 2 (Kommission, Beschluss) und § 1c steht aus; siehe `RIS-WANT.md`
   bis 10 (Funktionsperiode, Unabhängigkeit, Ausscheiden bei Wegfall der Voraussetzungen).
 * § 2a Abs 6 (Bestellung ohne Bindung nach zwei Monaten): nur als Tatsache gerechnet (`ohneBindung`), das Fristende nicht.
 * § 2b (Mitwirkung der Bildungsdirektion, zwei Wochen für das schriftliche Erkenntnis): Frist (zwei Wochen, Fristende beim Aufrufer): nicht gerechnet.
+* § 2a Abs 8 zweiter Satz (Lehrervertreter bleiben bis zur Neubestellung im Amt) ist nicht gerechnet.
 * § 2c (Gleichbehandlung, Verweis auf das Oö. LDHG), § 3 (Leiterobjektivierung: Testverfahren als Auswahlkriterium), § 3a (Verweisungen).
 * § 4 und § 5 Abs 1 bis 5 (Übergangsrecht 2013 und 2019), Art. XII (Inkrafttreten).
 * Verordnungen 20000785 und 20000787 über die Wahl der Personalvertreterinnen und Personalvertreter für die Landeslehrer: nicht gerechnet; sie regeln die Wahl der Personalvertretung, nicht die Diensthoheit.
 
 -/
 
+-- Modultabelle: Oö. Land- und forstwirtschaftliches Landeslehrer-Diensthoheitsgesetz: Kommission, Beschluss, Sonderurlaub, Pensionsbehörde | `beschluss_ohne_faehigkeit_nie_ja`, `sonderurlaub_ohne_grund_nein`
 namespace AustrianLawLean.OoeLFDHG.Kommission
 
 open AustrianLawLean.Grundlagen
@@ -91,10 +96,11 @@ example : beschlussfaehigOoe 4 = .offen := by decide
 
 /-- Beschluss (§ 2 Abs 5 zweiter bis vierter Satz): Einfache Stimmenmehrheit; bei Stimmengleichheit entscheidet die Stimme des
     Vorsitzes. Ohne Beschlussfähigkeit gibt es keinen Beschluss (`nein`). Stimmen, die nicht genau vier ergeben, sind
-    unmöglich (`offen`). `vorsitzStimmeJa` ist die Stimme des Vorsitzes. -/
+    unmöglich (`offen`), ebenso eine Stimme des Vorsitzes, die niemand abgegeben hat. `vorsitzStimmeJa` ist die Stimme des Vorsitzes.
+    Ein `ja` setzt voraus, dass außer der Anwesenheit nichts fehlt (Lesart). -/
 def beschlussOoe (beschlussfaehig : Bool) (ja nein : Nat) (vorsitzStimmeJa : Bool) : Wertung :=
   if !beschlussfaehig then .nein
-  else if ja + nein ≠ 4 then .offen
+  else if ja + nein ≠ 4 || (vorsitzStimmeJa && ja == 0) || (!vorsitzStimmeJa && nein == 0) then .offen
   else if nein < ja then .ja
   else if ja < nein then .nein
   else if vorsitzStimmeJa then .ja
@@ -117,6 +123,9 @@ theorem beschluss_ohne_faehigkeit_nie_ja (ja nein : Nat) (v : Bool) :
 
 /-- Stimmenthaltung ist nicht zulässig: Eine Stimmenzahl ungleich vier ist unmöglich (`offen`), auch wenn die Mehrheit klar wäre. -/
 example : beschlussOoe true 3 0 true = .offen := by decide
+
+/- Vier Ja-Stimmen und ein Nein des Vorsitzes passen nicht zusammen. -/
+example : beschlussOoe true 4 0 false = .offen := by decide
 
 /-- Vorschlag der Lehrervertreterinnen und Lehrervertreter (§ 2a Abs 5 bis 7): Eine Person, die nicht unbescholten ist, kein öffentlich-rechtliches
     Dienstverhältnis zum Land hat oder nicht im Dienststand steht, kann nicht bestellt werden (`nein`). Sonst sagt der Satz allein nichts zu einem Ja (`offen`). -/
@@ -173,9 +182,9 @@ inductive Pensionsbehoerde where
 
 /-- Pensionsbehörde (§ 5 Abs 3 und 6): Für den Personenkreis des Abs 3 (am 1. 9. 2019 im Ruhestand, auch Hinterbliebene) wechselt die
     Zuständigkeit am 1. 1. 2027 von der Landesregierung zur Bildungsdirektion. Außerhalb des Personenkreises regelt diese Norm nichts
-    (`none`). -/
+    (`none`), ebenso vor dem 1. 9. 2019. -/
 def pensionsbehoerde (personenkreis : Bool) (datum : Datum) : Option Pensionsbehoerde :=
-  if !personenkreis then none
+  if !personenkreis || Datum.lt datum ⟨2019, 9, 1⟩ then none
   else if Datum.le datum ⟨2026, 12, 31⟩ then some .landesregierung
   else some .bildungsdirektion
 

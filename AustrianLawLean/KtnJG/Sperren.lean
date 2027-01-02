@@ -28,6 +28,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Diese Stichtage gelten für die Funktionen, die ein Datum nehmen; die übrigen prüfen keinen Stichtag.
+
 ## Rechtsprechung
 
 Abgefragt am 2. 1. 2027: „JagdG Krnt 2000 §63“ 1 Rechtssatz des VwGH (2005/03/0139, Zuständigkeit bei § 71; keine Rechtsfolge hier) und

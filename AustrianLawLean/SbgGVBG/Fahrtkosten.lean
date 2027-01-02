@@ -62,8 +62,8 @@ Gesetzes nennen, ist es § 120 Abs 9; zu § 103 ist keine Entscheidung gefunden.
 
 ## Befunde
 
-* Seit dem 16. Juli 2026 gibt es neben dem Fahrtkostenzuschuss ab mehr als 15 km ein Jobticket schon ab mehr als 2 km; ein
-  gewährtes Jobticket schließt den Zuschuss aus.
+* Seit dem 16. Juli 2026 kann die Gemeinde, wenn die Gemeindevorstehung es beschlossen hat, neben dem Fahrtkostenzuschuss ab
+  mehr als 15 km ein Jobticket schon ab mehr als 2 km gewähren; ein gewährtes Jobticket schließt den Zuschuss aus.
 * Beim Ruhen springt der Abzug am 31. Abwesenheitstag von null auf zwei Dreißigstel.
 
 ## Nicht modelliert
@@ -249,26 +249,28 @@ example : teilmonatCent ⟨2027, 1, 2⟩ 3000 31 = some 3000 := by decide +kerne
 example : teilmonatCent ⟨2026, 7, 15⟩ 3000 10 = none := by decide +kernel
 
 /-- § 90 Abs 5 (über § 103 Abs 5): Zahl der Dreißigstel, die bei einer Abwesenheit von `tage` Tagen abgezogen werden.
-`urlaubOderUnfall`: Urlaub mit Entgeltanspruch oder Dienstunfall, dann nichts.
+`urlaubOderUnfall`: Urlaub mit Entgeltanspruch oder Dienstunfall, dann nichts. `ohneEntgelt`: In dieser Zeit besteht kein
+Anspruch auf Monatsentgelt; dann gebührt für keinen dieser Tage etwas (§ 90 Abs 1: „Anspruch auf eine Nebengebühr kann immer
+nur für Zeiträume bestehen, für die auch ein Anspruch auf das Monatsentgelt besteht.“).
 @key 20000153/p103/abs5 -/
-def ruhensDreissigstel (tage : Nat) (urlaubOderUnfall : Bool) : Nat :=
-  if urlaubOderUnfall || tage ≤ 30 then 0 else tage - 29
+def ruhensDreissigstel (tage : Nat) (urlaubOderUnfall ohneEntgelt : Bool) : Nat :=
+  if ohneEntgelt then tage else if urlaubOderUnfall || tage ≤ 30 then 0 else tage - 29
 
-example : ruhensDreissigstel 30 false = 0 := by decide
-example : ruhensDreissigstel 31 false = 2 := by decide
-example : ruhensDreissigstel 40 false = 11 := by decide
-example : ruhensDreissigstel 100 true = 0 := by decide
+example : ruhensDreissigstel 30 false false = 0 := by decide
+example : ruhensDreissigstel 31 false false = 2 := by decide
+example : ruhensDreissigstel 40 false false = 11 := by decide
+example : ruhensDreissigstel 100 true false = 0 := by decide
+example : ruhensDreissigstel 20 false true = 20 := by decide
 
 /-- Am 31. Tag springt der Abzug von null auf zwei Dreißigstel. -/
-theorem sprung_ruhen : ruhensDreissigstel 30 false = 0 ∧ ruhensDreissigstel 31 false = 2 := by decide
+theorem sprung_ruhen : ruhensDreissigstel 30 false false = 0 ∧ ruhensDreissigstel 31 false false = 2 := by decide
 
 /-- Länger als 30 Tage abwesend (ohne Urlaub und Dienstunfall): Es wird immer etwas abgezogen, mindestens zwei Dreißigstel. -/
-theorem ruhen_mindestens_zwei (tage : Nat) (h : 30 < tage) : 2 ≤ ruhensDreissigstel tage false := by
-  unfold ruhensDreissigstel
-  split
-  · rename_i hc; simp at hc; omega
-  · omega
+theorem ruhen_mindestens_zwei (tage : Nat) (h : 30 < tage) : 2 ≤ ruhensDreissigstel tage false false := by
+  have hn : ¬ tage ≤ 30 := by omega
+  simp [ruhensDreissigstel, hn]
+  omega
 
-example : 2 ≤ ruhensDreissigstel 45 false := ruhen_mindestens_zwei 45 (by decide)
+example : 2 ≤ ruhensDreissigstel 45 false false := ruhen_mindestens_zwei 45 (by decide)
 
 end AustrianLawLean.SbgGVBG.Fahrtkosten
