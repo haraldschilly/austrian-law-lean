@@ -323,7 +323,8 @@ theorem bwg_zinsen_beispiel :
 
 /-- Die 30/360-Zählung über den Jahreswechsel und mit Tag 31: 1. November 2026 bis 1. Februar 2027 sind 90 Tage, 31. Jänner bis 31. März 2027 sind 60 Tage. -/
 theorem tage30360_beispiele :
-    tage30360 ⟨2026, 11, 1⟩ ⟨2027, 2, 1⟩ = 90 ∧ tage30360 ⟨2027, 1, 31⟩ ⟨2027, 3, 31⟩ = 60 := by
+    tage30360 ⟨2026, 11, 1⟩ ⟨2027, 2, 1⟩ = 90 ∧ tage30360 ⟨2027, 1, 31⟩ ⟨2027, 3, 31⟩ = 60 ∧
+    tage30360 ⟨2025, 11, 1⟩ ⟨2027, 2, 1⟩ = 450 ∧ zinsenCent 100000000 200 90 = 500000 := by
   decide
 
 /-- Mehr Zinssatz, mehr Tage oder mehr Betrag bringen nie weniger Zinsen. -/
@@ -508,7 +509,7 @@ theorem bwg_sparurkunde :
     nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 29⟩ = .ja ∧
     nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .nein ∧
     nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ = .nein ∧
-    nachVerlustmeldungGesperrt .offen ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .offen ∧
+    nachVerlustmeldungGesperrt .offen ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .offen ∧ nachVerlustmeldungGesperrt .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧
     uebertragbar false ⟨2002, 7, 1⟩ = .nein ∧ uebertragbar false ⟨2002, 6, 30⟩ = .offen ∧
     uebertragbar true ⟨2027, 1, 1⟩ = .offen := by
   decide
@@ -525,7 +526,7 @@ theorem bwg_spar_verfuegung :
     zinsangabeGenuegt true true true = true ∧ zinsangabeGenuegt false true true = false ∧
     zinsangabeGenuegt true false true = false ∧ zinsangabeGenuegt true true false = false ∧
     bindungZulaessig true ⟨2027, 1, 1⟩ = .ja ∧ bindungZulaessig false ⟨2027, 1, 1⟩ = .nein ∧
-    bindungZulaessig false ⟨2002, 6, 30⟩ = .offen ∧
+    bindungZulaessig false ⟨2002, 6, 30⟩ = .offen ∧ bindungZulaessig false ⟨2002, 7, 1⟩ = .nein ∧
     volleMonateOffen ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ 120 = 5 ∧ volleMonateOffen ⟨2027, 1, 16⟩ ⟨2027, 6, 15⟩ 120 = 4 ∧
     volleMonateOffen ⟨2027, 6, 15⟩ ⟨2027, 1, 15⟩ 120 = 0 ∧ volleMonateOffen ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ 120 = 1 := by
   decide
@@ -535,7 +536,8 @@ set_option maxRecDepth 8192 in
     Hemmung in Betracht kommt. -/
 theorem bwg_spar_verjaehrung :
     verjaehrt ⟨2027, 3, 1⟩ ⟨2057, 3, 1⟩ true = .nein ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2057, 3, 2⟩ true = .ja ∧
-    verjaehrt ⟨2027, 3, 1⟩ ⟨2057, 3, 2⟩ false = .offen ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ false = .nein := by
+    verjaehrt ⟨2027, 3, 1⟩ ⟨2057, 3, 2⟩ false = .offen ∧ verjaehrt ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ false = .nein ∧
+    verjaehrt ⟨2027, 3, 3⟩ ⟨2057, 3, 5⟩ true = .offen := by
   decide
 
 end AustrianLawLean.BWG.Sparbuch
