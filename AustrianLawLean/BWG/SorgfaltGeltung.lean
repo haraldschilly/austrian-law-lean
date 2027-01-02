@@ -163,4 +163,35 @@ theorem bwg_sorgfalt_geltung :
     nurWennGilt false .keine .sorgfalt .nein = .nein ∧ unter false .keine .sorgfalt .ja = .ja := by
   decide
 
+/-- Alle Regelungen, in der Reihenfolge der Paragrafen. -/
+def alleRegelungen : List Regelung :=
+  [.ausschuesse, .gruppe, .verbund, .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information,
+   .bankgeheimnis, .bankgeheimnisAbs4, .sorgfalt, .liquiditaet, .risikoabteilung, .compliance, .kapital, .verguetung,
+   .beschwerde, .schluesselfunktion]
+
+/-- Welche Regelungen jede Teilausnahme herausnimmt oder offen lässt, vollständig über alle Regelungen. -/
+theorem bwg_sorgfalt_herausgenommen :
+    alleRegelungen.filter (fun r => gilt false (.teilweise .oekbAusfuhr) r == .nein) = [] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .foerderdarlehen) r == .nein) = [.ausschuesse, .gruppe, .verbund,
+      .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information, .bankgeheimnis,
+      .bankgeheimnisAbs4, .sorgfalt, .liquiditaet, .risikoabteilung, .compliance, .kapital, .verguetung, .beschwerde,
+      .schluesselfunktion] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .wechselstube) r == .nein) = [.gruppe, .sparbezeichnung, .sparbuch,
+      .verbraucher, .jugend, .wertstellung, .liquiditaet, .kapital] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .kstgInstitut) r == .nein) = [.kapital] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .foerderKreditinstitut) r == .nein) = [.ausschuesse, .gruppe, .verbund,
+      .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information, .beschwerde,
+      .schluesselfunktion] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .bankartigeNebendienstleistung) r == .nein) = [] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .liquiditaet) r == .nein) = [.liquiditaet] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .liquiditaetUndVerschuldung) r == .nein) = [.liquiditaet] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .ohneCrrGleichstellungUndPuffer) r == .nein) = [] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .notarielleTreuhand) r == .nein) = [] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .immobilienfonds) r == .nein) = [.liquiditaet, .compliance, .kapital] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .vorsorgekasse) r == .nein) = [.compliance, .kapital, .beschwerde] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .oekbAusfuhr) r == .offen) = [.liquiditaet] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .wechselstube) r == .offen) = [.verbund] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .notarielleTreuhand) r == .offen) = [.kapital] := by
+  decide
+
 end AustrianLawLean.BWG.SorgfaltGeltung
