@@ -1,0 +1,2 @@
+## Ab 30 Jahren
+| 50 | Arbeit | Als beamtete Bundeslehrperson können Sie gutgeschriebene Stunden aus dem Zeitkonto nur in Anspruch nehmen, wenn Sie bei Beginn dieses Lebensjahr vollendet haben; den Antrag stellen Sie bis 1. März des Unterrichtsjahres davor. | am Geburtstag | [§ 61 Gehaltsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274387/NOR40274387.html) · [Modell](AustrianLawLean/GehG/LehrerMehrdienst.lean) |

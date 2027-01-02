@@ -451,14 +451,16 @@ example : lehrfaecherverteilungAendern true 15 = true ∧ lehrfaecherverteilungA
   decide
 
 /-- § 47 Abs 3 mit § 61 Abs 7 GehG: Einstellung der Vergütung für dauernde Mehrdienstleistungen für Tage nach § 61 Abs 5 und 6 GehG: je Tag ein
-    Fünftel (bis fünf Unterrichtstage) oder Sechstel (sechs Tage); eine ganze Woche ohne Unterricht stellt sie ganz ein.
+    Fünftel (bis fünf Unterrichtstage) oder Sechstel (sechs Tage); eine ganze Woche ohne Unterricht stellt sie ganz ein, außer für die
+    Fortbildungstage nach § 61 Abs 5 Z 6 GehG: fallen solche in die Woche (`fortbildungsTage`), ist der Betrag offen (`none`).
     @key p47/abs3 -/
-def einstellung (wochenverguetung einstellTage : Nat) (sechsTageWoche ganzeWoche : Bool) : Nat :=
-  if ganzeWoche then wochenverguetung
-  else min wochenverguetung (rundeKaufm (wochenverguetung * einstellTage) (if sechsTageWoche then 6 else 5))
+def einstellung (wochenverguetung einstellTage : Nat) (sechsTageWoche ganzeWoche : Bool) (fortbildungsTage : Nat) : Option Nat :=
+  if ganzeWoche then (if fortbildungsTage = 0 then some wochenverguetung else none)
+  else some (min wochenverguetung (rundeKaufm (wochenverguetung * einstellTage) (if sechsTageWoche then 6 else 5)))
 
-example : einstellung 30000 1 false false = 6000 ∧ einstellung 30000 1 true false = 5000 ∧ einstellung 30000 9 false false = 30000 ∧
-    einstellung 30000 0 false false = 0 ∧ einstellung 30000 1 false true = 30000 := by decide
+example : einstellung 30000 1 false false 0 = some 6000 ∧ einstellung 30000 1 true false 0 = some 5000 ∧
+    einstellung 30000 9 false false 0 = some 30000 ∧ einstellung 30000 0 false false 0 = some 0 ∧ einstellung 30000 1 false true 0 = some 30000 ∧
+    einstellung 30000 1 false true 2 = none ∧ einstellung 30000 1 false false 2 = some 6000 := by decide
 
 /-- § 47 Abs 4 und 5: Vergütung für Vertretungsstunden außerhalb der Diensteinteilung über 24 je Unterrichtsjahr (bei Teilbeschäftigung der
     Anteil `zaehler / nenner` der 24), je Stunde 50,80 €; Klausuraufsicht zählt als Vertretung.

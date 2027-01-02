@@ -30,6 +30,8 @@ zuständig ist.
   Nr. 44/2025) steht diese Aufgabe in Abs 6, und einen Abs 7 gibt es nicht; die Verordnung wurde auch mit LGBl.
   Nr. 66/2026 nicht angepasst. Nach dem Wortlaut wäre Abs 6 übertragen, erkennbar gemeint war die Ausnahme. Für Abs 6 gibt das
   Modell seit dem 5. 9. 2025 `verweisOffen`.
+* **Abschnitte 4 bis 6.** § 1 Abs 2 nennt noch die alte Zählung; seit dem 1. 1. 2027 (LGBl. Nr. 52/2026) sind es die Abschnitte 3 bis 5. Das
+  Modell rechnet nicht nach Abschnitten.
 * **§ 39 Abs 5 des Gesetzes** (Bescheid über eine Auskunft). § 1 Abs 2 lässt die Pflicht zur Erlassung solcher Bescheide mit der
   übertragenen Zuständigkeit übergehen (`folgtDerAngelegenheit`). In der Fassung bis 22. 12. 2015 fehlt dieser Zusatz
   (`nichtGeregelt`).

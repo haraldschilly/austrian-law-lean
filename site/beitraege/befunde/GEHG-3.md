@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Beamtinnen und Beamte des Bundes können nach Heirat oder Geburt mit Abfertigung austreten.** Wer noch keinen Anspruch auf eine laufende Ruhestandsleistung hat und innerhalb von sechs Monaten nach der Eheschließung oder der Geburt austritt, erhält ohne weiteres Dienstverhältnis zu einer Gebietskörperschaft je nach Gesamtdienstzeit das Zwei- bis Zwölffache des Monatsbezugs; unter drei Jahren nennt das Gesetz keinen Betrag. Für die Eheschließung darf nur ein Ehepartner die Abfertigung nehmen, und nur einmal (§§ 26 und 27 Gehaltsgesetz, `gehg_abfertigung_abs3_mit_dienstzeit_nicht_kleiner`).
+- **Die Ergänzungszulage nach einer unverschuldeten Abberufung läuft nach drei Jahren aus.** Sie ersetzt im ersten Jahr 90, im zweiten 75 und im dritten 50 Prozent des Verlusts an Funktionszulage (§ 36 Gehaltsgesetz, Beamtinnen und Beamte des Bundes im Allgemeinen Verwaltungsdienst, `gehg_aenderung_ergaenzung_sinkt`).
