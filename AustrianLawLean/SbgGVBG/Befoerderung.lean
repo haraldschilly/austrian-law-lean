@@ -41,9 +41,9 @@ nur in § 130 Abs 32 (Inkrafttreten). Die Beträge der Dienstklasse VII nur vom 
   zweite Grenze, `offen`.
 * **Abs 4:** Ohne eine der genannten Verwendungen oder Ausbildungen gibt es in der Gruppe d keine Beförderung (Lesart von
   ‚können bei Vorliegen‘).
-* **Abs 3:** ‚sechs Monate zurückliegend‘ wird vom Tag der Entscheidung gerechnet. Der ‚Zeitpunkt‘ der Wirksamkeit wird als
-  einer der beiden Termine gelesen; nach dem Wortlaut ist auch die Lesart möglich, dass rückwirkend ein anderer Tag gewählt
-  werden darf (etwa am 1. Juli mit Wirkung vom 1. April).
+* **Abs 3:** ‚sechs Monate zurückliegend‘ wird vom Tag der Entscheidung gerechnet. Ob der ‚Zeitpunkt‘ der
+  Wirksamkeit einer der beiden Termine sein muss oder rückwirkend auch ein anderer Tag gewählt werden darf (etwa am 1. Juli mit
+  Wirkung vom 1. April), sagt der Wortlaut nicht klar; dort antwortet `terminZulaessig` `offen`.
 * **Abs 7:** Die Zahl ist die Obergrenze, nicht ein Anspruch.
 
 ## Rechtsprechung
@@ -158,18 +158,24 @@ def befoerderbarD (v : Option VerwendungD) : Wertung :=
 example : befoerderbarD none = .nein := by decide
 example : befoerderbarD (some .pflege) = .offen := by decide
 
-/-- § 79 Abs 3: Ist `termin` ein zulässiger Beförderungstermin, entschieden am Tag `entscheidung`? Nur 1. Jänner und 1. Juli, und
-nicht länger als sechs Monate zurück.
+/-- § 79 Abs 3: Kann die Beförderung mit Wirkung ab `termin` vorgenommen werden, entschieden am Tag `entscheidung`? `ja` für den
+1. Jänner und den 1. Juli, nicht länger als sechs Monate zurück; ein anderer Tag in den letzten sechs Monaten ist `offen` (zwei
+Lesarten), ein anderer künftiger oder ein länger zurückliegender Tag `nein`.
 @key 20000153/p79/abs3 -/
-def terminZulaessig (termin entscheidung : Datum) : Bool :=
-  decide (termin.tag = 1) && (decide (termin.monat = 1) || decide (termin.monat = 7)) &&
-    Datum.le entscheidung (Datum.plusMonate termin 6)
+def terminZulaessig (termin entscheidung : Datum) : Wertung :=
+  if Datum.lt (Datum.plusMonate termin 6) entscheidung then .nein
+  else if termin.tag = 1 ∧ (termin.monat = 1 ∨ termin.monat = 7) then .ja
+  else if Datum.lt termin entscheidung then .offen else .nein
 
-example : terminZulaessig ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ = true := by decide +kernel
-example : terminZulaessig ⟨2027, 1, 1⟩ ⟨2027, 7, 2⟩ = false := by decide +kernel
-example : terminZulaessig ⟨2027, 7, 1⟩ ⟨2027, 3, 1⟩ = true := by decide +kernel
-example : terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = false := by decide +kernel
-example : terminZulaessig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ = false := by decide +kernel
+example : terminZulaessig ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ = .ja := by decide +kernel
+example : terminZulaessig ⟨2027, 1, 1⟩ ⟨2027, 7, 2⟩ = .nein := by decide +kernel
+example : terminZulaessig ⟨2027, 7, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
+example : terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = .nein := by decide +kernel
+example : terminZulaessig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ = .nein := by decide +kernel
+/- Am 1. Juli mit Wirkung vom 1. April: zwei Lesarten. -/
+example : terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ = .offen := by decide +kernel
+example : terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 10, 1⟩ = .offen := by decide +kernel
+example : terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 10, 2⟩ = .nein := by decide +kernel
 
 /-- § 79 Abs 6: Gibt es die Beförderung? Ohne Voraussetzungen nein, sonst offen (kein Rechtsanspruch).
 @key 20000153/p79/abs6 -/

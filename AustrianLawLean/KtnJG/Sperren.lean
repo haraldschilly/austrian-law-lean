@@ -128,6 +128,7 @@ inductive Wild where
   deriving DecidableEq, Repr
 
 /-- § 63 Abs 5 Satz 2: Untersagungspflicht (Widerspruch zu Raumplan oder Richtlinien, oder drohende Waldgefährdung bzw. verstärkte Schäden).
+    @key 20000013/p63/abs5/satz2
     @key 20000013/p63/abs5/z1
     @key 20000013/p63/abs5/z2 -/
 def untersagungPflicht (widersprichtPlanOderRichtlinien waldGefaehrdungOderSchaden : Wertung) : Wertung :=

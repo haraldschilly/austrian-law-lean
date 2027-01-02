@@ -68,6 +68,6 @@ theorem frage_sbg_befoerderung_anspruch :
 **Antwort:** Nein. Beförderungen werden nur zu den Terminen 1. Jänner und 1. Juli vorgenommen; zurückwirken dürfen sie höchstens
 sechs Monate, aber nicht vorausgreifen (§ 79 Abs 3 Gem-VBG). -/
 theorem frage_sbg_befoerderung_april :
-    SbgGVBG.Befoerderung.terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 3, 15⟩ = false := by decide +kernel
+    SbgGVBG.Befoerderung.terminZulaessig ⟨2027, 4, 1⟩ ⟨2027, 3, 15⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.GemeindedienstSbgReise

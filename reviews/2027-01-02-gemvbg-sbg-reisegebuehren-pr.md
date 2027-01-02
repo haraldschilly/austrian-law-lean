@@ -42,5 +42,8 @@ Klasse 1: keine.
 |---|---|
 | 1 (Anlage, Pflegehilfe) | `hdGruppe` hat die Eingabe `ausPflegehilfe`, mit Beispiel; Anlage im Modulkopf und in `stand/` genannt. |
 | 2 (§ 90 Abs 1 letzter Satz) | `ruhensDreissigstel` hat die Eingabe `ohneEntgelt`; dann entfällt jeder Tag. |
-| 3 (zweite Lesart Abs 3) | Lesart im Kopf genannt; die Frage betrifft jetzt die Vornahme im März mit Wirkung ab 1. April. |
+| 3 (zweite Lesart Abs 3) | `terminZulaessig` gibt für einen anderen Tag in den letzten sechs Monaten `offen`; die Frage betrifft jetzt die Vornahme im März mit Wirkung ab 1. April. |
 | 4, 5 (Befunde) | Text auf „kann“ und „um mindestens 35,70 € mehr“ geändert. |
+
+Bei der Schlussdurchsicht außerdem berichtigt: Die Übersichtszeile zum Kilometergeld schloss das Kilometergeld schon aus, wenn ein
+Gratis-Dienstfahrzeug zur Verfügung steht; § 105 Abs 5 stellt auf dessen Benützung ab.

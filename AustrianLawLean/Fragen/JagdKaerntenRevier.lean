@@ -17,8 +17,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open KtnJG.Gehege in
 /-- **Frage:** Ich habe in Kärnten ein Wildgehege vollständig angezeigt und acht Wochen nichts gehört. Darf ich bauen, wenn mein
     Eigenjagdgebiet groß genug bleibt?
-    **Antwort:** Ja. Hat die Landesregierung binnen acht Wochen nach Einlangen der vollständigen Anzeige nicht untersagt, dürfen Sie beginnen
-    (§ 8 Abs. 6 Kärntner Jagdgesetz 2000). -/
+    **Antwort:** Ja. Hat die Landesregierung binnen acht Wochen nach Einlangen der vollständigen Anzeige nicht untersagt, dürfen Sie nach
+    dem Jagdgesetz beginnen (§ 8 Abs. 6 Kärntner Jagdgesetz 2000). Bewilligungen, die andere Gesetze verlangen, brauchen Sie weiterhin. -/
 theorem ktn_gehege_schweigen : baubeginn musterVerfahren ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
 
 open KtnJG.Gehege in
