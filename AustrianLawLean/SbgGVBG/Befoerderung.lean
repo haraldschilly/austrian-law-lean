@@ -1,4 +1,5 @@
 import AustrianLawLean.SbgGVBG.Fahrtkosten
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz 2001 Salzburg (Gem-VBG): Beförderungen (§§ 79, 82, 83)
@@ -32,10 +33,13 @@ nur in § 130 Abs 32 (Inkrafttreten). Die Beträge der Dienstklasse VII nur vom 
 
 ## Lesarten
 
-* **„höchstens einem Jahr vor der Antragstellung und vor dem Beförderungstermin“:** Sicher ja, wenn der Zeitraum nicht
-  mehr als ein Jahr vor dem Antrag und nicht mehr als ein Jahr vor dem Termin beginnt; sicher nein, wenn er schon vor dem
-  Antrag mehr als ein Jahr zurückliegt; wenn er nur die Jahresfrist vor dem Termin verletzt, `offen`. Er muss in jedem Fall vor
-  Antrag und Termin enden.
+* **Sechs Monate im Rahmen:** Gemessen wird der Teil des Erfolgszeitraums, der in das Jahr vor der Antragstellung fällt; was
+  davor oder danach liegt, schadet nicht und zählt nicht.
+* **„und vor dem Beförderungstermin“:** Der Erfolg zählt in jedem Fall nur, soweit er vor dem Termin liegt. Reichen sechs Monate
+  auch dann, wenn der Rahmen zusätzlich höchstens ein Jahr vor dem Termin beginnt, ist es `ja`; reichen sie nur ohne diese
+  zweite Grenze, `offen`.
+* **Abs 4:** Ohne eine der genannten Verwendungen oder Ausbildungen gibt es in der Gruppe d keine Beförderung (Lesart von
+  ‚können bei Vorliegen‘).
 * **Abs 3:** ‚sechs Monate zurückliegend‘ wird vom Tag der Entscheidung gerechnet.
 * **Abs 7:** Die Zahl ist die Obergrenze, nicht ein Anspruch.
 
@@ -53,7 +57,7 @@ Gesetzes nennen, ist es § 120 Abs 9; zu §§ 79, 82 und 83 ist keine Entscheidu
 
 ## Nicht modelliert
 
-* §§ 80 und 81 (Dienstklassen und Tabellen der Verwaltung), die Anrechnung im Einzelnen, Ausbildungen nach Abs 4, Form und
+* §§ 80 und 81 (Dienstklassen und Tabellen der Verwaltung), die Anrechnung im Einzelnen, die Erfordernisse der einzelnen Verwendungen nach Abs 4, Form und
   Begründung des Antrags (Abs 5), Aufsaugung der Zulage, Teilzeit. Die Verordnung zur Facharbeiter-Aufstiegsprüfung
   (Gesetzesnummer 10000421) betrifft Landesbeamte, nicht diese Vertragsbediensteten.
 -/
@@ -64,6 +68,7 @@ namespace AustrianLawLean.SbgGVBG.Befoerderung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.SbgGVBG.Fahrtkosten
 
 /-- Zeitraum des guten Arbeitserfolgs mit Antragstag und Beförderungstermin. -/
@@ -79,43 +84,76 @@ structure Zeitraum where
 def musterZeitraum : Zeitraum :=
   { von := ⟨2026, 1, 10⟩, bis := ⟨2026, 12, 31⟩, antrag := ⟨2027, 1, 10⟩, termin := ⟨2027, 1, 1⟩ }
 
-/-- Der Zeitraum dauert zumindest sechs Monate (erster und letzter Tag zählen). -/
-def sechsMonate (z : Zeitraum) : Bool := Datum.le (Datum.plusMonate z.von 6) (Datum.plusTage z.bis 1)
+/-- Der frühere zweier Tage. -/
+def frueher (a b : Datum) : Datum := if Datum.le a b then a else b
 
-example : sechsMonate { musterZeitraum with von := ⟨2026, 7, 1⟩ } = true := by decide +kernel
-example : sechsMonate { musterZeitraum with von := ⟨2026, 7, 2⟩ } = false := by decide +kernel
+/-- Der spätere zweier Tage. -/
+def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
+
+/-- Liegen zwischen dem ersten Tag `start` und dem ersten nicht mehr zählenden Tag `endeDanach` zumindest sechs Monate? -/
+def sechsMonate (start endeDanach : Datum) : Bool := Datum.le (Datum.plusMonate start 6) endeDanach
+
+example : sechsMonate ⟨2026, 7, 1⟩ ⟨2027, 1, 1⟩ = true := by decide +kernel
+example : sechsMonate ⟨2026, 7, 2⟩ ⟨2027, 1, 1⟩ = false := by decide +kernel
 
 /-- § 79 Abs 1: Genügt der Arbeitserfolg zeitlich und sachlich? `erfolg`: guter, zumindest zufriedenstellender Erfolg und
 engagierte Leistung (Wertung). `none` für Anträge vor 2023.
-@key 20000153/p79/abs1
 @nicht-modelliert 20000153/p79/abs2: Begriffsbestimmung der Beförderung
-@nicht-modelliert 20000153/p79/abs4: Liste der Verwendungen und Ausbildungen der Gruppe d (Katalog)
-@nicht-modelliert 20000153/p79/abs5: Antrag, Begründung und Hinweispflicht ohne genannte Rechtsfolge -/
+@nicht-modelliert 20000153/p79/abs5: Antrag, Begründung und Hinweispflicht ohne genannte Rechtsfolge
+@key 20000153/p79/abs1 -/
 def arbeitserfolg (z : Zeitraum) (erfolg : Wertung := .offen) : Option Wertung :=
   if Datum.lt z.antrag ⟨2023, 1, 1⟩ then none
   else
-    let imJahrVorAntrag := Datum.le z.antrag (Datum.plusJahre z.von 1)
-    let grund := sechsMonate z && Datum.le z.bis z.antrag && imJahrVorAntrag
-    if Datum.lt z.antrag reform then some (Wertung.und (Wertung.ofBool grund) erfolg)
+    let start := spaeter z.von (monateZurueck z.antrag 12)
+    let ende := frueher (Datum.plusTage z.bis 1) z.antrag
+    if Datum.lt z.antrag reform then some (Wertung.und (Wertung.ofBool (sechsMonate start ende)) erfolg)
     else
-      let vorTermin := Datum.le z.bis z.termin
-      let imJahrVorTermin := Datum.le z.termin (Datum.plusJahre z.von 1)
-      some (Wertung.und (Wertung.ofBool (grund && vorTermin))
-        (Wertung.und (if imJahrVorTermin then .ja else .offen) erfolg))
+      let endeVorTermin := frueher ende z.termin
+      let startStreng := spaeter start (monateZurueck z.termin 12)
+      some (Wertung.und
+        (if sechsMonate startStreng endeVorTermin then .ja else if sechsMonate start endeVorTermin then .offen else .nein) erfolg)
 
 example : arbeitserfolg musterZeitraum .ja = some .ja := by decide +kernel
 example : arbeitserfolg musterZeitraum .nein = some .nein := by decide +kernel
 example : arbeitserfolg musterZeitraum = some .offen := by decide +kernel
-example : arbeitserfolg { musterZeitraum with von := ⟨2026, 1, 9⟩ } .ja = some .nein := by decide +kernel
-example : arbeitserfolg { musterZeitraum with termin := ⟨2027, 7, 1⟩ } .ja = some .offen := by decide +kernel
-example : arbeitserfolg { musterZeitraum with bis := ⟨2027, 1, 5⟩ } .ja = some .nein := by decide +kernel
+/- Ein seit Jahren andauernder Erfolg genügt. -/
+example : arbeitserfolg { musterZeitraum with von := ⟨2020, 1, 1⟩ } .ja = some .ja := by decide +kernel
+/- Ein nach dem Antrag weiterlaufender Erfolg schadet nicht. -/
+example : arbeitserfolg { musterZeitraum with antrag := ⟨2026, 10, 1⟩ } .ja = some .ja := by decide +kernel
+/- Rahmen ab 10. Jänner 2026: sechs Monate sind mit dem 9. Juli 2026 voll. -/
+example : arbeitserfolg { musterZeitraum with von := ⟨2020, 1, 1⟩, bis := ⟨2026, 7, 9⟩ } .ja = some .ja := by decide +kernel
+example : arbeitserfolg { musterZeitraum with von := ⟨2020, 1, 1⟩, bis := ⟨2026, 7, 8⟩ } .ja = some .nein := by decide +kernel
+example : arbeitserfolg { musterZeitraum with von := ⟨2026, 7, 2⟩ } .ja = some .nein := by decide +kernel
+example : arbeitserfolg { musterZeitraum with termin := ⟨2028, 1, 1⟩ } .ja = some .offen := by decide +kernel
 example : arbeitserfolg { musterZeitraum with antrag := ⟨2022, 12, 31⟩ } .ja = none := by decide +kernel
 
-/-- Ein Erfolg, der nach dem rückwirkenden Termin endet, genügte früher, seit dem 16. Juli 2026 nicht mehr. -/
+/-- Ein Erfolg, der nach dem rückwirkenden Termin liegt, zählte früher, seit dem 16. Juli 2026 nicht mehr. -/
 theorem sbggvbg_neu_strenger_als_alt :
     arbeitserfolg { von := ⟨2026, 1, 1⟩, bis := ⟨2026, 7, 1⟩, antrag := ⟨2026, 7, 15⟩, termin := ⟨2026, 1, 1⟩ } .ja = some .ja ∧
     arbeitserfolg { von := ⟨2026, 1, 1⟩, bis := ⟨2026, 7, 1⟩, antrag := ⟨2026, 7, 16⟩, termin := ⟨2026, 1, 1⟩ } .ja = some .nein := by
   decide +kernel
+
+/-- Verwendungen und Ausbildungen des § 79 Abs 4. -/
+inductive VerwendungD where
+  | pflege
+  /-- Bis 15. Juli 2026: ‚Helferin oder Helfer‘ im Kinderdienst. -/
+  | zusatzkraftKinderdienst
+  | alltagsmanagement
+  | bibliothek
+  | freizeitpaedagogik
+  | grundausbildungMittlererDienst
+  deriving DecidableEq, Repr
+
+/-- § 79 Abs 4: Kann in der Entlohnungsgruppe d befördert werden? `v`: die vorliegende Verwendung oder Ausbildung samt Kurs bzw.
+Erfordernis, `none`: keine.
+@key 20000153/p79/abs4 -/
+def befoerderbarD (v : Option VerwendungD) : Wertung :=
+  match v with
+  | none => .nein
+  | some _ => .offen
+
+example : befoerderbarD none = .nein := by decide
+example : befoerderbarD (some .pflege) = .offen := by decide
 
 /-- § 79 Abs 3: Ist `termin` ein zulässiger Beförderungstermin, entschieden am Tag `entscheidung`? Nur 1. Jänner und 1. Juli, und
 nicht länger als sechs Monate zurück.

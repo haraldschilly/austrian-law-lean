@@ -62,8 +62,8 @@ Gesetzes nennen, ist es § 120 Abs 9; zu § 105 ist keine Entscheidung gefunden.
 ## Befunde
 
 * Bei genau 8 km sagt Abs 4a zwei Beträge: 2 € und 2,08 €.
-* Seit dem 1. August 2026 ist der Kilometersatz für Motorräder halbiert (0,25 € statt 0,50 €), und erstmals gibt es einen für
-  Fahrräder (0,15 €).
+* Seit dem 1. August 2026 ist der Kilometersatz für Motorräder halbiert (0,25 € statt 0,50 €), und anders als in den Fassungen seit
+  2012 gibt es einen für Fahrräder (0,15 €).
 * Die Deckelung von 69,30 € je Wegstrecke greift ab 640 km (`deckel_ab_640`).
 
 ## Nicht modelliert
@@ -85,7 +85,7 @@ def beginn : Datum := ⟨2012, 1, 1⟩
 
 /-- § 105 Abs 2: Liegt eine Dienstreise vor? `ausserhalbGemeinde`: der Ort liegt außerhalb des Gemeindegebiets; `meter`: Strecke
 von der Dienststelle.
-@key 20000153/p105/abs1
+@nicht-modelliert 20000153/p105/abs1: Grundsatz des Anspruchs; ausgeführt in Abs 2 bis 11
 @key 20000153/p105/abs2
 @nicht-modelliert 20000153/p105/abs3: Ausgangs- und Endpunkt der Reise nach dem Dienstauftrag; Wegstrecken sind Eingaben
 @nicht-modelliert 20000153/p105/abs9: abweichende Vereinbarung im Einzelfall; das Modell nimmt an, dass keine besteht -/
@@ -235,14 +235,18 @@ theorem ohne_bestaetigung_nie (w : Wertung) (d : Bool) : eigenesFahrzeug w false
 example : eigenesFahrzeug .ja false false = .nein := ohne_bestaetigung_nie _ _
 
 /-- Abs 5 und 6: Entschädigung in Cent für `km` Fahrkilometer mit `mitfahrer` dienstlich nötigen Personen, wenn sie gebührt.
-`none`: nicht gebührend, offen oder vor 2012. Mitfahrer zählen nur im Pkw. -/
+`none`: nicht gebührend, offen oder vor 2012. Mitfahrer zählen seit 2025 nur im Personen- oder Kombinationskraftwagen,
+davor bei jedem Kraftfahrzeug. -/
 def kilometergeldCent (stichtag : Datum) (f : Fahrzeug) (km mitfahrer : Nat) (gebuehrt : Wertung) : Option Nat :=
   match gebuehrt, kmSatzCent stichtag f, mitfahrerSatzCent stichtag with
-  | .ja, some s, some m => some (km * s + (if f = .pkw then km * mitfahrer * m else 0))
+  | .ja, some s, some m => some (km * s +
+      (if f = .pkw ∨ (Datum.lt stichtag ⟨2025, 1, 1⟩ = true ∧ f ≠ .fahrrad) then km * mitfahrer * m else 0))
   | _, _, _ => none
 
 example : kilometergeldCent ⟨2027, 1, 2⟩ .pkw 100 2 .ja = some 8000 := by decide +kernel
 example : kilometergeldCent ⟨2027, 1, 2⟩ (.motorrad 125) 100 2 .ja = some 2500 := by decide +kernel
+example : kilometergeldCent ⟨2024, 12, 31⟩ (.motorrad 600) 100 1 .ja = some 2900 := by decide +kernel
+example : kilometergeldCent ⟨2025, 1, 1⟩ (.motorrad 600) 100 1 .ja = some 5000 := by decide +kernel
 example : kilometergeldCent ⟨2027, 1, 2⟩ .pkw 100 0 .offen = none := by decide +kernel
 example : kilometergeldCent ⟨2027, 1, 2⟩ .pkw 100 0 .nein = none := by decide +kernel
 
@@ -303,7 +307,7 @@ inductive Mindestanspruch where
   | vereinbart
   deriving DecidableEq, Repr
 
-/-- § 105 Abs 10. `oeffisZumutbar`: Wertung; `none`: offen.
+/-- § 105 Abs 10 (vor dem 16. Juli 2026 ohne Abs 4a). `oeffisZumutbar`: Wertung; `none`: offen.
 @key 20000153/p105/abs10 -/
 def zuteilung (vereinbarung : Bool) (oeffisZumutbar : Wertung) : Option Mindestanspruch :=
   if vereinbarung then some .vereinbart

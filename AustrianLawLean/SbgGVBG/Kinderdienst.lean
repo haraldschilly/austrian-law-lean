@@ -52,7 +52,7 @@ Gesetzes nennen, ist es § 120 Abs 9; zu § 73 ist keine Entscheidung gefunden.
   Beträgen.
 -/
 
--- Modultabelle: § 73 Gem-VBG (Salzburg): Leiterzulage nach der Verordnung, Gruppenführungs- und Sonderzulage | `verordnung_ueber_gesetz`, `sonderzulage_hoechstens_zehn_prozent`
+-- Modultabelle: § 73 Gem-VBG (Salzburg): Leiterzulage nach der Verordnung, Gruppenführungs- und Sonderzulage | `verordnung_ueber_gesetz`, `sonderzulage_bei_voller_verwendung`
 
 namespace AustrianLawLean.SbgGVBG.Kinderdienst
 
@@ -108,7 +108,7 @@ example : leiterzulageCent ⟨2027, 1, 2⟩ 14 = some 50590 := by decide +kernel
 example : leiterzulageCent ⟨2027, 1, 2⟩ 0 = none := by decide +kernel
 example : leiterzulageCent ⟨2026, 6, 30⟩ 3 = none := by decide +kernel
 
-/-- Für jede Gruppenzahl ab eins liegt der Betrag der Verordnung um mindestens 36 € über dem des Gesetzestexts. -/
+/-- Für jede Gruppenzahl ab eins liegt der Betrag der Verordnung um mindestens 35,70 € über dem des Gesetzestexts. -/
 theorem verordnung_ueber_gesetz (n g v : Nat) (hg : leiterzulageGesetzCent n = some g)
     (hv : leiterzulageVerordnungCent n = some v) : g + 3570 ≤ v := by
   match n with
@@ -174,7 +174,7 @@ example : sonderzulageCent ⟨2027, 1, 2⟩ .abs1bis3 500 = some 17906 := by dec
 example : sonderzulageCent ⟨2027, 1, 2⟩ .abs1bis3 1001 = none := by decide +kernel
 
 /-- Bei voller Verwendung beträgt die Sonderzulage der ersten Gruppe genau ein Zehntel, die der zweiten weniger. -/
-theorem sonderzulage_hoechstens_zehn_prozent :
+theorem sonderzulage_bei_voller_verwendung :
     sonderzulageCent ⟨2027, 1, 2⟩ .abs1bis3 1000 = some (358120 / 10) ∧
       sonderzulageCent ⟨2027, 1, 2⟩ .abs4 1000 = some (358120 * 7 / 100) := by decide +kernel
 

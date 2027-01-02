@@ -39,6 +39,9 @@ Die Funktionen nehmen den Tag, für den der Anspruch besteht, als `stichtag`. §
 dem 1. Jänner 2016 gleich im Gesetz, für früher `none`. Das Gehalt V/2 ist nur ab dem 1. Juli 2026 gelesen; die Verordnung
 gilt bis zu einer neuen, das Modell rechnet Beträge nur bis zum 30. Juni 2027 (Stand 2. Jänner 2027).
 
+Wirksamwerden (Abs 6) und Teilmonat (Abs 7) gibt es erst in der geltenden Fassung, davor `none`; die frühere Regel, nach der
+der Zuschuss erstmals für den Monat der Antragstellung gebührte, ist nicht modelliert.
+
 ## Lesarten
 
 * **„kann … unterstützen“ (Abs 1) und „gebührt“ (Abs 4):** Abs 1 nennt Jobticket oder Fahrtkostenzuschuss als Arten der
@@ -64,6 +67,9 @@ Gesetzes nennen, ist es § 120 Abs 9; zu § 103 ist keine Entscheidung gefunden.
 * Beim Ruhen springt der Abzug am 31. Abwesenheitstag von null auf zwei Dreißigstel.
 
 ## Nicht modelliert
+
+* § 91 Abs 2: Bei Dienstfreistellung richtet sich der Zuschuss nach den geänderten Verhältnissen; das geht nur über die Eingabe
+  der Arbeitstage ein.
 
 * Die Meldepflicht selbst und die Rückerstattung (Abs 6 Satz 1 und 4), der Beschluss der Gemeindevorstehung im Übrigen, die
   Ausdehnung auf Lehrlinge und andere Verkehrsunternehmen (Abs 3), die Pauschalierung und § 90 Abs 4 (Auszahlung mit dem
@@ -214,26 +220,33 @@ example : monatsersterAb ⟨2027, 1, 31⟩ = ⟨2027, 2, 1⟩ := by decide +kern
 
 /-- § 103 Abs 6: Tag, ab dem die Neubemessung wirkt. `mehr`: die Leistung entsteht oder steigt; `spaet`: die Meldung wurde nicht
 binnen einer Woche erstattet (Eingabe: ob die Wochenfrist gewahrt ist, ist nicht gerechnet). Nur eine verspätete Meldung eines
-Entstehens oder Erhöhens verschiebt auf die Meldung; sonst zählt die Änderung.
-@key 20000153/p103/abs6/satz2-3
+Entstehens oder Erhöhens verschiebt auf die Meldung; sonst zählt die Änderung. `none` für Änderungen vor dem 16. Juli 2026: Die
+frühere Fassung hatte diese Regel nicht.
 @nicht-modelliert 20000153/p103/abs6/satz1: Meldepflicht ohne eigene Rechnung; die Wochenfrist geht als Eingabe `spaet` ein
-@nicht-modelliert 20000153/p103/abs6/satz4: Rückerstattung ohne Maß im Gesetz -/
-def wirksamAb (aenderung meldung : Datum) (mehr spaet : Bool) : Datum :=
-  if mehr && spaet then monatsersterAb meldung else monatsersterAb aenderung
+@nicht-modelliert 20000153/p103/abs6/satz4: Rückerstattung ohne Maß im Gesetz
+@key 20000153/p103/abs6/satz2-3 -/
+def wirksamAb (aenderung meldung : Datum) (mehr spaet : Bool) : Option Datum :=
+  if Datum.lt aenderung reform then none
+  else some (if mehr && spaet then monatsersterAb meldung else monatsersterAb aenderung)
 
-example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 3, 12⟩ true false = ⟨2027, 4, 1⟩ := by decide +kernel
-example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 5, 12⟩ true true = ⟨2027, 6, 1⟩ := by decide +kernel
-example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 5, 1⟩ true true = ⟨2027, 5, 1⟩ := by decide +kernel
-example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 5, 12⟩ false true = ⟨2027, 4, 1⟩ := by decide +kernel
-example : wirksamAb ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ false false = ⟨2027, 3, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 3, 12⟩ true false = some ⟨2027, 4, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 5, 12⟩ true true = some ⟨2027, 6, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 5, 1⟩ true true = some ⟨2027, 5, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2027, 3, 10⟩ ⟨2027, 5, 12⟩ false true = some ⟨2027, 4, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ false false = some ⟨2027, 3, 1⟩ := by decide +kernel
+example : wirksamAb ⟨2026, 7, 15⟩ ⟨2026, 7, 16⟩ true false = none := by decide +kernel
+example : wirksamAb reform reform true false = some ⟨2026, 8, 1⟩ := by decide +kernel
 
-/-- § 103 Abs 7: Zuschuss für `tage` Kalendertage eines Teilmonats, je Tag ein Dreißigstel, höchstens der Monatsbetrag.
+/-- § 103 Abs 7: Zuschuss für `tage` Kalendertage eines Teilmonats, je Tag ein Dreißigstel, höchstens der Monatsbetrag. `none` vor
+dem 16. Juli 2026.
 @key 20000153/p103/abs7 -/
-def teilmonatCent (monatCent : Rat) (tage : Nat) : Rat := monatCent * (min tage 30 : Nat) / 30
+def teilmonatCent (stichtag : Datum) (monatCent : Rat) (tage : Nat) : Option Rat :=
+  if Datum.lt stichtag reform then none else some (monatCent * (min tage 30 : Nat) / 30)
 
-example : teilmonatCent 3000 10 = 1000 := by decide +kernel
-example : teilmonatCent 3000 30 = 3000 := by decide +kernel
-example : teilmonatCent 3000 31 = 3000 := by decide +kernel
+example : teilmonatCent ⟨2027, 1, 2⟩ 3000 10 = some 1000 := by decide +kernel
+example : teilmonatCent ⟨2027, 1, 2⟩ 3000 30 = some 3000 := by decide +kernel
+example : teilmonatCent ⟨2027, 1, 2⟩ 3000 31 = some 3000 := by decide +kernel
+example : teilmonatCent ⟨2026, 7, 15⟩ 3000 10 = none := by decide +kernel
 
 /-- § 90 Abs 5 (über § 103 Abs 5): Zahl der Dreißigstel, die bei einer Abwesenheit von `tage` Tagen abgezogen werden.
 `urlaubOderUnfall`: Urlaub mit Entgeltanspruch oder Dienstunfall, dann nichts.

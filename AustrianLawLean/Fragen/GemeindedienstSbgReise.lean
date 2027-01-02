@@ -47,7 +47,7 @@ stellen, wenn niemand die Frist verlängert hat?
 theorem frage_sbg_reiseantrag_frist :
     SbgGVBG.Reisegebuehren.antragRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 5, 15⟩ none = some .nein := by decide +kernel
 
-/-- **Frage:** Sie leiten einen Kindergarten einer Salzburger Gemeinde mit drei Gruppen. Beträgt Ihre Leiterzulage 140 € im
+/-- **Frage:** Sie leiten vollbeschäftigt einen Kindergarten einer Salzburger Gemeinde mit drei Gruppen. Beträgt Ihre Leiterzulage 140 € im
 Monat, wie es im Gesetz steht?
 **Antwort:** Nein. Seit Juli 2026 sind es nach der Verordnung der Landesregierung 202,10 € (§ 73 Abs 1, § 78). -/
 theorem frage_sbg_leiterzulage :
@@ -60,9 +60,9 @@ theorem frage_sbg_vertretung_kindergarten :
     SbgGVBG.Kinderdienst.vertretungGebuehrt 21 = true := by decide
 
 /-- **Frage:** Sie haben bei Ihrer Salzburger Gemeinde seit Jahren sehr gute Arbeit geleistet. Müssen Sie befördert werden?
-**Antwort:** Das ist offen. Auf eine Beförderung besteht kein Rechtsanspruch (§ 79 Abs 6). -/
+**Antwort:** Nein. Auf eine Beförderung besteht kein Rechtsanspruch (§ 79 Abs 6). -/
 theorem frage_sbg_befoerderung_anspruch :
-    SbgGVBG.Befoerderung.befoerdert .ja = .offen := by decide
+    SbgGVBG.Befoerderung.befoerdert .ja ≠ .ja := by decide
 
 /-- **Frage:** Kann eine Salzburger Gemeinde Sie mit 1. April befördern?
 **Antwort:** Nein. Beförderungen gibt es nur zum 1. Jänner und zum 1. Juli (§ 79 Abs 3). -/
