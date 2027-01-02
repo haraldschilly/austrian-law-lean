@@ -45,7 +45,7 @@ Voraussetzungen kann das Geländefahrzeug auch für verfallen erklärt werden.�
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000964/p2/abs3/litc/satz2: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000964/p2@LST40025414/abs3/litc/satz2: Novellenvermerk des RIS, kein Normtext
 * @nicht-modelliert 20000964/p12/abs3: Geldstrafen fließen dem Land zu
 * § 10 (Sportveranstaltungen und Trainingsfahrten): nur über die Eingabe `bewilligt`, die Voraussetzungen sind nicht modelliert.
 * § 3 (Ansuchen und Unterlagen), § 4 (Ausnahmebewilligungen: Voraussetzungen, Befristung), § 5 (Anzeige, Zulassungsbescheinigung,
@@ -137,20 +137,20 @@ inductive Zweck where
 
 /-- Die gesetzlichen Ausnahmen nach Zweck (§ 2 Abs 2 und 3). `ja`: die Fahrt fällt unter eine Ausnahme. `nein`: keine Ausnahme
 dieses Gesetzes deckt sie (Lesart der abschließenden Liste, siehe Kopf). Ausnahmebewilligungen sind nicht berücksichtigt.
-@key 20000964/p2/abs2/satz1
-@key 20000964/p2/abs2/lita
-@key 20000964/p2/abs2/litb
-@key 20000964/p2/abs2/litc
-@key 20000964/p2/abs2/litd
-@key 20000964/p2/abs2/lite
-@key 20000964/p2/abs2/litf
-@key 20000964/p2/abs2/litg
-@key 20000964/p2/abs2/lith
-@key 20000964/p2/abs2/liti
-@key 20000964/p2/abs3/satz1
-@key 20000964/p2/abs3/lita
-@key 20000964/p2/abs3/litb
-@key 20000964/p2/abs3/litc/satz1 -/
+@key 20000964/p2@LST40025414/abs2/satz1
+@key 20000964/p2@LST40025414/abs2/lita
+@key 20000964/p2@LST40025414/abs2/litb
+@key 20000964/p2@LST40025414/abs2/litc
+@key 20000964/p2@LST40025414/abs2/litd
+@key 20000964/p2@LST40025414/abs2/lite
+@key 20000964/p2@LST40025414/abs2/litf
+@key 20000964/p2@LST40025414/abs2/litg
+@key 20000964/p2@LST40025414/abs2/lith
+@key 20000964/p2@LST40025414/abs2/liti
+@key 20000964/p2@LST40025414/abs3/satz1
+@key 20000964/p2@LST40025414/abs3/lita
+@key 20000964/p2@LST40025414/abs3/litb
+@key 20000964/p2@LST40025414/abs3/litc/satz1 -/
 def gesetzlicheAusnahme : Fahrzeug → Zweck → Wertung
   | _, .abs2 _ => ja
   | .motorschlitten, .abs3 _ => nein
@@ -161,7 +161,7 @@ def gesetzlicheAusnahme : Fahrzeug → Zweck → Wertung
 
 /-- § 2 Abs 1 bis 3: Greift das Verwendungsverbot nicht? `offen` außerhalb des Anwendungsbereichs des § 1 Abs 1 (das Gesetz
 regelt dort nichts). Sonst `ja`, wenn eine Ausnahmebewilligung die Fahrt deckt, sonst die gesetzliche Ausnahme nach Zweck.
-    @key 20000964/p2/abs1 -/
+    @key 20000964/p2@LST40025414/abs1 -/
 def verbotGreiftNicht (freiesGelaende : Bool) (bewilligt : Bool) (f : Fahrzeug) (z : Zweck) : Wertung :=
   if freiesGelaende = false then offen
   else if bewilligt = true then ja

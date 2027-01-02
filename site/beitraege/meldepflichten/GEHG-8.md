@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie sind Beamtin oder Beamter des Bundes, beziehen noch den alten Fahrtkostenzuschuss (Anspruch schon im Dezember 2007) und es tritt eine Tatsache ein, die ihn nach der alten Regel ändern oder beenden würde. | Dienstbehörde | Pflicht: binnen einem Monat nach dem Eintritt. Der Zuschuss endet mit Ablauf des Tages, an dem die Tatsache eingetreten ist. | Beamtinnen und Beamte des Bundes | [§ 113i GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172424/NOR40172424.html) · [Modell](AustrianLawLean/GehG/UebergangBezuege.lean) |

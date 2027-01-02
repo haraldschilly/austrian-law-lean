@@ -170,15 +170,19 @@ example : auslandszulagenZeitraum true true false = true ∧ auslandszulagenZeit
 /-! ## Leistungsprämie (§ 22b mit § 112j GehG) -/
 
 /-- § 112j Abs 1 GehG, sinngemäß: Kann eine Leistungsprämie gewährt werden? Sie hängt an der Flexibilisierungsklausel der §§ 17a und 17b des
-    Bundeshaushaltsgesetzes 1986, das außer Kraft ist: offen, sobald der haushaltsrechtliche Erfolg sonst feststeht. @key p22b/t1/satz1 -/
+    Bundeshaushaltsgesetzes 1986, das außer Kraft ist: offen, sobald der haushaltsrechtliche Erfolg sonst feststeht. Die gelesene Fassung des § 112j gilt ab dem
+    1. Jänner 2004; für Tage davor offen. @key p22b/t1/satz1 -/
 def leistungspraemieMoeglich (haushaltsErfolgBeigetragen : Bool) (tag : Datum) : Wertung :=
-  if !haushaltsErfolgBeigetragen then .nein
+  if tag.lt ⟨2004, 1, 1⟩ then .offen
+  else if !haushaltsErfolgBeigetragen then .nein
   else if tag.le ⟨2012, 12, 31⟩ then .ja else .offen
 
 /-- Befund: Seit 2013 ist offen, ob eine Leistungsprämie nach § 22b gewährt werden kann. -/
 theorem vbg_leistungspraemie_nach_haushaltsrecht_offen :
     leistungspraemieMoeglich true ⟨2012, 12, 31⟩ = .ja ∧ leistungspraemieMoeglich true ⟨2013, 1, 1⟩ = .offen ∧
     leistungspraemieMoeglich false ⟨2027, 1, 1⟩ = .nein := by decide
+
+example : leistungspraemieMoeglich true ⟨2003, 12, 31⟩ = .offen ∧ leistungspraemieMoeglich true ⟨2004, 1, 1⟩ = .ja := by decide
 
 /-- § 112j Abs 2 und 3 GehG, sinngemäß: Untergrenze der Prämie je Kalenderjahr: ein halbes Monatsentgelt, samt Gegenwert nichtmonetärer Belohnungen;
     darunter nur, soweit nicht das ganze Jahr der Einheit angehört wurde (`monate` von 12, **Lesart** nach Monaten). -/

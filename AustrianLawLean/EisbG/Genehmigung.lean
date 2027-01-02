@@ -56,6 +56,9 @@ liefert die Abfrage beim VwGH null Treffer).
 * **VwGH Ro 2024/03/0005** (ECLI:AT:VWGH:2026:RO2024030005.J04), im Wortlaut: »für die Errichtung von Eisenbahnanlagen nach § 31 EisbG
   (vorbehaltlich des § 36 EisbG) eine umfassende eisenbahnrechtliche Baugenehmigung erforderlich ist«. Das Modell wendet § 36 als Ausnahme
   von § 31 an (`baugenehmigung`).
+* **VwGH Ra 2018/03/0073** (ECLI:AT:VWGH:2018:RA2018030073.L02): Nach § 36 Abs 1 Z 1 brauchen auch umfangreiche Arbeiten keine Baugenehmigung, wenn sie die
+  Gesamtleistung der Eisenbahn nicht verbessern; zu prüfen ist jede geplante Maßnahme konkret (L03). Die Eingabe zu den Ausschlussgründen fragt deshalb nach
+  umfangreichen Arbeiten, die zu einer Verbesserung führen.
 
 ## Befunde
 
@@ -90,23 +93,13 @@ Erkenntnis nicht mehr „bundeseigen“ im Sinn des § 14 Abs 2 sind. Diese Ausn
   Konzession und Genehmigung; Betrieb; Strafen), nicht nach Vollständigkeit; nicht erfasst sind unter anderem der Zugang zur Eisenbahninfrastruktur und die Entgelte (§§ 53 ff, Schienen-Control),
   die Fahrerlaubnis der Triebfahrzeugführer (§§ 124 ff), das Sicherheitsmanagement (§§ 188 ff), die Enteignung und die übrigen Vorschriften der Verordnung (Beschaffenheit der Sicherungseinrichtungen,
   Übergangsrecht).
-* @nicht-modelliert 10011302/p34/abs2: Betriebsbewilligung für Schienenfahrzeuge; folgt mit den Paragrafen über Fahrzeuge.
-* @nicht-modelliert 10011302/p35/abs2: Erteilung der Betriebsbewilligung für Schienenfahrzeuge unter Bedingung der Erprobung; folgt mit den Paragrafen über Fahrzeuge.
-* @nicht-modelliert 10011302/p36/abs1/z3: Inbetriebnahme von Kleinstfahrzeugen und Zweiwegefahrzeugen in gesperrten Bereichen; betrifft die Bauartgenehmigung, die dieses Modul nicht rechnet.
-* @nicht-modelliert 10011302/p36/abs1/s1/satz2: Ausführung nach dem Stand der Technik, eine Anforderung an die Ausführung ohne Folge für die Genehmigungsfreiheit.
-* @nicht-modelliert 10011302/p36/abs1/s1/satz3: ausnahmsweise Abweichungen vom Stand der Technik mit Vorkehrungen, Wertung im Einzelfall.
-* @nicht-modelliert 10011302/p36/abs2: Verordnungsermächtigung zur näheren Bezeichnung freier Vorhaben.
-* @nicht-modelliert 10011302/p36/abs3: Genehmigungsfreiheit bei europäischer technischer Zulassung oder Normen für Sicherungseinrichtungen; folgt mit den Paragrafen über Sicherungseinrichtungen.
-* @nicht-modelliert 10011302/p36/abs3a: wie Abs 3 für die Bauartgenehmigung, folgt mit diesen Paragrafen.
-* @nicht-modelliert 10011302/p36/abs4: Fahrten ohne Bauartgenehmigung (Probe-, Überstellungs- und Ausbildungsfahrten); folgt mit den Paragrafen über Fahrzeuge.
-* § 36 Abs 1 Z 3 (Inbetriebnahme von Kleinstfahrzeugen und Zweiwegefahrzeugen), Abs 1 letzter Satz (Stand der Technik), Abs 2
-  (Verordnung zur näheren Bezeichnung freier Vorhaben) und Abs 3 (europäische technische Zulassung).
+* § 34 Abs 2, § 35 Abs 2, § 36 Abs 1 Z 3 und Satz 2 und 3 des Schlussteils sowie Abs 3, 3a und 4 rechnet `EisbG/Betriebsbewilligung.lean`.
 * Konzession, Verkehrsgenehmigung, Verkehrskonzession und Genehmigung nichtöffentlicher Bahnen mit ihren Voraussetzungen (§§ 14a bis 17c)
   stehen in `EisbG/Konzession.lean`, `EisbG/Verkehrsgenehmigung.lean`, `EisbG/Verkehrskonzession.lean` und `EisbG/NichtOeffentlich.lean`.
-* Der Inhalt der Baugenehmigung (§§ 31a ff) und die Voraussetzungen ihrer Erteilung (§ 31f), Parteistellung und Enteignung.
+* Antrag, Parteien, Voraussetzungen und Frist der Baugenehmigung (§§ 31a bis 31h) stehen in `EisbG/Baugenehmigung.lean`; die Enteignung ist nicht modelliert.
 * § 8 Abs 2 (das Gesetz gilt nicht für bestimmte Materialbahnen ohne beschränkt-öffentlichen Verkehr und Feldbahnen) rechnet
-  `EisbG/Bahnarten.lean`; `erforderlich` prüft es nicht (Annahme 5). § 41 (ausländische Genehmigungen) und die Genehmigung nach § 25.
-* Die Bauartgenehmigung für Schienenfahrzeuge (§§ 32, 33) und die Betriebsbewilligung für Schienenfahrzeuge (§ 34 Abs 2, § 35 Abs 2).
+  `EisbG/Bahnarten.lean`; `erforderlich` prüft es nicht (Annahme 5). § 41 (ausländische Genehmigungen); die Genehmigung nach § 25 steht in `EisbG/Tarife.lean`.
+* Die Bauartgenehmigung (§§ 32 bis 33c) steht in `EisbG/Bauartgenehmigung.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -1,0 +1,24 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000290",
+  "indizes": [
+    "51 Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LWSchV",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000290",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40011084",
+      "hash": "sha256:b25008420a73d514e42a2c3aafc256b427e4a5ac4c0db6aae58d832b71946b45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "notiz": "nur Abs 4 modelliert",
+      "dateien": [
+        "AustrianLawLean/KrntLSchG/Fachschule.lean"
+      ]
+    }
+  ]
+}

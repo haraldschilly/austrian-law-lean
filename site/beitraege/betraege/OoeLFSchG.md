@@ -1,0 +1,2 @@
+## Familie
+| Land- und forstwirtschaftliche Berufsschule in Oberösterreich: Geldstrafe höchstens, wenn die Verantwortlichen nicht für Schulbesuch und Schulordnung sorgen oder ein Lehrberechtigter Beginn oder Ende der Beschäftigung nicht meldet | bis 720 € | unverändert | [§ 96 Oö. LFSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40002008/LOO40002008.html) · [Modell](AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean) |

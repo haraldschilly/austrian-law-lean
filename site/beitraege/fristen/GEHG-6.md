@@ -1,0 +1,2 @@
+## Arbeit
+| Beamtinnen und Beamte des Bundes im Exekutivdienst: Zeitguthaben aus Nachtdiensten verbrauchen (soweit nicht zwingende dienstliche Gründe entgegenstehen) | 9 Monate | Entstehen des Guthabens | rückt nicht | Statt Zeitausgleich gibt es eine Abgeltung in Geld | [§ 82b GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40200061/NOR40200061.html) · [Modell](AustrianLawLean/GehG/ExekutivVerguetungen.lean) |
