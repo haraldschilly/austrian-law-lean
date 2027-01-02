@@ -145,8 +145,8 @@ def bildbar (alleImInland zentralorganisationKI : Bool) (art10 : Wertung) : Wert
 def entstanden (vertrag alleVersammlungenZugestimmt bewilligt : Bool) : Wertung :=
   if vertrag && alleVersammlungenZugestimmt && bewilligt then .ja else .nein
 
-/-- Muss die FMA bewilligen? Ja, wenn die Voraussetzungen des Abs 1 vorliegen. Nennt der Satz keinen Weg ohne sie, bleibt es
-    bei fehlenden Voraussetzungen beim Nein zur Pflicht.
+/-- Muss die FMA bewilligen? Ja, wenn die Voraussetzungen des Abs 1 vorliegen. Was bei fehlenden Voraussetzungen
+    gilt, sagt der Satz nicht: `offen`.
     * @key p30a/abs4/satz1 -/
 def bewilligungPflicht (voraussetzungen : Wertung) : Wertung := match voraussetzungen with | .ja => .ja | .nein => .offen | .offen => .offen
 

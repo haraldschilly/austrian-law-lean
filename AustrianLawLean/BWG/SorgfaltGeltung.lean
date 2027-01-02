@@ -37,6 +37,10 @@ bleibt es bei der Wechselstube `offen`. Beim Investmentgeschäft (§ 3 Abs 4) gi
 
 Keine eigenen Stellen: § 3 ist in `BWG/Ausnahmen` gerechnet.
 
+Ob das Institut einem Kreditinstitute-Verbund zugeordnet ist, ist hier keine Eingabe. Für zugeordnete Institute gelten unter anderem
+§ 39 Abs 2 und § 39a nicht (§ 30a Abs 6, `BWG.Verbund.abs6Vorschrift`), und § 29 gilt mit der Maßgabe des § 30a Abs 12. Die Ergebnisse
+in `BWG/Sorgfaltsorganisation` und `BWG/Ausschuesse` gelten daher nur für Institute außerhalb eines Verbundes.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
