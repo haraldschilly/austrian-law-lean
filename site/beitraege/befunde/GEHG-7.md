@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Bei Post und Telekom stehen die gültigen Gehaltsbeträge nicht im Gehaltsgesetz.** Die Vorstandsvorsitzenden dürfen die Ansätze durch Verordnung anpassen; für die Post gilt das seit 15. September 2026 mit der Post-Bezügeverordnung 2026 (BGBl. II Nr. 174/2026) für Gehalt, Dienst- und Verwendungszulagen (§§ 103, 105 und 106 Gehaltsgesetz, § 17a Abs 3 Z 2 Poststrukturgesetz, `gehg_frage_post_dienstzulage`).
+- **Für Zeitsoldatinnen und Zeitsoldaten verdoppelt sich die Abfertigung im Nachhinein.** Wer binnen 36 Monaten nach dem Ausscheiden keine Berufsförderung in Anspruch nimmt und in keinem Dienstverhältnis zu einer Gebietskörperschaft steht, bekommt einmalig den doppelten Betrag (§ 90 Abs 3 Gehaltsgesetz, `gehg_frage_abfertigung_zeitsoldat`).
+- **Für eine Vertretung im Militär unter 29 Tagen gibt es keine Abgeltung.** Funktions- und Verwendungsabgeltung brauchen mindestens 29 aufeinanderfolgende Kalendertage; unmittelbar aufeinanderfolgende Vertretungen auf wechselnden Posten zählen dafür zusammen (§§ 95 und 96 Gehaltsgesetz, `gehg_frage_vertretung_kurz`).

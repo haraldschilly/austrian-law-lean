@@ -2055,6 +2055,7 @@ FRAGEN_GRUPPE = {
     "GehaltBeamteExekutive": 2,  # AustrianLawLean/Fragen/GehaltBeamteExekutive.lean
     "GehaltBeamteNebengebuehren": 2,  # AustrianLawLean/Fragen/GehaltBeamteNebengebuehren.lean
     "GehaltBeamteLehreUndSchule": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehreUndSchule.lean
+    "GehaltBeamteMilitaer": 2,  # AustrianLawLean/Fragen/GehaltBeamteMilitaer.lean
     "GehaltBeamteLehrerZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehrerZulagen.lean
     "GehaltBeamteUebergang": 2,  # AustrianLawLean/Fragen/GehaltBeamteUebergang.lean
     "BankKonzession": 4,  # AustrianLawLean/Fragen/BankKonzession.lean (Bankgeschäft, Konzession, EU-Pass; §§ 1 bis 9 BWG)

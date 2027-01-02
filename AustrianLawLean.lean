@@ -3366,6 +3366,7 @@ import AustrianLawLean.Fragen.GehaltBeamteBezuege
 import AustrianLawLean.Fragen.GehaltBeamteExekutive
 import AustrianLawLean.Fragen.GehaltBeamteLehrerZulagen
 import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
+import AustrianLawLean.Fragen.GehaltBeamteMilitaer
 import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
 import AustrianLawLean.Fragen.GehaltBeamteUebergang
 import AustrianLawLean.Fragen.GehaltBeamteZulagen
@@ -4462,6 +4463,7 @@ import AustrianLawLean.GehG.Grundsaetze
 import AustrianLawLean.GehG.Hilfeleistungen
 import AustrianLawLean.GehG.HochschulGehalt
 import AustrianLawLean.GehG.Kollegiengeld
+import AustrianLawLean.GehG.KrankenpflegeGehalt
 import AustrianLawLean.GehG.Kuerzungen
 import AustrianLawLean.GehG.LehrerDienstzulagen
 import AustrianLawLean.GehG.LehrerErziehung
@@ -4471,8 +4473,12 @@ import AustrianLawLean.GehG.LehrerVerguetungen
 import AustrianLawLean.GehG.LehrpersonenGehalt
 import AustrianLawLean.GehG.Leiterzulage
 import AustrianLawLean.GehG.Mehrdienste
+import AustrianLawLean.GehG.MilitaerAenderung
+import AustrianLawLean.GehG.MilitaerGehalt
+import AustrianLawLean.GehG.MilitaerZulagen
 import AustrianLawLean.GehG.Nebengebuehren
 import AustrianLawLean.GehG.Pensionsbeitrag
+import AustrianLawLean.GehG.PostBeamte
 import AustrianLawLean.GehG.SchulqualitaetsManagement
 import AustrianLawLean.GehG.UebergangBezuege
 import AustrianLawLean.GehG.UebergangNebengebuehren

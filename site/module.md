@@ -3170,6 +3170,7 @@
 | [`GehG/Hilfeleistungen.lean`](AustrianLawLean/GehG/Hilfeleistungen.lean) | §§ 23 bis 25 GehG (Vorschuss, Hilfeleistungen, Wohnungsvergütung, Nebentätigkeit) | `gehg_hilfe_vorschuss_grenzen`, `gehg_hilfe_hinterbliebene_je_einmal`, `gehg_hilfe_naturalwohnung_teurer` |
 | [`GehG/HochschulGehalt.lean`](AustrianLawLean/GehG/HochschulGehalt.lean) | §§ 54a bis 54e GehG 1956 | `gehg_ph_lehrverguetung_schwellen`, `gehg_ph_gehalt_wie_lehrperson` |
 | [`GehG/Kollegiengeld.lean`](AustrianLawLean/GehG/Kollegiengeld.lean) | §§ 51, 51a, 52 GehG 1956, VwGH 2005/12/0002, 99/12/0255, 2004/12/0037 | `gehg_kg_zu_und_abschlag`, `gehg_kg_kunst_staffel` |
+| [`GehG/KrankenpflegeGehalt.lean`](AustrianLawLean/GehG/KrankenpflegeGehalt.lean) | §§ 108 bis 112 GehG (Krankenpflegedienst) | `gehg_kp_tabelle_steigt`, `gehg_kp_verguetung_steigt` |
 | [`GehG/Kuerzungen.lean`](AustrianLawLean/GehG/Kuerzungen.lean) | §§ 12c bis 12g, 12j, 13c GehG 1956, VwGH Ra 2022/12/0024 | `gehg_entfall_gruende`, `gehg_entfall_monat`, `gehg_angehoerigenleistung_deckel`, `gehg_mandat_kuerzung`, `gehg_teilbeschaeftigung`, `gehg_vertretung_ruht`, `gehg_sabbatical`, `gehg_kuerzung_ab_tag_183`, `gehg_krankenbezug` |
 | [`GehG/LehrerDienstzulagen.lean`](AustrianLawLean/GehG/LehrerDienstzulagen.lean) | §§ 59, 59d, 59e, 60 GehG 1956 | `gehg_zulagenstufe_sonderpaedagogik`, `gehg_dienstzulage60_gedeckelt` |
 | [`GehG/LehrerErziehung.lean`](AustrianLawLean/GehG/LehrerErziehung.lean) | §§ 60a, 64, 64a, 64b GehG 1956 | `gehg_erzieherzulage_unter_drei_achtel`, `gehg_erzieherzulage_zulagenstufe` |
@@ -3179,8 +3180,12 @@
 | [`GehG/LehrpersonenGehalt.lean`](AustrianLawLean/GehG/LehrpersonenGehalt.lean) | §§ 55, 55a, 56, 58 GehG 1956 | `gehg_daz_lehrperson_erhoeht`, `gehg_gehalt_lehrperson_stufen` |
 | [`GehG/Leiterzulage.lean`](AustrianLawLean/GehG/Leiterzulage.lean) | §§ 57, 58 Abs 1, 2 GehG 1956, VwGH Ra 2017/12/0032, 2009/12/0157 | `gehg_leiter_stufe_nach_bda`, `gehg_leiter_abschmelzung`, `gehg_leiter_funktionszeit` |
 | [`GehG/Mehrdienste.lean`](AustrianLawLean/GehG/Mehrdienste.lean) | §§ 16 bis 17b GehG 1956, VwGH Ra 2016/12/0024 | `gehg_sonntag_neunte_stunde`, `gehg_bereitschaft_verdraengt_ueberstunden` |
+| [`GehG/MilitaerAenderung.lean`](AustrianLawLean/GehG/MilitaerAenderung.lean) | §§ 93, 94, 94a GehG (Verwendungsänderung, Ergänzungszulagen) | `gehg_mil_wahrung_nie_unter_neu`, `gehg_mil_ergaenzung_sinkt` |
+| [`GehG/MilitaerGehalt.lean`](AustrianLawLean/GehG/MilitaerGehalt.lean) | §§ 85 bis 90a, 98 bis 101a GehG (Militär: Gehalt, Fixgehalt, Abfertigung, Zulagen, Vergütungen) | `gehg_mil_tabellen_abschrift`, `gehg_mil_abfertigung_stufen` |
+| [`GehG/MilitaerZulagen.lean`](AustrianLawLean/GehG/MilitaerZulagen.lean) | §§ 91, 92, 95 bis 97 GehG (Funktionszulage, Verwendungszulage, Abgeltungen) | `gehg_mil_funktion_tabellen`, `gehg_mil_verwendungszulage_zielstufe` |
 | [`GehG/Nebengebuehren.lean`](AustrianLawLean/GehG/Nebengebuehren.lean) | §§ 14, 15, 15a GehG 1956, VwGH Ra 2023/12/0090 | `gehg_pauschale_ruht_erst_nach_einem_monat` |
 | [`GehG/Pensionsbeitrag.lean`](AustrianLawLean/GehG/Pensionsbeitrag.lean) | §§ 22 bis 22b GehG 1956, VwGH Ra 2023/12/0095 | `gehg_pensionsbeitrag_jahrgang_1975`, `gehg_sonderzahlung_halbe_hoechstgrundlage` |
+| [`GehG/PostBeamte.lean`](AustrianLawLean/GehG/PostBeamte.lean) | §§ 103 bis 106 GehG (Post- und Fernmeldewesen) | `gehg_post_tabelle104_monoton`, `gehg_post_zulagenstufe_monoton` |
 | [`GehG/SchulqualitaetsManagement.lean`](AustrianLawLean/GehG/SchulqualitaetsManagement.lean) | §§ 67 bis 69 GehG 1956 | `gehg_sqm_vergütung_stufen` |
 | [`GehG/UebergangBezuege.lean`](AustrianLawLean/GehG/UebergangBezuege.lean) | §§ 112a, 112b, 112i, 112j, 113f, 113i GehG (Übergang Bezüge, Fahrtkostenzuschuss) | `gehg_uebergang_rueckwirkung_nie_spaeter`, `gehg_uebergang_alte_abfertigung_vorbei` |
 | [`GehG/UebergangNebengebuehren.lean`](AustrianLawLean/GehG/UebergangNebengebuehren.lean) | §§ 113b bis 113d GehG (Übergang Nebengebühren, ADV-Vergütung) | `gehg_uebergang_saetze_steigen`, `gehg_uebergang_adv_entfaellt` |
