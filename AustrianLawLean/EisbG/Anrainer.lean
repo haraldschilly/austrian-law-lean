@@ -60,8 +60,7 @@ inductive Ort where
 
 /-- § 42 Abs 1 bis 3 mit Bahnhofsgrenze. Bei Bahnhöfen wird der Abstand zur Bahnhofsgrenze statt zum Gleis gerechnet; sonst wie `bauverbot`.
     * @key 10011302/p42/abs1
-    * @key 10011302/p42/abs2
-    * @key 10011302/p42/abs3/satz2 -/
+    * @key 10011302/p42/abs2 -/
 def bauverbotAm (art : Bahnart) (strassenbahnEigenerBahnkoerperUnverbaut bahnfremd : Bool) (ort : Ort) (ausnahmeOderEinigung : Bool) : Bauverbot :=
   match ort with
   | .strecke d => bauverbot art strassenbahnEigenerBahnkoerperUnverbaut bahnfremd d ausnahmeOderEinigung
@@ -71,11 +70,29 @@ def bauverbotAm (art : Bahnart) (strassenbahnEigenerBahnkoerperUnverbaut bahnfre
 example : bauverbotAm .hauptbahn false true (.bahnhof true 5000) false = .verboten ∧ bauverbotAm .hauptbahn false true (.bahnhof false 1200) false = .verboten ∧
     bauverbotAm .hauptbahn false true (.bahnhof false 1201) false = .ausserhalbBereich ∧ bauverbotAm .hauptbahn false true (.strecke 800) false = .verboten := by decide
 
-/-- § 42 Abs 3 Satz 1: Kann die Behörde eine Ausnahme erteilen? `vereinbar`: mit den öffentlichen Verkehrsinteressen. `.ja` heißt: Sie kann (Ermessen, kein Anspruch); `.nein`: sie darf nicht.
-    * @key 10011302/p42/abs3/satz1 -/
-def ausnahmeMoeglich (vereinbar : Wertung) : Wertung := vereinbar
+/-- Wie es um eine Ausnahme vom Bauverbot steht. -/
+inductive Ausnahmestand where
+  /-- Eine Bewilligung der Behörde ist nicht erforderlich: Einigung zwischen Eisenbahnunternehmen und Anrainer. -/
+  | nichtErforderlich
+  /-- Die Behörde kann bewilligen (Ermessen, kein Anspruch). -/
+  | imErmessen
+  /-- Die Behörde darf nicht bewilligen. -/
+  | nichtZuErteilen
+  | offen
+  deriving DecidableEq, Repr
 
-example : ausnahmeMoeglich .nein = .nein ∧ ausnahmeMoeglich .ja = .ja := by decide
+/-- § 42 Abs 3: Ist eine Bewilligung nötig und möglich? `vereinbar`: mit den öffentlichen Verkehrsinteressen. Eine Einigung muss nach § 42 Abs 3 nicht schriftlich sein.
+    * @key 10011302/p42/abs3/satz1
+    * @key 10011302/p42/abs3/satz2 -/
+def ausnahmeVomBauverbot (vereinbar : Wertung) (einigungMitUnternehmen : Bool) : Ausnahmestand :=
+  if einigungMitUnternehmen then .nichtErforderlich
+  else match vereinbar with
+    | .ja => .imErmessen
+    | .nein => .nichtZuErteilen
+    | .offen => .offen
+
+example : ausnahmeVomBauverbot .nein true = .nichtErforderlich ∧ ausnahmeVomBauverbot .ja false = .imErmessen ∧ ausnahmeVomBauverbot .nein false = .nichtZuErteilen ∧
+    ausnahmeVomBauverbot .offen false = .offen := by decide
 
 /-! ## Gefährdungsbereich (§ 43 Abs 1, 3 und 4) -/
 
@@ -122,11 +139,23 @@ example : bewilligungImBereich false .ja .ja false .nein = .keineNachAbs3 ∧ be
     bewilligungImBereich true .ja .nein false .nein = .keineNachAbs3 ∧ bewilligungImBereich true .offen .ja false .nein = .offen ∧
     bewilligungImBereich true .ja .ja true .offen = .offen := by decide
 
-/-- § 43 Abs 3: Muss die Behörde die Bewilligung erteilen? Sie „ist zu erteilen“, wenn Vorkehrungen getroffen sind, die die Gefährdung ausschließen. Bei `.nein` nennt die Bestimmung keinen Anspruch.
-    * @key 10011302/p43/abs3 -/
-def bewilligungZuErteilen (vorkehrungenSchliessenGefaehrdungAus : Wertung) : Wertung := vorkehrungenSchliessenGefaehrdungAus
+/-- Wie die Behörde über den Antrag nach § 43 Abs 3 zu entscheiden hat. -/
+inductive Bewilligungsentscheidung where
+  | zuErteilen
+  /-- § 43 Abs 3 gibt keinen Anspruch. -/
+  | keinAnspruch
+  | offen
+  deriving DecidableEq, Repr
 
-example : bewilligungZuErteilen .ja = .ja ∧ bewilligungZuErteilen .nein = .nein := by decide
+/-- § 43 Abs 3 zweiter Halbsatz: Die Bewilligung „ist zu erteilen“, wenn Vorkehrungen getroffen sind, die eine Gefährdung ausschließen.
+    * @key 10011302/p43/abs3 -/
+def bewilligungsentscheidung (vorkehrungenSchliessenGefaehrdungAus : Wertung) : Bewilligungsentscheidung :=
+  match vorkehrungenSchliessenGefaehrdungAus with
+  | .ja => .zuErteilen
+  | .nein => .keinAnspruch
+  | .offen => .offen
+
+example : bewilligungsentscheidung .ja = .zuErteilen ∧ bewilligungsentscheidung .nein = .keinAnspruch ∧ bewilligungsentscheidung .offen = .offen := by decide
 
 /-! ## Feuerbereich (§ 43a) -/
 

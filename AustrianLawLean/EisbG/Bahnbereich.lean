@@ -270,9 +270,22 @@ example : kameraErlaubt .bezirksverwaltungsbehoerde true true .rotlicht false fa
     * @key 10011302/p50/abs2/satz1 -/
 def datenErmittlungZulaessig (uebertretungFestgestellt : Bool) (z : Zweck) : Bool := uebertretungFestgestellt && z != .anderes
 
-/-- § 50 Abs 2 Satz 2: Daten von Personen ohne Verwaltungsübertretung, deren Erfassung technisch nicht auszuschließen ist, sind ohne unnötigen Verzug unkenntlich zu machen.
+/-- Was mit den Daten einer erfassten Person geschieht. -/
+inductive Personendaten where
+  /-- Nichts zu veranlassen: Die Person wurde nicht erfasst. -/
+  | nichtErfasst
+  /-- Verwaltungsübertretung begangen: Die Daten sind nach Abs 3 zu verwenden. -/
+  | betroffen
+  /-- Unbeteiligte: ohne unnötigen Verzug nicht rückführbar unkenntlich machen. -/
+  | unkenntlichMachen
+  deriving DecidableEq, Repr
+
+/-- § 50 Abs 2 Satz 2: Personen, die keine Verwaltungsübertretung begangen haben und deren bildgebende Erfassung technisch nicht auszuschließen ist.
     * @key 10011302/p50/abs2/satz2 -/
-def unkenntlichMachen (personHatUebertretenen : Bool) : Bool := !personHatUebertretenen
+def personendaten (erfasst uebertretungBegangen : Bool) : Personendaten :=
+  if !erfasst then .nichtErfasst
+  else if uebertretungBegangen then .betroffen
+  else .unkenntlichMachen
 
 /-- § 50 Abs 3: Verwendung ausschließlich zur Identifizierung und nur für das Verwaltungsstrafverfahren wegen einer der drei Übertretungen.
     * @key 10011302/p50/abs3 -/
@@ -280,7 +293,7 @@ def datenVerwendungZulaessig (zurIdentifizierung fuerVerwaltungsstrafverfahren :
   zurIdentifizierung && fuerVerwaltungsstrafverfahren && z != .anderes
 
 example : datenErmittlungZulaessig true .rotlicht = true ∧ datenErmittlungZulaessig false .rotlicht = false ∧ datenErmittlungZulaessig true .anderes = false ∧
-    unkenntlichMachen false = true ∧ unkenntlichMachen true = false ∧ datenVerwendungZulaessig true true .halt = true ∧
+    personendaten true false = .unkenntlichMachen ∧ personendaten true true = .betroffen ∧ personendaten false true = .nichtErfasst ∧ datenVerwendungZulaessig true true .halt = true ∧
     datenVerwendungZulaessig false true .halt = false ∧ datenVerwendungZulaessig true false .tempo = false ∧ datenVerwendungZulaessig true true .anderes = false := by decide
 
 /-- § 50 Abs 4: Ob ein zum Bau und Betrieb berechtigtes Eisenbahnunternehmen eine Einrichtung einzubauen hat, entscheidet die Behörde im Einzelfall (Satz 1); ist sie eingerichtet, ist sie den Behörden zugänglich zu machen (Satz 2), und die Träger der Straßenbaulast dulden die Anbringung auf Straßengrund kostenlos (Satz 3).

@@ -53,7 +53,7 @@ example : vorarbeitenRecht .ja .ja = .ja ∧ vorarbeitenRecht .nein .ja = .nein 
 
 /-- § 40a Abs 1 Satz 2: Ersatzpflicht. Der Bauherr hat den durch die Arbeiten verursachten Schaden zu ersetzen; ein Verschulden verlangt der Satz nicht. `nein` heißt: Aus § 40a folgt ohne verursachten Schaden nichts.
     * @key 10011302/p40a/abs1/satz2 -/
-def schadenErsatzpflicht (schadenDurchVorarbeiten : Bool) : Bool := schadenDurchVorarbeiten
+def schadenErsatzpflicht (schadenEingetreten durchDieVorarbeitenVerursacht : Bool) : Bool := schadenEingetreten && durchDieVorarbeitenVerursacht
 
 /-- § 40a Abs 2: Wurde mindestens vier Wochen (28 Tage) vor dem beabsichtigten Beginn nachweislich verständigt?
     * @key 10011302/p40a/abs2 -/
@@ -90,7 +90,7 @@ example : betretenHeute .ja .ja true = .zuDulden ∧ betretenHeute .ja .ja false
 def behoerdeEntscheidetUeberZulaessigkeit (verwehrt antragEinesBeteiligten : Bool) : Bool := verwehrt && antragEinesBeteiligten
 
 example : behoerdeEntscheidetUeberZulaessigkeit true true = true ∧ behoerdeEntscheidetUeberZulaessigkeit true false = false ∧
-    behoerdeEntscheidetUeberZulaessigkeit false true = false ∧ schadenErsatzpflicht true = true ∧ schadenErsatzpflicht false = false := by decide
+    behoerdeEntscheidetUeberZulaessigkeit false true = false ∧ schadenErsatzpflicht true true = true ∧ schadenErsatzpflicht true false = false ∧ schadenErsatzpflicht false true = false := by decide
 
 /-! ## Einlösungsrecht des Bundes (§ 40b) -/
 
@@ -186,10 +186,18 @@ example : auslandsakt .euEwrSchweiz .andere .ja .offen false false = .gleichgeha
 
 /-! ## Bewertungsstelle (§ 41b) -/
 
+/-- Akkreditierung der Stelle. -/
+inductive Akkreditierung where
+  /-- Als Konformitätsbewertungsstelle von der Akkreditierungsstelle akkreditiert. -/
+  | alsKonformitaetsbewertungsstelle
+  /-- Anders akkreditiert oder gar nicht. -/
+  | andereOderKeine
+  deriving DecidableEq, Repr
+
 /-- § 41b: Die Tätigkeit einer Bewertungsstelle nach der Durchführungsverordnung (EU) Nr. 402/2013 darf nur ausüben, wer dafür von der Akkreditierungsstelle als Konformitätsbewertungsstelle akkreditiert ist. `false`: Die Tätigkeit darf nicht ausgeübt werden.
     * @key 10011302/p41b/t1 -/
-def bewertungsstelleZulaessig (alsKonformitaetsstelleAkkreditiert : Bool) : Bool := alsKonformitaetsstelleAkkreditiert
+def bewertungsstelleZulaessig (a : Akkreditierung) : Bool := a == .alsKonformitaetsbewertungsstelle
 
-example : bewertungsstelleZulaessig false = false ∧ bewertungsstelleZulaessig true = true := by decide
+example : bewertungsstelleZulaessig .andereOderKeine = false ∧ bewertungsstelleZulaessig .alsKonformitaetsbewertungsstelle = true := by decide
 
 end AustrianLawLean.EisbG.Vorarbeiten

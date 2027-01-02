@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.EisbG.Genehmigung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Eisenbahnkreuzungen: Kosten, Auflassung und Sicherungsart (§§ 48, 49 EisbG; §§ 3, 32, 35, 37, 38, 39 EisbKrV 2012)
@@ -363,13 +364,14 @@ example : anordnung .hauptbahn false true .antragBerechtigter (.umgestaltung .ja
     anordnung .hauptbahn false true .antragBerechtigter (.auflassung .nein) .offen = .nichtNachAbs1 ∧
     anordnung .hauptbahn false true .antragBerechtigter (.umgestaltung .ja) .offen = .offen := by decide
 
-/-- § 48 Abs 1 Schlussteil Satz 3: Auf rechtzeitig gestellten Antrag kann die Behörde die Durchführungsfrist verlängern. `ja` heißt Ermessen, kein Anspruch.
+/-- § 48 Abs 1 Schlussteil Satz 3: Kann die Behörde die Durchführungsfrist verlängern? Auf rechtzeitig gestellten Antrag (Lesart: gestellt, bevor die Frist abgelaufen ist). `ja` heißt Ermessen, kein Anspruch.
     * @key 10011302/p48/abs1/s1/satz3 -/
-def fristVerlaengerbar (antragRechtzeitigGestellt : Bool) : Bool := antragRechtzeitigGestellt
+def fristVerlaengerbar (fristEnde antragGestellt : Datum) : Wertung :=
+  AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung fristEnde antragGestellt
 
-/-- § 48 Abs 2 Satz 3: Die Art allenfalls erforderlicher Absperrungen ist im Einvernehmen festzulegen.
+/-- § 48 Abs 2 Satz 3: Die Art allenfalls erforderlicher Absperrungen ist im Einvernehmen festzulegen: Steht sie fest?
     * @key 10011302/p48/abs2/satz3 -/
-def absperrungsartFestgelegt (einvernehmenBahnUndStrasse : Bool) : Bool := einvernehmenBahnUndStrasse
+def absperrungsartFestgelegt (eisenbahnStimmtZu strassenbaulastStimmtZu : Bool) : Bool := eisenbahnStimmtZu && strassenbaulastStimmtZu
 
 /-- § 48 Abs 3 Satz 1, Z 1 und 2 und Schlussteil Satz 1: Entscheidet die Behörde ohne Rücksicht auf die Hälfteregel, welche Kosten (Z 1: technische Anpassung der Umgestaltung im Ausstrahlungsbereich; Z 2: Wegenetz und Ersatzmaßnahmen) in die Teilungsmasse gehören und wer wie viel trägt? Nur auf rechtzeitigen Antrag eines der beiden Verkehrsträger.
     * @key 10011302/p48/abs3/satz1
@@ -387,7 +389,8 @@ def kostenregelBisEntscheidung (m : Massnahme) (einvernehmen : Option Anteile) (
 
 example : kostenregelBisEntscheidung ⟨100, 20⟩ none none = ⟨70, 50⟩ ∧ kostenregelBisEntscheidung ⟨100, 20⟩ none (some ⟨10, 110⟩) = ⟨10, 110⟩ ∧
     entscheidungNachAbs3 true true = true ∧ entscheidungNachAbs3 true false = false ∧ entscheidungNachAbs3 false true = false ∧
-    fristVerlaengerbar false = false ∧ fristVerlaengerbar true = true ∧ absperrungsartFestgelegt false = false := by decide
+    fristVerlaengerbar ⟨2029, 3, 15⟩ ⟨2029, 3, 15⟩ = .ja ∧ fristVerlaengerbar ⟨2029, 3, 15⟩ ⟨2029, 3, 16⟩ = .nein ∧ absperrungsartFestgelegt true true = true ∧
+    absperrungsartFestgelegt true false = false ∧ absperrungsartFestgelegt false true = false := by decide +kernel
 
 /-- Die Sachverständigenkommission nach § 48 Abs 4. -/
 structure Kommission where
@@ -410,12 +413,22 @@ example : kommissionRichtigBesetzt ⟨2, true, true, true, true⟩ = true ∧ ko
     kommissionRichtigBesetzt ⟨2, false, true, true, true⟩ = false ∧ kommissionRichtigBesetzt ⟨2, true, false, true, true⟩ = false ∧
     kommissionRichtigBesetzt ⟨2, true, true, false, true⟩ = false ∧ kommissionRichtigBesetzt ⟨2, true, true, true, false⟩ = false := by decide
 
-/-- § 49 Abs 1 Satz 2: Die Straßenverwaltungen müssen Sicherheitseinrichtungen und Verkehrszeichen (auch Geschwindigkeitstafeln) kostenlos dulden. Gibt an, ob für die Duldung ein Entgelt verlangt werden kann.
-    * @key 10011302/p49/abs1/satz2 -/
-def duldungsentgeltDerStrassenverwaltung (sicherheitseinrichtungOderVerkehrszeichen : Bool) (verlangt : Nat) : Nat :=
-  if sicherheitseinrichtungOderVerkehrszeichen then 0 else verlangt
+/-- Was auf der Straße angebracht wird. -/
+inductive Strassengegenstand where
+  | sicherheitseinrichtung
+  /-- Verkehrszeichen, auch Geschwindigkeitsbeschränkungstafeln. -/
+  | verkehrszeichen
+  | anderes
+  deriving DecidableEq, Repr
 
-example : duldungsentgeltDerStrassenverwaltung true 500 = 0 ∧ duldungsentgeltDerStrassenverwaltung false 500 = 500 := by decide
+/-- § 49 Abs 1 Satz 2: Müssen die Straßenverwaltungen die Anbringung kostenlos dulden? `offen` für anderes: Der Satz nennt es nicht.
+    * @key 10011302/p49/abs1/satz2 -/
+def kostenlosZuDulden : Strassengegenstand → Wertung
+  | .sicherheitseinrichtung => .ja
+  | .verkehrszeichen => .ja
+  | .anderes => .offen
+
+example : kostenlosZuDulden .sicherheitseinrichtung = .ja ∧ kostenlosZuDulden .verkehrszeichen = .ja ∧ kostenlosZuDulden .anderes = .offen := by decide
 
 /-! ## Zulässige Arten der Sicherung (§§ 35, 37, 38, 39 EisbKrV 2012) -/
 
