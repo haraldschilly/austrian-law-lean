@@ -14,7 +14,7 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §28`, `§29`, `§30`, `§30a` (VwGH, VfGH) und `EisbG §…` (OGH).
 
-* **Einstellung, Partei ist nur das antragstellende Unternehmen** (VwGH 2011/03/0190, `ECLI:AT:VWGH:2011:2011030190.X01`; 2012/03/0030, `ECLI:AT:VWGH:2012:2012030030.X02`): auch ein Interessent mit verbindlichem Angebot nicht. Voraussetzung der dauernden Einstellung ist »lediglich, dass die Weiterführung des Betriebs dem Unternehmen wirtschaftlich nicht mehr zumutbar ist« (VwGH 2011/03/0190, `ECLI:AT:VWGH:2011:2011030190.X02`). Eine Standortgemeinde kann nach dem UVP-G Partei sein (VwGH 2008/03/0046, `ECLI:AT:VWGH:2011:2008030046.X02`; nicht gerechnet).
+* **Einstellung, Partei ist nur das antragstellende Unternehmen** (VwGH 2011/03/0190, `ECLI:AT:VWGH:2011:2011030190.X01`; 2012/03/0030, `ECLI:AT:VWGH:2012:2012030030.X02`): auch ein Interessent mit verbindlichem Angebot nicht. Voraussetzung der dauernden Einstellung ist »lediglich, dass die Weiterführung des Betriebs dem Unternehmen wirtschaftlich nicht zumutbar ist«, dazu der Nachweis der erfolglosen Suche, den das Unternehmen selbst erbringt (VwGH 2011/03/0190, `ECLI:AT:VWGH:2011:2011030190.X02`; `bewilligungDauernd`). Eine Standortgemeinde kann nach dem UVP-G Partei sein (VwGH 2008/03/0046, `ECLI:AT:VWGH:2011:2008030046.X02`; nicht gerechnet).
 * **Nachnutzung statt Auflassung** (VwGH Ra 2021/03/0156, `ECLI:AT:VWGH:2022:RA2021030156.L02`): Seit der Novelle BGBl I 124/2011 muss nicht aufgelassen werden, was weiter Eisenbahnzwecken dienen soll. Die Rechtsprechung zur früheren, ausnahmslosen Auflassungspflicht (VwGH 2011/03/0131) ist insoweit überholt.
 * **§ 29 Abs 2 nur für Sicherheit und Schäden** (VwGH Ro 2020/03/0043, `ECLI:AT:VWGH:2021:RO2020030043.J01`): Ungefährliche Hinweisschilder müssen nicht weg. Was zu beseitigen ist, richtet sich nach Sicherheitserfordernissen (VwGH 2010/03/0030, `ECLI:AT:VWGH:2012:2010030030.X02`).
 * **Keine Parteistellung von Nachbarn und Gemeinde** im Einstellungs- und Auflassungsverfahren (VwGH 2004/03/0080, `ECLI:AT:VWGH:2006:2004030080.X02`; 94/03/0194; 87/03/0169; 1488/67).
@@ -77,6 +77,8 @@ inductive Bewilligung where
   | zuErteilen
   /-- § 28 ordnet keine Erteilung an. -/
   | keineErteilungspflicht
+  /-- Der Nachweis nach § 28 Abs 4 fehlt; er muss vor der Bewilligung der dauernden Einstellung erbracht sein. -/
+  | vorNachweisUnzulaessig
   | offen
   deriving DecidableEq, Repr
 
@@ -140,6 +142,25 @@ def nachweisErbracht (s : Interessentensuche) : Wertung :=
 theorem eisbg_dauernd_nur_nach_drei_monaten_suche :
     nachweisErbracht ⟨.ja, true, 3, true⟩ = .ja ∧ nachweisErbracht ⟨.ja, true, 2, true⟩ = .nein ∧ nachweisErbracht ⟨.ja, false, 6, true⟩ = .nein ∧
     nachweisErbracht ⟨.ja, true, 6, false⟩ = .nein ∧ nachweisErbracht ⟨.nein, true, 3, true⟩ = .nein ∧ nachweisErbracht ⟨.offen, true, 3, true⟩ = .offen := by decide
+
+/-- § 28 Abs 1 und 4: Hat die Behörde die dauernde Einstellung zu bewilligen? Auf Antrag, bei wirtschaftlicher Unzumutbarkeit und erst nach dem Nachweis der erfolglosen Suche (`nachweisErbracht`). -/
+def bewilligungDauernd (art : Bahnart) (antrag : Bool) (unzumutbar : Wertung) (suche : Interessentensuche) : Bewilligung :=
+  if !EisbG.Genehmigung.oeffentlich art || !antrag then .keineErteilungspflicht else
+  if nachweisErbracht suche = .nein then .vorNachweisUnzulaessig else
+  match und unzumutbar (nachweisErbracht suche) with
+  | .ja => .zuErteilen
+  | .nein => .keineErteilungspflicht
+  | .offen => .offen
+
+/-- Eine erfolglose öffentliche Suche von drei Monaten mit Einholung verbindlicher Angebote. -/
+def musterSuche : Interessentensuche := ⟨.ja, true, 3, true⟩
+
+example : bewilligungDauernd .hauptbahn true .ja musterSuche = .zuErteilen ∧
+    bewilligungDauernd .hauptbahn true .ja { musterSuche with monate := 2 } = .vorNachweisUnzulaessig ∧
+    bewilligungDauernd .hauptbahn true .nein musterSuche = .keineErteilungspflicht ∧ bewilligungDauernd .hauptbahn true .offen musterSuche = .offen ∧
+    bewilligungDauernd .hauptbahn true .ja { musterSuche with erfolglos := .offen } = .offen ∧
+    bewilligungDauernd .hauptbahn false .ja musterSuche = .keineErteilungspflicht ∧
+    bewilligungDauernd .anschlussbahn true .ja musterSuche = .keineErteilungspflicht := by decide
 
 /-- Was mit der Konzession bei der Bewilligung geschieht. -/
 inductive Konzessionsfolge where

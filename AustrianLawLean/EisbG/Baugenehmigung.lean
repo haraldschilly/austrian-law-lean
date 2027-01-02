@@ -29,7 +29,7 @@ Nicht übernommen: Entscheidungen zum Enteignungsverfahren und zur Rückübereig
 ## Annahmen
 
 * § 31g Satz 2: „rechtzeitig“ heißt der Antrag bis zum Ende der Frist; ein freier letzter Tag bleibt offen.
-* § 31h Abs 1: Das Jahr läuft ab dem Tag des Erkenntnisses, das den Bescheid aufhebt; nennt das Gesetz den Beginn nicht ausdrücklich.
+* § 31h Abs 1: Das Jahr läuft ab dem Tag, an dem die Aufhebung wirksam wird. Das Gesetz nennt den Beginn nicht ausdrücklich.
 
 ## Nicht modelliert
 
@@ -87,7 +87,7 @@ example : sachverstaendiger .anstaltBundLand false .nein = .ja ∧ sachverstaend
 inductive Antragsbeilage where
   /-- Bauentwurf in dreifacher Ausfertigung. -/
   | bauentwurf
-  /-- Gutachten zum Stand der Technik und Arbeitnehmerschutz. -/
+  /-- Gutachten zum Stand der Technik und Arbeitnehmerschutz, zusammen über alle projektrelevanten Fachgebiete. -/
   | gutachten
   /-- Nur ein Gutachten über alle Fachgebiete (Hauptbahn, allein oder mit vernetzter Nebenbahn). -/
   | nurEinGesamtgutachten
@@ -103,12 +103,12 @@ inductive Antragsbeilage where
     * @key 10011302/p31a/abs1/satz3
     * @key 10011302/p31a/abs1/satz4 -/
 def beilagen (abweichungBeantragt hauptbahnBetroffen mehrereSachverstaendige : Bool) : List Antragsbeilage :=
-  [.bauentwurf, .gutachten] ++ (if abweichungBeantragt then [.vorkehrungenAbweichung] else []) ++
-  (if hauptbahnBetroffen then [.nurEinGesamtgutachten] ++ (if mehrereSachverstaendige then [.zusammenfassung] else []) else [])
+  [.bauentwurf] ++ (if abweichungBeantragt then [.vorkehrungenAbweichung] else []) ++
+  (if hauptbahnBetroffen then [.nurEinGesamtgutachten] ++ (if mehrereSachverstaendige then [.zusammenfassung] else []) else [.gutachten])
 
 example : beilagen false false true = [.bauentwurf, .gutachten] ∧ beilagen true true true =
-      [.bauentwurf, .gutachten, .vorkehrungenAbweichung, .nurEinGesamtgutachten, .zusammenfassung] ∧
-    beilagen false true false = [.bauentwurf, .gutachten, .nurEinGesamtgutachten] := by decide
+      [.bauentwurf, .vorkehrungenAbweichung, .nurEinGesamtgutachten, .zusammenfassung] ∧
+    beilagen false true false = [.bauentwurf, .nurEinGesamtgutachten] := by decide
 
 /-! ## Bauentwurf, Auflage, Stellungnahmen (§§ 31b bis 31d) -/
 
@@ -223,7 +223,7 @@ def standAenderungZaehlt (antragEingebracht aenderung : Datum) : Wertung :=
 example : standAenderungZaehlt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .ja ∧ standAenderungZaehlt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein ∧
     standAenderungZaehlt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 
-/-- Die Tatsachen der Genehmigung. -/
+/-- Die Tatsachen der Genehmigung. Z 3 ist für jede Partei, die Rechte einwendet, gesondert zu prüfen; die Felder betreffen eine Partei. -/
 structure Vorhabenspruefung where
   /-- Z 1: Das Vorhaben entspricht dem Stand der Technik beim Antrag. -/
   standDerTechnik : Wertung
@@ -291,7 +291,7 @@ inductive Ausfuehrungsstand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 31g Satz 1 und 3: Wird die Ausführungsfrist ohne zwingende Gründe nicht eingehalten, ist die Genehmigung für erloschen zu erklären; das Erlöschen tritt erst mit der Erklärung ein.
+/-- § 31g Satz 1 und 3: Wird die Ausführungsfrist ohne zwingende Gründe nicht eingehalten, ist die Genehmigung für erloschen zu erklären; das Erlöschen tritt erst mit der Erklärung ein. `fristEingehalten` ist auch wahr, solange die Frist noch läuft (VwGH 2013/03/0022, `ECLI:AT:VWGH:2014:2013030022.X01`).
     * @key 10011302/p31g/t1/satz1
     * @key 10011302/p31g/t1/satz3 -/
 def ausfuehrungsstand (fristEingehalten : Bool) (zwingendeGruende : Wertung) (fuerErloschenErklaert : Bool) : Ausfuehrungsstand :=
@@ -320,7 +320,7 @@ example : verlaengerungMoeglich ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ .ja = .offen
 
 /-- Die Lage nach der Aufhebung. -/
 structure Aufhebung where
-  /-- Der Tag des Erkenntnisses, das den Baugenehmigungsbescheid aufhebt. -/
+  /-- Der Tag, an dem die Aufhebung des Baugenehmigungsbescheids wirksam wird. -/
   aufgehobenAm : Datum
   /-- Der Tag, an dem der Ersatzbescheid rechtskräftig wurde; `none`: noch nicht. -/
   ersatzbescheidRechtskraeftigAm : Option Datum
@@ -335,7 +335,7 @@ inductive Weiterfuehrung where
   | betrieb (betriebsbewilligungErteilt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 31h: Darf am Tag `heute` im Rahmen des aufgehobenen Bescheids weitergebaut, verändert oder betrieben werden? Bis zur Rechtskraft des Ersatzbescheids, längstens ein Jahr; nicht bei zuerkannter aufschiebender Wirkung. Vor der Aufhebung und am Tag der Rechtskraft `offen`.
+/-- § 31h: Darf am Tag `heute` im Rahmen des aufgehobenen Bescheids weitergebaut, verändert oder betrieben werden? Bis zur Rechtskraft des Ersatzbescheids, längstens ein Jahr; nicht bei zuerkannter aufschiebender Wirkung. Vor der Aufhebung und am Tag der Rechtskraft `offen`. `nein` heißt: § 31h erlaubt es nicht (mehr); was ein Ersatzbescheid erlaubt, ist nicht geprüft.
     * @key 10011302/p31h/abs1
     * @key 10011302/p31h/abs2 -/
 def weiterErlaubt (a : Aufhebung) (w : Weiterfuehrung) (heute : Datum) : Wertung :=

@@ -28,8 +28,7 @@ Nicht übernommen: Entscheidungen zum Baugenehmigungsverfahren und zu den Einwen
 
 * § 240 Abs 8 bis 10: Vor der Kundmachung der Novelle BGBl I 125/2006 erteilte Genehmigungen nach § 36 Abs 2 oder 3 der damaligen Fassung gelten als Baugenehmigungen oder Bauartgenehmigungen; wer sich darauf stützt, gibt die Genehmigung als erteilt ein.
 * § 240 Abs 18: § 36 Abs 1 gilt auch für Bauten, Veränderungen und Abtragungen, die vor dieser Kundmachung entgegen dem Gesetz ohne Baugenehmigung durchgeführt wurden, auch ohne Leitung einer Verzeichnisperson (`baugenehmigungAlterBau`).
-
-* § 35 Abs 2 Satz 2 stellt nach seinem Wortlaut nicht auf das Fehlen von Bedenken ab; die Erteilung bleibt eine Kann-Bestimmung.
+* § 35 Abs 2 Satz 2 (gleichwertige Erprobung im Zulassungsstaat) sagt nicht, ob auch hier keine Sicherheitsbedenken bestehen dürfen. Bestehen solche oder ist das ungeklärt, gibt `fahrzeugbewilligung` `offen`.
 
 ## Nicht modelliert
 
@@ -101,13 +100,13 @@ inductive Nachweis where
   | erklaerungVerzeichnisperson (unterIhrerLeitung : Bool)
   deriving DecidableEq, Repr
 
-/-- § 34b: Genügt der Nachweis für den Antrag auf Betriebsbewilligung einer Anlage? Aus ihm muss ersichtlich sein, ob die Anlage der Baugenehmigung entspricht; ohne Antrag keine Bewilligung.
+/-- § 34b: Genügt der Nachweis für den Antrag auf Betriebsbewilligung einer Anlage? Aus ihm muss ersichtlich sein, **ob** die Anlage der Baugenehmigung entspricht (`obEntsprichtErsichtlich`); dass sie entspricht, verlangt erst § 35 Abs 1. Ohne Antrag keine Bewilligung.
     * @key 10011302/p34b/t1/satz1
     * @key 10011302/p34b/t1/satz2
     * @key 10011302/p34b/t1/satz3
     * @key 10011302/p34b/t1/satz4 -/
-def antragVollstaendig (beantragt entsprichtErsichtlich : Bool) (n : Nachweis) : Wertung :=
-  und (.ofBool (beantragt && entsprichtErsichtlich))
+def antragVollstaendig (beantragt obEntsprichtErsichtlich : Bool) (n : Nachweis) : Wertung :=
+  und (.ofBool (beantragt && obEntsprichtErsichtlich))
     (match n with
      | .pruefbescheinigung p b z => sachverstaendiger p b z
      | .erklaerungVerzeichnisperson l => .ofBool l)
@@ -131,19 +130,19 @@ inductive Fahrzeugbewilligung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 2: Welcher Weg steht offen? `keineSicherheitsbedenken` ist Voraussetzung für die bedingte Erteilung.
+/-- § 35 Abs 2: Welcher Weg steht offen? `keineSicherheitsbedenken` ist Voraussetzung für die bedingte Erteilung; ob auch für die Erteilung ohne weiteres, sagt das Gesetz nicht.
     * @key 10011302/p35/abs2/satz1
     * @key 10011302/p35/abs2/satz2
     * @key 10011302/p35/abs2/satz3 -/
 def fahrzeugbewilligung (keineSicherheitsbedenken : Wertung) (gebrauchtAuslaendisch gleichwertigImZulassungsstaatErprobt : Bool) : Fahrzeugbewilligung :=
-  if gebrauchtAuslaendisch && gleichwertigImZulassungsstaatErprobt then .ohneWeiteres else
+  if gebrauchtAuslaendisch && gleichwertigImZulassungsstaatErprobt then (if keineSicherheitsbedenken = .ja then .ohneWeiteres else .offen) else
   match keineSicherheitsbedenken with
   | .ja => .unterAufschiebenderBedingung
   | .nein => .pruefungImEinzelfall
   | .offen => .offen
 
 example : fahrzeugbewilligung .ja false false = .unterAufschiebenderBedingung ∧ fahrzeugbewilligung .ja true false = .unterAufschiebenderBedingung ∧
-    fahrzeugbewilligung .nein true true = .ohneWeiteres ∧ fahrzeugbewilligung .nein false true = .pruefungImEinzelfall ∧
+    fahrzeugbewilligung .ja true true = .ohneWeiteres ∧ fahrzeugbewilligung .nein true true = .offen ∧ fahrzeugbewilligung .nein false true = .pruefungImEinzelfall ∧
     fahrzeugbewilligung .offen false false = .offen := by decide
 
 /-! ## Betriebsaussetzung (§ 35a) -/
@@ -152,6 +151,8 @@ example : fahrzeugbewilligung .ja false false = .unterAufschiebenderBedingung �
 structure Aussetzungsantrag where
   /-- Gestellt ist er von dem Infrastrukturunternehmen, das die Bahn oder den Streckenteil betreibt. -/
   vomBetreibendenInfrastrukturunternehmen : Bool
+  /-- Die Aussetzung dient der zeitlich befristeten Erprobung von Anlagen, nicht ortsfester Sicherungstechnik oder Schienenfahrzeugen. -/
+  zurErprobung : Bool
   /-- Sicherheit, Ordnung oder Arbeitnehmerschutz stehen entgegen. -/
   sicherheitEntgegen : Wertung
   /-- Öffentliche Verkehrsinteressen stehen entgegen. -/
@@ -160,20 +161,21 @@ structure Aussetzungsantrag where
   monate : Nat
   deriving DecidableEq, Repr
 
-/-- § 35a Abs 1, 2 und 4 Satz 1: Kann die Behörde die Betriebsaussetzung genehmigen? `nein`, wenn nicht der Betreiber beantragt, mehr als fünf Jahre oder Sicherheit oder Verkehrsinteressen entgegenstehen; sonst Ermessen (`offen`).
+/-- § 35a Abs 1, 2 und 4 Satz 1: Kann die Behörde die Betriebsaussetzung genehmigen? `nein`, wenn nicht der Betreiber beantragt, es nicht um eine Erprobung geht, mehr als fünf Jahre oder Sicherheit oder Verkehrsinteressen entgegenstehen; sonst Ermessen (`offen`).
     * @key 10011302/p35a/abs1/satz1
     * @key 10011302/p35a/abs2
     * @key 10011302/p35a/abs4/satz1 -/
 def genehmigbar (a : Aussetzungsantrag) : Wertung :=
-  if !a.vomBetreibendenInfrastrukturunternehmen || decide (60 < a.monate) || oder a.sicherheitEntgegen a.verkehrsinteressenEntgegen = .ja then .nein else .offen
+  if !a.vomBetreibendenInfrastrukturunternehmen || !a.zurErprobung || decide (60 < a.monate) || oder a.sicherheitEntgegen a.verkehrsinteressenEntgegen = .ja then .nein else .offen
 
 /-- Antrag, dem nichts entgegensteht. -/
-def musterAntrag : Aussetzungsantrag := ⟨true, .nein, .nein, 60⟩
+def musterAntrag : Aussetzungsantrag := ⟨true, true, .nein, .nein, 60⟩
 
 /-- **Höchstens fünf Jahre:** 60 Monate sind nach Ermessen möglich, 61 nicht. -/
 theorem eisbg_betriebsaussetzung_hoechstens_fuenf_jahre :
     genehmigbar musterAntrag = .offen ∧ genehmigbar { musterAntrag with monate := 61 } = .nein ∧
     genehmigbar { musterAntrag with vomBetreibendenInfrastrukturunternehmen := false } = .nein ∧
+    genehmigbar { musterAntrag with zurErprobung := false } = .nein ∧
     genehmigbar { musterAntrag with sicherheitEntgegen := .ja } = .nein ∧ genehmigbar { musterAntrag with verkehrsinteressenEntgegen := .ja } = .nein ∧
     genehmigbar { musterAntrag with verkehrsinteressenEntgegen := .offen } = .offen := by decide
 

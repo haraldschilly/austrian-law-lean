@@ -61,13 +61,15 @@ structure Verkehr where
   oeffentlicherVerkehr : Bool
   /-- Auf der nicht-öffentlichen Bahn ist beschränkt-öffentlicher Verkehr zugelassen (§ 22 Abs 6). -/
   beschraenktOeffentlichZugelassen : Bool
+  /-- Es fährt ein Eisenbahnverkehrsunternehmen im Sinne des § 1b (`Bahnarten.verkehrsunternehmen`): mit Traktion und Verkehrsgenehmigung, Verkehrskonzession oder Gleichgehaltenem auf Hauptbahnen oder vernetzten Nebenbahnen. -/
+  verkehrsunternehmen : Bool
   deriving DecidableEq, Repr
 
 /-- Die Pflichten des Verkehrsunternehmens. -/
 inductive Tarifpflicht where
   /-- Abs 1 Satz 1: bedarfsgerecht und zumutbar nach Tarifen und Fahrplänen anbieten. -/
   | nachTarifUndFahrplan
-  /-- Abs 1 Satz 2: Fahrpläne auf Basis des Netzfahrplans. -/
+  /-- Abs 1 Satz 2: Fahrpläne auf Basis des Netzfahrplans; nur Eisenbahnverkehrsunternehmen. -/
   | fahrplanAusNetzfahrplan
   /-- Abs 1 Satz 3: das Eisenbahnbeförderungsrecht anwenden. -/
   | eisenbahnbefoerderungsrecht
@@ -83,7 +85,7 @@ inductive Tarifpflicht where
   | bedingungenAufstellenUndAushaengen
   /-- § 22a: Tarif enthält Beförderungsbedingungen samt Entschädigungsbedingungen (EisbBFG, Verordnung (EU) 2021/782). -/
   | entschaedigungsbedingungenImTarif
-  /-- § 22c: Notfallpläne für Hilfeleistung bei größeren Störungen. -/
+  /-- § 22c: Notfallpläne für Hilfeleistung bei größeren Störungen; nur Eisenbahnverkehrsunternehmen. -/
   | notfallplaene
   deriving DecidableEq, Repr
 
@@ -97,7 +99,7 @@ def hauptOderVernetzt : Bahnart → Bool
   | .hauptbahn | .vernetzteNebenbahn => true
   | _ => false
 
-/-- §§ 22, 22a, 22c: Welche Pflichten hat das Unternehmen, das den Verkehr erbringt?
+/-- §§ 22, 22a, 22c: Welche Pflichten hat das Unternehmen, das den Verkehr erbringt? Netzfahrplan (§ 22 Abs 1 Satz 2) und Notfallpläne (§ 22c) treffen nur Eisenbahnverkehrsunternehmen, und das ist man nach § 1b nur auf Hauptbahnen und vernetzten Nebenbahnen.
     * @key 10011302/p22/abs1/satz1
     * @key 10011302/p22/abs1/satz2
     * @key 10011302/p22/abs1/satz3
@@ -111,24 +113,28 @@ def hauptOderVernetzt : Bahnart → Bool
     * @key 10011302/p22c/t1 -/
 def pflichten (v : Verkehr) : List Tarifpflicht :=
   let pv := v.personenverkehr && oeffentlich v.art
-  (if pv then [.nachTarifUndFahrplan, .fahrplanAusNetzfahrplan] else []) ++
+  let evu := v.personenverkehr && v.verkehrsunternehmen && hauptOderVernetzt v.art
+  (if pv then [.nachTarifUndFahrplan] else []) ++
+  (if evu then [.fahrplanAusNetzfahrplan] else []) ++
   (if hauptOderNebenbahn v.art then [.eisenbahnbefoerderungsrecht] else []) ++
   (if pv && v.oeffentlicherVerkehr then [.veroeffentlichen] else []) ++
   (if v.art == .strassenbahn then [.tarifMitBedingungenUndPreisangaben, .gleichbehandlung, .aushangTarif] else []) ++
   (if !oeffentlich v.art && v.beschraenktOeffentlichZugelassen then [.bedingungenAufstellenUndAushaengen] else []) ++
   (if v.personenverkehr && hauptOderVernetzt v.art then [.entschaedigungsbedingungenImTarif] else []) ++
-  (if v.personenverkehr then [.notfallplaene] else [])
+  (if evu then [.notfallplaene] else [])
 
-/-- **Aushang nur bei der Straßenbahn:** Die Straßenbahn hängt Preisangaben aus, die Hauptbahn nicht; dafür gilt für die Hauptbahn das Beförderungsrecht mit Entschädigungsbedingungen. -/
+/-- **Aushang nur bei der Straßenbahn:** Nach § 22 hängt die Straßenbahn Preisangaben aus, die Hauptbahn nicht; dafür gilt für die Hauptbahn das Beförderungsrecht mit Entschädigungsbedingungen. Netzfahrplan und Notfallpläne betreffen die Straßenbahn nicht. -/
 theorem eisbg_strassenbahn_aushang :
-    pflichten ⟨.strassenbahn, true, true, false⟩ = [.nachTarifUndFahrplan, .fahrplanAusNetzfahrplan, .veroeffentlichen,
-      .tarifMitBedingungenUndPreisangaben, .gleichbehandlung, .aushangTarif, .notfallplaene] ∧
-    pflichten ⟨.hauptbahn, true, true, false⟩ = [.nachTarifUndFahrplan, .fahrplanAusNetzfahrplan, .eisenbahnbefoerderungsrecht, .veroeffentlichen,
+    pflichten ⟨.strassenbahn, true, true, false, false⟩ = [.nachTarifUndFahrplan, .veroeffentlichen,
+      .tarifMitBedingungenUndPreisangaben, .gleichbehandlung, .aushangTarif] ∧
+    pflichten ⟨.strassenbahn, true, true, false, true⟩ = pflichten ⟨.strassenbahn, true, true, false, false⟩ ∧
+    pflichten ⟨.hauptbahn, true, true, false, false⟩ = [.nachTarifUndFahrplan, .eisenbahnbefoerderungsrecht, .veroeffentlichen, .entschaedigungsbedingungenImTarif] ∧
+    pflichten ⟨.hauptbahn, true, true, false, true⟩ = [.nachTarifUndFahrplan, .fahrplanAusNetzfahrplan, .eisenbahnbefoerderungsrecht, .veroeffentlichen,
       .entschaedigungsbedingungenImTarif, .notfallplaene] ∧
-    pflichten ⟨.anschlussbahn, true, false, true⟩ = [.bedingungenAufstellenUndAushaengen, .notfallplaene] ∧
-    pflichten ⟨.anschlussbahn, false, false, false⟩ = [] ∧
-    pflichten ⟨.nichtVernetzteNebenbahn, true, false, false⟩ = [.nachTarifUndFahrplan, .fahrplanAusNetzfahrplan, .eisenbahnbefoerderungsrecht, .notfallplaene] ∧
-    pflichten ⟨.vernetzteNebenbahn, false, true, false⟩ = [.eisenbahnbefoerderungsrecht] := by decide
+    pflichten ⟨.anschlussbahn, true, false, true, false⟩ = [.bedingungenAufstellenUndAushaengen] ∧
+    pflichten ⟨.anschlussbahn, false, false, false, false⟩ = [] ∧
+    pflichten ⟨.nichtVernetzteNebenbahn, true, false, false, false⟩ = [.nachTarifUndFahrplan, .eisenbahnbefoerderungsrecht] ∧
+    pflichten ⟨.vernetzteNebenbahn, false, true, false, true⟩ = [.eisenbahnbefoerderungsrecht] := by decide
 
 /-- § 22 Abs 3 Satz 1: Das Infrastrukturunternehmen bietet den Zugang an und stellt die Infrastruktur zur Verfügung.
     * @key 10011302/p22/abs3/satz1 -/
@@ -157,9 +163,30 @@ def bekanntgabeVorher (bekanntgegeben veroeffentlicht : Datum) : Wertung :=
 example : bekanntgabeVorher ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .ja ∧ bekanntgabeVorher ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .offen ∧
     bekanntgabeVorher ⟨2027, 3, 3⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
 
-/-- § 22b Abs 2 Satz 1 bis 3: Stellt die Kommission innerhalb von zehn Wochen ab der Vorlage fest? Vor der Vorlage `offen`.
+/-- Der nächste Schritt, nachdem Beförderungsbedingungen für unwirksam erklärt wurden (§ 22b Abs 2). -/
+inductive Neufassungsschritt where
+  /-- Nichts wurde nach § 78b für unwirksam erklärt; Abs 2 gilt nicht. -/
+  | keiner
+  /-- Satz 1: Das Unternehmen gibt die Bedingungen binnen angemessener Frist vor der Veröffentlichung der Schienen-Control GmbH bekannt. -/
+  | bekanntgeben
+  /-- Satz 2: Die GmbH legt sie unverzüglich der Schienen-Control Kommission vor. -/
+  | vorlegen
+  /-- Satz 3: Die Kommission stellt von Amts wegen binnen zehn Wochen fest, ob sie gegen Recht verstoßen. -/
+  | feststellen
+  | abgeschlossen
+  deriving DecidableEq, Repr
+
+/-- § 22b Abs 2 Satz 1 und 2: Was ist als Nächstes zu tun?
     * @key 10011302/p22b/abs2/satz1
-    * @key 10011302/p22b/abs2/satz2
+    * @key 10011302/p22b/abs2/satz2 -/
+def neufassung (fuerUnwirksamErklaert bekanntgegeben vorgelegt festgestellt : Bool) : Neufassungsschritt :=
+  if !fuerUnwirksamErklaert then .keiner else if !bekanntgegeben then .bekanntgeben else if !vorgelegt then .vorlegen else
+  if !festgestellt then .feststellen else .abgeschlossen
+
+example : neufassung false false false false = .keiner ∧ neufassung true false false false = .bekanntgeben ∧ neufassung true true false false = .vorlegen ∧
+    neufassung true true true false = .feststellen ∧ neufassung true true true true = .abgeschlossen := by decide
+
+/-- § 22b Abs 2 Satz 3: Stellt die Kommission innerhalb von zehn Wochen ab der Vorlage fest? Vor der Vorlage `offen`.
     * @key 10011302/p22b/abs2/satz3 -/
 def feststellungInFrist (vorgelegt festgestelltAm : Datum) : Wertung :=
   if Datum.lt festgestelltAm vorgelegt then .offen else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage vorgelegt 70) festgestelltAm

@@ -314,14 +314,18 @@ inductive Uebergabe where
   | foermlichUebergeben
   /-- Die Behörde entscheidet über Umfang der Übernahme und die künftige Erhaltung. -/
   | behoerdeEntscheidet
+  /-- Es gilt, was vereinbart ist; eine Entscheidung nach Abs 2 ist nicht vorgesehen. -/
+  | nachVereinbarung
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 2.
+/-- § 20 Abs 2: Was geschieht mit der wiederhergestellten Anlage? Die Behörde entscheidet erst, wenn keine Vereinbarung besteht und die Übernahme verweigert wird (VwGH 2012/03/0003).
     * @key 10011302/p20/abs2/satz1
     * @key 10011302/p20/abs2/satz2 -/
-def uebergabe (uebernahmeVerweigert : Bool) : Uebergabe := if uebernahmeVerweigert then .behoerdeEntscheidet else .foermlichUebergeben
+def uebergabe (andereVereinbarung uebernahmeVerweigert : Bool) : Uebergabe :=
+  if andereVereinbarung then .nachVereinbarung else if uebernahmeVerweigert then .behoerdeEntscheidet else .foermlichUebergeben
 
-example : uebergabe false = .foermlichUebergeben ∧ uebergabe true = .behoerdeEntscheidet := by decide
+example : uebergabe false false = .foermlichUebergeben ∧ uebergabe false true = .behoerdeEntscheidet ∧ uebergabe true true = .nachVereinbarung ∧
+    uebergabe true false = .nachVereinbarung := by decide
 
 /-! ## Einfriedungen und Schutzbauten (§ 20a) -/
 

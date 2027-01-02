@@ -195,7 +195,7 @@ structure Unternehmen where
   nurAnschlussbahnOhneEigenbetrieb : Bool
   /-- Abs 7: ausschließlich Anschlussbahnen mit Eigenbetrieb mittels sonstiger Verschubeinrichtungen. -/
   nurAnschlussbahnMitSonstigerVerschubeinrichtung : Bool
-  /-- Abs 9 Z 1: Inhaber einer einheitlichen Sicherheitsbescheinigung. -/
+  /-- Abs 9 Z 1: Inhaber einer einheitlichen Sicherheitsbescheinigung; eine bis 31. Oktober 2020 ausgestellte alte steht ihr bis zu ihrem Ablauf gleich (§ 243 Abs 4). -/
   einheitlicheSicherheitsbescheinigung : Bool
   /-- Abs 9 Z 2: Inhaber einer Sicherheitsgenehmigung. -/
   sicherheitsgenehmigung : Bool
@@ -264,12 +264,11 @@ example :
     betriebsleiter { normal with nurAnschlussbahnMitSonstigerVerschubeinrichtung := true } = .ohneGenehmigung := by
   decide
 
-/-- § 21 Abs 3: Wie viele Betriebsleiter muss mindestens bestellen, wer zum Bau und Betrieb und zu Verkehrsdiensten berechtigt ist? Für die getrennten Berechtigungen gilt je eine Person (Abs 1, 2); beide zusammen brauchen nicht zwei.
+/-- § 21 Abs 3: Wie viele Betriebsleiter muss ein Unternehmen mindestens bestellen, das zum Bau und Betrieb, zu Verkehrsdiensten oder zu beidem berechtigt ist? Eine Person genügt auch bei beiden Berechtigungen; ohne Bestellpflicht (`betriebsleiter`) keine.
     * @key 10011302/p21/abs3 -/
-def mindestzahlBetriebsleiter (bauUndBetrieb verkehrsdienste : Bool) : Nat := if bauUndBetrieb || verkehrsdienste then 1 else 0
+def mindestzahlBetriebsleiter (p : Betriebsleiterpflicht) : Nat := if p = .keine then 0 else 1
 
-example : mindestzahlBetriebsleiter true true = 1 ∧ mindestzahlBetriebsleiter true false = 1 ∧ mindestzahlBetriebsleiter false true = 1 ∧
-    mindestzahlBetriebsleiter false false = 0 := by decide
+example : mindestzahlBetriebsleiter .mitGenehmigung = 1 ∧ mindestzahlBetriebsleiter .ohneGenehmigung = 1 ∧ mindestzahlBetriebsleiter .keine = 0 := by decide
 
 /-- Was § 21 Abs 6 über die Genehmigung der Bestellung sagt. -/
 inductive BetriebsleiterGenehmigung where

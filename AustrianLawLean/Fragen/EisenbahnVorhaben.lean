@@ -39,11 +39,13 @@ theorem frage_zaun :
 
 open AustrianLawLean.EisbG.Einstellung in
 /-- **Frage:** In Österreich will das Eisenbahnunternehmen die Nebenbahn, mit der Sie pendeln, dauernd einstellen und hat erst seit zwei Monaten öffentlich nach Übernehmern gesucht. Darf die
-    Behörde das schon bewilligen? **Antwort:** Nein. Vorher muss eine öffentliche Suche von mindestens drei Monaten mit verbindlichen Angeboten erfolglos geblieben sein
+    Behörde das schon bewilligen? **Antwort:** Nein. Vorher muss eine öffentliche Suche von mindestens drei Monaten, bei der verbindliche Angebote eingeholt werden, erfolglos geblieben sein
     (§ 28 Abs 4 EisbG), und die Weiterführung muss wirtschaftlich nicht mehr zumutbar sein. Partei in diesem Verfahren ist nur das antragstellende Unternehmen, nicht Fahrgäste oder
     Interessenten (VwGH 2011/03/0190, 2012/03/0030). Wenden Sie sich an Gemeinde oder Land: Der Landeshauptmann ist anzuhören, wenn er nicht selbst zuständig ist. -/
 theorem frage_einstellung :
-    nachweisErbracht ⟨.ja, true, 2, true⟩ = .nein ∧ nachweisErbracht ⟨.ja, true, 3, true⟩ = .ja := by
+    bewilligungDauernd .vernetzteNebenbahn true .ja ⟨.ja, true, 2, true⟩ = .vorNachweisUnzulaessig ∧
+    bewilligungDauernd .vernetzteNebenbahn true .ja ⟨.ja, true, 3, true⟩ = .zuErteilen ∧
+    bewilligungDauernd .vernetzteNebenbahn true .nein ⟨.ja, true, 3, true⟩ = .keineErteilungspflicht := by
   decide
 
 /-! ## Nach der Stilllegung -/

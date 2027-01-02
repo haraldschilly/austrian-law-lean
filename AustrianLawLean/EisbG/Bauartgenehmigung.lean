@@ -100,7 +100,7 @@ theorem eisbg_bauartgenehmigung_ausnahmen :
 
 /-- Welches Fahrzeug nach § 32a und § 32b. -/
 inductive Fahrzeugklasse where
-  /-- Neu oder verändert, nicht unter § 32b Abs 2 und 3. -/
+  /-- Neu oder verändert, nicht unter § 32b Abs 2 bis 4. -/
   | regelfall
   /-- Nostalgieschienenfahrzeug (§ 32b Abs 2). -/
   | nostalgie
@@ -121,7 +121,7 @@ inductive Beilage where
   | vorkehrungen
   deriving DecidableEq, Repr
 
-/-- § 32a Abs 1, 3, 4, 5 und 5a: Was ist beizugeben? `standBeimAntragErfuellt`: Das Fahrzeug entspricht dem Stand der Technik beim Antrag.
+/-- § 32a Abs 1, 3, 4, 5 und 5a: Was ist beizugeben? `standBeimAntragErfuellt`: Das Fahrzeug entspricht dem Stand der Technik beim Antrag. Von den Gutachten des Abs 3 nimmt der Wortlaut nur die Fahrzeuge des § 32b Abs 2 und 3 aus, nicht die des Abs 4 (andere Bahn).
     * @key 10011302/p32a/abs1
     * @key 10011302/p32a/abs3
     * @key 10011302/p32a/abs4
@@ -132,13 +132,15 @@ def beilagen (k : Fahrzeugklasse) (standBeimAntragErfuellt : Bool) : List Beilag
   [.bauentwurfDreifach] ++
   match k with
   | .regelfall => [.gutachtenStandBeimAntrag]
-  | .nostalgie | .andereBahn => if standBeimAntragErfuellt then [] else [.vorkehrungen]
+  | .nostalgie => if standBeimAntragErfuellt then [] else [.vorkehrungen]
+  | .andereBahn => [.gutachtenStandBeimAntrag] ++ (if standBeimAntragErfuellt then [] else [.vorkehrungen])
   | .gebrauchtAuslaendisch => [.gutachtenStandBeiErstzulassung, .vorkehrungen]
 
 example : beilagen .regelfall false = [.bauentwurfDreifach, .gutachtenStandBeimAntrag] ∧ beilagen .nostalgie true = [.bauentwurfDreifach] ∧
     beilagen .nostalgie false = [.bauentwurfDreifach, .vorkehrungen] ∧
     beilagen .gebrauchtAuslaendisch true = [.bauentwurfDreifach, .gutachtenStandBeiErstzulassung, .vorkehrungen] ∧
-    beilagen .andereBahn false = [.bauentwurfDreifach, .vorkehrungen] := by decide
+    beilagen .andereBahn false = [.bauentwurfDreifach, .gutachtenStandBeimAntrag, .vorkehrungen] ∧
+    beilagen .andereBahn true = [.bauentwurfDreifach, .gutachtenStandBeimAntrag] := by decide
 
 /-- § 32a Abs 6: Darf die Person das Fahrzeuggutachten erstatten? Der Kreis des § 31a Abs 2 samt der Unbefangenheit, dazu Personen aus EU, EWR und Schweiz, die dort für Zulassungsgutachten bestellbar sind (Z 6).
     * @key 10011302/p32a/abs6/satz1
@@ -191,7 +193,7 @@ theorem eisbg_nostalgie_mit_vorkehrungen :
 
 /-! ## Inbetriebnahme, Befristung, Erprobung (§§ 32c bis 32e) -/
 
-/-- § 32c Abs 2: Berechtigt die Bauartgenehmigung schon vor der Betriebsbewilligung zur Inbetriebnahme? Nur außerhalb von Beförderungen im allgemeinen Personen-, Reisegepäck- oder Güterverkehr. `nein` heißt: dieser Absatz berechtigt nicht.
+/-- § 32c Abs 2: Berechtigt die Bauartgenehmigung schon vor der Betriebsbewilligung zur Inbetriebnahme? Nur außerhalb von Beförderungen im allgemeinen Personen-, Reisegepäck- oder Güterverkehr. `false` heißt: dieser Absatz berechtigt nicht.
     * @key 10011302/p32c/abs2 -/
 def inbetriebnahmeVorBetriebsbewilligung (bauartgenehmigt imAllgemeinenBefoerderungsverkehr : Bool) : Bool :=
   bauartgenehmigt && !imAllgemeinenBefoerderungsverkehr
