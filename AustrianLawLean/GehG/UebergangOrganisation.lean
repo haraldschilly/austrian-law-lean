@@ -1,4 +1,5 @@
 import AustrianLawLean.GehG.Verwendungsaenderung
+import AustrianLawLean.GehG.ExekutivAenderung
 
 /-!
 # Bundesbeamte: Übergang bei Organisationsänderungen, Behördenreform im BMI und Bildungsdirektionen (§§ 113e, 113h, 113j GehG 1956)
@@ -32,7 +33,7 @@ Nicht abgefragt.
 ## Annahmen
 
 * Beträge in Cent je Monat; die Funktionszulagen und Nebengebührensummen sind Eingaben.
-* Die Ergänzungszulage nach §§ 77 (Exekutivdienst) und 94 (Militär) ist nicht mitgerechnet: nur der Allgemeine Verwaltungsdienst nach § 36.
+* Die Ergänzungszulage nach dem Fortbezug ist für den Allgemeinen Verwaltungsdienst (§ 36) und den Exekutivdienst (§ 77, `GehG.ExekutivAenderung.ergaenzungszulage77`) gerechnet, für den Militärischen Dienst (§ 94) nicht.
 
 ## Nicht modelliert
 
@@ -43,7 +44,7 @@ Nicht abgefragt.
 
 ## Mutationsprüfung
 
-Geprüft am 2. Jänner 2027 mit `tools/mutiere.py`. Überlebende sind gleichwertig (verschobener Grenztag in `letzterTag`, an dem beide Zweige denselben Tag ergeben) oder ändern nur unbenutzte Werte des Musters `keinEreignis`.
+Geprüft am 2. Jänner 2027 mit `tools/mutiere.py`. Überlebende sind gleichwertig (verschobener Grenztag in `letzterTag`, an dem beide Zweige denselben Tag ergeben) ändern nur unbenutzte Werte des Musters `keinEreignis` oder vertauschen in `ergaenzungNachFortbezug` gleichwirkende Ausschlussgründe des § 77.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -176,9 +177,14 @@ theorem gehg_uebergang_bildungsdirektion_beendet :
 
 /-! ## Ergänzungszulage nach dem Fortbezug (§ 113e Abs 4, § 113j Abs 1 Z 2) -/
 
+/-- Welche Ergänzungszulage nach dem Fortbezug in Frage kommt (§ 113e Abs 4 nennt §§ 36, 77 und 94). -/
+inductive Dienst where
+  | allgemeineVerwaltung | exekutivdienst | andere
+  deriving DecidableEq, Repr
+
 /-- Lage nach dem Ende des Fortbezugs. -/
 structure NachFortbezug where
-  allgemeinerVerwaltungsdienst : Bool
+  dienst : Dienst
   /-- § 113e Abs 4 Z 3 lit a: beendet nach Abs 2 Z 1. -/
   beendetDurchEinstufung : Bool
   /-- § 113e Abs 4 Z 3 lit b: beendet nach Abs 2 Z 3 in einer Weise, die auch die Ergänzungszulage beendet hätte. -/
@@ -189,22 +195,25 @@ structure NachFortbezug where
   monateSeitAbberufung : Nat
   deriving DecidableEq, Repr
 
-def musterNachFortbezug : NachFortbezug := ⟨true, false, .nein, musterAusschluss, false, 0, 24⟩
+def musterNachFortbezug : NachFortbezug := ⟨.allgemeineVerwaltung, false, .nein, musterAusschluss, false, 0, 24⟩
 
 /-- § 113e Abs 4 und § 113j Abs 1 Z 2: Die Ergänzungszulage ab dem Ende des Fortbezugs (§ 36 mit den Maßgaben: Beginn am Ende des Fortbezugs, Vergleich mit der
-    bisherigen Funktion; `GehG.Verwendungsaenderung.ergaenzungszulage36`); bei Bildungsdirektionen 100 % statt 90, 75 und 50 %, und nur bis 31. Dezember 2026.
-    `basisBisher`: die Zulage der Funktion, von der abberufen wurde. `none`: nicht Allgemeiner Verwaltungsdienst, offen nach Z 3 lit b oder wegen § 36 Abs 5.
+    bisherigen Funktion; `GehG.Verwendungsaenderung.ergaenzungszulage36`, im Exekutivdienst § 77, `GehG.ExekutivAenderung.ergaenzungszulage77`); bei Bildungsdirektionen 100 % statt 90, 75 und 50 %, und nur bis 31. Dezember 2026.
+    `basisBisher`: die Zulage der Funktion, von der abberufen wurde. `none`: anderer Dienst (etwa Militär, § 94), offen nach Z 3 lit b oder wegen § 36 Abs 5 bzw. § 77 Abs 2.
     @key 10008163/p113e/abs4/satz1 @key 10008163/p113e/abs4/satz2 @key 10008163/p113e/abs4/z1 @key 10008163/p113e/abs4/z2 @key 10008163/p113e/abs4/z3/satz1
     @key 10008163/p113e/abs4/z3/lita @key 10008163/p113e/abs4/z3/litb @key 10008163/p113j/abs1/z2 -/
 def ergaenzungNachFortbezug (n : NachFortbezug) (bildungsdirektion : Bool) (tag : Datum) (basisBisher neu : Nat) : Option Nat :=
   if bildungsdirektion && Datum.lt ⟨2026, 12, 31⟩ tag then some 0
-  else if !n.allgemeinerVerwaltungsdienst then none
+  else if n.dienst = .andere then none
   else if n.beendetDurchEinstufung then some 0
   else if n.beendetWieErgaenzung = .ja then some 0
   else if n.beendetWieErgaenzung = .offen then none
   else if 36 ≤ n.monateSeitAbberufung && n.monateSeitFortbezugsende < 36 then none
   else
-    let z := ergaenzungszulage36 true .nein n.ausschluss n.erloschen n.monateSeitFortbezugsende basisBisher neu
+    let z := if n.dienst = .exekutivdienst then
+        GehG.ExekutivAenderung.ergaenzungszulage77 true .nein n.ausschluss.ueberstellt n.ausschluss.neuerHoeher n.ausschluss.fruehererHoeherMitErgaenzung n.erloschen
+          n.monateSeitFortbezugsende basisBisher neu
+      else ergaenzungszulage36 true .nein n.ausschluss n.erloschen n.monateSeitFortbezugsende basisBisher neu
     if bildungsdirektion then z.map (fun w => if w = 0 then 0 else basisBisher - neu) else z
 
 example : ergaenzungNachFortbezug musterNachFortbezug false ⟨2026, 1, 1⟩ 100000 20000 = some 72000 ∧
@@ -214,7 +223,10 @@ example : ergaenzungNachFortbezug musterNachFortbezug false ⟨2026, 1, 1⟩ 100
     ergaenzungNachFortbezug { musterNachFortbezug with beendetDurchEinstufung := true } false ⟨2026, 1, 1⟩ 100000 20000 = some 0 ∧
     ergaenzungNachFortbezug { musterNachFortbezug with beendetWieErgaenzung := .ja } false ⟨2026, 1, 1⟩ 100000 20000 = some 0 ∧
     ergaenzungNachFortbezug { musterNachFortbezug with beendetWieErgaenzung := .offen } false ⟨2026, 1, 1⟩ 100000 20000 = none ∧
-    ergaenzungNachFortbezug { musterNachFortbezug with allgemeinerVerwaltungsdienst := false } false ⟨2026, 1, 1⟩ 100000 20000 = none ∧
+    ergaenzungNachFortbezug { musterNachFortbezug with dienst := .andere } false ⟨2026, 1, 1⟩ 100000 20000 = none ∧
+    ergaenzungNachFortbezug { musterNachFortbezug with dienst := .exekutivdienst } false ⟨2026, 1, 1⟩ 100000 20000 = some 72000 ∧
+    ergaenzungNachFortbezug { musterNachFortbezug with dienst := .exekutivdienst, ausschluss := { musterAusschluss with ohneDreiJahre := true } } false ⟨2026, 1, 1⟩ 100000 20000 = some 72000 ∧
+    ergaenzungNachFortbezug { musterNachFortbezug with ausschluss := { musterAusschluss with ohneDreiJahre := true } } false ⟨2026, 1, 1⟩ 100000 20000 = some 0 ∧
     ergaenzungNachFortbezug { musterNachFortbezug with monateSeitAbberufung := 36 } false ⟨2026, 1, 1⟩ 100000 20000 = none ∧
     ergaenzungNachFortbezug { musterNachFortbezug with monateSeitAbberufung := 36, monateSeitFortbezugsende := 36 } false ⟨2026, 1, 1⟩ 100000 20000 = some 0 ∧
     ergaenzungNachFortbezug { musterNachFortbezug with ausschluss := { musterAusschluss with ueberstellt := true } } true ⟨2026, 1, 1⟩ 100000 20000 = some 0 := by decide +kernel

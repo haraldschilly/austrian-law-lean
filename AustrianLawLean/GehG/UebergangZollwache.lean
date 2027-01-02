@@ -1,4 +1,5 @@
 import AustrianLawLean.GehG.Bezuege
+import AustrianLawLean.GehG.ExekutivVerguetungen
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -31,7 +32,7 @@ Nicht abgefragt.
 ## Nicht modelliert
 
 * § 113g Abs 4 (§ 15 Abs 4, 5 und § 15a Abs 2 auf den Differenzausgleich).
-* § 113g Abs 7 außer dem Ende der anrechenbaren Exekutivzeit: § 83a selbst.
+* Die Zählung der Monate im Exekutivdienst bis zum Ende nach § 113g Abs 7 (Eingabe).
 
 @nicht-modelliert 10008163/p113g/abs4/satz1: Einleitung der beiden Verweise des Abs 4
 @nicht-modelliert 10008163/p113g/abs4/z1: Anwendung von § 15 Abs 4 und 5 auf den Differenzausgleich
@@ -39,7 +40,7 @@ Nicht abgefragt.
 
 ## Mutationsprüfung
 
-Geprüft am 2. Jänner 2027 mit `tools/mutiere.py`. Alle gültigen Mutanten getötet.
+Geprüft am 2. Jänner 2027 mit `tools/mutiere.py`. Der eine Überlebende vertauscht in `kuerzungWeiter83a` zwei Bedingungen, die beide vorliegen müssen (gleichwertig).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -107,5 +108,15 @@ def exekutivzeitEndet (ruhestandWegenDienstunfaehigkeit : Bool) (ueberstellung :
   if ruhestandWegenDienstunfaehigkeit then some (Datum.vortag ueberstellung) else none
 
 example : exekutivzeitEndet true ⟨2004, 5, 1⟩ = some ⟨2004, 4, 30⟩ ∧ exekutivzeitEndet false ⟨2004, 5, 1⟩ = none := by decide +kernel
+
+/-- § 113g Abs 7: § 83a ist weiter anzuwenden: die Kürzung bei Versetzung in den Ruhestand wegen dauernder Dienstunfähigkeit (`GehG.ExekutivVerguetungen.kuerzung`), mit den
+    Monaten im Exekutivdienst, die spätestens am Tag vor der Überstellung enden (`exekutivzeitEndet`). `none`: nicht nach Abs 1 überstellt, kein solcher Ruhestand oder weniger
+    als 15 Jahre. @key 10008163/p113g/abs7 -/
+def kuerzungWeiter83a (ueberstelltNachAbs1 wegenDienstunfaehigkeit entfaellt : Bool) (dienstmonateBisVortag : Nat) (geburt wirksamkeit : Datum) : Option Nat :=
+  GehG.ExekutivVerguetungen.kuerzung ueberstelltNachAbs1 wegenDienstunfaehigkeit entfaellt dienstmonateBisVortag geburt wirksamkeit
+
+example : kuerzungWeiter83a true true false 180 ⟨1975, 7, 15⟩ ⟨2027, 1, 1⟩ = some 70560 ∧ kuerzungWeiter83a false true false 180 ⟨1975, 7, 15⟩ ⟨2027, 1, 1⟩ = none ∧
+    kuerzungWeiter83a true false false 180 ⟨1975, 7, 15⟩ ⟨2027, 1, 1⟩ = none ∧ kuerzungWeiter83a true true true 180 ⟨1975, 7, 15⟩ ⟨2027, 1, 1⟩ = some 0 ∧
+    kuerzungWeiter83a true true false 179 ⟨1975, 7, 15⟩ ⟨2027, 1, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.GehG.UebergangZollwache
