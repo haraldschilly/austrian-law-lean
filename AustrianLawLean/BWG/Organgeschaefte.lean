@@ -51,7 +51,7 @@ Justiz, Rechtssätze): keine.
   zustehen, war dort nicht zu beurteilen.
 * **OGH 6 Ob 135/12i** (27. Februar 2013): Zu einem Zustimmungsvorbehalt in einer Stiftungsurkunde: Wäre § 28 BWG sein Vorbild,
   hätte man den Wortlaut leicht übernehmen können; § 28 BWG betrifft nur Kreditinstitute.
-* **OGH 9 ObA 43/15m** (24. Juni 2015): erwähnt „Eigengeschäfte iSd § 28 BWG“ im Sachverhalt.
+* **OGH 9 ObA 43/15m** (24. Juni 2015): erwähnt »Eigengeschäfte iSd § 28 BWG« im Sachverhalt.
 
 Zur Wirksamkeit eines Organgeschäfts ohne Beschluss nichts gefunden.
 
@@ -153,6 +153,7 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1: In welche Gruppe fällt die Person?
+    * @key p28/abs1/satz1
     * @key p28/abs1/z1
     * @key p28/abs1/z2
     * @key p28/abs1/z3
@@ -197,6 +198,7 @@ def istKredit : Geschaeft → Bool
 
 /-- § 28 Abs 2: Ist das Geschäft ausgenommen? `jahresbezug`: der maßgebliche Jahresbezug (`none`: unbekannt). `ja` und `nein`
     sind die Antwort der jeweiligen Ziffer; ohne Bezug `offen`, soweit es auf ihn ankommt.
+    * @key p28/abs2/satz1
     * @key p28/abs2/z1
     * @key p28/abs2/z2
     * @key p28/abs2/z3
@@ -254,7 +256,7 @@ def genuegtParagraph28 (investment : Bool) (u : Umfang) (genossenschaft : Bool) 
 
 /-- § 28 Abs 3: Braucht das Geschäft mit dem Unternehmen die Zustimmung des Aufsichtsrats? `verflochten`: ein Geschäftsleiter,
     wirtschaftlicher Eigentümer, Organmitglied oder deren Angehöriger ist dort Geschäftsleiter, wirtschaftlicher Eigentümer oder
-    Organmitglied. * @key p28/abs3/satz1 * @key p28/abs3/satz2 -/
+    Organmitglied. * @key p28/abs3 -/
 def unternehmenZustimmungNoetig (investment : Bool) (u : Umfang) (verflochten : Bool) (geschaeft : Geschaeft)
     (jahresbezug : Option Nat) : Wertung :=
   unter investment u .organgeschaeft (if verflochten then (ausgenommen jahresbezug geschaeft).nicht else .nein)

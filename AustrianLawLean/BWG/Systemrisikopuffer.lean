@@ -136,6 +136,7 @@ Für bedeutende Institute kann die Europäische Zentralbank zuständig sein (§ 
 
 ## Nicht modelliert
 
+* @nicht-modelliert p23e/abs8/satz2, p23e/abs8/satz3: Ob die FMA der Stellungnahme der Kommission folgt und die Begründung, wenn nicht.
 * @nicht-modelliert p23/abs1, p23/abs2, p23/abs3: Unterrichtung zwischen FMA, Europäischer Zentralbank und Finanzmarktstabilitätsgremium.
 * @nicht-modelliert p23e/abs1/satz2, p23e/abs1/satz3: Hinweis, Empfehlung und Begründungspflicht gegenüber dem Gremium.
 * @nicht-modelliert p23e/abs2: Behördenzuständigkeit.

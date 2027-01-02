@@ -203,6 +203,7 @@ ersetzt eine von der Kommission genehmigte Quote die 3 vH.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p22/abs1/satz3: Anmerkung im Gesamttext zur Aufhebung des Abs 2.
 * @nicht-modelliert p23a/abs1/satz2: Hinweis und Empfehlung des Finanzmarktstabilitätsgremiums.
 * @nicht-modelliert p23a/abs1/satz3: Begründungspflicht der FMA gegenüber dem Gremium.
 * @nicht-modelliert p23a/abs2: Behördenzuständigkeit.

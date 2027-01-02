@@ -126,7 +126,7 @@ bedeutende Institute kann die Europäische Zentralbank zuständig sein (§ 77d B
 * @nicht-modelliert p24a/abs1/satz2: wie § 24 Abs 1 Satz 2, Ermessen der FMA.
 * @nicht-modelliert p24a/abs2/z1, p24a/abs2/z2, p24a/abs2/z3, p24a/abs2/z4: Inhalt des Plans.
 * @nicht-modelliert p24a/abs3: Genehmigung des Plans nach Einschätzung der FMA.
-* @nicht-modelliert p24a/abs4/z1, p24a/abs4/z2, p24a/abs4/s1: Auflagen der FMA bei nicht genehmigtem Plan.
+* @nicht-modelliert p24a/abs4/satz1, p24a/abs4/z1, p24a/abs4/z2, p24a/abs4/s1: Auflagen der FMA bei nicht genehmigtem Plan.
 * @nicht-modelliert p24c/abs4: Inhalt der Anzeige.
 * @nicht-modelliert p24c/abs5: organisatorische Vorkehrungen.
 

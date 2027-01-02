@@ -65,9 +65,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 2. Jänner 2027 (Rechtssätze mit Norm-Index): Justiz „BWG §…“, VwGH „BWG 1993 §…“ und „BWG §…“, VfGH „BWG §…“. §§ 26 bis 26b: keine Treffer. § 27: Justiz 3, VwGH 31; die VwGH-Rechtssätze betreffen die frühere Großveranlagungsregel
 des § 27, ebenso OGH RS0098335 (6 Ob 287/00z). Zur geltenden Fassung des § 27 Satz 2:
 
-* **OLG Wien 28 R 29/14m** (RW0000769, 9. April 2014): „Die Eintragung einer Satzungsänderung, womit die Haftung von
+* **OLG Wien 28 R 29/14m** (RW0000769, 9. April 2014): »Die Eintragung einer Satzungsänderung, womit die Haftung von
   Genossenschaftern auf die ab dem 1. Jänner 2014 gezeichneten Geschätsanteile beschränkt wurde, setzt zwar kein Gutachten eines
-  Revisors iSd § 27 zweiter Satz BWG IdF BGBI I 2013/184, wohl aber ein Aufgebotsverfahren nach § 33a GenG voraus.“ (Schreibung
+  Revisors iSd § 27 zweiter Satz BWG IdF BGBI I 2013/184, wohl aber ein Aufgebotsverfahren nach § 33a GenG voraus.« (Schreibung
   wie im Rechtssatz.)
 
 ## Spannungen
@@ -78,8 +78,7 @@ Keine.
 
 Keine.
 
-**Annahmen:** Beträge in Cent. Das Vielfache, die Börsenkurse und die Bewertung „angespannte Lage“ oder „unangemessene
-Verwässerung“ sind Eingaben. Bei der Zuzahlung ist eine negative Kursdifferenz als 0 gerechnet. „Innerhalb von sechs Monaten vor der
+**Annahmen:** Beträge in Cent. Das Vielfache, die Börsenkurse und ob die Lage angespannt oder die Verwässerung unangemessen ist, sind Eingaben. Bei der Zuzahlung ist eine negative Kursdifferenz als 0 gerechnet. „Innerhalb von sechs Monaten vor der
 Bekanntmachung“ zählt den Tag sechs Monate davor mit und den Tag der Bekanntmachung nicht.
 
 ## Nicht modelliert

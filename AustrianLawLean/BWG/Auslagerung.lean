@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 # Auslagerung wesentlicher bankbetrieblicher Aufgaben (§ 25 BWG samt Anlage)
 
 Fassung: RIS, Bankwesengesetz (BWG), Gesetzesnummer `10004827`, geltende Fassung am 2. Jänner 2027, CC BY 4.0.
-§ 25 (`NOR40234574`), Anlage zu § 25 (`NOR40198753`).
+§ 25 (`NOR40198751`), Anl. 5 (`NOR40198753`).
 
 Zitate:
 * **§ 25 BWG:**

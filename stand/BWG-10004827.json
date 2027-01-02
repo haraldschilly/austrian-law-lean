@@ -703,33 +703,6 @@
       "kurz": "BWG",
       "gesetzesnummer": "10004827",
       "art": "§",
-      "nummer": "25",
-      "dokumentnummer": "NOR40234574",
-      "hash": "sha256:149a936d570c87da507a6805a88a421b9dc1373ec82841d5641eaa445912db99",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-02",
-      "dateien": [
-        "AustrianLawLean/BWG/Auslagerung.lean",
-        "AustrianLawLean/BWG/Ausschuettung.lean"
-      ]
-    },
-    {
-      "kurz": "BWG",
-      "gesetzesnummer": "10004827",
-      "art": "§",
-      "nummer": "25",
-      "dokumentnummer": "NOR40198753",
-      "hash": "sha256:149a936d570c87da507a6805a88a421b9dc1373ec82841d5641eaa445912db99",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2027-01-02",
-      "dateien": [
-        "AustrianLawLean/BWG/Auslagerung.lean"
-      ]
-    },
-    {
-      "kurz": "BWG",
-      "gesetzesnummer": "10004827",
-      "art": "§",
       "nummer": "24a",
       "dokumentnummer": "NOR40281357",
       "hash": "sha256:5c30b478a979c64301a78675664119df3c8695237cd5f675f244c4a5bdaae1fa",
@@ -1064,6 +1037,42 @@
       "dateien": [
         "AustrianLawLean/BWG/Systemrisikopuffer.lean"
       ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40198751",
+      "hash": "sha256:149a936d570c87da507a6805a88a421b9dc1373ec82841d5641eaa445912db99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Auslagerung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "Anl.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40198753",
+      "dateien": [
+        "AustrianLawLean/BWG/Auslagerung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40234574",
+      "hash": "sha256:b83109b2aabf1e76e146676160719dbea678333b70496d9b10d96dfa946e1d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/BWG/Ausschuettung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1105,6 +1114,30 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BWG/Bankgeheimnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Kapitalinstrumente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG 1993 §27a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BWG/Liquiditaetsverbund.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Organgeschaefte.lean"
       ]
     }
   ]
