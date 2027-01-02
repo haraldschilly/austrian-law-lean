@@ -38,6 +38,7 @@ Nicht übernommen: VwGH 2008/03/0046 X03 (Zuständigkeit für Anschlussbahnen), 
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011302/p28/abs4/satz3: Anhörung des Landeshauptmanns, wenn er nicht selbst zuständig ist; eine Verfahrenspflicht ohne eigene Rechnung.
 * @nicht-modelliert 10011302/p28/abs4/satz4: Anmerkung im RIS, dass Abs 5 aufgehoben ist.
 * @nicht-modelliert 10011302/p30/abs1/satz2: Erstreckung der Überwachung auf die Bahnhofsvorplätze, außer wenn sonst zuständige Organe zur Stelle sind; eine Aufgabenbeschreibung ohne eigene Rechtsfolge.
 * @nicht-modelliert 10011302/p30/abs1/satz3: Erstreckung der Überwachung auf Bedienstete von Zugangsunternehmen, soweit für Sicherheit und Ordnung erforderlich; Aufgabenbeschreibung.
@@ -139,12 +140,6 @@ def nachweisErbracht (s : Interessentensuche) : Wertung :=
 theorem eisbg_dauernd_nur_nach_drei_monaten_suche :
     nachweisErbracht ⟨.ja, true, 3, true⟩ = .ja ∧ nachweisErbracht ⟨.ja, true, 2, true⟩ = .nein ∧ nachweisErbracht ⟨.ja, false, 6, true⟩ = .nein ∧
     nachweisErbracht ⟨.ja, true, 6, false⟩ = .nein ∧ nachweisErbracht ⟨.nein, true, 3, true⟩ = .nein ∧ nachweisErbracht ⟨.offen, true, 3, true⟩ = .offen := by decide
-
-/-- § 28 Abs 4 Satz 3: Vor der Erteilung ist der Landeshauptmann anzuhören, wenn er nicht selbst zuständig ist.
-    * @key 10011302/p28/abs4/satz3 -/
-def landeshauptmannAnzuhoeren (landeshauptmannSelbstZustaendig : Bool) : Bool := !landeshauptmannSelbstZustaendig
-
-example : landeshauptmannAnzuhoeren false = true ∧ landeshauptmannAnzuhoeren true = false := by decide
 
 /-- Was mit der Konzession bei der Bewilligung geschieht. -/
 inductive Konzessionsfolge where
