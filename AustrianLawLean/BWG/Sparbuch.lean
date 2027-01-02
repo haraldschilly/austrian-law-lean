@@ -86,11 +86,11 @@ Abgefragt am 2. Jänner 2027 (Rechtssätze, erste 100 Treffer): Justiz „BWG §
 * **Losungswort vergessen (`bwg_sparbuch_ohne_losungswort`):** Bei einem kleinen Sparbuch ohne Namen ist das Losungswort nicht das letzte Wort: Wer sich ausweist und sein Verfügungsrecht anders nachweist, bekommt ausbezahlt; Erben und Zwangsvollstreckung brauchen es nicht (§ 31 Abs 3 Satz 3 und 5). Das Modell hatte diese Wege früher als nicht berechtigt gerechnet.
 * **Losungswort nur bei kleinen, nicht namentlichen Sparbüchern (`losungswort_nur_unter_15000_oder_zinsen`):** Gegen Nennung des Losungswortes wird nur ausbezahlt, wenn das Sparbuch nicht auf den Namen des identifizierten Kunden lautet und das Guthaben unter 15 000 Euro liegt (Z 1) oder die Schwelle seit der letzten Vorlage nur durch Zinsgutschriften erreicht wurde (Z 3). Ab 15 000 Euro (ohne Zinsfall) nur an den identifizierten Kunden.
 * **Hemmung geht vor (`hemmung_geht_vor`):** Eine Verlustmeldung, ein behördliches Verbot oder eine behördliche Sperre hemmt die Auszahlung; nach einer Verlustmeldung ist vier Wochen keine Auszahlung zulässig (`verlustmeldung_vier_wochen`).
-* **Zinsen: Monat 30, Jahr 360 (`zinsen_beispiel`, `innerhalb_14_tage_keine_zinsen`):** Auf 10 000 Euro zu 2 vH Jahreszins sind für 90 Tage 50 Euro Zinsen; was innerhalb von 14 Tagen wieder abgehoben wird, wird nicht verzinst.
-* **Ausgewiesen:** `ohne_urkunde_keine_auszahlung` und `hemmung_geht_vor` entfalten die Reihenfolge der Prüfung in `auszahlungMit`; `zinsen_beispiel` und `vorschusszinsen_beispiel` sind Rechenbeispiele.
+* **Zinsen: Monat 30, Jahr 360 (`bwg_zinsen_beispiel`, `innerhalb_14_tage_keine_zinsen`):** Auf 10 000 Euro zu 2 vH Jahreszins sind für 90 Tage 50 Euro Zinsen; was innerhalb von 14 Tagen wieder abgehoben wird, wird nicht verzinst.
+* **Ausgewiesen:** `ohne_urkunde_keine_auszahlung` und `hemmung_geht_vor` entfalten die Reihenfolge der Prüfung in `auszahlungMit`; `bwg_zinsen_beispiel` und `vorschusszinsen_beispiel` sind Rechenbeispiele.
 * **Vorschusszinsen (`vorschusszinsen_le_habenzinsen`, `vorschusszinsen_beispiel`):** 1 vT je vollem Monat der nicht eingehaltenen Bindung, nie mehr als die Habenzinsen.
 
-**Annahmen:** Beträge in Cent, Zinssätze in Basispunkten (1 vH gleich 100). Die Zinsen werden auf ganze Cent abgerundet (Lesart). Die Tage der Zinsrechnung zählt der Aufrufer nach der 30/360-Regel (`tage30360`: Tag 31 gilt wie 30, keine Sonderregel für das Februarende; Lesart). „Innerhalb von 14 Tagen nach Einzahlung“ schließt den vierzehnten Tag ein. Die Vier-Wochen-Sperre zählt 28 Tage vom Tag der Meldung (Lesart). „Volle Monate“ sind Monate vom Auszahlungstag bis höchstens zur Fälligkeit, am Monatsende mit dem letzten Tag (Lesart). Bei der Verjährung wird die allgemeine Frist von 30 Jahren (§ 1478 ABGB) angenommen; fällt ihr letzter Tag auf ein Wochenende, bleiben beide Lesarten offen. Ohne Losungswort wird wie mit ihm nur an den identifizierten Vorleger ausbezahlt (§ 32 Abs 4 Z 1 in Verbindung mit § 31 Abs 3; Lesart).
+**Annahmen:** Die COVID-Fristenunterbrechung 2020 ist nicht eingerechnet. Beträge in Cent, Zinssätze in Basispunkten (1 vH gleich 100). Die Zinsen werden auf ganze Cent abgerundet (Lesart). Die Tage der Zinsrechnung zählt der Aufrufer nach der 30/360-Regel (`tage30360`: Tag 31 gilt wie 30, keine Sonderregel für das Februarende; Lesart). „Innerhalb von 14 Tagen nach Einzahlung“ schließt den vierzehnten Tag ein. Die Vier-Wochen-Sperre zählt 28 Tage vom Tag der Meldung (Lesart). „Volle Monate“ sind Monate vom Auszahlungstag bis höchstens zur Fälligkeit, am Monatsende mit dem letzten Tag (Lesart). Bei der Verjährung wird die allgemeine Frist von 30 Jahren (§ 1478 ABGB) angenommen; fällt ihr letzter Tag auf ein Wochenende, bleiben beide Lesarten offen. Ohne Losungswort wird wie mit ihm nur an den identifizierten Vorleger ausbezahlt (§ 32 Abs 4 Z 1 in Verbindung mit § 31 Abs 3; Lesart).
 
 ## Nicht modelliert
 
@@ -325,7 +325,7 @@ theorem beispiel_meldung_und_auszahlung :
 /-! ## Sätze zu den Zinsen -/
 
 /-- Zinsen: 10 000 Euro zu 2 vH für 90 Tage (drei Monate zu je 30 Tagen) bringen 50 Euro. Vom 1. Jänner bis zum 1. April 2027: 90 Tage nach der 30/360-Regel. -/
-theorem zinsen_beispiel :
+theorem bwg_zinsen_beispiel :
     tage30360 ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = 90 ∧
     zinsenCent 1000000 200 90 = 5000 ∧
     zinsenCent 1000000 200 (tage30360 ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩) = 5000 := by

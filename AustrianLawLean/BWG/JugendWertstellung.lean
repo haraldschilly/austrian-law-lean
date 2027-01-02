@@ -77,7 +77,7 @@ open AustrianLawLean.BWG.Ausnahmen (Umfang)
 open AustrianLawLean.BWG.SorgfaltGeltung
 
 /-- Jugendlich ist, wer das 18. Lebensjahr noch nicht beendet hat.
-    * @key p36/satz1 -/
+    * @key p36/t1/satz1 -/
 def jugendlich (geburt tag : Datum) : Bool := Datum.lt tag (Datum.plusJahre geburt 18)
 
 /-- Was § 36 sagt. Das Fehlen eines Verbots heißt nicht, dass die Ausgabe oder Abhebung sonst erlaubt ist. -/

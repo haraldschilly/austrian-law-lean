@@ -121,6 +121,10 @@ Keine.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10004827/p33/abs1/satz2, 10004827/p33/abs2/satz1: Fortsetzung der Kenntnispflicht und der Verordnungsermächtigung der FMA.
+* @nicht-modelliert 10004827/p33/abs6/z1, 10004827/p33/abs6/z2/satz1, 10004827/p33/abs6/z2/lita, 10004827/p33/abs6/z2/litb, 10004827/p33/abs6/z2/litc, 10004827/p33/abs6/z2/litd, 10004827/p33/abs6/z2/lite, 10004827/p33/abs6/z2/litf, 10004827/p33/abs6/z2/litg, 10004827/p33/abs6/z2/lith: Beispiele möglicher Maßnahmen bei Zahlungsrückstand („können … umfassen“).
+* @nicht-modelliert 10004827/p33a/abs1/satz1, 10004827/p33a/abs1/z7/satz4, 10004827/p33a/abs1/z7/lita, 10004827/p33a/abs1/z7/litb/satz1, 10004827/p33a/abs1/z7/litb/litaa, 10004827/p33a/abs1/z7/litb/litbb, 10004827/p33a/abs1/z7/litb/litcc, 10004827/p33a/abs1/z7/litb/litdd, 10004827/p33a/abs1/z7/litb/litee, 10004827/p33a/abs1/z7/litb/litff, 10004827/p33a/abs1/z7/litb/litgg, 10004827/p33a/abs1/z7/litb/lithh, 10004827/p33a/abs2/satz1: Einleitungssätze und Beispiele möglicher Maßnahmen.
+* @nicht-modelliert 10004827/p35/abs1/z1/s1: Text zu den aufgehobenen Buchstaben.
 * @nicht-modelliert p33/abs1/satz1, p33/abs1/z1, p33/abs1/z2, p33/abs1/z3, p33/abs1/z4, p33/abs1/z5, p33/abs1/z6, p33/abs1/z7, p33/abs1/z8, p33/abs1/z9, p33a/abs1/z1, p33a/abs1/z2, p33a/abs1/z3, p33a/abs1/z4/satz1, p33a/abs1/z4/litc, p33a/abs1/z6: Organisations- und Kenntnispflichten ohne Maßstab, an dem sich ein Einzelfall entscheiden ließe.
 * @nicht-modelliert p33/abs2/z1, p33/abs2/z2, p33/abs2/s1, p33/abs2/s1/satz1, p33/abs2/s1/satz2, p33a/abs2/z1, p33a/abs2/z2, p33a/abs2/z3, p33a/abs3: Verordnungen, Aufsicht und Verschwiegenheit der FMA.
 * @nicht-modelliert p33/abs5/satz1, p33/abs7/satz1, p33/abs7/satz2, p33/abs7/satz3, p33/abs7/satz4, p33/abs7/satz5: Dokumentierte Grundsätze, Kontaktstelle der FMA und der Text der Anmerkung (siehe Spannungen).
@@ -198,7 +202,7 @@ def erneutAnbietenPflicht (begruendeterFall : Bool) : Wertung := if begruendeter
 
 /-- Muss bei einer Änderung der Kreditbedingungen die Kreditwürdigkeit neu geprüft werden? Nein, wenn der Gesamtbetrag nicht
     deutlich erhöht wird; sonst sagt der Satz nichts.
-    * @key p33a/abs1/z7/s1 -/
+    * @key p33a/abs1/z7/litb/s1 -/
 def pruefungBeiAenderung (gesamtbetragDeutlichErhoeht : Wertung) : Wertung :=
   match gesamtbetragDeutlichErhoeht with
   | .nein => .nein

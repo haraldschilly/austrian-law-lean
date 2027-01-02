@@ -96,7 +96,7 @@ Keine.
 
 Keine.
 
-**Annahmen:** Die Dreimonatsfrist der FMA läuft ab vollständiger Übermittlung aller Unterlagen und Auskünfte (Abs 4 Satz 3); sie endet mit dem Tag gleicher Zahl drei Monate später, ohne Verschiebung (Höchstfrist einer Behörde; bei Wochenenden bleibt die Verschiebung offen). „Innerhalb eines Jahres vor“ dem Austritt heißt frühestens am Tag gleicher Zahl ein Jahr davor, spätestens am geplanten Austrittstag (Lesart). Die Voraussetzungen des Art 10 Abs 1 CRR, der Art 7 und 8 CRR und die Gleichwertigkeit nach § 30d sind Eingaben.
+**Annahmen:** Die COVID-Fristenunterbrechung 2020 ist nicht eingerechnet. Die Dreimonatsfrist der FMA läuft ab vollständiger Übermittlung aller Unterlagen und Auskünfte (Abs 4 Satz 3); sie endet mit dem Tag gleicher Zahl drei Monate später, ohne Verschiebung (Höchstfrist einer Behörde; bei Wochenenden bleibt die Verschiebung offen). „Innerhalb eines Jahres vor“ dem Austritt heißt frühestens am Tag gleicher Zahl ein Jahr davor, spätestens am geplanten Austrittstag (Lesart). Die Voraussetzungen des Art 10 Abs 1 CRR, der Art 7 und 8 CRR und die Gleichwertigkeit nach § 30d sind Eingaben.
 
 ## Nicht modelliert
 

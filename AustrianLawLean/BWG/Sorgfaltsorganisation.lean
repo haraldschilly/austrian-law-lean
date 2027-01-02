@@ -150,6 +150,14 @@ Keine.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10004827/p39/abs2/satz1, 10004827/p39/abs2/z1, 10004827/p39/abs2/z2, 10004827/p39/abs2/z3, 10004827/p39/abs2/z4, 10004827/p39/abs2/z5, 10004827/p39/abs2/s1/satz1, 10004827/p39/abs2/s1/satz2, 10004827/p39/abs2/s1/satz3, 10004827/p39/abs2/s1/satz4, 10004827/p39/abs2/s1/satz5: Anforderungen an die Verwaltungs-, Rechnungs- und Kontrollverfahren ohne Maßstab für den Einzelfall.
+* @nicht-modelliert 10004827/p39/abs2a/satz3, 10004827/p39/abs2a/satz4: Bankgeheimnis und FMA-Befugnisse für die Risikoklassifizierungseinrichtung.
+* @nicht-modelliert 10004827/p39/abs2b/satz1, 10004827/p39/abs2b/z1, 10004827/p39/abs2b/z2, 10004827/p39/abs2b/z3, 10004827/p39/abs2b/z4, 10004827/p39/abs2b/z5, 10004827/p39/abs2b/z6, 10004827/p39/abs2b/z7, 10004827/p39/abs2b/z8, 10004827/p39/abs2b/z9, 10004827/p39/abs2b/z10, 10004827/p39/abs2b/z11, 10004827/p39/abs2b/z12, 10004827/p39/abs2b/z12a, 10004827/p39/abs2b/z13, 10004827/p39/abs2b/z14: Risikoarten, die die Verfahren berücksichtigen müssen; Aufzählung ohne Maßstab.
+* @nicht-modelliert 10004827/p39/abs2ba/satz1, 10004827/p39/abs2ba/satz2, 10004827/p39/abs2ba/satz3, 10004827/p39/abs2ba/satz4, 10004827/p39/abs2c/satz1, 10004827/p39/abs2c/satz2, 10004827/p39/abs2d/satz1, 10004827/p39/abs2d/satz3: Methodenvorgaben und Bemühenspflichten; Vorschreibung durch die FMA.
+* @nicht-modelliert 10004827/p39/abs3/satz1, 10004827/p39/abs3/z1, 10004827/p39/abs3/z2, 10004827/p39/abs3/z3, 10004827/p39/abs3/z4, 10004827/p39/abs3/z5, 10004827/p39/abs3/z6, 10004827/p39/abs4/satz1, 10004827/p39/abs4/satz2, 10004827/p39/abs4/z1, 10004827/p39/abs4/z2, 10004827/p39/abs4/z3, 10004827/p39/abs4/z4, 10004827/p39/abs4/z5, 10004827/p39/abs4/z6, 10004827/p39/abs4/z7, 10004827/p39/abs4/z8, 10004827/p39/abs4/z9, 10004827/p39/abs4/s1/satz1, 10004827/p39/abs4/s1/satz2: Liquiditätspflichten und Verordnungsermächtigung der FMA ohne Maßstab für den Einzelfall.
+* @nicht-modelliert 10004827/p39/abs5/z1, 10004827/p39/abs5/z2, 10004827/p39/abs5/z3, 10004827/p39/abs5/z4, 10004827/p39/abs5/s1, 10004827/p39/abs6/satz1, 10004827/p39/abs6/z1, 10004827/p39/abs6/z2/satz2, 10004827/p39/abs7/satz2, 10004827/p39/abs7/satz3, 10004827/p39/abs7/satz4, 10004827/p39/abs7/satz5, 10004827/p39/abs8/satz2, 10004827/p39/abs8/satz3, 10004827/p39/abs9: Aufgaben der Kontrollfunktionen, Berichtswege, Inhalt und Genehmigung der ESG- und Konzentrationsrisikopläne.
+* @nicht-modelliert 10004827/p39a/abs1/satz1, 10004827/p39a/abs1/satz2, 10004827/p39a/abs1/satz3, 10004827/p39a/abs3: Kapitalverfahren (ICAAP) als Organisationspflicht; konsolidierte Anwendung.
+* @nicht-modelliert 10004827/p39f/abs3/satz1, 10004827/p39f/abs4: Einleitungssatz der Maßnahmen und Aktualität der Eignungsinformationen.
 * @nicht-modelliert p39/abs1/satz1, p39/abs1/satz2, p39/abs1/satz3: Sorgfaltsmaßstab des § 84 Abs 1 AktG und allgemeine Steuerungs- und Informationspflichten ohne Maßstab für den Einzelfall.
 
 Keine Rechtsauskunft. Siehe README.
@@ -171,12 +179,12 @@ def wenigstensAlle (jahre : Nat) (letzte naechste : Datum) : Wertung :=
   else if letzte.jahr + jahre < naechste.jahr then .nein else .offen
 
 /-- Überprüft die Geschäftsleitung die Verfahren oft genug? Zumindest alle zwei Jahre.
-    * @key p39/abs2/satz7 -/
+    * @key p39/abs2/s1/satz6 -/
 def geschaeftsleitungPrueftRechtzeitig (investment : Bool) (u : Umfang) (letzte naechste : Datum) : Wertung :=
   nurWennGilt investment u .sorgfalt (wenigstensAlle 2 letzte naechste)
 
 /-- Prüft die interne Revision oft genug? Mindestens einmal jährlich.
-    * @key p39/abs2/satz8
+    * @key p39/abs2/s1/satz7
     * @key p39a/abs2 -/
 def jaehrlichGeprueft (investment : Bool) (u : Umfang) (letzte naechste : Datum) : Wertung :=
   nurWennGilt investment u .sorgfalt (wenigstensAlle 1 letzte naechste)

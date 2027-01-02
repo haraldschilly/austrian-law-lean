@@ -62,6 +62,7 @@ Keine.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10004827/p29/z7: Aufgabe des Nominierungsausschusses ohne Maßstab, an dem sich ein Fall entscheiden ließe.
 * @nicht-modelliert p29/t1/satz3, p29/z1, p29/z2, p29/z3, p29/z5, p29/z6, p29/z8, p29/s1: Aufgabenkatalog und Ausstattung des Nominierungsausschusses ohne Maßstab, an dem sich ein Fall entscheiden ließe.
 * @nicht-modelliert p29/z4: Zielquote und Strategie; die Höhe der Quote legt das Kreditinstitut selbst fest.
 * @nicht-modelliert p39c/abs2, p39c/abs3/satz1, p39d/abs2/satz1, p39d/abs2/z1, p39d/abs2/z2, p39d/abs2/z3, p39d/abs2/z4, p39d/abs3/satz1: Aufgaben und allgemeine Vorgabe zur unabhängigen Beurteilung ohne Maßstab.

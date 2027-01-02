@@ -17,7 +17,7 @@ open Grundlagen
 open Grundlagen.Wertung
 
 open BWG.Sparbuch in
-/-- **Frage:** Ich habe das Losungswort zu meinem Sparbuch vergessen. Komme ich trotzdem an mein Geld?
+/-- **Frage:** Ich habe das Losungswort zu meinem Sparbuch bei einer Bank in Österreich vergessen. Komme ich trotzdem an mein Geld?
     **Antwort:** Ja, wenn Sie sich ausweisen und auf andere Weise nachweisen, dass Sie über die Spareinlage verfügen dürfen (§ 31 Abs 3
     Satz 3 BWG; OGH RS0010936), und nichts die Auszahlung hemmt. Ohne diesen Nachweis nein. Wenn Sie die Einlage geerbt haben,
     brauchen Sie das Losungswort nicht (§ 31 Abs 3 Satz 5). Nehmen Sie alle Unterlagen mit, die Ihre Berechtigung zeigen. -/
@@ -28,7 +28,7 @@ theorem frage_losungswort_vergessen :
   decide
 
 open BWG.Sparbuch in
-/-- **Frage:** Ich habe mein Sparbuch verloren. Was passiert, wenn ich es der Bank melde?
+/-- **Frage:** Ich habe mein österreichisches Sparbuch verloren. Was passiert, wenn ich es der Bank melde?
     **Antwort:** Melden Sie den Verlust mit Name, Anschrift und Geburtsdatum. Dann darf die Bank vier Wochen lang nichts aus der
     Spareinlage auszahlen (§ 31 Abs 4 BWG). Was danach gilt, regelt diese Bestimmung nicht; fragen Sie die Bank nach dem
     Kraftloserklärungsverfahren. -/
@@ -39,7 +39,7 @@ theorem frage_sparbuch_verloren :
   decide
 
 open BWG.JugendWertstellung in
-/-- **Frage:** Ich bin 16. Bekomme ich eine Bankomatkarte, und wie viel darf ich abheben?
+/-- **Frage:** Ich bin 16 und lebe in Österreich. Bekomme ich eine Bankomatkarte, und wie viel darf ich abheben?
     **Antwort:** Ohne ausdrückliche Zustimmung Ihrer gesetzlichen Vertretung nein; mit regelmäßigem Einkommen ist das erst ab 17 anders
     (§ 36 Z 1 BWG). Mit Zustimmung verbietet § 36 die Karte nicht, ob die Bank sie ausgibt, ist damit nicht gesagt. Am
     Geldautomaten sind höchstens 400 Euro je Woche erlaubt, auch mit Zustimmung (§ 36 Z 2); eine Karte, mit der man nur bei der eigenen
@@ -51,7 +51,7 @@ theorem frage_karte_mit_16 :
   decide
 
 open BWG.Bankgeheimnis in
-/-- **Frage:** Darf meine Bank meiner Ehefrau sagen, wie viel auf meinem Konto liegt?
+/-- **Frage:** Darf meine Bank in Österreich meiner Ehefrau sagen, wie viel auf meinem Konto liegt?
     **Antwort:** Nein, wenn Sie nicht ausdrücklich zugestimmt haben; die Ehe ist keine Ausnahme vom Bankgeheimnis. Ja, wenn Ihre
     Zustimmung die Fälle deutlich umschreibt und schriftlich oder durch eine eindeutige elektronische Handlung erklärt ist (§ 38
     Abs 2 Z 5 BWG). Hat sie eine eigene Berechtigung am Konto, ist das eine andere Frage, die hier offen bleibt. -/
@@ -63,7 +63,7 @@ theorem frage_auskunft_an_ehepartner :
   decide
 
 open BWG.Bankgeheimnis in
-/-- **Frage:** Darf meine Bank dem Finanzamt Auskunft über mein Konto geben?
+/-- **Frage:** Darf meine österreichische Bank dem Finanzamt Auskunft über mein Konto geben?
     **Antwort:** Nicht allein deshalb, weil das Finanzamt fragt. Ausnahmen gibt es: auf ein Auskunftsverlangen nach § 8 des
     Kontenregister- und Konteneinschaugesetzes und für gesetzliche Meldungen, etwa nach dem Gemeinsamen Meldestandard (§ 38 Abs 2
     Z 10 bis 13 BWG). In einem Strafverfahren wegen eines vorsätzlichen Finanzvergehens gilt eine Ausnahme gegenüber der
@@ -77,7 +77,7 @@ theorem frage_auskunft_ans_finanzamt :
   decide
 
 open BWG.Sparbuch in
-/-- **Frage:** Ich will mein gebundenes Sparbuch fünf Monate vor Ablauf auflösen. Darf die Bank dafür etwas verlangen?
+/-- **Frage:** Ich will mein gebundenes Sparbuch bei einer Bank in Österreich fünf Monate vor Ablauf auflösen. Darf die Bank dafür etwas verlangen?
     **Antwort:** Ja, Vorschusszinsen von 1 Promille des Betrags für jeden vollen Monat, um den Sie die Bindung nicht einhalten,
     aber nie mehr als die Habenzinsen, die Ihnen insgesamt gutgeschrieben wurden (§ 32 Abs 8 BWG). Bei 10 000 Euro sind das
     50 Euro; haben Sie nur 30 Euro Zinsen bekommen, dann 30 Euro. -/
@@ -86,7 +86,7 @@ theorem frage_vorschusszinsen :
   decide
 
 open BWG.JugendWertstellung in
-/-- **Frage:** Meine Bank verschmilzt mit einer anderen. Muss ich das erfahren, und kann ich mein Geld wegbringen?
+/-- **Frage:** Meine österreichische Bank verschmilzt mit einer anderen. Muss ich das erfahren, und kann ich mein Geld wegbringen?
     **Antwort:** Ja, mindestens einen Monat vorher, außer die FMA stimmt einer kürzeren Frist zu (§ 37a Abs 5 BWG). Dann können Sie
     drei Monate ab der Mitteilung ohne Entgelt abheben oder übertragen, was über der Deckungssumme der Einlagensicherung liegt,
     höchstens so viel wie beim Vorgang. Bei 150 000 Euro und einer Deckung von 100 000 Euro sind das 50 000 Euro. Reagieren Sie

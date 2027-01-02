@@ -79,7 +79,7 @@ Weitere Rechtssätze (Abfrage „BWG §38“, Justiz und VwGH, am 2. Jänner 202
 
 * **Wer den Kunden fragt, fragt nie einen Dritten (`kunde_nie_geheimnis`):** Gegenüber dem Kunden (und nach seinem Tod dem Nachlassvertreter) gibt es kein Bankgeheimnis, sofern er die Kundeneigenschaft nachweist.
 * **Ohne Ausnahme gilt das Geheimnis (`geheimnis_gilt_nur_ohne_ausnahme`):** Das Ergebnis `geheimnisGilt` kommt nur vor, wenn der Fragende kein Kunde ist und keine Ausnahme des Abs 2 oder 3 vorliegt. Ein Dritter ohne
-  Zustimmung bekommt keine Auskunft (`beispiel_pruefung`).
+  Zustimmung bekommt keine Auskunft (`bwg_beispiel_pruefung`).
 * **Die Zustimmung (Z 5) wirkt nur mit Form (`zustimmung_formlos_unwirksam`, `ska_nur_bei_fernkommunikation`):** Ausdrücklich, mit deutlich umschriebenen Anwendungsfällen und schriftlich oder mit eindeutig bestätigender Handlung elektronisch.
   Die starke Kundenauthentifizierung ersetzt die Schriftlichkeit nur, wenn Fernkommunikationsmittel vereinbart sind (Abs 6).
 * **Das Abhandlungsgericht fragt nach dem Tod des Kunden (`abhandlung_nach_tod`):** Ausnahme Z 3, unabhängig vom Einwand eines Mitinhabers (OGH RS0130973).
@@ -224,6 +224,7 @@ def zustimmungGueltig (z : Zustimmung) : Bool :=
       | .formlos => false)
 
 /-- Die erste zutreffende Ausnahme des Abs 2 oder 3, in der Reihenfolge der Ziffern.
+    * @key 10004827/p38/abs2/satz1
     * @key 10004827/p38/abs2/z1
     * @key 10004827/p38/abs2/z3
     * @key 10004827/p38/abs2/z4
@@ -407,7 +408,7 @@ theorem finanzstrafbehoerde_nur_vorsatz :
   decide
 
 /-- Jeder Ausgang der Prüfung kommt vor. -/
-theorem beispiel_pruefung :
+theorem bwg_beispiel_pruefung :
     -- ein Dritter ohne Ausnahme
     pruefung dritterOhneGrund = .geheimnisGilt ∧
     -- der Kunde mit Nachweis
