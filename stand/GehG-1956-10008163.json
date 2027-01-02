@@ -229,6 +229,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/UebergangBezuege.lean",
         "AustrianLawLean/VBG/Nebengebuehren.lean"
       ],
       "notiz": "Leistungsprämie (über § 22b VBG)"
@@ -1948,6 +1949,227 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112a",
+      "dokumentnummer": "NOR40133976",
+      "hash": "sha256:9e572514aa131d141abf987c9c5093bbec4bd93873b5fea332000df95681e48c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112b",
+      "dokumentnummer": "NOR40020332",
+      "hash": "sha256:897749d73c7434064a260d85d8337a6c8537563063f01ea3c53577a50a9c24c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112i",
+      "dokumentnummer": "NOR40034642",
+      "hash": "sha256:ca34fd32df0e7a3ee7021062d61d6efb0382f2b2430a613007b5067d4af64078",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113f",
+      "dokumentnummer": "NOR40024714",
+      "hash": "sha256:fe2d95cb54df7e9ab78bf29015c95703f1ab259866a3881ff25f3fd55cbdaab4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113i",
+      "dokumentnummer": "NOR40172424",
+      "hash": "sha256:b916dc1be5678654df62a288a56212557d11f741475196036537521ed1a35787",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112c",
+      "dokumentnummer": "NOR12117422",
+      "hash": "sha256:259420d6fb5481a593de955972875ea026340743489c19c9266dcb6f034ddf56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112d",
+      "dokumentnummer": "NOR12114599",
+      "hash": "sha256:dcbab90bf3be15ad3de202ac691a54e4af5ee403e3f2227f9b9836cd2233fd91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112e",
+      "dokumentnummer": "NOR40060392",
+      "hash": "sha256:2569d8f988045d5005e2f2534cd4d42caf45e582060d9dc31c463a7bb6478ce8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112f",
+      "dokumentnummer": "NOR40274341",
+      "hash": "sha256:73f0dc733d8ba6273e1960a0d9fae9d4dd3aa29d2266542a8acf63ed72d9b2ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "112h",
+      "dokumentnummer": "NOR40274342",
+      "hash": "sha256:3a480db59275f8f1c02e0c11c2400e2e1d416b96a8bc7124bb372022b6513f2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113b",
+      "dokumentnummer": "NOR40230286",
+      "hash": "sha256:1c2bd6216fa282a171dc2daf84e7d3b6596556870db1c5784ecfda14add911a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangNebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113c",
+      "dokumentnummer": "NOR40274343",
+      "hash": "sha256:8a47c7ae9615d1991fd76426f9cec3023779016eae35989b5052f53e20719f5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangNebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113d",
+      "dokumentnummer": "NOR40034648",
+      "hash": "sha256:666dc441d5750ff21060c4c8fc91b4d8018435a9075c1ebfeadc0dc91ff909ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangNebengebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113e",
+      "dokumentnummer": "NOR40060397",
+      "hash": "sha256:d3777c3391260bb19ec9d97520c72435a441a9695bf6442e323a84e8280f4f7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113h",
+      "dokumentnummer": "NOR40145405",
+      "hash": "sha256:b3086835626f07fbe454bb4e19c621dc703d28291f366720bb44799ec22fe1a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113j",
+      "dokumentnummer": "NOR40230334",
+      "hash": "sha256:cb89c1e8227eea9c065df85af315f7aa468f46574acdf4f77a10a1cc2085aeaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangOrganisation.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "113g",
+      "dokumentnummer": "NOR40133977",
+      "hash": "sha256:c43e2de8260e615bfe60e99d0187d13335a4f42c854b1c1f2d3e513cc9abd69a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangZollwache.lean"
       ]
     }
   ],
