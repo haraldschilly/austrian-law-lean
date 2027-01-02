@@ -17,6 +17,7 @@ Geltende Fassung am 2. Jänner 2027 (`NOR40234574`):
 ## Was ungereimt ist
 
 § 24 Abs 2 regelt den maximal ausschüttungsfähigen Betrag, nicht den Plan. Den Inhalt des Plans regelt § 24a Abs 2.
+§ 24a Abs 1 enthält denselben Satz noch einmal (`NOR40281357`); dort stimmt der Verweis.
 
 ## Seit wann
 
