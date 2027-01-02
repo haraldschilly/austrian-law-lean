@@ -38,7 +38,7 @@ Keine.
 
 Keine.
 
-**Annahmen:** Beträge in Cent, Anteile in Prozent. Die Bilanzsumme ist der Durchschnitt der letzten vier Jahre (Eingabe). „Nicht mehr als ein Drittel der Gesamtjahresvergütung“ ist mit dreimal der variablen gegen die Gesamtvergütung gerechnet. Die Anteile „mindestens“ und „nicht überschreiten“ sind wörtlich gerechnet. Die Anlage zu § 39b ist nur in den gerechneten Ziffern (7c, 8a, 8b, 11, 12, 13) abgebildet.
+**Annahmen:** Beträge in Cent, Anteile in Prozent. Die Bilanzsumme ist der Durchschnitt der letzten vier Jahre (Eingabe). Die Grenze von einem Drittel der Gesamtjahresvergütung ist mit dreimal der variablen gegen die Gesamtvergütung gerechnet. Die Mindest- und Höchstanteile sind wörtlich gerechnet. Die Anlage zu § 39b ist nur in den gerechneten Ziffern (7c, 8a, 8b, 11, 12, 13) abgebildet.
 
 ## Nicht modelliert
 

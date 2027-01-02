@@ -123,7 +123,8 @@ def nurTeilweise : TeilUmfang → List Regelung
   | .immobilienfonds => []
   | .vorsorgekasse => []
 
-/-- Gilt die Regelung für dieses Institut? `investment`: zum Investmentgeschäft berechtigt (§ 3 Abs 4). -/
+/-- Gilt die Regelung für dieses Institut? `investment`: zum Investmentgeschäft berechtigt (§ 3 Abs 4).
+    * @key p3/abs4a/satz1 -/
 def gilt (investment : Bool) (u : Umfang) (r : Regelung) : Wertung :=
   if investment then .offen
   else match u with
