@@ -26,7 +26,7 @@ Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `E
 * **VwGH 2009/03/0090** und **2009/03/0076:** Der Abstand von 12 m zählt vom Bauvorhaben; bei Straßenbahnen gilt der Bauverbotsbereich nur auf eigenem Bahnkörper in unverbautem Gebiet. **Ra 2015/03/0067:** Bauverbot bei Nebenbahnen.
 * **VwGH Ra 2021/03/0030** und **Ra 2018/03/0053** (§ 43 Abs 1): Gefährdungen sollen mit an Sicherheit grenzender Wahrscheinlichkeit ausgeschlossen sein. **Ra 2015/03/0035, Ra 2015/03/0056:** Bewilligung nach § 43 Abs 3; eine Forststraße im Steilhang kann gefährden.
 * **VwGH Ra 2022/03/0044:** § 45 geht auf Kosten des Unternehmens, ohne Entschädigung; Bewuchs fällt unter § 45, verbotswidriges Verhalten unter § 44. **Ra 2017/03/0030:** Maßnahmen nach § 45 sind an Erforderlichkeit und Verhältnismäßigkeit gebunden.
-  **VwGH 2004/03/0024:** Eine selbst angelegte, weiterwachsende Hecke ist kein natürlicher Pflanzenwuchs. **Ra 2023/03/0207:** „öffentliches Verkehrsinteresse“ ist weit auszulegen.
+  **VwGH 2004/03/0024:** Eine selbst angelegte, weiterwachsende Hecke ist kein natürlicher Pflanzenwuchs. **Ra 2023/03/0207:** ‚öffentliches Verkehrsinteresse‘ ist weit auszulegen.
 * **Nicht übernommen:** die übrigen Rechtssätze zu Zuständigkeit, Parteistellung im Baugenehmigungsverfahren (2012/03/0156, 2007/05/0219, 2008/04/0118, Ra 2014/03/0045), Abfallrecht (2011/07/0094), Landesrecht (96/05/0296), Enteignung (Ra 2020/03/0126), VfGH E548/2017 (Beschwer) und
   B5019/96 (alter § 43 Abs 7); OGH: RS0027782 (Verschuldensteilung Lastwagen), RS0058045, RS0058061 (alte §§ 38, 39, 43), RS0058067 (Aufsichtsorgane), RS0058063, RS0026881, RS0026904, RS0058065, RS0058069 (alter § 44 Abs 3, heute § 47b, Verschuldensteilung beim Aus- und Aufsteigen).
 

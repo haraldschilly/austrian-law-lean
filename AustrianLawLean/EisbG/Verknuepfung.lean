@@ -27,6 +27,7 @@ Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `E
 
 * Die Dreimonatsfrist ist eine Wartezeit: Die Beschwerde ist ab dem Tag nach dem Tag gleicher Zahl drei Monate nach dem Einlangen möglich; ein freier Tag verlängert sie nicht. Eine Frist für die Beschwerde selbst nennt § 53c nicht.
 * Die Vorlage nach § 53d ist eine Frist für eine Handlung: Fällt der letzte Tag auf einen freien Tag, ist der folgende Werktag offen.
+* Die Fristenunterbrechung 2020 (COVID-19) wird nicht berücksichtigt; gerechnet werden nur Fristen, die heute laufen.
 
 ## Nicht modelliert
 
