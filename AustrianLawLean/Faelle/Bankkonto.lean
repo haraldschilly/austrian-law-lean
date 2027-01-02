@@ -108,13 +108,13 @@ theorem hanna_frist :
 open BWG.Sparbuch in
 /-- Das Sparbuch der Schwester: ohne Namen, 15 020 Euro nur durch Zinsen erreicht, identifizierte Vorlegerin mit Losungswort. -/
 theorem schwester_sparbuch :
-    auszahlung ⟨1502000, false⟩ ⟨true, true, false, false, true, false, true⟩ = .gegenLosungswort := by
+    auszahlung ⟨1502000, false⟩ ⟨true, true, false, false, true, false, true, false, false, false⟩ = .gegenLosungswort := by
   decide
 
 open BWG.Sparbuch in
 /-- Wäre die Schwelle durch eine Einzahlung erreicht worden, genügt das Losungswort nicht. -/
 theorem schwester_nach_einzahlung :
-    auszahlung ⟨1502000, false⟩ ⟨true, true, false, false, true, false, false⟩ = .nichtBerechtigt := by
+    auszahlung ⟨1502000, false⟩ ⟨true, true, false, false, true, false, false, false, false, false⟩ = .nichtBerechtigt := by
   decide
 
 set_option maxRecDepth 8192 in
