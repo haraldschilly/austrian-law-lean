@@ -2055,6 +2055,7 @@ FRAGEN_GRUPPE = {
     "GehaltBeamteNebengebuehren": 2,  # AustrianLawLean/Fragen/GehaltBeamteNebengebuehren.lean
     "GehaltBeamteLehreUndSchule": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehreUndSchule.lean
     "GehaltBeamteLehrerZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehrerZulagen.lean
+    "BankKontoUndSparbuch": 4,  # AustrianLawLean/Fragen/BankKontoUndSparbuch.lean (Sparbuch, Bankgeheimnis, Jugendkonto; §§ 31 bis 38 BWG)
     "BankKonzession": 4,  # AustrianLawLean/Fragen/BankKonzession.lean (Bankgeschäft, Konzession, EU-Pass; §§ 1 bis 9 BWG)
     "BankBeteiligung": 4,  # AustrianLawLean/Fragen/BankBeteiligung.lean (Bankanteile, Verschmelzung, Versicherung; §§ 20 bis 21 BWG)
     "BankOrganeUndKapital": 4,  # AustrianLawLean/Fragen/BankOrganeUndKapital.lean (Organkredite, Aufsichtsrat, Dividende, Wohnkredit; §§ 23h bis 28b BWG)
