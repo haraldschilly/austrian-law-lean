@@ -298,6 +298,8 @@ theorem bwg_wertstellung :
     rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .nein ∧
     rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 11⟩ = .ja ∧
     rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 12⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 11⟩ ⟨2027, 1, 12⟩ = .ja ∧
+    rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 11⟩ ⟨2027, 1, 13⟩ = .nein ∧
     rechtzeitigWertgestellt false .ganz .gutschrift eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .offen := by
   decide
 
