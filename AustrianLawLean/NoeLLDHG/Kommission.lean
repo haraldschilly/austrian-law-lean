@@ -181,9 +181,9 @@ example : senatPflichtig .disziplinaranwaltBeschwerde = .ja := by decide
     der Berufserfahrung, `heute` der Stichtag) und ohne anhängiges Disziplinarverfahren oder Kündigungsverfahren. Eine Verletzung
     schließt die Wahl aus (`nein`). Sonst `offen`. -/
 def laienrichterWertung (beginn heute : Datum) (disziplinarverfahren kuendigungsverfahren : Bool) : Wertung :=
-  if Datum.lt heute (Datum.vortag (Datum.plusJahre beginn 5)) || disziplinarverfahren || kuendigungsverfahren then .nein else .offen
+  if Datum.lt (Datum.plusTage heute 1) (Datum.plusJahre beginn 5) || disziplinarverfahren || kuendigungsverfahren then .nein else .offen
 
-/-- Ausgewiesen: Zwei Tage vor dem fünften Jahrestag sind fünf Jahre noch nicht voll, am Tag davor (beide Endtage gezählt) schon. -/
+/-- Ausgewiesen: Am 30. Dezember 2024 sind fünf Jahre noch nicht voll, am 31. Dezember 2024 (beide Endtage gezählt) schon. -/
 example : laienrichterWertung ⟨2020, 1, 1⟩ ⟨2024, 12, 30⟩ false false = .nein ∧
     laienrichterWertung ⟨2020, 1, 1⟩ ⟨2024, 12, 31⟩ false false = .offen := by decide
 
