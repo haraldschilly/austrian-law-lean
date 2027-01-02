@@ -2049,6 +2049,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "EisenbahnVorhaben": 6,  # AustrianLawLean/Fragen/EisenbahnVorhaben.lean (Bahnbau, Zaun, Stilllegung, Unfallzeugen; §§ 19 bis 31e EisbG)
     "GehaltBeamteBezuege": 2,  # AustrianLawLean/Fragen/GehaltBeamteBezuege.lean
     "GehaltBeamteZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteZulagen.lean
     "GehaltBeamteExekutive": 2,  # AustrianLawLean/Fragen/GehaltBeamteExekutive.lean
@@ -2745,6 +2746,13 @@ FRAGEN_GRUPPE = {
     "Bedienstetenschutz": 6,  # AustrianLawLean/Fragen/Bedienstetenschutz.lean (Präventionszeit, Aufbewahrung, Bildschirmarbeit: OÖ und Salzburg)
     "RisikoaverseFinanzgebarung": 7,  # AustrianLawLean/Fragen/RisikoaverseFinanzgebarung.lean (Salzburg, NÖ, Burgenland)
     "UnfallfuersorgeWien": 2,  # AustrianLawLean/Fragen/UnfallfuersorgeWien.lean (Versehrtenrente der Wiener Beamten)
+    "VolksbefragungKaernten": 7,  # AustrianLawLean/Fragen/VolksbefragungKaernten.lean (K-VbefrG, Bauschbetrag-Verordnung)
+    "PetitionenWien": 7,  # AustrianLawLean/Fragen/PetitionenWien.lean (Wiener Petitionsgesetz)
+    "WrOelG": 3,  # AustrianLawLean/Fragen/WrOelG.lean (Wiener Ölfeuerungsgesetz: Lagerung im Freien, § 10, Übergang § 24)
+    "WienADG": 7,  # AustrianLawLean/Fragen/WienADG.lean (Wiener Antidiskriminierungsgesetz, Schadenersatz und Klage)
+    "WrFeuerpolG": 3,  # AustrianLawLean/Fragen/WrFeuerpolG.lean (WFPolG 2015: Kehr- und Überprüfungsfristen, Befund, Strafe)
+    "StmkLehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/StmkLehrerDiensthoheit.lean (Schulleitung, Musiklehrer)
+    "LandwirtschaftsschulenKrntOoe": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenKrntOoe.lean (Berufs- und Fachschulen)
 }
 
 

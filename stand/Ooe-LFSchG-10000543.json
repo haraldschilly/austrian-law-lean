@@ -1,0 +1,149 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000543",
+  "indizes": [
+    "30 Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40007164",
+      "hash": "sha256:f026e5abb62dd58a9f52256dfa212a33f969ace318837363bc06988ad9960b3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40016344",
+      "hash": "sha256:9b2ec54052f7681330c5614b4609cf006a10bd2cc4cb0ab1f6c1863dcadb2f9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40023583",
+      "hash": "sha256:3e6c4c83885b9692e68a0d2e40382af5beeb862d1e4bab846166e4fc0fde993b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40023584",
+      "hash": "sha256:cea221a7365c816aa4f993061ecd04c7973550ca0bdc5f2074a7e4dce33d0243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40019863",
+      "hash": "sha256:4cb48965dbfdb73b8efa66ca4e746396e2d7c9b13c0be747491de99e3b014892",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40005968",
+      "hash": "sha256:8b3de41385f6aefdb88cccef2144a76f1c0d7d8be44d1540e5567b91339860db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Fachschule.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40005969",
+      "hash": "sha256:b9dadb492a99cd842db76cc8b81161dfadc845a23a3daef921bdc0eb3aacd397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Fachschule.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO12007884",
+      "hash": "sha256:fee6c8a2bf0f0ebd16aeb85ea97c128b68ec35e2e4945ee7c4c5102a2a8fdc3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Fachschule.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO12007885",
+      "hash": "sha256:b0176ba571fdf04eaaae5c596432adcaa611dd5aadb4fca340de587c208cb5f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Fachschule.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LFSchG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000543",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LOO40002008",
+      "hash": "sha256:23fc778af17a139f4740ec91a2f5175276902cbeefd8f482168b118f150bdaa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFSchG/Berufsschulpflicht.lean"
+      ]
+    }
+  ]
+}

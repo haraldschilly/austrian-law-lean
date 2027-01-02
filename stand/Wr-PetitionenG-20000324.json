@@ -1,0 +1,116 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000324",
+  "indizes": [
+    "70 Verfassungs- und Organisationsrecht (V)",
+    "70/10 Verfassungs-, Organisations- und Gebietsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40015597",
+      "hash": "sha256:39d8e1a8f7a64d14b7dc72097081e143810d2d2fc03c09239eaae5692c076e9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ],
+      "historisch": [
+        "LWI40006173",
+        "LWI40010009"
+      ]
+    },
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40015599",
+      "hash": "sha256:0c8b7c12480891b40f55d5abcd191e9581099fe41546090f7a61ec90d2dc00c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ],
+      "historisch": [
+        "LWI40006175",
+        "LWI40010011"
+      ]
+    },
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "LWI40006177",
+      "hash": "sha256:858ad37ed6f85c89768b36eba20863f2ae40320f072cabedeb3eb2a9c3c34f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "LWI40010013",
+      "hash": "sha256:6068f2fb027ad02444d4c4d3430e5c5f476bbb5be2ff3471d373ce3ad84448e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40015598",
+      "hash": "sha256:ae6f23f9bd22d2c6558ca23444159dc62db05d914bcfabc88ef24be6f561e94f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015600",
+      "hash": "sha256:75b3dcc73307228e202902914e019e1949a3649401c799e3ac28c0cb1e5cf5af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr PetitionenG",
+      "gesetzesnummer": "20000324",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40015601",
+      "hash": "sha256:473f6dd80a0fec3ff5936a5de1f3db55d096d66f35f1ebb3c0508b56729004c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrPetitionen/Voraussetzungen.lean"
+      ]
+    }
+  ]
+}
