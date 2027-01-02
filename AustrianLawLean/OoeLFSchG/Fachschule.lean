@@ -26,7 +26,7 @@ Das Ergebnis mit Stichtag wird ab 1. September 2005 gerechnet (Fassung von § 21
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 (Normsuche „Oö. Land- und forstwirtschaftliches Schulgesetz“, Verfassungsgerichtshof, Oberster Gerichtshof, Verwaltungsgerichtshof und
+Abgefragt am 2. Jänner 2027 (Normsuche ‚Oö. Land- und forstwirtschaftliches Schulgesetz‘, Verfassungsgerichtshof, Oberster Gerichtshof, Verwaltungsgerichtshof und
 Landesverwaltungsgerichte, nur Rechtssätze): kein Rechtssatz gefunden.
 
 ## Lesarten

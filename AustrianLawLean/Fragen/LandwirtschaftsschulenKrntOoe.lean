@@ -22,20 +22,20 @@ end Ooe
 
 /-! ## Kärnten -/
 
-/-- **Frage:** Sie machen in Kärnten eine Lehre in der Landwirtschaft, haben die Berufsschulpflicht noch nicht erfüllt (weder in einer
-    früheren Lehre noch durch eine Fachschule) und werden am 10. Mai 2027 18 Jahre alt. Müssen Sie danach noch in die Berufsschule?
+/-- **Frage:** Ich mache in Kärnten eine Lehre in der Landwirtschaft, habe die Berufsschulpflicht noch nicht erfüllt (weder in einer
+    früheren Lehre noch durch eine Fachschule) und werde am 10. Mai 2027 18 Jahre alt. Muss ich danach noch in die Berufsschule?
     **Antwort:** Ja. Seit 23. Dezember 2026 dauert die Berufsschulpflicht in Kärnten die ganze Lehrzeit, soweit sie nicht schon erfüllt ist;
     eine Altersgrenze gibt es nicht mehr (§ 21 K-LSchG in der Fassung LGBl. Nr. 94/2026). -/
 theorem frage_krnt_18 : pflichtAm ⟨2027, 5, 11⟩ musterLehrling = some .besteht := by decide
 
-/-- **Frage:** Sie machen in Kärnten eine Lehre in der Landwirtschaft und brauchen mit dem Bus 95 Minuten zur Berufsschule. Im
-    Schülerheim ist kein Platz frei. Muss man Sie wegen des Schulweges befreien?
+/-- **Frage:** Ich mache in Kärnten eine Lehre in der Landwirtschaft und brauche mit dem Bus 95 Minuten zur Berufsschule. Im
+    Schülerheim ist kein Platz frei. Muss man mich wegen des Schulweges befreien?
     **Antwort:** Voraussichtlich nein, nicht wegen des Weges. Das Gesetz nennt bis zu zwei Stunden als zumutbar, wenn es um die Zuweisung zu
     einer Schule geht (§ 23 Abs 4 K-LSchG). Bei der Befreiung (§ 25 Abs 2) steht keine Zahl; hier wird derselbe Maßstab angenommen. Andere Gründe, die in Ihrer Person liegen, können trotzdem zu einer Befreiung führen. -/
 theorem frage_krnt_schulweg :
     befreiung ⟨true, true, .nein, Wertung.nicht (schulwegZumutbar (some 95)), true, .nein⟩ = .nichtErfuellt := by decide
 
-/-- **Frage:** Sie haben sich in Kärnten an einer landwirtschaftlichen Fachschule beworben und Ihr ärztliches Zeugnis ist fünf Wochen alt.
+/-- **Frage:** Ich habe mich in Kärnten an einer landwirtschaftlichen Fachschule beworben und mein ärztliches Zeugnis ist fünf Wochen alt.
     Reicht es?
     **Antwort:** Nein. Das Zeugnis darf nicht älter als vier Wochen sein (§ 31 Abs 5 K-LSchG). -/
 theorem frage_krnt_attest :
@@ -44,18 +44,18 @@ theorem frage_krnt_attest :
 
 /-! ## Oberösterreich -/
 
-/-- **Frage:** Sie machen in Oberösterreich eine Lehre in der Land- und Forstwirtschaft und haben die Berufsschulpflicht schon vor
-    Lehrbeginn erfüllt. Müssen Sie während der Lehre noch in die Berufsschule?
+/-- **Frage:** Ich mache in Oberösterreich eine Lehre in der Land- und Forstwirtschaft und habe die Berufsschulpflicht schon vor
+    Lehrbeginn erfüllt. Muss ich während der Lehre noch in die Berufsschule?
     **Antwort:** Nein. Wer die Pflicht vor Beginn der Lehre erfüllt hat, muss die Berufsschule nicht mehr besuchen (§ 5 Abs 1 Oö. LFSchG). -/
 theorem frage_ooe_vorher_erfuellt :
     Ooe.pflicht { Ooe.musterLehrling with vorherErfuellt := true } = .erfuelltVorLehrzeit := rfl
 
-/-- **Frage:** Sie gehen in Oberösterreich in eine landwirtschaftliche Berufsschule und sind seit vier Tagen krank. Darf der Schulleiter
+/-- **Frage:** Ich gehe in Oberösterreich in eine landwirtschaftliche Berufsschule und bin seit vier Tagen krank. Darf der Schulleiter
     ein ärztliches Attest verlangen?
     **Antwort:** Ja. Bei einer Erkrankung von mehr als drei Tagen darf er ein Zeugnis verlangen (§ 8 Abs 2 Oö. LFSchG). -/
 theorem frage_ooe_zeugnis : Ooe.zeugnisVerlangbar 4 = .ja := rfl
 
-/-- **Frage:** Sie sind berufsschulpflichtig, sprechen gut Deutsch und wollen in Oberösterreich an einer öffentlichen landwirtschaftlichen Fachschule nur
+/-- **Frage:** Ich bin berufsschulpflichtig, spreche gut Deutsch und will in Oberösterreich an einer öffentlichen landwirtschaftlichen Fachschule nur
     als außerordentlicher Schüler dabei sein. Geht das?
     **Antwort:** Nein. Berufsschulpflichtige werden nur dann außerordentlich aufgenommen, wenn die ordentliche Aufnahme an mangelnden
     Deutschkenntnissen scheitert (§ 26 Oö. LFSchG). -/

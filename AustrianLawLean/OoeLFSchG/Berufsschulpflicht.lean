@@ -50,7 +50,7 @@ Die Meldefrist des § 8 Abs 3 wird erst ab 28. Juni 2022 gerechnet; die COVID-19
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 (Normsuche „Oö. Land- und forstwirtschaftliches Schulgesetz“, Verfassungsgerichtshof, Oberster Gerichtshof, Verwaltungsgerichtshof und
+Abgefragt am 2. Jänner 2027 (Normsuche ‚Oö. Land- und forstwirtschaftliches Schulgesetz‘, Verfassungsgerichtshof, Oberster Gerichtshof, Verwaltungsgerichtshof und
 Landesverwaltungsgerichte, nur Rechtssätze): kein Rechtssatz gefunden. Das Modell folgt deshalb dem Wortlaut.
 
 ## Lesarten

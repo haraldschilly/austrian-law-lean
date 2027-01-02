@@ -13,8 +13,8 @@ namespace AustrianLawLean.Fragen.VolksbefragungKaernten
 
 open AustrianLawLean.KtnVolksbefragung
 
-/-- **Frage:** Sie sammeln in Kärnten Unterschriften für eine Landesvolksbefragung. Zählt eine Bestätigung der Gemeinde vom 31. 12. 2025, wenn
-    Sie den Antrag im Mai 2027 einreichen?
+/-- **Frage:** Ich sammle in Kärnten Unterschriften für eine Landesvolksbefragung. Zählt eine Bestätigung der Gemeinde vom 31. 12. 2025, wenn
+    ich den Antrag im Mai 2027 einreiche?
     **Antwort:** Nein. Eine Bestätigung ist nur gültig, wenn sie nicht vor dem 1. Jänner des Vorjahres der Antragstellung erteilt wurde
     (§ 3 Abs 2 K-VbefrG); für einen Antrag 2027 ist das der 1. Jänner 2026. Eine Bestätigung vom 1. 1. 2026 zählt. -/
 theorem frage_ktnvbefr_bestaetigung :

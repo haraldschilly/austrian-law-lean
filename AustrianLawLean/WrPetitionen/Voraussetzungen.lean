@@ -107,6 +107,7 @@ def quorumErreicht (gueltige : Nat) : Bool :=
 /-- Art. I § 1 Abs 1 (mit Schlussteil) und Art. II: Behandlungspflicht des Petitionsausschusses, wenn Z 1 (Quorum) erfüllt ist und die Petition
     eine Angelegenheit der Gemeindeverwaltung (Z 2) oder der Gesetzgebung oder Verwaltung des Landes Wien (Art. II) betrifft. Ein festes
     Versagen entscheidet `nein` (Kleene-Verknüpfung).
+    @key p1/abs1/satz1
     @key p1/abs1/z2
     @key p1/abs1/s1 -/
 def petitionAusschussPflicht (gueltige : Nat) (gemeindeangelegenheit landesangelegenheit : Wertung.Wertung) : Wertung.Wertung :=

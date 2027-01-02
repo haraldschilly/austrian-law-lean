@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.WrFeuerpolG
 
 open AustrianLawLean.Grundlagen AustrianLawLean.WrFeuerpolG.Kehrpflicht
 
-/-- **Frage:** Dürfen Sie in Wien eine Abgasanlage im Mai wieder in Betrieb nehmen, die den Winter über nicht benützt war, wenn die Rauchfangkehrerin keinen positiven Befund ausgestellt hat?
+/-- **Frage:** Darf ich in Wien eine Abgasanlage im Mai wieder in Betrieb nehmen, die den Winter über nicht benützt war, wenn die Rauchfangkehrerin keinen positiven Befund ausgestellt hat?
 **Antwort:** Nein. Die Wiederinbetriebnahme einer nicht benützten Abgasanlage ist ohne positiven Befund untersagt (§ 16 Abs 2 Satz 3). Der Befund kann auch durch einen Bescheid der Behörde ersetzt werden (§ 16 Abs 3). -/
 theorem frage_wiederinbetriebnahme_ohne_befund : untersagt false true false = true := by decide
 
@@ -24,7 +24,7 @@ theorem frage_befund_91_tage : befundAktuell ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ =
 **Antwort:** Ja, 28 Tage Abstand reichen für die Terminliste, bei 27 Tagen wäre es zu spät. In Häusern mit mehr als zwei Wohneinheiten ist die Hauptkehrung außerdem spätestens eine Woche vorher gesondert anzuschlagen (§ 14 Abs 6 WFPolG 2015, § 17 Abs 1 Wiener Kehrverordnung). -/
 theorem frage_ankuendigung_vier_wochen : ankuendigungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some true := by decide
 
-/-- **Frage:** Wie hoch kann eine Geldstrafe in Wien für die Verletzung der Kehr- und Überprüfungspflichten sein?
+/-- **Frage:** Ich habe in Wien die Überprüfung meines Rauchfangs nicht durchführen lassen. Wie hoch kann die Geldstrafe sein?
 **Antwort:** Bis zu 21 000 Euro; ist die Strafe uneinbringlich, eine Ersatzfreiheitsstrafe bis zu sechs Wochen (§ 23 Abs 3). Das ist die Obergrenze, nicht der übliche Betrag. Dieser Rahmen gilt seit 1. März 2024; was davor galt, ist hier nicht geprüft. -/
 theorem frage_geldstrafe_obergrenze : geldstrafeHoechstCent ⟨2027, 1, 2⟩ = some 2100000 := by decide
 

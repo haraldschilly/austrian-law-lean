@@ -105,6 +105,7 @@ inductive Anordnung where
     im selbständigen Wirkungsbereich des Landes (Abs 1); `individuell`: er verlangt nur eine individuelle behördliche Entscheidung (Abs 3).
     Beides sind Pflichtangaben. Die Fassungsfrage vor 2018 gibt `offen` aus; sie wird mit dem Tag der Anordnung geprüft.
     @key 10000058/p1/abs1
+    @key 10000058/p1/abs2/satz1
     @key 10000058/p1/abs2/lita
     @key 10000058/p1/abs2/litb
     @key 10000058/p1/abs2/litc

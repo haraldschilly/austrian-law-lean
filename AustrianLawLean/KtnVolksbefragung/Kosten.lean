@@ -11,7 +11,7 @@ Fassung: RIS, Landesrecht in der Fassung vom 2. Jänner 2027.
   Abs 3: „Der Kostenersatz nach Abs. 2 hat binnen acht Wochen nach der Durchführung einer Volksbefragung in Bauschbeträgen zu erfolgen.
   Diese sind durch Verordnung der Landesregierung festzusetzen. Für die Berechnung des Kostenersatzes ist die Anzahl der im abgeschlossenen
   Wählerverzeichnis verzeichneten Personen maßgebend.“
-* Gesetz Nr. 20000964, Verordnung „Volksbefragungsgesetz; Bauschbeträge bei der Durchführung einer Landesvolksbefragung“ (Dokumentnummern
+* Gesetz Nr. 20000964, Verordnung ‚Volksbefragungsgesetz; Bauschbeträge bei der Durchführung einer Landesvolksbefragung‘ (Dokumentnummern
   `LKT40020095` für § 1, `LKT40020096` für § 2, in Kraft seit 16. 1. 2025). § 1: „Für die übrigen den Gemeinden erwachsenden Kosten wird ein
   Betrag von € 1,50 je verzeichneter Person im Wählerverzeichnis (Stimmverzeichnis), als Kostenersatz festgesetzt.“ § 2: „Für die Berechnung
   ist das für die Volksbefragung abgeschlossene Wählerverzeichnis (Stimmverzeichnis) maßgebend.“
@@ -62,6 +62,7 @@ def bauschbetragCent (personen : Nat) : Nat :=
     Verordnung): davor gibt es keine geprüfte Verordnung, also `none`.
     Der Anspruch nach § 18 Abs 3 (Bauschbeträge, Kostenersatz nach der Durchführung) ist die Regel dahinter.
     @key 10000058/p18/abs3/satz1
+    @key 10000058/p18/abs3/satz3
     @key 20000964/p2@LKT40020096 -/
 def bauschbetragFuer (durchfuehrung : Datum) (personen : Nat) : Option Nat :=
   let stichtag : Datum := ⟨2025, 1, 16⟩

@@ -2746,9 +2746,9 @@ FRAGEN_GRUPPE = {
     "UnfallfuersorgeWien": 2,  # AustrianLawLean/Fragen/UnfallfuersorgeWien.lean (Versehrtenrente der Wiener Beamten)
     "VolksbefragungKaernten": 7,  # AustrianLawLean/Fragen/VolksbefragungKaernten.lean (K-VbefrG, Bauschbetrag-Verordnung)
     "PetitionenWien": 7,  # AustrianLawLean/Fragen/PetitionenWien.lean (Wiener Petitionsgesetz)
-    "WrOelG": 2,  # AustrianLawLean/Fragen/WrOelG.lean (Wiener Ölfeuerungsgesetz: Lagerung im Freien, § 10, Übergang § 24)
-    "WienADG": 2,  # AustrianLawLean/Fragen/WienADG.lean (Wiener Antidiskriminierungsgesetz, Schadenersatz und Klage)
-    "WrFeuerpolG": 5,  # AustrianLawLean/Fragen/WrFeuerpolG.lean (WFPolG 2015: Kehr- und Überprüfungsfristen, Befund, Strafe)
+    "WrOelG": 3,  # AustrianLawLean/Fragen/WrOelG.lean (Wiener Ölfeuerungsgesetz: Lagerung im Freien, § 10, Übergang § 24)
+    "WienADG": 7,  # AustrianLawLean/Fragen/WienADG.lean (Wiener Antidiskriminierungsgesetz, Schadenersatz und Klage)
+    "WrFeuerpolG": 3,  # AustrianLawLean/Fragen/WrFeuerpolG.lean (WFPolG 2015: Kehr- und Überprüfungsfristen, Befund, Strafe)
     "StmkLehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/StmkLehrerDiensthoheit.lean (Schulleitung, Musiklehrer)
     "LandwirtschaftsschulenKrntOoe": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenKrntOoe.lean (Berufs- und Fachschulen)
 }

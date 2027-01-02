@@ -48,9 +48,9 @@ Zitate:
 @nicht-modelliert 20000034/p16a/abs2: Inhalt der Vereinbarung; ihre Wirksamkeit bei fehlenden Punkten regelt das Gesetz nicht.
 @nicht-modelliert 20000034/p16a/abs3a/satz1: angemessene Frist der Antwort ohne Zahl und ohne Säumnisfolge.
 @nicht-modelliert 20000034/p16a/abs3a/satz2: Interessen der Bediensteten sind zu berücksichtigen; Abwägung ohne Ergebnisregel.
-@nicht-modelliert 20000034/p21/abs2/satz2: Untersuchungspflicht auf Anordnung; ihre Verletzung läuft in die Säumnisfolge des Abs 5 (Eingabe saeumig).
-@nicht-modelliert 20000034/p21/abs3: Untersuchung bei Zweifeln an der Eignung; Säumnisfolge wie Abs 2.
-@nicht-modelliert 20000034/p21/abs4: Beiziehung von Fachärzten durch den Amtsarzt.
+@nicht-modelliert 20000034/p21@LSB40027116/abs2/satz2: Untersuchungspflicht auf Anordnung; ihre Verletzung läuft in die Säumnisfolge des Abs 5 (Eingabe saeumig).
+@nicht-modelliert 20000034/p21@LSB40027116/abs3: Untersuchung bei Zweifeln an der Eignung; Säumnisfolge wie Abs 2.
+@nicht-modelliert 20000034/p21@LSB40027116/abs4: Beiziehung von Fachärzten durch den Amtsarzt.
 @nicht-modelliert 20001601/p7/abs1: Gehaltsansätze nur als Zahl des Rechenbeispiels; der Ansatz ist Eingabe basisCent.
 @nicht-modelliert 20001601/p7/abs2: Gehälter der Amtsleitung ohne Bezug zu diesem Modul.
 
@@ -261,12 +261,12 @@ def sofortBeendet (stichtag : Datum) (dienstgeberTrittZurueck verstoss grundWegg
 /-! ## § 21: Dienstverhinderung -/
 
 /-- § 21 Abs 2 Satz 1: Ist eine ärztliche Bescheinigung vorzulegen?
-@key 20000034/p21/abs2/satz1 -/
+@key 20000034/p21@LSB40027116/abs2/satz1 -/
 def bescheinigungNoetig (stichtag : Datum) (arbeitstageFern : Nat) (verlangt : Bool) : Option Bool :=
   if !inFassung ⟨2023, 3, 25⟩ stichtag then none else some (decide (3 < arbeitstageFern) || verlangt)
 
 /-- § 21 Abs 2 Satz 3: Ist die Anordnung der Untersuchung am `tag` rechtzeitig? Frist drei Monate nach Beginn der Abwesenheit.
-@key 20000034/p21/abs2/satz3 -/
+@key 20000034/p21@LSB40027116/abs2/satz3 -/
 def untersuchungRechtzeitig (beginn tag : Datum) : Option Wertung :=
   if !inFassung ⟨2023, 3, 25⟩ tag || beginn.jahr < 2000 then none
   else some <|
@@ -279,7 +279,7 @@ def untersuchungRechtzeitig (beginn tag : Datum) : Option Wertung :=
 /-- § 21 Abs 1 mit Abs 5: Bleiben die Bezüge, wenn die Verhinderung (Krankheit oder ein anderer wichtiger Grund) dem
 Vorgesetzten `ohneVerzugAngezeigt` oder nicht angezeigt wurde? Ohne Anzeige entfallen sie für die Dauer der Säumnis, außer
 unabwendbare Hindernisse werden glaubhaft gemacht. `none` außerhalb der Fassung.
-@key 20000034/p21/abs1 -/
+@key 20000034/p21@LSB40027116/abs1 -/
 def bezuegeBeiAnzeige (stichtag : Datum) (ohneVerzugAngezeigt unabwendbarGlaubhaft : Wertung) : Option Wertung :=
   if !inFassung ⟨2023, 3, 25⟩ stichtag then none
   else some <|
@@ -295,7 +295,7 @@ def ablehnungZuBegruenden (stichtag : Datum) (angeregt vereinbart : Bool) : Opti
   if !inFassung ⟨2025, 9, 1⟩ stichtag then none else some (angeregt && !vereinbart)
 
 /-- § 21 Abs 5: Bezüge für die Dauer der Säumnis. `none` außerhalb der Fassung.
-@key 20000034/p21/abs5 -/
+@key 20000034/p21@LSB40027116/abs5 -/
 def bezuegeBeiSaeumnis (stichtag : Datum) (saeumig : Bool) (unabwendbarGlaubhaft : Wertung) : Option Wertung :=
   if !inFassung ⟨2023, 3, 25⟩ stichtag then none
   else some <|

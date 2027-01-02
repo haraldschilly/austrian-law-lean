@@ -1,5 +1,9 @@
-## Neu, noch nicht eingeordnet
-- **Landesvolksbefragung in Kärnten und Petitionen in Wien.** Der Verfassungsgerichtshof hat 2025 die Verordnung über eine Kärntner Volksbefragung zu Windkraftanlagen aufgehoben, weil ihre Frage wertend war; das Modell prüft diese Bedingung als Eingabe. Dazu kommen die Grenze von 7 500 Unterstützungserklärungen, die Bestätigungsfrist, die Sechs-Wochen-Kundmachung, der Bauschbetrag von 1,50 Euro je Person und die 500 Unterschriften einer Wiener Petition.
-- **Für bestehende Heizöllager gilt die neue Abstandsregel nicht.** Rechtmäßig bestehende Anlagen fallen nach § 24 Abs 3 des Wiener Ölfeuerungsgesetzes nicht unter § 10, solange weder Nennwärmeleistung noch Lagermenge vergrößert werden (Abs 4). § 5 Abs 2 bis 5, §§ 6 bis 8, § 16 Abs 1, 3, 6 und 7, § 20 Abs 4 und 5 sowie § 21 gelten auch für sie, und § 24 Abs 5 verlangte Nachrüstungen binnen fünf Jahren.
-- **Bei genau 450 Stunden nennt das Musiklehrergesetz zwei Zulagensätze (für Leiter, die 1991 schon im Dienst standen).** § 10 Abs 3 setzt für „von 351 bis 450 Stunden“ 20,8 % und für „ab 450 Stunden“ 25,9 % an; der Wortlaut lässt den Fall 450 offen. Das Modell gibt dort keine Zahl aus.
-- **Berufsschulpflicht in der Landwirtschaft ohne Altersgrenze.** In Kärnten endete die Pflicht bis 22. Dezember 2026 spätestens mit 18 Jahren; seit 23. Dezember 2026 (LGBl. Nr. 94/2026, im RIS noch nicht eingearbeitet) dauert sie die ganze Lehrzeit, soweit sie nicht schon erfüllt ist. Für damals schon laufende Lehren von Personen, die schon 18 waren, regelt der Text den Übergang nicht.
+## 2. Ausbildung, Arbeit und Soziales
+- **Steiermark: Bei genau 450 Stunden nennt das Musiklehrergesetz zwei Sätze.** Für Leitungen, die 1991 schon im Dienst standen, setzt § 10 Abs 3 „von 351 bis 450 Stunden“ 20,8 % an und „ab 450 Stunden“ 25,9 %. Das Modell gibt dort keine Zahl aus.
+- **Kärnten: Berufsschulpflicht in der Landwirtschaft ohne Altersgrenze.** Bis 22. Dezember 2026 endete sie spätestens mit 18 Jahren, seither dauert sie die ganze Lehrzeit, soweit sie nicht schon erfüllt ist (LGBl. Nr. 94/2026). Wer damals schon 18 und in der Lehre war, findet im Text keine Übergangsregel.
+
+## 3. Wohnen und Bauen
+- **Für bestehende Heizöllager in Wien gelten die neuen Abstände nicht.** Eine rechtmäßig bestehende Anlage fällt nicht unter § 10 des Wiener Ölfeuerungsgesetzes 2006, solange weder Nennwärmeleistung noch Lagermenge vergrößert werden (§ 24 Abs 3 und 4). Einige Betriebspflichten gelten auch für sie.
+
+## 7. Staat und Bürger
+- **Landesvolksbefragung in Kärnten: Die Frage darf nicht werten.** Der Verfassungsgerichtshof hob 2025 die Verordnung über eine Kärntner Volksbefragung zu Windkraftanlagen auf, weil ihre Frage nur den Schutz der Natur hervorhob. Das Modell prüft diese Bedingung als Eingabe (§ 2 Abs 2 K-VbefrG).
