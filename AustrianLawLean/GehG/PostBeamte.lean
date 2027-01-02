@@ -25,7 +25,7 @@ Zusagen); die übrigen Treffer sind nicht gelesen.
 
 ## Spannungen
 
-### § 106 Abs 1b: „dauernde Verwendung in der Verwendungsgruppe PT 2“
+### § 106 Abs 1b: „bei einer dauernden Verwendung in der Verwendungsgruppe PT 2“
 **Art:** Wortlaut.
 **Wortlaut:** Nach dem Wortsinn geht es um einen Arbeitsplatz in PT 2 (also Beamte aus PT 3 oder darunter). Man kann den Satz auch auf Beamte
 beziehen, die in PT 2 ernannt sind und in PT 1 verwendet werden.
