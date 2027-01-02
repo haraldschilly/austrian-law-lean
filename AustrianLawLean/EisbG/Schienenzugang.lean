@@ -209,7 +209,7 @@ example : zugangEingeschraenkt ⟨true, true⟩ .ja = .ja ∧ zugangEingeschraen
     antragsberechtigt .sonstige = false ∧ mitteilungsEmpfaenger .begehrendesVerkehrsunternehmen = true ∧ mitteilungsEmpfaenger .sonstige = false ∧
     hochgeschwindigkeitsDienst true true 200 250 250 = .ja ∧ hochgeschwindigkeitsDienst false true 200 250 250 = .nein ∧
     hochgeschwindigkeitsDienst true false 200 250 250 = .nein ∧ hochgeschwindigkeitsDienst true true 199 250 250 = .nein ∧
-    hochgeschwindigkeitsDienst true true 200 249 249 = .nein ∧ hochgeschwindigkeitsDienst true true 200 300 299 = .offen ∧ hochgeschwindigkeitsDienst true true 200 300 250 = .offen ∧ hochgeschwindigkeitsDienst true true 200 300 249 = .nein ∧
+    hochgeschwindigkeitsDienst true true 200 249 249 = .nein ∧ hochgeschwindigkeitsDienst true true 200 249 250 = .nein ∧ hochgeschwindigkeitsDienst true true 200 300 299 = .offen ∧ hochgeschwindigkeitsDienst true true 200 300 250 = .offen ∧ hochgeschwindigkeitsDienst true true 200 300 249 = .nein ∧
     aenderungenAufzuzeigen true true = true ∧ aenderungenAufzuzeigen true false = false ∧ aenderungenAufzuzeigen false true = false ∧
     entscheidungFormgerecht true .ja = .ja ∧ entscheidungFormgerecht false .ja = .nein := by decide
 
