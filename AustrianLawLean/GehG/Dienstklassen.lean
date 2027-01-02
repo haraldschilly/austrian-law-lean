@@ -23,6 +23,7 @@ Abgefragt: VwGH (Rechtssätze) zu § 118, 4 Treffer, die erstgereihten mit Text 
 
 * **§ 127 Abs 5.** Ob die anzurechnende Zeit bis vier Jahre abzüglich der zwei Pflichtjahre (höchstens zwei Jahre) oder die über zwei Jahre hinausgehende Zeit bis vier Jahre beträgt, ist nach dem Satzbau nicht eindeutig; das Modell gibt beide Werte.
 * **§ 127 Abs 3.** Das Gesetz regelt nur den Fall, dass die niedrigste Gehaltsstufe der neuen Dienstklasse niedriger ist als das bisherige Gehalt; sonst wird die niedrigste Stufe angenommen.
+* **§ 125 Z 4, „und § 128“.** § 128 ist 2015 entfallen; für die Überstellung bleibt § 12a Abs 1 bis 4.
 
 ## Annahmen
 
@@ -113,12 +114,26 @@ example : [4, 5, 6, 7, 8, 9].map (fun d => ((dkSpalte d).map (·.getD 0)).sum) =
 example : tabellenwert 4 3 = some 282490 ∧ tabellenwert 4 2 = none ∧ tabellenwert 5 2 = some 352010 ∧ tabellenwert 9 6 = some 1192070 ∧
     tabellenwert 9 7 = none ∧ tabellenwert 4 0 = none ∧ tabellenwert 3 1 = none := by decide
 
-/-- § 118 Abs 5, 7 und 8: Gehalt in Cent in der Dienstklasse `dk` ≥ IV der Verwendungsgruppe. `vb`: Vorrückungsbetrag für die Dienstalterszulage
+/-- § 118 Abs 6: Die Gehaltsstufe, mit der das Gehalt in der Dienstklasse beginnt.
+    @key p118/abs6/satz1 @key p118/abs6/z1/satz1 @key p118/abs6/z1/lita @key p118/abs6/z1/litb @key p118/abs6/z1/litc @key p118/abs6/z2/satz1
+    @key p118/abs6/z2/lita @key p118/abs6/z2/litb @key p118/abs6/z3 -/
+def beginnStufe (g : VG) (dk : Nat) : Nat :=
+  if dk = 4 then (if g = .d || g = .c || g = .p2 || g = .p1 then 3 else if g = .b then 4 else if g = .a then 5 else 1)
+  else if dk = 5 then (if g = .c || g = .b then 2 else if g = .a then 3 else 1)
+  else if dk = 6 && g = .a then 2
+  else 1
+
+example : [VG.d, .c, .p2, .p1, .b, .a, .e].map (fun g => beginnStufe g 4) = [3, 3, 3, 3, 4, 5, 1] := by decide
+example : [VG.c, .b, .a, .d].map (fun g => beginnStufe g 5) = [2, 2, 3, 1] ∧ beginnStufe .a 6 = 2 ∧ beginnStufe .b 6 = 1 ∧
+    beginnStufe .a 7 = 1 ∧ beginnStufe .a 3 = 1 := by decide
+
+/-- § 118 Abs 5 bis 8: Gehalt in Cent in der Dienstklasse `dk` ≥ IV der Verwendungsgruppe. `vb`: Vorrückungsbetrag für die Dienstalterszulage
     (nur bei D in DK IV Stufe 4 und P 2 in DK IV Stufe 3 und 4): dort tritt das Gehalt der Stufe 17 der Dienstklasse III samt Zulage an die Stelle
-    des Tabellenwerts. `none`: Dienstklasse kommt nicht in Betracht oder kein Betrag.
+    des Tabellenwerts. `none`: Dienstklasse kommt nicht in Betracht, die Stufe liegt unter dem
+    Gehaltsbeginn (Abs 6) oder es ist kein Betrag angeführt.
     @key p118/abs5 @key p118/abs7 @key p118/abs8/satz1 @key p118/abs8/z1 @key p118/abs8/z2 -/
 def gehaltDk (g : VG) (dk stufe vb : Nat) : Option Nat :=
-  if dk < 4 || !(moeglich g).contains dk then none
+  if dk < 4 || !(moeglich g).contains dk || stufe < beginnStufe g dk then none
   else if g = .d && dk = 4 && stufe = 4 then (gehaltVk .d 17).map (· + rundeKaufm (vb * 5) 2)
   else if g = .p2 && dk = 4 && stufe = 3 then (gehaltVk .p2 17).map (· + vb)
   else if g = .p2 && dk = 4 && stufe = 4 then (gehaltVk .p2 17).map (· + rundeKaufm (vb * 5) 2)
@@ -127,7 +142,8 @@ def gehaltDk (g : VG) (dk stufe vb : Nat) : Option Nat :=
 example : gehaltDk .a 4 5 0 = some 304580 ∧ gehaltDk .a 9 1 0 = some 935620 ∧ gehaltDk .d 4 3 10000 = some 282490 ∧
     gehaltDk .d 4 4 10000 = some 301850 ∧ gehaltDk .p2 4 3 10000 = some 294990 ∧ gehaltDk .p2 4 4 10000 = some 309990 ∧
     gehaltDk .p1 4 4 10000 = some 293070 ∧ gehaltDk .b 8 1 0 = none ∧ gehaltDk .a 3 1 0 = none ∧ gehaltDk .e 4 3 0 = none ∧
-    gehaltDk .c 4 4 10000 = some 293070 := by decide
+    gehaltDk .c 4 4 10000 = some 293070 ∧ gehaltDk .b 4 3 0 = none ∧ gehaltDk .b 4 4 0 = some 293070 ∧ gehaltDk .a 6 1 0 = none ∧
+    gehaltDk .a 6 2 0 = some 422410 ∧ gehaltDk .b 6 1 0 = some 410790 := by decide
 
 /-! ## Dienstklasse in der Vorrückungsklasse (§ 118 Abs 4a) -/
 
@@ -151,21 +167,6 @@ theorem gehg_dienstklasse_vorrueckungsklasse_hoechstens_sechs (g : VG) (s : Nat)
   unfold geltendeDienstklasse
   repeat' split
   all_goals omega
-
-/-! ## Gehaltsbeginn (§ 118 Abs 6) -/
-
-/-- § 118 Abs 6: Die Gehaltsstufe, mit der das Gehalt in der Dienstklasse beginnt.
-    @key p118/abs6/satz1 @key p118/abs6/z1/satz1 @key p118/abs6/z1/lita @key p118/abs6/z1/litb @key p118/abs6/z1/litc @key p118/abs6/z2/satz1
-    @key p118/abs6/z2/lita @key p118/abs6/z2/litb @key p118/abs6/z3 -/
-def beginnStufe (g : VG) (dk : Nat) : Nat :=
-  if dk = 4 then (if g = .d || g = .c || g = .p2 || g = .p1 then 3 else if g = .b then 4 else if g = .a then 5 else 1)
-  else if dk = 5 then (if g = .c || g = .b then 2 else if g = .a then 3 else 1)
-  else if dk = 6 && g = .a then 2
-  else 1
-
-example : [VG.d, .c, .p2, .p1, .b, .a, .e].map (fun g => beginnStufe g 4) = [3, 3, 3, 3, 4, 5, 1] := by decide
-example : [VG.c, .b, .a, .d].map (fun g => beginnStufe g 5) = [2, 2, 3, 1] ∧ beginnStufe .a 6 = 2 ∧ beginnStufe .b 6 = 1 ∧
-    beginnStufe .a 7 = 1 ∧ beginnStufe .a 3 = 1 := by decide
 
 /-! ## Dienstalterszulage (§ 119) -/
 

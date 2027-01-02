@@ -17,12 +17,13 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## Gehalt in den Dienstklassen -/
 
-open GehG.DienstklassenZulagen in
+open GehG.DienstklassenZulagen GehG.Dienstklassen in
 /-- **Frage:** Ich bin Bundesbeamtin in Österreich in der Allgemeinen Verwaltung, in der Dienstklasse III bis IX. Wie hoch ist meine Verwaltungsdienstzulage?
-    **Antwort:** In den Dienstklassen III bis V sind es 232,50 Euro im Monat, in den Dienstklassen VI bis IX 296,20 Euro (§ 120 Gehaltsgesetz). Solange Sie Anspruch auf die Heeresdienstzulage haben, gebührt sie nicht. -/
+    **Antwort:** In den Dienstklassen III bis V sind es 232,50 Euro im Monat, in den Dienstklassen VI bis IX 296,20 Euro (§ 120 Gehaltsgesetz). Beziehen Sie das Gehalt der Vorrückungsklasse, kommt es auf die Dienstklasse an, als die Ihre Gehaltsstufe gilt: In der Verwendungsgruppe A ist das ab der Stufe 12 die Dienstklasse VI (§ 118 Abs 4a). Solange Sie Anspruch auf die Heeresdienstzulage haben, gebührt sie nicht. -/
 theorem gehg_frage_verwaltungsdienstzulage :
     verwaltungsdienstzulage 3 false = some 23250 ∧ verwaltungsdienstzulage 5 false = some 23250 ∧ verwaltungsdienstzulage 6 false = some 29620 ∧
-    verwaltungsdienstzulage 9 false = some 29620 ∧ verwaltungsdienstzulage 4 true = some 0 := by
+    verwaltungsdienstzulage 9 false = some 29620 ∧ verwaltungsdienstzulage 4 true = some 0 ∧
+    verwaltungsdienstzulage (geltendeDienstklasse .a 11) false = some 23250 ∧ verwaltungsdienstzulage (geltendeDienstklasse .a 12) false = some 29620 := by
   decide
 
 open GehG.DienstklassenZulagen in

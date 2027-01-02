@@ -121,7 +121,7 @@ example : grund116 .l2a2 true true true .z1 = true ∧ grund116 .l2a2 true true 
     grund116 .l2a2 false true true .z1 = false ∧ grund116 .l2a2 true false true .z1 = false ∧ grund116 .l2a2 true true false .z1 = false ∧
     grund116 .l2a2 true true true .keiner = false := by decide
 
-/-- § 116 Abs 2 und 3: Die Ergänzungszulage in Cent. `eigen`: Gehalt (samt Dienstalterszulage) in L 2a 2; `ohne64a`: Gehalt (samt Dienstalterszulage)
+/-- § 116 Abs 2 und 3: Die Ergänzungszulage in Cent. `eigen`: Gehalt in L 2a 2 (samt Dienstalterszulage nur bei Z 1); `ohne64a`: Gehalt (samt Dienstalterszulage)
     bei Überstellung ohne § 64a (nur Z 1); `gehaltL2a1`: Gehalt beim Verbleiben in L 2a 1, `bdaMonate` und `gehaltL2a2GleicheStufe`: für die Zulage
     nach § 60 Abs 1 Z 1 samt ihrer Obergrenze (nur Z 2). `none`: kein Anspruchsgrund oder der Vergleichsbetrag ist nicht höher.
     @key p116/abs2 @key p116/abs3/satz1 @key p116/abs3/z1 @key p116/abs3/z2 -/

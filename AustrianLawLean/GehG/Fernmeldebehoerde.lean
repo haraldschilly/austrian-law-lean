@@ -28,7 +28,7 @@ Abgefragt: VwGH (Rechtssätze) zu § 117e, 0 Treffer. Die übrigen Paragrafen di
 
 * **§ 117 Satz 1, „die sich aus der Anwendung des § 107 ergibt“.** § 107 steht nicht mehr im Gesetz; die besoldungsrechtliche Stellung nach der Überleitung wird daher nicht berechnet.
 * **§ 117c Abs 1 und Abs 2.** Abs 2 nennt die „Funktionsgruppe S der Verwendungsgruppe PF 2“; die Tabelle des Abs 1 enthält nur eine Zeile S, die nach ihrer Anordnung und nach BDG § 249d zur Verwendungsgruppe PF 1 gehört. Für PF 2 S ist kein Betrag angeführt.
-* **§ 117e Abs 3 Satz 2.** Ob nur die Hälfte der Funktionszulage und die ganze Verwendungszulage oder die Hälfte beider abzuziehen ist, ist sprachlich mehrdeutig; das Modell gibt beide Beträge.
+* **§ 117e Abs 1b, „bei einer dauernden Verwendung in der Verwendungsgruppe PF 2“.** Gerechnet für einen Arbeitsplatz der Verwendungsgruppe PF 2. Wer in PF 2 ernannt ist und auf einem Arbeitsplatz PF 1 verwendet wird, könnte nach dem Wortlaut auch gemeint sein; ist die eigene Funktionszulage höher, bleibt der Betrag offen (wie § 106 Abs 1b).
 * **§ 117e Abs 3 Satz 1, „ohne in die betreffende Funktionsgruppe ernannt zu sein“.** Abs 1 knüpft an die Verwendungsgruppe an; das Modell stellt auf die nicht dauernde Verwendung ab.
 
 ## Annahmen
@@ -314,49 +314,53 @@ def dazwischen (ernannt arbeitsplatz : VG) : List VG :=
 
 example : dazwischen .pf4 .pf5 = [] ∧ dazwischen .pf4 .pf2 = [.pf4, .pf3] ∧ dazwischen .pf3 .pf3 = [] := by decide
 
-/-- § 117e Abs 1, 1a und 2: Verwendungszulage in Cent bei dauernder Verwendung auf einem Arbeitsplatz höherer Verwendungsgruppe ohne Ernennung:
-    der Betrag der eigenen Gruppe, bei noch höherem Arbeitsplatz zusätzlich die Beträge der Zwischengruppen in derselben Stufe. `some 0`: nicht
-    dauernd oder kein höherwertiger Arbeitsplatz; `none`: für die Stufe kein Betrag.
-    @key p117e/abs1/satz1 @key p117e/abs1/satz2 @key p117e/abs1a @key p117e/abs2 -/
-def verwendungszulage117e (ernannt arbeitsplatz : VG) (dauernd uebergeleitetVorZielstufe : Bool) (stufe : Nat) : Option Nat :=
-  if !dauernd || rang arbeitsplatz ≤ rang ernannt then some 0
-  else (dazwischen ernannt arbeitsplatz).foldl
+/-- § 117e Abs 1, 1a und 2: Betrag in Cent für einen Arbeitsplatz höherer Verwendungsgruppe: der Betrag der eigenen Gruppe, bei noch höherem
+    Arbeitsplatz zusätzlich die Beträge der Zwischengruppen in derselben Stufe. 0: kein höherwertiger Arbeitsplatz; `none`: für die Stufe kein Betrag.
+    @key p117e/abs1/satz2 @key p117e/abs1a @key p117e/abs2 -/
+def betrag117e (ernannt arbeitsplatz : VG) (uebergeleitetVorZielstufe : Bool) (stufe : Nat) : Option Nat :=
+  (dazwischen ernannt arbeitsplatz).foldl
     (fun acc g => acc.bind (fun s => (tabellenBetrag uebergeleitetVorZielstufe g stufe).map (s + ·))) (some 0)
 
-example : verwendungszulage117e .pf6 .pf5 true false 2 = some 2730 ∧ verwendungszulage117e .pf6 .pf5 true true 2 = some 5350 ∧
-    verwendungszulage117e .pf6 .pf4 true false 2 = some 15590 ∧ verwendungszulage117e .pf5 .pf2 true false 10 = some 39590 ∧
-    verwendungszulage117e .pf2 .pf1 true false 1 = some 23700 ∧ verwendungszulage117e .pf6 .pf5 false false 2 = some 0 ∧
-    verwendungszulage117e .pf5 .pf6 true false 2 = some 0 ∧ verwendungszulage117e .pf1 .pf1 true false 2 = some 0 ∧
-    verwendungszulage117e .pf6 .pf5 true false 18 = none := by decide
+example : betrag117e .pf6 .pf5 false 2 = some 2730 ∧ betrag117e .pf6 .pf5 true 2 = some 5350 ∧ betrag117e .pf6 .pf4 false 2 = some 15590 ∧
+    betrag117e .pf5 .pf2 false 10 = some 39590 ∧ betrag117e .pf2 .pf1 false 1 = some 23700 ∧ betrag117e .pf5 .pf6 false 2 = some 0 ∧
+    betrag117e .pf1 .pf1 false 2 = some 0 ∧ betrag117e .pf6 .pf5 false 18 = none := by decide
+
+/-- § 117e Abs 1 und 1b: Verwendungszulage in Cent bei dauernder Verwendung auf einem Arbeitsplatz höherer Verwendungsgruppe ohne Ernennung.
+    `fzEigen`: eigene Funktionszulage; `fzBeiErnennung`: die Funktionszulage, die bei Ernennung in die Gruppe des Arbeitsplatzes gebühren würde; ist
+    sie niedriger, vermindert sich die Zulage auf einem Arbeitsplatz PF 2 um die Hälfte des Unterschieds. `some 0`: nicht dauernd oder kein
+    höherwertiger Arbeitsplatz; `none`: kein Betrag, oder ernannt in PF 2 auf einem Arbeitsplatz PF 1 mit höherer eigener Funktionszulage (siehe
+    „Spannungen“).
+    @key p117e/abs1/satz1 @key p117e/abs1b -/
+def verwendungszulage117e (ernannt arbeitsplatz : VG) (dauernd uebergeleitetVorZielstufe : Bool) (stufe fzEigen fzBeiErnennung : Nat) :
+    Option Nat :=
+  if !dauernd || rang arbeitsplatz ≤ rang ernannt then some 0
+  else if ernannt = .pf2 && fzBeiErnennung < fzEigen then none
+  else (betrag117e ernannt arbeitsplatz uebergeleitetVorZielstufe stufe).map
+    (fun z => if arbeitsplatz = .pf2 then z - rundeKaufm (fzEigen - fzBeiErnennung) 2 else z)
+
+example : verwendungszulage117e .pf6 .pf5 true false 2 0 0 = some 2730 ∧ verwendungszulage117e .pf6 .pf5 false false 2 0 0 = some 0 ∧
+    verwendungszulage117e .pf5 .pf6 true false 2 0 0 = some 0 ∧ verwendungszulage117e .pf6 .pf5 true false 18 0 0 = none ∧
+    verwendungszulage117e .pf5 .pf2 true false 10 44900 21380 = some 27830 ∧ verwendungszulage117e .pf5 .pf2 true false 10 21380 44900 = some 39590 ∧
+    verwendungszulage117e .pf5 .pf3 true false 10 44900 21380 = some 33540 ∧ verwendungszulage117e .pf2 .pf1 true false 1 181580 120470 = none ∧
+    verwendungszulage117e .pf2 .pf1 true false 1 106740 120470 = some 23700 := by decide
 
 /-- Befund: Ohne höherwertigen Arbeitsplatz gibt es keine Verwendungszulage. -/
-theorem gehg_verwendungszulage117e_ohne_hoeheren_platz (g : VG) (d u : Bool) (s : Nat) : verwendungszulage117e g g d u s = some 0 := by
+theorem gehg_verwendungszulage117e_ohne_hoeheren_platz (g : VG) (d u : Bool) (s a b : Nat) : verwendungszulage117e g g d u s a b = some 0 := by
   simp [verwendungszulage117e]
 
-/-- § 117e Abs 1b: Bei dauernder Verwendung in PF 2 vermindert sich die Verwendungszulage um die Hälfte, um die die eigene Funktionszulage die
-    Funktionszulage übersteigt, die bei Ernennung in PF 2 gebühren würde (Cent).
-    @key p117e/abs1b -/
-def verwendungszulageNachAbs1b (arbeitsplatz : VG) (dauernd : Bool) (zulage fzEigen fzBeiErnennung : Nat) : Nat :=
-  if dauernd && arbeitsplatz = .pf2 then zulage - rundeKaufm (fzEigen - fzBeiErnennung) 2 else zulage
-
-example : verwendungszulageNachAbs1b .pf2 true 40000 50000 30000 = 30000 ∧ verwendungszulageNachAbs1b .pf2 true 40000 30000 50000 = 40000 ∧
-    verwendungszulageNachAbs1b .pf2 false 40000 50000 30000 = 40000 ∧ verwendungszulageNachAbs1b .pf3 true 40000 50000 30000 = 40000 := by decide
-
-/-- § 117e Abs 3 und 4: Verwendungsabgeltung in Cent bei vorübergehender Verwendung von mindestens 29 Kalendertagen: der Betrag nach Abs 1, vermindert
-    um die Hälfte der Funktionszulage `fz` und die Verwendungszulage `vz`. Zwei Lesarten (siehe „Spannungen“): `.1` nur die Hälfte der
-    Funktionszulage und die ganze Verwendungszulage, `.2` die Hälfte beider. `none`: nicht 29 Tage oder kein Betrag.
+/-- § 117e Abs 3 und 4: Verwendungsabgeltung in Cent bei vorübergehender Verwendung von mindestens 29 Kalendertagen ab der tatsächlichen Ausübung:
+    der Betrag nach Abs 1 bis 2, vermindert um die Hälfte der Summe aus eigener Funktionszulage `fz` und allfälliger Verwendungszulage `vz` (wie
+    `GehG.PostBeamte.verwendungsabgeltung`). `some 0`: nicht 29 Tage; `none`: für die Stufe kein Betrag.
     @key p117e/abs3/satz1 @key p117e/abs3/satz2 @key p117e/abs4 -/
 def verwendungsabgeltung117e (ernannt arbeitsplatz : VG) (uebergeleitetVorZielstufe : Bool) (stufe : Nat) (von bis : Datum) (fz vz : Nat) :
-    Option (Nat × Nat) :=
-  if !mindestdauer von bis then none
-  else (verwendungszulage117e ernannt arbeitsplatz true uebergeleitetVorZielstufe stufe).map
-    (fun a => (a - (rundeKaufm fz 2 + vz), a - rundeKaufm (fz + vz) 2))
+    Option Nat :=
+  if !mindestdauer von bis then some 0
+  else (betrag117e ernannt arbeitsplatz uebergeleitetVorZielstufe stufe).map (fun a => a - rundeKaufm (fz + vz) 2)
 
-example : verwendungsabgeltung117e .pf6 .pf5 false 17 ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ 4000 1000 = some (10010, 10510) ∧
-    verwendungsabgeltung117e .pf6 .pf5 false 17 ⟨2027, 1, 1⟩ ⟨2027, 1, 28⟩ 4000 1000 = none ∧
-    verwendungsabgeltung117e .pf6 .pf5 false 18 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ 0 0 = none := by decide +kernel
-
-example : verwendungsabgeltung117e .pf6 .pf5 false 2 ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ 0 0 = some (2730, 2730) := by decide +kernel
+example : verwendungsabgeltung117e .pf6 .pf5 false 17 ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ 4000 1000 = some 10510 ∧
+    verwendungsabgeltung117e .pf6 .pf5 false 17 ⟨2027, 1, 1⟩ ⟨2027, 1, 28⟩ 4000 1000 = some 0 ∧
+    verwendungsabgeltung117e .pf6 .pf5 false 18 ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ 0 0 = none ∧
+    verwendungsabgeltung117e .pf6 .pf5 false 2 ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ 0 0 = some 2730 := by decide +kernel
 
 /-- § 117e Abs 5: Anteil je Kalendertag (Cent).
     @key p117e/abs5 -/
