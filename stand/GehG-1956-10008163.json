@@ -1604,6 +1604,266 @@
       "kurz": "GehG",
       "gesetzesnummer": "10008163",
       "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40212342",
+      "hash": "sha256:f563a11b43ad844fd61a7e1a76f25ff6c1d1e3094701f68993375d4f7a710190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/SchulqualitaetsManagement.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40212343",
+      "hash": "sha256:b59101c6ddc78cb1f3d7f2ac7c849d1d2e4979dcb68734399c7be3a0fd68e297",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/SchulqualitaetsManagement.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40220244",
+      "hash": "sha256:358108eba494b7131d7fc53bb00469f1f87bb8ad3e4b035a04d54fe2d5f72e70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/SchulqualitaetsManagement.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40274400",
+      "hash": "sha256:3daec6c9bba17694b4a4bcfc9b911224547f1296bdd161917de7631fb7bd868d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40274401",
+      "hash": "sha256:4a4587db17bb22f8cce6b49888520289bbe8d131a4b62bec5f2c90cd1d5ce980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40274402",
+      "hash": "sha256:a540341aff77d75fb8145e151301c6dbd5f00d22cc9a787deb237660c296a8a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "74a",
+      "dokumentnummer": "NOR40274403",
+      "hash": "sha256:9b2d0effa49579ed09f63b6d307228a1481b4000b2a9368c5f89b831be30f861",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40274404",
+      "hash": "sha256:894fafcf2403e5304a219308dec746d58940bb304e35baaf8c17643aa166aa24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40249938",
+      "hash": "sha256:33d8b2462f9283c3001c668a02ff749f0115d7112b9edc6e654867937a1d5305",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40133959",
+      "hash": "sha256:f6d122f81bfb7b747850fa1bdf6c2bfd81897dac0186ae8de895746d45d7f14a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "NOR40274338",
+      "hash": "sha256:31de6d1ac520a5fc74f7e678bc1dbd2eb6593de93ec709d67a0818ee39aa3108",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivAenderung.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40115357",
+      "hash": "sha256:369a13b2a24047dcdecaf6f825914b43711433dbbaaf6d0a9a3d42f11e3229fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivAbgeltungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40115358",
+      "hash": "sha256:b661b9f1425ebda98bb311ff054accd7a81e17a3029be5f963a0f8a697921525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivAbgeltungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40010726",
+      "hash": "sha256:674f1cae8289d40e759d493b95ac735828e0bc32f17bbd670f1d4eae38d2697c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivAbgeltungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40274405",
+      "hash": "sha256:01c800c0ea09d750b12f9a5d41724bbfd308635a902c32749b58295b581aa901",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40274339",
+      "hash": "sha256:765130be678ca9cc0fdb9059981820f72feafb3fa6b1aa0921eb0c08a85f535d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40168455",
+      "hash": "sha256:6b51808d21725d20c71dd289835ae6f22670451ee694d8d14481637c8194cd5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "82b",
+      "dokumentnummer": "NOR40200061",
+      "hash": "sha256:25f9e84e510d477c4b94a9786107206d58b9c594c5d12d55c6a5fb2c7fa4466a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40274406",
+      "hash": "sha256:bf459e9324aa0c21f552f7758abd96973bd7b7d26192cc187989037c890560c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "83a",
+      "dokumentnummer": "NOR40185670",
+      "hash": "sha256:2d5a3c924aacde7b312734903130f9d597ff0b9f896c05893616dcca16b3f870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/ExekutivVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
       "nummer": "59",
       "dokumentnummer": "NOR40274379",
       "hash": "sha256:f60795ee05bd9e18d83d34d80c2004b74a552a5b409702b54f01a1f458d5c165",

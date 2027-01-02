@@ -2051,6 +2051,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "GehaltBeamteBezuege": 2,  # AustrianLawLean/Fragen/GehaltBeamteBezuege.lean
     "GehaltBeamteZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteZulagen.lean
+    "GehaltBeamteExekutive": 2,  # AustrianLawLean/Fragen/GehaltBeamteExekutive.lean
     "GehaltBeamteNebengebuehren": 2,  # AustrianLawLean/Fragen/GehaltBeamteNebengebuehren.lean
     "GehaltBeamteLehreUndSchule": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehreUndSchule.lean
     "GehaltBeamteLehrerZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteLehrerZulagen.lean

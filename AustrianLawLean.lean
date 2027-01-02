@@ -545,6 +545,7 @@ import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GebAG
 import AustrianLawLean.Alltagsfristen.GEHG1
 import AustrianLawLean.Alltagsfristen.GEHG3
+import AustrianLawLean.Alltagsfristen.GEHG6
 import AustrianLawLean.Alltagsfristen.GEHG8
 import AustrianLawLean.Alltagsfristen.GenInsG
 import AustrianLawLean.Alltagsfristen.GenSpaltG
@@ -3338,6 +3339,7 @@ import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
+import AustrianLawLean.Fragen.GehaltBeamteExekutive
 import AustrianLawLean.Fragen.GehaltBeamteLehrerZulagen
 import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
 import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
@@ -4419,6 +4421,10 @@ import AustrianLawLean.GehG.Ausland
 import AustrianLawLean.GehG.Ausscheiden
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.GehG.Einstufung
+import AustrianLawLean.GehG.ExekutivAbgeltungen
+import AustrianLawLean.GehG.ExekutivAenderung
+import AustrianLawLean.GehG.ExekutivGehalt
+import AustrianLawLean.GehG.ExekutivVerguetungen
 import AustrianLawLean.GehG.Funktionszulage
 import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.GehG.Grundsaetze
@@ -4436,6 +4442,7 @@ import AustrianLawLean.GehG.Leiterzulage
 import AustrianLawLean.GehG.Mehrdienste
 import AustrianLawLean.GehG.Nebengebuehren
 import AustrianLawLean.GehG.Pensionsbeitrag
+import AustrianLawLean.GehG.SchulqualitaetsManagement
 import AustrianLawLean.GehG.UebergangBezuege
 import AustrianLawLean.GehG.UebergangNebengebuehren
 import AustrianLawLean.GehG.UebergangOrganisation
