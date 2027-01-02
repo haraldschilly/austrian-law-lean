@@ -267,7 +267,8 @@ theorem bwg_einziehung_angebot :
     angebotRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = true ∧ angebotRechtzeitig ⟨2027, 3, 14⟩ ⟨2027, 9, 15⟩ = false ∧
     angebotRechtzeitig ⟨2027, 9, 14⟩ ⟨2027, 9, 15⟩ = true ∧ angebotRechtzeitig ⟨2027, 9, 15⟩ ⟨2027, 9, 15⟩ = false ∧
     zuzahlungZulaessig 30 130 100 = true ∧ zuzahlungZulaessig 31 130 100 = false ∧ zuzahlungZulaessig 0 90 100 = true ∧
-    zuzahlungZulaessig 1 90 100 = false := by
+    zuzahlungZulaessig 1 90 100 = false ∧
+    einziehungZulaessig false .ganz .gesamt false false einziehungMuster = .nein := by
   decide +kernel
 
 /-- **Genossenschaftshaftung:** Fallen Haftsummenzuschläge weg, braucht es das Revisorgutachten. -/
