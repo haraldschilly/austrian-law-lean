@@ -145,7 +145,7 @@ open AustrianLawLean.ESAEG.Erstattung (plusArbeitstage)
 /-! ## Erfüllt: §§ 24b und 24d -/
 
 /-- Die Eigenmittelquoten eines Instituts, in Basispunkten des Gesamtrisikobetrags, nach Abzug dessen, was andere Anforderungen
-    binden, und der zusätzlichen Anforderung nach Art. 104 Abs 1 lit a der Richtlinie 2013/36/EU. -/
+    binden; die zusätzliche Anforderung nach Art. 104 Abs 1 lit a der Richtlinie 2013/36/EU steht daneben. -/
 structure Quoten where
   /-- Harte Kernkapitalquote. -/
   hart : Nat
@@ -271,6 +271,16 @@ def erfasst : Massnahme → Bool
   | .verguetung imMangel => imMangel
   | .at1Zahlung => true
 
+/-- § 24 Abs 4, § 24c Abs 6: Ist es eine mit hartem Kernkapital verbundene Ausschüttung? Nur solche verbietet § 24c Abs 1. -/
+def hartesKernkapital : Massnahme → Bool
+  | .verguetung _ => false
+  | .at1Zahlung => false
+  | .dividende => true
+  | .bonusaktien => true
+  | .rueckkauf => true
+  | .rueckzahlung => true
+  | .ruecklagen => true
+
 /-- § 24 Abs 5, § 24c Abs 7: Die Beschränkungen erfassen nur Auszahlungen, die hartes Kernkapital oder Gewinne verringern und
     bei deren Aussetzen kein Ausfall und keine Insolvenzvoraussetzung eintritt.
     * @key p24/abs5
@@ -295,7 +305,7 @@ def ausschuettungZulaessig (investment : Bool) (u : Umfang) (verschuldung : Bool
   let folge : Wertung :=
     if !(erfasst m && beschraenkbarAuszahlung) then .ja
     else if anforderungErfuellt then
-      if danachErfuellt then .ja else if verschuldung then .nein else .offen
+      if danachErfuellt then .ja else if verschuldung && hartesKernkapital m then .nein else .offen
     else if !betragBerechnet then .nein
     else match hoechstbetrag with
       | some h => Wertung.ofBool (decide (betrag ≤ h))
@@ -328,7 +338,13 @@ theorem bwg_ausschuettung :
     beschraenkbar true false = true ∧ beschraenkbar false false = false ∧ beschraenkbar true true = false ∧
     anzeigeVorMassnahme false true = true ∧ anzeigeVorMassnahme true true = false ∧ anzeigeVorMassnahme false false = false ∧
     erfasst .dividende = true ∧ erfasst .bonusaktien = true ∧ erfasst .rueckkauf = true ∧ erfasst .rueckzahlung = true ∧
-    erfasst .ruecklagen = true ∧ erfasst .at1Zahlung = true ∧ erfasst (.verguetung true) = true ∧ erfasst (.verguetung false) = false := by
+    erfasst .ruecklagen = true ∧ erfasst .at1Zahlung = true ∧ erfasst (.verguetung true) = true ∧ erfasst (.verguetung false) = false ∧
+    ausschuettungZulaessig false .keine true .at1Zahlung true true false false 100 none = .offen ∧
+    ausschuettungZulaessig false .keine true (.verguetung true) true true false false 100 none = .offen ∧
+    ausschuettungZulaessig false .keine true .bonusaktien true true false false 100 none = .nein ∧
+    ausschuettungZulaessig false .keine true .rueckkauf true true false false 100 none = .nein ∧
+    ausschuettungZulaessig false .keine true .rueckzahlung true true false false 100 none = .nein ∧
+    ausschuettungZulaessig false .keine true .ruecklagen true true false false 100 none = .nein := by
   decide
 
 /-! ## Kapitalerhaltungsplan -/

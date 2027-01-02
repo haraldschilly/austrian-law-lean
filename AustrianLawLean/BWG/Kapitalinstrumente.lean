@@ -182,7 +182,8 @@ structure Einziehung where
   deckungOderErsatz : Bool
 
 /-- § 26b: Darf das Kapital ohne Stimmrecht eingezogen werden? Bei börsennotierten Aktien geht ein Umtauschangebot voraus
-    (`angebot`, siehe `angebotRechtzeitig`).
+    (`angebot`, siehe `angebotRechtzeitig`). Fehlt eine geprüfte Voraussetzung, `nein`; sonst `offen`, weil etwa die
+    Barabfindung (Abs 4) und die Bekanntmachung (Abs 6) dazukommen.
     * @key p26b/abs1/satz1
     * @key p26b/abs1/satz2
     * @key p26b/abs1/satz3
@@ -194,8 +195,8 @@ structure Einziehung where
 def einziehungZulaessig (investment : Bool) (u : Umfang) (umfang : Einziehungsumfang) (boersennotiert angebot : Bool)
     (e : Einziehung) : Wertung :=
   unter investment u .gesellschaft
-    (Wertung.ofBool (umfangZulaessig umfang && e.bewilligung && e.beschluss && (!boersennotiert || angebot) && !e.angespannt &&
-      !e.verwaesserung && e.deckungOderErsatz))
+    (if umfangZulaessig umfang && e.bewilligung && e.beschluss && (!boersennotiert || angebot) && !e.angespannt &&
+      !e.verwaesserung && e.deckungOderErsatz then .offen else .nein)
 
 /-- § 26b Abs 2 Satz 2: Die Satzung kann den Vorstand für höchstens fünf Jahre ermächtigen. * @key p26b/abs2/satz2 -/
 def ermaechtigungZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 5)
@@ -243,19 +244,19 @@ theorem bwg_stimmrechtslos :
 /-- **Einziehung:** Bewilligung, Beschluss und Deckung sind nötig; in angespannter Lage oder bei Verwässerung ist sie unzulässig;
     einzelne FinStaG-Tranchen brauchen die Zustimmung, Teile die Gleichbehandlung. -/
 theorem bwg_einziehung :
-    einziehungZulaessig false .keine .gesamt false false einziehungMuster = .ja ∧
+    einziehungZulaessig false .keine .gesamt false false einziehungMuster = .offen ∧
     einziehungZulaessig false .keine .gesamt true false einziehungMuster = .nein ∧
-    einziehungZulaessig false .keine .gesamt true true einziehungMuster = .ja ∧
+    einziehungZulaessig false .keine .gesamt true true einziehungMuster = .offen ∧
     einziehungZulaessig false .keine .gesamt false false { einziehungMuster with bewilligung := false } = .nein ∧
     einziehungZulaessig false .keine .gesamt false false { einziehungMuster with angespannt := true } = .nein ∧
     einziehungZulaessig false .keine .gesamt false false { einziehungMuster with verwaesserung := true } = .nein ∧
     einziehungZulaessig false .keine .gesamt false false { einziehungMuster with deckungOderErsatz := false } = .nein ∧
     einziehungZulaessig false .keine .gesamt false false { einziehungMuster with beschluss := false } = .nein ∧
     einziehungZulaessig false .keine (.tranchen true false) false false einziehungMuster = .nein ∧
-    einziehungZulaessig false .keine (.tranchen true true) false false einziehungMuster = .ja ∧
-    einziehungZulaessig false .keine (.tranchen false false) false false einziehungMuster = .ja ∧
+    einziehungZulaessig false .keine (.tranchen true true) false false einziehungMuster = .offen ∧
+    einziehungZulaessig false .keine (.tranchen false false) false false einziehungMuster = .offen ∧
     einziehungZulaessig false .keine (.teilweise false false false) false false einziehungMuster = .nein ∧
-    einziehungZulaessig false .keine (.teilweise true false false) false false einziehungMuster = .ja ∧
+    einziehungZulaessig false .keine (.teilweise true false false) false false einziehungMuster = .offen ∧
     einziehungZulaessig false .keine (.teilweise true true false) false false einziehungMuster = .nein ∧
     ermaechtigungZulaessig 5 = true ∧ ermaechtigungZulaessig 6 = false := by
   decide

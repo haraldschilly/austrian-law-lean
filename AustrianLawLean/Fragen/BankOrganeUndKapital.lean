@@ -88,7 +88,7 @@ theorem frage_bank_dividende_puffer :
 /-- **Frage:** Gibt es in Österreich noch eine gesetzliche Obergrenze dafür, wie hoch mein Wohnkredit bei einer Bank sein darf?
     **Antwort:** Nein, im Bankwesengesetz selbst steht keine; es erlaubt der Finanzmarktaufsicht nur, solche Grenzen durch Verordnung festzulegen. Die Verordnung KIM-V war am 30. Juni 2025 noch in Kraft und war danach unter diesem Titel nicht mehr zu finden. Die Bank muss Ihre Kreditwürdigkeit trotzdem prüfen und kann eigene Grenzen setzen. -/
 theorem frage_bank_wohnkredit_obergrenze :
-    Immobilienkredite.massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2027, 3, 1⟩ = .nein := by
+    Immobilienkredite.massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2027, 3, 1⟩ .sonstiger 30000000 = .nein := by
   decide
 
 end AustrianLawLean.Fragen.BankOrganeUndKapital

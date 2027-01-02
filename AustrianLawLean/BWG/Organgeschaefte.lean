@@ -197,7 +197,8 @@ def istKredit : Geschaeft → Bool
   | .taeglich _ => false
 
 /-- § 28 Abs 2: Ist das Geschäft ausgenommen? `jahresbezug`: der maßgebliche Jahresbezug (`none`: unbekannt). `ja` und `nein`
-    sind die Antwort der jeweiligen Ziffer; ohne Bezug `offen`, soweit es auf ihn ankommt.
+    sind die Antwort der jeweiligen Ziffer; ohne Bezug `offen`, soweit es auf ihn ankommt. Ein Alltagsgeschäft zu anderen als
+    marktüblichen Bedingungen ist `offen`, weil sein Betrag hier fehlt.
     * @key p28/abs2/satz1
     * @key p28/abs2/z1
     * @key p28/abs2/z2
@@ -213,7 +214,7 @@ def ausgenommen (jahresbezug : Option Nat) : Geschaeft → Wertung
   | .dauerschuld jahresentgelt => (match jahresbezug with
     | some j => Wertung.ofBool (decide (4 * jahresentgelt ≤ j))
     | none => .offen)
-  | .taeglich marktueblich => Wertung.ofBool marktueblich
+  | .taeglich marktueblich => if marktueblich then .ja else .offen
 
 /-! ## Beschluss und Zustimmung (Abs 1) -/
 
@@ -255,8 +256,8 @@ def genuegtParagraph28 (investment : Bool) (u : Umfang) (genossenschaft : Bool) 
 /-! ## Unternehmen mit gemeinsamen Personen (Abs 3) -/
 
 /-- § 28 Abs 3: Braucht das Geschäft mit dem Unternehmen die Zustimmung des Aufsichtsrats? `verflochten`: ein Geschäftsleiter,
-    wirtschaftlicher Eigentümer, Organmitglied oder deren Angehöriger ist dort Geschäftsleiter, wirtschaftlicher Eigentümer oder
-    Organmitglied. * @key p28/abs3 -/
+    wirtschaftlicher Eigentümer, Mitglied eines geschäftsführenden Organs oder deren Angehöriger ist dort Geschäftsleiter,
+    wirtschaftlicher Eigentümer oder Mitglied eines geschäftsführenden Organs. * @key p28/abs3 -/
 def unternehmenZustimmungNoetig (investment : Bool) (u : Umfang) (verflochten : Bool) (geschaeft : Geschaeft)
     (jahresbezug : Option Nat) : Wertung :=
   unter investment u .organgeschaeft (if verflochten then (ausgenommen jahresbezug geschaeft).nicht else .nein)
@@ -335,7 +336,7 @@ theorem bwg_organ_ausnahmen :
     ausgenommen jb (.anderes 2500000) = .ja ∧ ausgenommen jb (.anderes 2500001) = .nein ∧
     ausgenommen jb (.dauerschuld 2500000) = .ja ∧ ausgenommen jb (.dauerschuld 2500001) = .nein ∧
     ausgenommen none (.dauerschuld 1) = .offen ∧
-    ausgenommen none (.taeglich true) = .ja ∧ ausgenommen jb (.taeglich false) = .nein := by
+    ausgenommen none (.taeglich true) = .ja ∧ ausgenommen jb (.taeglich false) = .offen := by
   decide
 
 /-- **Organkredit:** Nur mit einstimmigem Beschluss, Zustimmung und geregelten Konditionen; ohne eines davon nein. Für

@@ -96,11 +96,6 @@ def laufzeitgrenzeZulaessig (jahre : Nat) : Bool := decide (15 ≤ jahre)
     * @key p23h/abs2/satz2 -/
 def erfasstZeitlich (inKraft ausserKraft vereinbart : Datum) : Bool := Datum.le inKraft vereinbart && Datum.le vereinbart ausserKraft
 
-/-- Gelten die Maßnahmen einer Verordnung für diesen Kredit des Instituts? Nicht für Institute, die § 3 von den §§ 22 bis 24d
-    ausnimmt. -/
-def massnahmenGelten (investment : Bool) (u : Umfang) (inKraft ausserKraft vereinbart : Datum) : Wertung :=
-  unter investment u .puffer (Wertung.ofBool (erfasstZeitlich inKraft ausserKraft vereinbart))
-
 /-- § 23h Abs 5: notwendige Voraussetzungen der Verordnung (Nachweise und Information an den ESRB); mit beiden nur `offen`,
     zusätzlich braucht es das Gutachten und die Zustimmung nach Abs 2.
     * @key p23h/abs2/satz3
@@ -135,6 +130,13 @@ def ausgenommenerBetrag (k : Kredit) (betrag : Nat) : Nat :=
   | .bauvereinigung => betrag
   | .sonstiger => 0
 
+/-- Gelten die Maßnahmen einer Verordnung für diesen Kredit des Instituts? `nein`, wenn § 3 das Institut von den §§ 22 bis 24d
+    ausnimmt, der Kredit nicht während der Geltungsdauer vereinbart ist oder Abs 3 den ganzen Betrag ausnimmt; sonst `offen`,
+    weil erst die Verordnung sagt, für wen und was sie gilt (Abs 2 Satz 1, Abs 4). -/
+def massnahmenGelten (investment : Bool) (u : Umfang) (inKraft ausserKraft vereinbart : Datum) (k : Kredit) (betrag : Nat) : Wertung :=
+  unter investment u .puffer
+    (if !erfasstZeitlich inKraft ausserKraft vereinbart || decide (betrag ≤ ausgenommenerBetrag k betrag) then .nein else .offen)
+
 /-- **Rahmen:** 36 Monate und 24 Monate Verlängerung; Laufzeitgrenzen erst ab 15 Jahren; Finanzierungen außerhalb der Dauer
     sind nicht erfasst. -/
 theorem bwg_immobilien_rahmen :
@@ -142,8 +144,12 @@ theorem bwg_immobilien_rahmen :
     laufzeitgrenzeZulaessig 15 = true ∧ laufzeitgrenzeZulaessig 14 = false ∧
     erfasstZeitlich ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2022, 8, 1⟩ = true ∧ erfasstZeitlich ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2022, 7, 31⟩ = false ∧
     erfasstZeitlich ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2025, 6, 30⟩ = true ∧ erfasstZeitlich ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = false ∧
-    massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ = .ja ∧
-    massnahmenGelten false .ganz ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ = .nein ∧
+    massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ .sonstiger 100 = .offen ∧
+    massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2027, 1, 1⟩ .sonstiger 100 = .nein ∧
+    massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ .bauvereinigung 100 = .nein ∧
+    massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ (.prolongation 100) 100 = .nein ∧
+    massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ (.prolongation 100) 101 = .offen ∧
+    massnahmenGelten false .ganz ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2023, 1, 1⟩ .sonstiger 100 = .nein ∧
     verordnungZulaessig true true = .offen ∧ verordnungZulaessig false true = .nein ∧ verordnungZulaessig true false = .nein := by
   decide +kernel
 

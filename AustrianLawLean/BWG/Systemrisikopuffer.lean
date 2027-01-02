@@ -298,14 +298,14 @@ def nationaleVerordnungZulaessig (nachweise notifikation keineRatsablehnungNachF
 
 /-- § 23g Abs 8: Maßnahmen außerhalb des Verfahrens des Art. 458 Abs 3 bis 9 CRR: höchstens zwei Jahre, sechs Monate Vorlauf.
     * @key p23g/abs8 -/
-def art458Abs10Zulaessig (monate : Nat) (bekanntgabe wirksam : Datum) : Bool :=
+def art458Abs10ZeitrahmenGewahrt (monate : Nat) (bekanntgabe wirksam : Datum) : Bool :=
   massnahmenDauerZulaessig monate && Datum.le (Datum.plusMonate bekanntgabe 6) wirksam
 
 /-- **Nationale Maßnahmen:** 24 Monate ja, 25 nicht; ohne jede der vier Voraussetzungen `nein`, mit allen nur `offen`. -/
 theorem bwg_nationale_massnahmen :
     massnahmenDauerZulaessig 24 = true ∧ massnahmenDauerZulaessig 25 = false ∧
-    art458Abs10Zulaessig 24 ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ = true ∧ art458Abs10Zulaessig 24 ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ = false ∧
-    art458Abs10Zulaessig 25 ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = false ∧
+    art458Abs10ZeitrahmenGewahrt 24 ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ = true ∧ art458Abs10ZeitrahmenGewahrt 24 ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ = false ∧
+    art458Abs10ZeitrahmenGewahrt 25 ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = false ∧
     nationaleVerordnungZulaessig true true true true = .offen ∧ nationaleVerordnungZulaessig false true true true = .nein ∧
     nationaleVerordnungZulaessig true false true true = .nein ∧ nationaleVerordnungZulaessig true true false true = .nein ∧
     nationaleVerordnungZulaessig true true true false = .nein := by
