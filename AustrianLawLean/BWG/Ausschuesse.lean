@@ -186,7 +186,7 @@ theorem bwg_ausschuss_zusammensetzung :
     risikoBesetzt { muster with aufsichtsratsMitglieder := 2 } = false ∧
     sitzungGenuegt 1 = true ∧ sitzungGenuegt 0 = false ∧
     unabhaengigBesetzt true 3 2 true = .ja ∧ unabhaengigBesetzt true 4 2 true = .nein ∧ unabhaengigBesetzt true 3 1 true = .nein ∧
-    unabhaengigBesetzt true 3 2 false = .nein ∧ unabhaengigBesetzt true 3 4 true = .offen ∧
+    unabhaengigBesetzt true 3 2 false = .nein ∧ unabhaengigBesetzt true 3 4 true = .offen ∧ unabhaengigBesetzt true 3 3 true = .ja ∧
     unabhaengigBesetzt false 3 2 true = .offen := by
   decide
 

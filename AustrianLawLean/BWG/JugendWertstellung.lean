@@ -281,6 +281,7 @@ theorem bwg_wertstellung :
     rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 11⟩ = .offen ∧
     rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 12⟩ = .nein ∧
     rechtzeitigWertgestellt false .keine { eingangGiro with verbraucher := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .offen ∧
+    rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 11⟩ ⟨2027, 1, 13⟩ = .nein ∧
     rechtzeitigWertgestellt false .ganz eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .offen := by
   decide
 

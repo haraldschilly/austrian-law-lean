@@ -220,6 +220,8 @@ theorem bwg_verg_hoehe :
     zurueckstellung false .keine 100 40 5 .nein = .ja ∧ zurueckstellung false .keine 100 39 5 .nein = .nein ∧
     zurueckstellung false .keine 100 40 4 .nein = .nein ∧ zurueckstellung false .keine 100 40 5 .offen = .offen ∧
     zurueckstellung false .keine 100 60 5 .offen = .ja ∧
+    zurueckstellung false .keine 10000 3999 5 .nein = .nein ∧ zurueckstellung false .keine 10000 5999 5 .ja = .nein ∧
+    beschlussWirksam ⟨true, 40, 74, true⟩ = false ∧
     erwerbHoechstensAnteilig 100 40 2 5 = true ∧ erwerbHoechstensAnteilig 100 41 2 5 = false := by
   decide
 

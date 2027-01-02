@@ -292,6 +292,7 @@ theorem bwg_girokonto_aushang :
     kontoauszugGenuegt false .keine ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .offen ∧
     kontoauszugGenuegt false .keine ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ = .offen ∧
     kontoauszugGenuegt false .keine ⟨2027, 3, 31⟩ ⟨2027, 7, 1⟩ = .nein ∧
+    kontoauszugGenuegt false .keine ⟨2026, 10, 1⟩ ⟨2027, 3, 15⟩ = .offen ∧ kontoauszugGenuegt false .keine ⟨2026, 12, 31⟩ ⟨2027, 4, 15⟩ = .nein ∧
     aushangGenuegt false .keine voll = .ja ∧ aushangGenuegt false .keine { voll with imLokal := false, aufWebsite := true } = .ja ∧
     aushangGenuegt false .keine { voll with imLokal := false } = .nein ∧
     aushangGenuegt false .keine { voll with sparzinsen := false } = .nein ∧

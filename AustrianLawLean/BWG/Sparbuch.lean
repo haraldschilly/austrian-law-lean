@@ -238,8 +238,8 @@ theorem hemmung_geht_vor (b : Bool) (s : Sparurkunde) (v : Vorlage) (hu : v.urku
 theorem namentlich_nie_losungswort (b : Bool) (g : Nat) (v : Vorlage) :
     auszahlungMit b ⟨g, true⟩ v ≠ .gegenLosungswort := by
   unfold auszahlungMit
-  cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases b <;>
-    cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;> simp
+  repeat' split
+  all_goals simp_all
 
 /-- Ab 15 000 Euro (ohne den Zinsfall der Z 3) wird nie gegen Losungswort ausbezahlt, und an den identifizierten Kunden
     (`anIdentifiziertenKunden`) nur, wenn der Vorleger der Kunde selbst ist oder (nach der Rechtsprechung, `b = true`) sein
@@ -251,9 +251,9 @@ theorem ab_15000_nur_identifizierter_kunde (b : Bool) (g : Nat) (n : Bool) (v : 
         v.vorlegerIstKunde = true ∨ (b = true ∧ v.vorlegerVertreter = true)) := by
   have hg' : ¬ g < schwelleCent := by unfold schwelleCent; omega
   unfold auszahlungMit
-  cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases b <;> cases n <;>
-    cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;>
-    cases hi : v.vorlegerIdentifiziert <;> cases hl : v.losungswortGenannt <;> simp [hg', hz]
+  repeat' split
+  all_goals simp_all
+  all_goals omega
 
 /-- In jedem Fall (auch bei kleinen oder namentlichen Sparbüchern und im Zinsfall) wird an den identifizierten Kunden
     (`anIdentifiziertenKunden`) nur ausbezahlt, wenn der Vorleger der Kunde selbst ist oder (nach der Rechtsprechung,
@@ -261,14 +261,9 @@ theorem ab_15000_nur_identifizierter_kunde (b : Bool) (g : Nat) (n : Bool) (v : 
 theorem an_kunden_nur_kunde_oder_vertreter (b : Bool) (s : Sparurkunde) (v : Vorlage)
     (h : auszahlungMit b s v = .anIdentifiziertenKunden) :
     v.vorlegerIstKunde = true ∨ (b = true ∧ v.vorlegerVertreter = true) := by
-  obtain ⟨g, n⟩ := s
-  unfold auszahlungMit schwelleCent at h
-  simp only at h
-  cases b <;> cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases hn : n <;>
-    cases hz : v.schwelleNurDurchZinsen <;> cases hi : v.vorlegerIdentifiziert <;> cases hl : v.losungswortGenannt <;>
-    cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;>
-    cases he : v.verfuegungsrechtNachgewiesen <;> cases ht : v.vonTodesWegen <;> cases hx : v.zwangsvollstreckung <;>
-    by_cases hg : g < 1500000 <;> simp_all
+  unfold auszahlungMit at h
+  repeat' split at h
+  all_goals simp_all
 
 /-- Gegen Losungswort wird nur ausbezahlt, wenn das Sparbuch nicht namentlich ist und das Guthaben unter 15 000 Euro liegt oder die Schwelle nur durch Zinsen
     erreicht wurde, und wenn der Vorleger identifiziert ist und das Losungswort nennt. -/
@@ -276,14 +271,9 @@ theorem losungswort_nur_unter_15000_oder_zinsen (b : Bool) (s : Sparurkunde) (v 
     (h : auszahlungMit b s v = .gegenLosungswort) :
     s.namentlich = false ∧ (s.guthabenCent < 1500000 ∨ v.schwelleNurDurchZinsen = true) ∧
       v.vorlegerIdentifiziert = true ∧ v.losungswortGenannt = true := by
-  obtain ⟨g, n⟩ := s
   unfold auszahlungMit schwelleCent at h
-  simp only at h ⊢
-  cases b <;> cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases hn : n <;>
-    cases hz : v.schwelleNurDurchZinsen <;> cases hi : v.vorlegerIdentifiziert <;> cases hl : v.losungswortGenannt <;>
-    cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;>
-    cases he : v.verfuegungsrechtNachgewiesen <;> cases ht : v.vonTodesWegen <;> cases hx : v.zwangsvollstreckung <;>
-    by_cases hg : g < 1500000 <;> simp_all
+  repeat' split at h
+  all_goals simp_all
 
 /-- Der Vertreter macht einen Unterschied: Ein bevollmächtigter Vertreter, der ein Sparbuch ab 15 000 Euro vorlegt, bekommt nach dem bloßen Wortlaut nichts (nur der
     Kunde selbst), nach der Rechtsprechung (OGH RS0122157) die Auszahlung. -/
