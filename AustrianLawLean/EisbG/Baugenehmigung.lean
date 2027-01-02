@@ -352,7 +352,8 @@ def musterAufhebung : Aufhebung := ⟨⟨2027, 3, 11⟩, none, false⟩
 /-- **Höchstens ein Jahr:** Am Jahrestag noch, am Tag danach nicht mehr; Betrieb nur mit Betriebsbewilligung; mit aufschiebender Wirkung gar nicht. -/
 theorem eisbg_weiterbau_hoechstens_ein_jahr :
     weiterErlaubt musterAufhebung .bauOderVeraenderung ⟨2028, 3, 11⟩ = .ja ∧ weiterErlaubt musterAufhebung .bauOderVeraenderung ⟨2028, 3, 12⟩ = .nein ∧
-    weiterErlaubt musterAufhebung .bauOderVeraenderung ⟨2027, 3, 10⟩ = .offen ∧ weiterErlaubt musterAufhebung (.betrieb true) ⟨2027, 6, 1⟩ = .ja ∧
+    weiterErlaubt musterAufhebung .bauOderVeraenderung ⟨2027, 3, 10⟩ = .offen ∧ weiterErlaubt musterAufhebung .bauOderVeraenderung ⟨2027, 3, 11⟩ = .ja ∧
+    weiterErlaubt musterAufhebung (.betrieb true) ⟨2027, 6, 1⟩ = .ja ∧
     weiterErlaubt musterAufhebung (.betrieb false) ⟨2027, 6, 1⟩ = .nein ∧
     weiterErlaubt { musterAufhebung with aufschiebendeWirkungZuerkannt := true } .bauOderVeraenderung ⟨2027, 6, 1⟩ = .nein ∧
     weiterErlaubt { musterAufhebung with ersatzbescheidRechtskraeftigAm := some ⟨2027, 9, 1⟩ } .bauOderVeraenderung ⟨2027, 8, 31⟩ = .ja ∧

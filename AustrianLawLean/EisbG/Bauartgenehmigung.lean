@@ -14,7 +14,11 @@ Genehmigungsfreie Vorhaben und Fahrten (§ 36 Abs 3a und 4) stehen in `EisbG/Bet
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §32`, `§32a` bis `§32e`, `§33`, `§33a` bis `§33c` (VwGH, VfGH) und `EisbG §…` (OGH).
+
+* **Stand der Technik beim ersten Antrag** (VwGH 2006/03/0169, `ECLI:AT:VWGH:2007:2006030169.X02`): Maßgeblich bleibt der Tag des verfahrenseinleitenden Antrags, auch bei langer Verfahrensdauer; spätere Schreiben mit Unterlagen sind kein neuer Antrag.
+
+Nicht übernommen: Die übrigen Treffer zu §§ 32 und 33 sind zu den früheren §§ 32 bis 36 (Bauentwurf, Bauverhandlung, Enteignung, aufschiebende Wirkung, Beschwerden) ergangen, nicht zu den heutigen Bestimmungen über die Bauartgenehmigung; die OGH-Rechtssätze RS0111133 und RS0111135 betreffen Belehrungs- und Anleitungspflichten der Behörde.
 
 ## Annahmen
 
