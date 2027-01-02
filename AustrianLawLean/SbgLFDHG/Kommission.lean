@@ -6,8 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Gesetz: Salzburger land- und forstwirtschaftliches Landeslehrerdiensthoheitsgesetz 1981 (Gesetzesnummer 10000391). Text aus dem RIS,
-`state/topics/lehrer-diensthoheit-2/Slbg-10000391.txt`, Fassung in Kraft am 2. 1. 2027. Modelliert sind die Kommission für den Schutz
+Gesetz: Salzburger land- und forstwirtschaftliches Landeslehrerdiensthoheitsgesetz 1981 (Gesetzesnummer 10000391). Text aus dem RIS, Fassung in Kraft am 2. 1. 2027. Modelliert sind die Kommission für den Schutz
 der land- und forstwirtschaftlichen Landeslehrer (§ 7) und ihre Geschäftsführung (§ 8). Die Leistungsfeststellung (§ 2) und das
 Disziplinarverfahren (§ 4) sind nur mit Verweis auf das Bundesrecht geregelt und hier nicht gerechnet.
 

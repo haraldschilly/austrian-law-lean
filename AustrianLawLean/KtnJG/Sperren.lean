@@ -145,7 +145,8 @@ inductive Beginn where
 
 /-- § 63 Abs 5 Satz 1 und Schlussteil: Darf am Tag `tag` mit der Errichtung begonnen werden, was das Anzeigeverfahren betrifft? Acht Wochen
     nach Einlangen der vollständigen Anzeige ohne Untersagung oder frühere Feststellung des Bezirksjägermeisters; die Zustimmungen nach Abs 1
-    und 2 (`zustimmungen`) bleiben daneben nötig. `none` vor dem 1. März 2018.
+    und 2 (`zustimmungen`) bleiben daneben nötig. Eine Untersagung nach schon ergangener Feststellung lässt die Frage `offen`
+    (Lesart). `none` vor dem 1. März 2018.
     @key 20000013/p63/abs5/satz1
     @key 20000013/p63/abs5/s1 -/
 def beginn (w : Wild) (eingelangt : Datum) (vollstaendig : Wertung) (untersagt freigestellt : Option Datum) (zustimmungen : Bool)
@@ -162,7 +163,9 @@ def beginn (w : Wild) (eingelangt : Datum) (vollstaendig : Wertung) (untersagt f
     let nachUntersagung : Wertung :=
       match untersagt with
       | none => erteilt
-      | some u => if Datum.lt tag u then erteilt else if frist u = ja then nein else und erteilt offen
+      | some u => if Datum.lt tag u then erteilt
+        else if (freigestellt.map (Datum.lt · u)).getD false && durchBescheid = ja then offen
+        else if frist u = ja then nein else und erteilt offen
     some (match und (ofBool zustimmungen) (und vollstaendig nachUntersagung) with
       | .ja => .ja
       | .nein => .nein

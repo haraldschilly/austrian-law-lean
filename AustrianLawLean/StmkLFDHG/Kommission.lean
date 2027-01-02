@@ -6,8 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Gesetz: Land- und forstwirtschaftliches Landeslehrer-Diensthoheitsgesetz (Steiermark, Gesetzesnummer 20000108). Text aus dem RIS,
-`state/topics/lehrer-diensthoheit-2/Stmk-20000108.txt`, Fassung in Kraft am 2. 1. 2027. Modelliert sind die Leistungsfeststellungskommission
+Gesetz: Land- und forstwirtschaftliches Landeslehrer-Diensthoheitsgesetz (Steiermark, Gesetzesnummer 20000108). Text aus dem RIS, Fassung in Kraft am 2. 1. 2027. Modelliert sind die Leistungsfeststellungskommission
 (§ 3), die Disziplinarkommission (§ 4) und die gemeinsamen Regeln der Kommissionen (§ 6). Nicht das Steiermärkische Landeslehrer-
 Diensthoheitsgesetz (20000110) und nicht das Dienstrechts-Ausführungsgesetz (20000194), die andere Regeln haben.
 

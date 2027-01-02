@@ -10,7 +10,8 @@ Quelle: RIS, Salzburger Gemeinde-Vertragsbedienstetengesetz 2001 (Gesetzesnummer
 2. Jänner 2027; für die Beträge der Dienstklasse VII die Verordnung 20001604.
 
 Fassung: § 79 (`LSB40031467`, seit 16. Juli 2026; davor `LSB40026962`, ab 1. Jänner 2023), § 82 (`LSB40026965`, seit
-1. Jänner 2023; davor `LSB40017970`), § 83 (`LSB40017971`, seit 1. Jänner 2016). § 1 der Verordnung (`LSB40030664`).
+1. Jänner 2023; davor `LSB40017970`), § 83 (`LSB40017971`, seit 1. Jänner 2016). § 1 der Verordnung (`LSB40030664`), Anlage (`LSB40031496`, seit 1. August
+2026; davor `LSB40031495`), 2. Abschnitt, Entlohnungsgruppe p3.
 
 **§ 79 Abs 1** (seit 16. Juli 2026). „Dieser Arbeitserfolg muss während eines Zeitraumes von zumindest sechs Monaten innerhalb
 eines Gesamtzeitrahmens von höchstens einem Jahr vor der Antragstellung und vor dem Beförderungstermin gemäß Abs 3 erbracht

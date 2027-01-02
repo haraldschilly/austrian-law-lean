@@ -6,8 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Gesetz: NÖ Landeslehrpersonen-Diensthoheitsgesetz (Gesetzesnummer 20001199), Fassung in Kraft am 2. 1. 2027 (Text aus dem RIS,
-`state/topics/lehrer-diensthoheit-2/NÖ-20001199.txt`). Das Gesetz gilt für Landeslehrpersonen an Pflichtschulen und an öffentlichen
+Gesetz: NÖ Landeslehrpersonen-Diensthoheitsgesetz (Gesetzesnummer 20001199), Fassung in Kraft am 2. 1. 2027. Das Gesetz gilt für Landeslehrpersonen an Pflichtschulen und an öffentlichen
 land- und forstwirtschaftlichen Berufs- und Fachschulen; modelliert sind die Regeln mit Rechenschritt oder Fristgrenze.
 
 Fassung: § 4 (`LNO40035388`), § 7 (`LNO40080465`), § 10 (`LNO40035394`), § 11 (`LNO40035395`), § 12 (`LNO40035396`), § 13 (`LNO40080471`), Gesetzesnummer `20001199`.

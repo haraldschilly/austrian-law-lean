@@ -1126,6 +1126,20 @@
       "dateien": [
         "AustrianLawLean/SbgGVBG/Reisegebuehren.lean"
       ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "Anlage",
+      "nummer": "Anl. 1",
+      "dokumentnummer": "LSB40031496",
+      "historisch": [
+        "LSB40031495"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Befoerderung.lean"
+      ]
     }
   ]
 }

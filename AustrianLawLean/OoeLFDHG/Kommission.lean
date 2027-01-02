@@ -6,8 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Gesetz: Oö. Land- u. forstwirtschaftliches Landeslehrer-Diensthoheitsgesetz 1988 (Gesetzesnummer 10000264). Text aus dem RIS,
-`state/topics/lehrer-diensthoheit-2/OÖ-10000264.txt`, Fassung in Kraft am 2. 1. 2027. Das Gesetz gilt für Lehrpersonen an öffentlichen
+Gesetz: Oö. Land- u. forstwirtschaftliches Landeslehrer-Diensthoheitsgesetz 1988 (Gesetzesnummer 10000264). Text aus dem RIS, Fassung in Kraft am 2. 1. 2027. Das Gesetz gilt für Lehrpersonen an öffentlichen
 land- und forstwirtschaftlichen Berufs- und Fachschulen in Oberösterreich.
 
 Fassung: § 1c (`LOO40019920`), § 2 (`LOO40019916`), § 2a (`LOO40019921`), § 2b (`LOO40019922`), § 5 (`LOO40027117`, in Kraft 1. 1. 2027), Gesetzesnummer `10000264`.
