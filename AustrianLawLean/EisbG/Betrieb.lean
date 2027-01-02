@@ -110,15 +110,9 @@ für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwer
 * Das Alkoholmaß, bei dem ein Triebfahrzeugführer „beeinträchtigt“ ist (§ 21b Abs 1 nennt keinen Grenzwert), und die Folgen eines Verstoßes (siehe `EisbG.Strafen`, § 231).
 * Die Verantwortungsbereiche nach § 21 Abs 1 und 2 (Bahn samt Fahrzeugen bzw. Anlagen und Fahrzeuge) ändern an der Bestellpflicht nichts und sind nicht unterschieden.
 * @nicht-modelliert 10011302/p19c/t1/satz2: Verordnungsermächtigung zu Umfang und Form der Meldungen.
-* Der Gefährdungsbereich außerhalb von Hochspannungsleitungen (§ 43 Abs 1 und 3, Bewilligungspflicht; § 43 Abs 4: Einigung), die Beseitigung (§ 44), Naturereignisse (§ 45) und die
-  Bahnhofsgrenze im Bauverbotsbereich.
+* Gefährdungsbereich, Bewilligung, Einigung, Feuerbereich, Beseitigung und Bahnhofsgrenze stehen in `EisbG/Anrainer.lean`.
 * @nicht-modelliert 10011302/p40/abs1/satz2: Pflicht, das Verzeichnis im Internet bereitzustellen.
 * @nicht-modelliert 10011302/p40/abs3/satz2: Die Bestätigung des Unternehmens ist nur ein Beweismittel für die Eingabe `rechtskenntnis`.
-* @nicht-modelliert 10011302/p40/abs5: Gleichstellung weiterer Stellen; wer die Leitung durch eine Verzeichnisperson eingibt, zählt sie mit.
-* @nicht-modelliert 10011302/p42/abs3/satz1: Ob die Behörde die Ausnahme erteilt, ist Ermessen; `bauverbot` rechnet nur die Folge einer Ausnahme.
-* @nicht-modelliert 10011302/p43/abs1: Gefährdungsverbot, Beurteilung im Einzelfall.
-* @nicht-modelliert 10011302/p43/abs3: Bewilligungspflicht im Gefährdungsbereich, nicht gerechnet.
-* @nicht-modelliert 10011302/p43/abs4: Entfall der Bewilligungspflicht durch Einigung, nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -367,6 +361,8 @@ example : freistellungEndeStunde 15 = 87 ∧ freistellungEndeStunde 10 = 82 ∧ 
 
 /-- Die Voraussetzungen der Eintragung nach § 40 Abs 1 und 2. -/
 structure Qualifikation where
+  /-- Abs 1: Antrag eines Eisenbahnunternehmens. -/
+  antragUnternehmen : Bool
   /-- Eisenbahnbediensteter (Abs 2 Einleitung). -/
   eisenbahnbediensteter : Bool
   /-- Z 1: abgeschlossenes Studium des Fachgebiets. -/
@@ -391,20 +387,23 @@ inductive Eintragung where
   | abstandMoeglich
   /-- Erfordernisse fehlen. -/
   | erfordernisseFehlen
+  /-- Kein Antrag eines Eisenbahnunternehmens: Abs 1 führt nur auf Antrag. -/
+  | keinAntrag
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1 bis 3. Der Antrag eines Eisenbahnunternehmens (Abs 1) ist vorausgesetzt.
+/-- § 40 Abs 1 bis 3.
     * @key 10011302/p40/abs1/satz1
     * @key 10011302/p40/abs2
     * @key 10011302/p40/abs3/satz1 -/
 def eintragung (q : Qualifikation) : Eintragung :=
-  if !q.eisenbahnbediensteter || !q.rechtskenntnis || q.bedenken then .erfordernisseFehlen
+  if !q.antragUnternehmen then .keinAntrag
+  else if !q.eisenbahnbediensteter || !q.rechtskenntnis || q.bedenken then .erfordernisseFehlen
   else if q.studium && decide (84 ≤ q.praxisMonate) && decide (36 ≤ q.fachgebietMonate) then .einzutragen
   else if q.nachweisAufAndereWeise then .abstandMoeglich
   else .erfordernisseFehlen
 
 /-- Beispiel: eine Person, die alle Erfordernisse erfüllt, mit 84 Monaten Praxis und 36 Monaten im Fachgebiet. -/
-def vollQualifiziert : Qualifikation := ⟨true, true, 84, 36, true, false, false⟩
+def vollQualifiziert : Qualifikation := ⟨true, true, true, 84, 36, true, false, false⟩
 
 /-- Grenzfälle (§ 40 Abs 2 Z 2): 84 Monate Praxis und 36 Monate Fachgebiet genügen, 83 und 35 nicht. -/
 theorem verzeichnis_grenze :
@@ -414,7 +413,8 @@ theorem verzeichnis_grenze :
     eintragung { vollQualifiziert with praxisMonate := 83, nachweisAufAndereWeise := true } = .abstandMoeglich ∧
     eintragung { vollQualifiziert with bedenken := true } = .erfordernisseFehlen ∧
     eintragung { vollQualifiziert with eisenbahnbediensteter := false } = .erfordernisseFehlen ∧
-    eintragung { vollQualifiziert with studium := false } = .erfordernisseFehlen := by decide
+    eintragung { vollQualifiziert with studium := false } = .erfordernisseFehlen ∧
+    eintragung { vollQualifiziert with antragUnternehmen := false } = .keinAntrag := by decide
 
 /-- § 40 Abs 4: Eine im Verzeichnis geführte Person darf Prüfungen nach § 19a nur durchführen, wenn sie vor weniger als fünf Jahren (weniger als 60 Monate, Lesart) eingetragen wurde (Z 1)
     oder wenn in einem Zeitraum von weniger als fünf Jahren vor der Prüfung dem Bundesminister nachgewiesen wurde, dass sie die Voraussetzungen noch erfüllt (Z 2;
@@ -472,6 +472,26 @@ example : pruefberechtigt .anstalt = true ∧ pruefberechtigt (.konformitaetsste
     pruefberechtigt (.technischesBuero true) = true ∧ pruefberechtigt (.beeideterGutachter false) = false ∧
     pruefberechtigt (.verzeichnisperson true 59 none) = true ∧ pruefberechtigt (.verzeichnisperson true 60 none) = false ∧
     pruefberechtigt (.verzeichnisperson false 1 none) = false ∧ pruefberechtigt .sonstige = false := by decide
+
+/-- § 40 Abs 5: Den Personen im Verzeichnis gleichzuhalten sind die Stellen Z 1 bis 5 (Anstalten, Konformitätsbewertungs- und benannte Stellen, Ziviltechniker, Ingenieurbüros, beeidete Gutachter), jeweils im Rahmen ihres Umfangs. `false` für die Verzeichnisperson selbst heißt nur: Abs 5 betrifft sie nicht.
+    * @key 10011302/p40/abs5/satz1
+    * @key 10011302/p40/abs5/z1
+    * @key 10011302/p40/abs5/z2
+    * @key 10011302/p40/abs5/z3
+    * @key 10011302/p40/abs5/z4
+    * @key 10011302/p40/abs5/z5 -/
+def gleichgehalten : Prueforgan → Bool
+  | .anstalt => true
+  | .konformitaetsstelle r => r
+  | .ziviltechniker r => r
+  | .technischesBuero r => r
+  | .beeideterGutachter r => r
+  | .verzeichnisperson _ _ _ => false
+  | .sonstige => false
+
+example : gleichgehalten .anstalt = true ∧ gleichgehalten (.konformitaetsstelle true) = true ∧ gleichgehalten (.ziviltechniker true) = true ∧
+    gleichgehalten (.technischesBuero false) = false ∧ gleichgehalten (.beeideterGutachter true) = true ∧
+    gleichgehalten (.verzeichnisperson true 1 none) = false ∧ gleichgehalten .sonstige = false := by decide
 
 /-- § 19a Abs 1 Satz 2: Erfüllt die Prüfbescheinigung den Mindestinhalt? Sie ist auszustellen, der Behörde vorzulegen und hat festgestellte Mängel und Vorschläge zu ihrer Behebung zu enthalten („insbesondere“: weiteres ist möglich).
     * @key 10011302/p19a/abs1/satz2 -/
