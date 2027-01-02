@@ -4,7 +4,7 @@ import AustrianLawLean.BWG.SorgfaltGeltung
 # Vergütung: wer Risikoträger ist, Obergrenze der variablen Vergütung, Zurückstellung, Instrumente, Ausnahmen (§ 39b BWG mit Anlage)
 
 Fassung: RIS, Bankwesengesetz (BWG), Gesetzesnummer `10004827`, geltende Fassung am 2. Jänner 2027, CC BY 4.0.
-§ 39b (`NOR40281362`).
+§ 39b (`NOR40281362`), Anl. 7 (`NOR40281386`, Anlage zu § 39b).
 
 Zitate:
 * **§ 39b BWG:**
@@ -23,6 +23,17 @@ Zitate:
   * § 39b Abs 4 Z 1: „Das Institut unterliegt weder dem Anwendungsbereich dieses Bundesgesetzes noch der Richtlinie 2013/36/EU;“
   * § 39b Abs 4 Z 2: „das Institut ist entweder eine Vermögensverwaltungsgesellschaft gemäß Art. 4 Abs. 1 Nr. 19 der Verordnung (EU) Nr. 575/2013 oder ein Unternehmen, das die in Anhang I Abschnitt A Nr. 2, 3, 4, 6 und 7 der Richtlinie 2014/65/EU aufgeführten Wertpapierdienstleistungen und Anlagetätigkeiten ausführt und“
   * § 39b Abs 4 Z 3: „die Mitarbeiter des Instituts sind damit beauftragt, berufliche Tätigkeiten auszuführen, die sich direkt und wesentlich auf das Risikoprofil oder die Geschäftstätigkeit der Institute innerhalb der Kreditinstitutsgruppe auswirken.“
+* **Anlage zu § 39b BWG:**
+  * Z 7 lit c (Auszug): „ausnahmsweise kann eine garantierte variable Vergütung im Zusammenhang mit der Einstellung neuer Mitarbeiter gewährt werden, wenn sie auf das erste Jahr der Beschäftigung beschränkt ist und das Kreditinstitut über eine solide und ausreichende Eigenmittelausstattung verfügt.“
+  * Z 8a Satz 2: „Dabei darf der Betrag der variablen Vergütungskomponente den Betrag der fixen Vergütungskomponente nicht überschreiten.“
+  * Z 8b (Auszug): „Abweichend von Z 8a kann die variable Vergütungskomponente durch einen Beschluss der Aktionäre oder sonstigen Gesellschafter auf bis zu 200 vH der fixen Vergütungskomponente erhöht werden“
+  * Z 8b lit d Satz 1: „Eine wirksame Beschlussfassung erfordert die Anwesenheit von mindestens der Hälfte des stimmberechtigen Kapitals und eine Stimmenmehrheit von 66 vH.“
+  * Z 8b lit d Satz 2: „Abweichend davon kann ein wirksamer Beschluss bei Nichterreichen des erforderlichen Anwesenheitsquorums durch eine Stimmenmehrheit von 75 vH gefasst werden.“
+  * Z 11 (Auszug): „Ein erheblicher Anteil, der mindestens 50 vH der variablen Vergütungskomponenten beträgt“
+  * Z 12 (Auszug): „Ein erheblicher Anteil der variablen Vergütung, der mindestens 40 vH beträgt, wird während eines mindestens fünfjährigen Zeitraums zurückgestellt“
+  * Z 12 Satz 3: „Macht die variable Komponente einen besonders hohen Betrag aus, so wird die Auszahlung von mindestens 60 vH des Betrags zurückgestellt.“
+  * Z 13 (Auszug): „Die in den Z 11, Z 12 Einleitungsteil sowie Z 12 lit. b zweiter und dritter Satz angeführten Grundsätze sind nicht anzuwenden auf:“
+  * Z 13 lit b: „Mitarbeiter, deren jährliche variable Vergütung 50 000 Euro nicht übersteigt und nicht mehr als ein Drittel der Gesamtjahresvergütung des jeweiligen Mitarbeiters ausmacht.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -96,8 +107,8 @@ structure Tochter where
   paragraph30Abs7Satz3 : Bool
   deriving DecidableEq, Repr
 
-/-- Sind die Vergütungsgrundsätze auf einzelne Mitarbeiter dieses Tochterunternehmens anzuwenden? Abs 4 (ja) geht Abs 3 (nein)
-    vor; sonst sagt § 39b nichts.
+/-- Sind die Vergütungsgrundsätze auf einzelne Mitarbeiter dieses Tochterunternehmens anzuwenden? Im Fall des § 30 Abs 7 dritter Satz
+    nein (Abs 3 „Ergänzend zu den Fällen“); sonst geht Abs 4 (ja) Abs 3 (nein) vor; im Übrigen sagt § 39b nichts.
     * @key p39b/abs3/satz1
     * @key p39b/abs3/z1
     * @key p39b/abs3/z2
@@ -107,8 +118,8 @@ structure Tochter where
     * @key p39b/abs4/z2
     * @key p39b/abs4/z3 -/
 def aufTochterAnwenden (t : Tochter) : Wertung :=
-  if t.ausserhalbBwgUndCrd && t.vermoegensverwalterOderWertpapierdienstleister && t.mitarbeiterWesentlich && !t.paragraph30Abs7Satz3
-  then .ja
+  if t.paragraph30Abs7Satz3 then .nein
+  else if t.ausserhalbBwgUndCrd && t.vermoegensverwalterOderWertpapierdienstleister && t.mitarbeiterWesentlich then .ja
   else if t.eigeneUnionsregeln then .nein else .offen
 
 /-- Der Beschluss, die variable Vergütung auf bis zu 200 vH zu erhöhen. -/
@@ -140,18 +151,23 @@ def hoechstverhaeltnis (investment : Bool) (u : Umfang) (fixCent variabelCent : 
 def garantierteVariable (investment : Bool) (u : Umfang) (einstellung nurErstesJahr soliderKapital : Bool) : Wertung :=
   nurWennGilt investment u .verguetung (if einstellung && nurErstesJahr && soliderKapital then .ja else .nein)
 
-/-- Reicht der Anteil in Aktien oder gleichwertigen Instrumenten? Mindestens die Hälfte der variablen Vergütung. -/
-def instrumenteGenuegen (variabelCent instrumenteCent : Nat) : Bool := decide (variabelCent ≤ 2 * instrumenteCent)
-
-/-- Reicht die Zurückstellung? Mindestens 40 vH, bei besonders hohem Betrag mindestens 60 vH, über mindestens fünf Jahre. -/
-def zurueckstellung (investment : Bool) (u : Umfang) (variabelCent zurueckCent jahre : Nat) (besondersHoch : Wertung) : Wertung :=
+/-- Reicht der Anteil in Aktien oder gleichwertigen Instrumenten? Mindestens die Hälfte der variablen Vergütung (Z 11).
+    `ausgenommen`: eine Ausnahme der Z 13 liegt vor (`grundsaetzeAusgenommen`); dann gilt der Grundsatz nicht, und es bleibt `offen`. -/
+def instrumenteGenuegen (investment : Bool) (u : Umfang) (ausgenommen : Bool) (variabelCent instrumenteCent : Nat) : Wertung :=
   nurWennGilt investment u .verguetung
-    (if decide (jahre < 5) || decide (zurueckCent * 100 < variabelCent * 40) then .nein
+    (if ausgenommen then .offen else if decide (variabelCent ≤ 2 * instrumenteCent) then .ja else .nein)
+
+/-- Reicht die Zurückstellung? Mindestens 40 vH, bei besonders hohem Betrag mindestens 60 vH, über mindestens fünf Jahre (Z 12).
+    `ausgenommen` wie bei `instrumenteGenuegen`. -/
+def zurueckstellung (investment : Bool) (u : Umfang) (ausgenommen : Bool) (variabelCent zurueckCent jahre : Nat) (besondersHoch : Wertung) : Wertung :=
+  nurWennGilt investment u .verguetung
+    (if ausgenommen then .offen
+     else if decide (jahre < 5) || decide (zurueckCent * 100 < variabelCent * 40) then .nein
      else if decide (variabelCent * 60 ≤ zurueckCent * 100) then .ja
      else match besondersHoch with | .ja => .nein | .nein => .ja | .offen => .offen)
 
 /-- Wird der zurückgestellte Anteil nicht rascher erworben als anteilig? `nachJahren` seit Beginn der Zurückstellung über `dauer`
-    Jahre. -/
+    Jahre. Auch dieser Satz steht im Einleitungsteil der Z 12; bei einer Ausnahme der Z 13 gilt er nicht. -/
 def erwerbHoechstensAnteilig (zurueckCent erworbenCent nachJahren dauer : Nat) : Bool :=
   decide (erworbenCent * dauer ≤ zurueckCent * nachJahren)
 
@@ -196,7 +212,7 @@ theorem bwg_verg_traeger :
     risikotraeger false .keine { haendlerin with verguetungVorjahrCent := 0, kontrollOderBereichsleitung := true } = .ja ∧
     risikotraeger false .ganz haendlerin = .offen ∧
     aufTochterAnwenden ⟨true, false, false, false, false⟩ = .nein ∧ aufTochterAnwenden ⟨true, true, true, true, false⟩ = .ja ∧
-    aufTochterAnwenden ⟨false, true, true, true, false⟩ = .ja ∧ aufTochterAnwenden ⟨false, true, true, true, true⟩ = .offen ∧
+    aufTochterAnwenden ⟨false, true, true, true, false⟩ = .ja ∧ aufTochterAnwenden ⟨false, true, true, true, true⟩ = .nein ∧
     aufTochterAnwenden ⟨false, false, true, true, false⟩ = .offen ∧ aufTochterAnwenden ⟨false, true, false, true, false⟩ = .offen ∧
     aufTochterAnwenden ⟨false, true, true, false, false⟩ = .offen := by
   decide
@@ -215,12 +231,14 @@ theorem bwg_verg_hoehe :
     hoechstverhaeltnis false .keine 100 150 (some { beschluss with betroffeneAusgeschlossen := false }) = .nein ∧
     garantierteVariable false .keine true true true = .ja ∧ garantierteVariable false .keine false true true = .nein ∧
     garantierteVariable false .keine true false true = .nein ∧ garantierteVariable false .keine true true false = .nein ∧
-    instrumenteGenuegen 100 50 = true ∧ instrumenteGenuegen 101 50 = false ∧
-    zurueckstellung false .keine 100 60 5 .ja = .ja ∧ zurueckstellung false .keine 100 59 5 .ja = .nein ∧
-    zurueckstellung false .keine 100 40 5 .nein = .ja ∧ zurueckstellung false .keine 100 39 5 .nein = .nein ∧
-    zurueckstellung false .keine 100 40 4 .nein = .nein ∧ zurueckstellung false .keine 100 40 5 .offen = .offen ∧
-    zurueckstellung false .keine 100 60 5 .offen = .ja ∧
-    zurueckstellung false .keine 10000 3999 5 .nein = .nein ∧ zurueckstellung false .keine 10000 5999 5 .ja = .nein ∧
+    instrumenteGenuegen false .keine false 100 50 = .ja ∧ instrumenteGenuegen false .keine false 101 50 = .nein ∧
+    instrumenteGenuegen false .keine true 101 50 = .offen ∧ instrumenteGenuegen false .ganz false 101 50 = .offen ∧
+    zurueckstellung false .keine true 100 0 0 .ja = .offen ∧
+    zurueckstellung false .keine false 100 60 5 .ja = .ja ∧ zurueckstellung false .keine false 100 59 5 .ja = .nein ∧
+    zurueckstellung false .keine false 100 40 5 .nein = .ja ∧ zurueckstellung false .keine false 100 39 5 .nein = .nein ∧
+    zurueckstellung false .keine false 100 40 4 .nein = .nein ∧ zurueckstellung false .keine false 100 40 5 .offen = .offen ∧
+    zurueckstellung false .keine false 100 60 5 .offen = .ja ∧
+    zurueckstellung false .keine false 10000 3999 5 .nein = .nein ∧ zurueckstellung false .keine false 10000 5999 5 .ja = .nein ∧
     beschlussWirksam ⟨true, 40, 74, true⟩ = false ∧
     erwerbHoechstensAnteilig 100 40 2 5 = true ∧ erwerbHoechstensAnteilig 100 41 2 5 = false := by
   decide

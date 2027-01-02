@@ -19,7 +19,7 @@ Art. 6 Z 3 der Novelle ([BGBl. I Nr. 36/2026, authentisch](https://www.ris.bka.g
 
 ## Was ungereimt ist
 
-Die Wortfolge mit „BGB. I“ kommt in § 33 Abs 6 nicht vor, dort steht „BGBl. I“. Das RIS vermerkt in Anmerkung 1, dass die Anordnung nicht durchgeführt werden konnte. Nach dem Wortlaut verweist § 33 Abs 6 daher weiter auf das Verbraucherkreditgesetz 2010, das dieselbe Novelle in Art. 1 aufgehoben hat. Gewollt ist nach der Anordnung offensichtlich der Verweis auf das VKrG 2026.
+Die Wortfolge mit „BGB. I“ kommt in § 33 Abs 6 nicht vor, dort steht „BGBl. I“. Das RIS vermerkt in Anmerkung 1, dass die Anordnung nicht durchgeführt werden konnte. Nach dem Wortlaut verweist § 33 Abs 6 daher weiter auf das Verbraucherkreditgesetz 2010, das nach Art. 1 derselben Novelle mit Ablauf des 19. November 2026 außer Kraft getreten und nur auf vorher geschlossene Kreditverträge weiter anzuwenden ist. Der Verweis geht also nicht leer, er erfasst aber keine neuen Kredite. Für Kredite nach dem VKrG 2026 verlangt § 33a Abs 1 Z 7 BWG dasselbe. Gewollt ist nach der Anordnung offensichtlich der Verweis auf das VKrG 2026.
 
 ## Seit wann
 

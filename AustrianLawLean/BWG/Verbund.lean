@@ -182,12 +182,12 @@ def austrittBewilligen (anforderungenNachherGesichert : Wertung) : Wertung := ma
 
 /-! ## Wirkungen im Verbund (Abs 6, 7, 10, 13) -/
 
-/-- Gilt eine der in Abs 6 genannten Vorschriften (etwa §§ 22 bis 24d, 39 Abs 2, 39a) für das zugeordnete Kreditinstitut?
-    Nein, außer § 69 Abs 3 samt Meldungen bei Bausparkassen.
+/-- Gilt die Vorschrift für das zugeordnete Kreditinstitut? `genannt`: Abs 6 nennt sie (etwa §§ 22 bis 24d, 39 Abs 2, 39a). Dann
+    nein, außer § 69 Abs 3 samt Meldungen bei Bausparkassen. Zu anderen Vorschriften sagt der Absatz nichts.
     * @key p30a/abs6/satz1
     * @key p30a/abs6/satz5 -/
-def abs6Vorschrift (paragraph69Abs3 bausparkasse : Bool) : Wertung :=
-  if paragraph69Abs3 && bausparkasse then .ja else .offen
+def abs6Vorschrift (genannt paragraph69Abs3 bausparkasse : Bool) : Wertung :=
+  if !genannt then .offen else if paragraph69Abs3 && bausparkasse then .ja else .nein
 
 /-- Gilt der Verbund als ein Kreditinstitut? Für die Zwecke der §§ 38, 39, 42, 69 Abs 3, 93a, des § 2 Abs 3 EKEG und der
     Datenverarbeitung; für andere Zwecke sagt der Satz nichts.
@@ -238,12 +238,22 @@ def entziehen (_ : Freistellung) (eineVoraussetzungFehlt : Wertung) : Wertung :=
     * @key p30d/abs1 -/
 def fkgAllein (gleichwertig : Wertung) (konsultiert : Bool) : Wertung := gleichwertig.und (if konsultiert then .offen else .nein)
 
+/-- Die Branche, deren Recht gewählt werden darf. -/
+inductive Branche where
+  /-- Die Versicherungsbranche. -/
+  | versicherung
+  /-- Die Bankenbranche. -/
+  | bank
+  /-- Gleicher Anteil: Der Satz regelt es nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- Welches Recht im Fall des Abs 2 (Versicherungsaufsicht und Bankaufsicht gleichwertig) gewählt werden darf: das der Branche mit
     dem höheren durchschnittlichen Anteil (Anteile in Promille); bei gleichem Anteil regelt es der Satz nicht.
     * @key p30d/abs2 -/
-def hoehererAnteil (versicherungPromille bankPromille : Nat) : Option Bool :=
-  if bankPromille < versicherungPromille then some true
-  else if versicherungPromille < bankPromille then some false else none
+def hoehererAnteil (versicherungPromille bankPromille : Nat) : Branche :=
+  if bankPromille < versicherungPromille then .versicherung
+  else if versicherungPromille < bankPromille then .bank else .offen
 
 /-! ## Sätze -/
 
@@ -267,8 +277,9 @@ theorem bwg_verbund_frist :
 theorem bwg_verbund_austritt :
     austrittZulaessig true true = .ja ∧ austrittZulaessig false true = .nein ∧ austrittZulaessig true false = .nein ∧
     austrittBewilligen .ja = .ja ∧ austrittBewilligen .nein = .offen ∧ austrittBewilligen .offen = .offen ∧ wegfallFeststellen true false = .ja ∧
-    wegfallFeststellen false true = .ja ∧ wegfallFeststellen false false = .offen ∧ abs6Vorschrift false false = .offen ∧
-    abs6Vorschrift true true = .ja ∧ abs6Vorschrift true false = .offen ∧ abs6Vorschrift false true = .offen ∧
+    wegfallFeststellen false true = .ja ∧ wegfallFeststellen false false = .offen ∧ abs6Vorschrift true false false = .nein ∧
+    abs6Vorschrift true true true = .ja ∧ abs6Vorschrift true true false = .nein ∧ abs6Vorschrift true false true = .nein ∧
+    abs6Vorschrift false false false = .offen ∧
     alsEinKreditinstitut true = .ja ∧ alsEinKreditinstitut false = .offen ∧ weisungsgebunden false true = .ja ∧
     weisungsgebunden true true = .nein ∧ weisungsgebunden false false = .offen := by
   decide
@@ -278,7 +289,7 @@ theorem bwg_verbund_freistellung :
     wirkt .institutsebene false = .nein ∧ wirkt .liquiditaetsuntergruppe true = .ja ∧ erteilen .institutsebene .ja = .ja ∧
     erteilen .liquiditaetsuntergruppe .nein = .offen ∧ erteilen .institutsebene .offen = .offen ∧ entziehen .institutsebene .ja = .ja ∧ entziehen .institutsebene .nein = .offen ∧ entziehen .institutsebene .offen = .offen ∧
     fkgAllein .ja true = .offen ∧ fkgAllein .nein true = .nein ∧ fkgAllein .ja false = .nein ∧
-    hoehererAnteil 600 400 = some true ∧ hoehererAnteil 400 600 = some false ∧ hoehererAnteil 500 500 = none := by
+    hoehererAnteil 600 400 = .versicherung ∧ hoehererAnteil 400 600 = .bank ∧ hoehererAnteil 500 500 = .offen := by
   decide
 
 end AustrianLawLean.BWG.Verbund

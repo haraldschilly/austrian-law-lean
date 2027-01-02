@@ -775,6 +775,16 @@
     {
       "kurz": "BWG",
       "gesetzesnummer": "10004827",
+      "art": "Anl.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40281386",
+      "dateien": [
+        "AustrianLawLean/BWG/Verguetung.lean"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
       "art": "§",
       "nummer": "28b",
       "dokumentnummer": "NOR40174434",

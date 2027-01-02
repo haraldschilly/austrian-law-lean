@@ -107,7 +107,7 @@ Abgefragt am 2. Jänner 2027 (Rechtssätze; Justiz, VwGH, VfGH): „BWG §33“,
 ### § 33 Abs 6 verweist noch auf das Verbraucherkreditgesetz 2010
 **Art:** Wortlaut
 
-**Wortlaut:** § 33 Abs 6 BWG „gemäß § 2 Abs. 3 des Verbraucherkreditgesetzes – VKrG, BGBl. I Nr. 28/2010 (Anm. 1)“. Die Anmerkung im RIS sagt, dass die Änderungsanordnung des Art. 6 Z 3 VerKRÄG 2026 (Ersatz durch das VKrG 2026) nicht durchgeführt werden konnte: Die Anordnung zitiert „BGB. I Nr. 28/2010“.
+**Wortlaut:** § 33 Abs 6 BWG „gemäß § 2 Abs. 3 des Verbraucherkreditgesetzes – VKrG, BGBl. I Nr. 28/2010 (Anm. 1)“. Die Anmerkung im RIS sagt, dass die Änderungsanordnung des Art. 6 Z 3 VerKRÄG 2026 (Ersatz durch das VKrG 2026) nicht durchgeführt werden konnte: Die Anordnung zitiert „BGB. I Nr. 28/2010“. Das VKrG 2010 trat mit Ablauf des 19. November 2026 außer Kraft, ist aber auf vorher geschlossene Kreditverträge weiter anzuwenden (Art. 1 BGBl. I Nr. 36/2026): Der Verweis geht nicht leer, erfasst aber neue Kredite nicht.
 
 **Rechtsprechung:** Keine gefunden.
 
@@ -141,19 +141,31 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.BWG.Ausnahmen (Umfang)
 open AustrianLawLean.BWG.SorgfaltGeltung
 
+/-- Welchem Gesetz der Kredit unterliegt. -/
+inductive Kreditart where
+  /-- Hypothekar- und Immobilienkredit nach dem HIKrG (§ 33). -/
+  | hypothekarkredit
+  /-- Verbraucherkredit nach dem VKrG 2026 (§ 33a): Vertrag ab dem 20. November 2026. -/
+  | verbraucherkredit2026
+  /-- Verbraucherkredit nach dem VKrG 2010: Vertrag vor dem 20. November 2026. -/
+  | verbraucherkredit2010
+  deriving DecidableEq, Repr
+
 /-- Vergütung der Kreditprüfenden: Sie darf nicht von Zahl oder Anteil der genehmigten Anträge abhängen; ohne diese Abhängigkeit
-    ist nur dieser Verbotsgrund verneint.
+    ist nur dieser Verbotsgrund verneint. Für Kredite nach dem VKrG 2010 enthalten §§ 33 und 33a diese Regel nicht.
     * @key p33/abs3/satz1
     * @key p33/abs3/z1
     * @key p33a/abs1/z4/lita -/
-def verguetungKreditpruefung (investment : Bool) (u : Umfang) (haengtAnGenehmigtenAntraegen : Bool) : Wertung :=
-  nurWennGilt investment u .verbraucher (if haengtAnGenehmigtenAntraegen then .nein else .offen)
+def verguetungKreditpruefung (investment : Bool) (u : Umfang) (art : Kreditart) (haengtAnGenehmigtenAntraegen : Bool) : Wertung :=
+  nurWennGilt investment u .verbraucher
+    (if art != .verbraucherkredit2010 && haengtAnGenehmigtenAntraegen then .nein else .offen)
 
-/-- Vergütung der Beratenden: nicht an Absatzziele gekoppelt.
+/-- Vergütung der Beratenden: nicht an Absatzziele gekoppelt (nicht geregelt für Kredite nach dem VKrG 2010).
     * @key p33/abs3/z2
     * @key p33a/abs1/z4/litb -/
-def verguetungBeratung (investment : Bool) (u : Umfang) (anAbsatzzieleGekoppelt : Bool) : Wertung :=
-  nurWennGilt investment u .verbraucher (if anAbsatzzieleGekoppelt then .nein else .offen)
+def verguetungBeratung (investment : Bool) (u : Umfang) (art : Kreditart) (anAbsatzzieleGekoppelt : Bool) : Wertung :=
+  nurWennGilt investment u .verbraucher
+    (if art != .verbraucherkredit2010 && anAbsatzzieleGekoppelt then .nein else .offen)
 
 /-- Die Bewertung einer Wohnimmobilie für einen Kredit nach dem HIKrG. -/
 structure Bewertung where
@@ -178,7 +190,8 @@ def bewertungGenuegt (investment : Bool) (u : Umfang) (b : Bewertung) : Wertung 
     (if b.anerkannteGrundsaetze && b.kompetent && b.unabhaengig && b.dokumentiert && b.aufbewahrt then .ja else .nein)
 
 /-- Darf die Zwangsvollstreckung eingeleitet werden? Nein, solange keine Strategien und Verfahren für Zahlungsrückstände
-    angewendet wurden; sonst entscheiden andere Regeln.
+    angewendet wurden; sonst entscheiden andere Regeln. Das gilt für alle drei Kreditarten: § 33 Abs 6 für das HIKrG und das
+    VKrG 2010, § 33a Abs 1 Z 7 für das VKrG 2026.
     * @key p33/abs6/satz1
     * @key p33/abs6/satz2
     * @key p33a/abs1/z7/satz1
@@ -196,18 +209,17 @@ def kreditOhneAnforderung (investment : Bool) (u : Umfang) (tag : Datum) (angefo
   if Datum.lt tag ab33a then .offen
   else nurWennGilt investment u .verbraucher (if angefordert && zugestimmt then .offen else .nein)
 
-/-- Muss das Kreditinstitut eine Erleichterung bei Zahlungsrückstand erneut anbieten? Nein, außer in begründeten Fällen.
+/-- Muss das Kreditinstitut eine Erleichterung bei Zahlungsrückstand erneut anbieten? Nein, außer in begründeten Fällen. Der
+    Satz steht nur für Kredite nach dem VKrG 2026 im Gesetz.
     * @key p33a/abs1/z7/satz3 -/
-def erneutAnbietenPflicht (begruendeterFall : Bool) : Wertung := if begruendeterFall then .offen else .nein
+def erneutAnbietenPflicht (art : Kreditart) (begruendeterFall : Bool) : Wertung :=
+  if art == .verbraucherkredit2026 && !begruendeterFall then .nein else .offen
 
 /-- Muss bei einer Änderung der Kreditbedingungen die Kreditwürdigkeit neu geprüft werden? Nein, wenn der Gesamtbetrag nicht
-    deutlich erhöht wird; sonst sagt der Satz nichts.
+    deutlich erhöht wird; sonst, und bei anderen Krediten als nach dem VKrG 2026, sagt der Satz nichts.
     * @key p33a/abs1/z7/litb/s1 -/
-def pruefungBeiAenderung (gesamtbetragDeutlichErhoeht : Wertung) : Wertung :=
-  match gesamtbetragDeutlichErhoeht with
-  | .nein => .nein
-  | .ja => .offen
-  | .offen => .offen
+def pruefungBeiAenderung (art : Kreditart) (gesamtbetragDeutlichErhoeht : Wertung) : Wertung :=
+  if art == .verbraucherkredit2026 && gesamtbetragDeutlichErhoeht == .nein then .nein else .offen
 
 /-- Ist das Konto ein Verbrauchergirokonto? Ein Girokonto eines Verbrauchers nach § 1 Abs 1 Z 2 KSchG.
     * @key p34/abs1 -/
@@ -262,9 +274,13 @@ def gut : Bewertung := ⟨true, true, true, true, true⟩
 
 /-- **Kredite:** Vergütung, Bewertung, Zwangsvollstreckung, Anforderung, erneutes Angebot, Prüfung bei Änderung. -/
 theorem bwg_kredit_verbraucher :
-    verguetungKreditpruefung false .keine true = .nein ∧ verguetungKreditpruefung false .keine false = .offen ∧
-    verguetungKreditpruefung false .ganz true = .offen ∧
-    verguetungBeratung false .keine true = .nein ∧ verguetungBeratung false .keine false = .offen ∧
+    verguetungKreditpruefung false .keine .hypothekarkredit true = .nein ∧
+    verguetungKreditpruefung false .keine .verbraucherkredit2026 true = .nein ∧
+    verguetungKreditpruefung false .keine .verbraucherkredit2010 true = .offen ∧
+    verguetungKreditpruefung false .keine .hypothekarkredit false = .offen ∧
+    verguetungKreditpruefung false .ganz .hypothekarkredit true = .offen ∧
+    verguetungBeratung false .keine .hypothekarkredit true = .nein ∧ verguetungBeratung false .keine .verbraucherkredit2026 true = .nein ∧
+    verguetungBeratung false .keine .verbraucherkredit2010 true = .offen ∧ verguetungBeratung false .keine .hypothekarkredit false = .offen ∧
     bewertungGenuegt false .keine gut = .ja ∧ bewertungGenuegt false .keine { gut with anerkannteGrundsaetze := false } = .nein ∧
     bewertungGenuegt false .keine { gut with kompetent := false } = .nein ∧
     bewertungGenuegt false .keine { gut with unabhaengig := false } = .nein ∧
@@ -275,8 +291,11 @@ theorem bwg_kredit_verbraucher :
     kreditOhneAnforderung false .keine ⟨2026, 11, 20⟩ true false = .nein ∧
     kreditOhneAnforderung false .keine ⟨2026, 11, 20⟩ true true = .offen ∧
     kreditOhneAnforderung false .keine ⟨2026, 11, 19⟩ false false = .offen ∧
-    erneutAnbietenPflicht false = .nein ∧ erneutAnbietenPflicht true = .offen ∧
-    pruefungBeiAenderung .nein = .nein ∧ pruefungBeiAenderung .ja = .offen ∧ pruefungBeiAenderung .offen = .offen := by
+    erneutAnbietenPflicht .verbraucherkredit2026 false = .nein ∧ erneutAnbietenPflicht .verbraucherkredit2026 true = .offen ∧
+    erneutAnbietenPflicht .hypothekarkredit false = .offen ∧ erneutAnbietenPflicht .verbraucherkredit2010 false = .offen ∧
+    pruefungBeiAenderung .verbraucherkredit2026 .nein = .nein ∧ pruefungBeiAenderung .verbraucherkredit2026 .ja = .offen ∧
+    pruefungBeiAenderung .verbraucherkredit2026 .offen = .offen ∧ pruefungBeiAenderung .hypothekarkredit .nein = .offen ∧
+    pruefungBeiAenderung .verbraucherkredit2010 .nein = .offen := by
   decide
 
 /-- Muster: vollständiger Aushang im Lokal. -/

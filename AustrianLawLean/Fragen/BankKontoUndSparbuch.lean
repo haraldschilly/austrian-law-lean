@@ -20,11 +20,15 @@ open BWG.Sparbuch in
 /-- **Frage:** Ich habe das Losungswort zu meinem Sparbuch bei einer Bank in Österreich vergessen. Komme ich trotzdem an mein Geld?
     **Antwort:** Ja, wenn Sie sich ausweisen und auf andere Weise nachweisen, dass Sie über die Spareinlage verfügen dürfen (§ 31 Abs 3
     Satz 3 BWG; OGH RS0010936), und nichts die Auszahlung hemmt. Ohne diesen Nachweis nein. Wenn Sie die Einlage geerbt haben,
-    brauchen Sie das Losungswort nicht (§ 31 Abs 3 Satz 5). Nehmen Sie alle Unterlagen mit, die Ihre Berechtigung zeigen. -/
+    brauchen Sie das Losungswort nicht (§ 31 Abs 3 Satz 5). Das gilt für Sparbücher, die nicht auf Ihren Namen lauten und unter
+    15 000 Euro liegen oder diese Grenze nur durch Zinsen erreicht haben. Bei allen anderen kommt es nicht auf das Losungswort an:
+    Die Bank zahlt nur an den bei ihr identifizierten Kunden aus (§ 32 Abs 4). Nehmen Sie alle Unterlagen mit, die Ihre Berechtigung
+    zeigen. -/
 theorem frage_losungswort_vergessen :
     auszahlung ⟨500000, false⟩ ⟨true, true, false, false, false, false, false, true, false, false⟩ = .ohneLosungswort ∧
     auszahlung ⟨500000, false⟩ ⟨true, true, false, false, false, false, false, false, false, false⟩ = .nichtBerechtigt ∧
-    auszahlung ⟨500000, false⟩ ⟨true, true, false, false, false, false, false, false, true, false⟩ = .ohneLosungswort := by
+    auszahlung ⟨500000, false⟩ ⟨true, true, false, false, false, false, false, false, true, false⟩ = .ohneLosungswort ∧
+    auszahlung ⟨1500000, false⟩ ⟨true, true, false, false, false, false, false, true, false, false⟩ = .nichtBerechtigt := by
   decide
 
 open BWG.Sparbuch in

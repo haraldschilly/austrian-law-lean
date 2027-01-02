@@ -7,6 +7,7 @@ Fassung: RIS, Bankwesengesetz (BWG), Gesetzesnummer `10004827`, geltende Fassung
 § 3 (`NOR40278033`).
 
 Zitate:
+* **§ 3 Abs 1 Z 7 (Auszug):** „die Ausschüsse gemäß § 29 (Nominierungsausschuss), § 39c (Vergütungsausschuss), § 39d (Risikoausschuss) und § 63a Abs. 4 (Prüfungsausschuss) sind vom zuständigen Aufsichtsorgan der Oesterreichischen Kontrollbank Aktiengesellschaft einzurichten;“
 * **§ 3 Abs 1 Z 9 (Auszug):** „den Betrieb des Wechselstubengeschäfts (§ 1 Abs. 1 Z 22) hinsichtlich §§ 31 bis 34, §§ 36, 37 und 39a“.
 * **§ 3 Abs 1 Z 11 lit b (Auszug):** „auf solche Kreditinstitute finden die folgenden Bestimmungen dieses Bundesgesetzes Anwendung:
   § 5 Abs. 1 Z 1 bis 4a und Z 6 bis 14, §§ 38 bis 39b“.
@@ -72,8 +73,10 @@ inductive Regelung where
   | bankgeheimnis
   /-- Bankgeheimnis für Finanzinstitute, Versicherer und Sicherungseinrichtungen, § 38 Abs 4. -/
   | bankgeheimnisAbs4
-  /-- Sorgfalt, § 39 Abs 1 und 2. -/
+  /-- Sorgfalt und Risikoverfahren, § 39 Abs 1 und 2 bis 2c. -/
   | sorgfalt
+  /-- Zinsänderungs- und Kreditspreadrisiko im Bankbuch, § 39 Abs 2d. -/
+  | zinsrisiko
   /-- Liquidität, § 39 Abs 3 und 4. -/
   | liquiditaet
   /-- Risikomanagementabteilung, § 39 Abs 5. -/
@@ -94,23 +97,23 @@ inductive Regelung where
 def herausgenommen : TeilUmfang → List Regelung
   | .oekbAusfuhr => []
   | .foerderdarlehen => [.ausschuesse, .gruppe, .verbund, .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend,
-      .wertstellung, .information, .bankgeheimnis, .bankgeheimnisAbs4, .sorgfalt, .liquiditaet, .risikoabteilung, .compliance,
-      .kapital, .verguetung, .beschwerde, .schluesselfunktion]
+      .wertstellung, .information, .bankgeheimnis, .bankgeheimnisAbs4, .sorgfalt, .zinsrisiko, .liquiditaet, .risikoabteilung,
+      .compliance, .kapital, .verguetung, .beschwerde, .schluesselfunktion]
   | .wechselstube => [.gruppe, .sparbezeichnung, .sparbuch, .verbraucher, .jugend, .wertstellung, .kapital, .liquiditaet]
   | .kstgInstitut => [.kapital]
   | .foerderKreditinstitut => [.ausschuesse, .gruppe, .verbund, .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend,
-      .wertstellung, .information, .beschwerde, .schluesselfunktion]
+      .wertstellung, .information, .zinsrisiko, .beschwerde, .schluesselfunktion]
   | .bankartigeNebendienstleistung => []
   | .liquiditaet => [.liquiditaet]
   | .liquiditaetUndVerschuldung => [.liquiditaet]
   | .ohneCrrGleichstellungUndPuffer => []
   | .notarielleTreuhand => []
-  | .immobilienfonds => [.liquiditaet, .compliance, .kapital]
-  | .vorsorgekasse => [.compliance, .kapital, .beschwerde]
+  | .immobilienfonds => [.zinsrisiko, .liquiditaet, .compliance, .kapital]
+  | .vorsorgekasse => [.zinsrisiko, .compliance, .kapital, .beschwerde]
 
 /-- Regelungen, bei denen die Teilausnahme nur einzelne Geschäfte trifft oder der Umfang unklar ist. -/
 def nurTeilweise : TeilUmfang → List Regelung
-  | .oekbAusfuhr => [.liquiditaet]
+  | .oekbAusfuhr => [.zinsrisiko, .liquiditaet]
   | .foerderdarlehen => []
   | .wechselstube => [.verbund]
   | .kstgInstitut => []
@@ -143,6 +146,13 @@ def unter (investment : Bool) (u : Umfang) (r : Regelung) (folge : Wertung) : We
 def nurWennGilt (investment : Bool) (u : Umfang) (r : Regelung) (folge : Wertung) : Wertung :=
   if gilt investment u r == .ja then folge else .offen
 
+/-- Pflicht, die das Gesetz an die erhebliche Bedeutung knüpft (Ausschüsse, Risikomanagementabteilung, Compliance-Funktion). Die
+    Oesterreichische Kontrollbank muss sie nach § 3 Abs 1 Z 7 jedenfalls einrichten, die Entwicklungsbank nicht; der Umfang der
+    Ausnahme unterscheidet die beiden nicht, daher bleibt es dort ohne erhebliche Bedeutung `offen`. -/
+def beiErheblicherBedeutung (investment : Bool) (u : Umfang) (r : Regelung) (erheblicheBedeutung : Bool) : Wertung :=
+  unter investment u r
+    (if erheblicheBedeutung then .ja else if u == .teilweise .oekbAusfuhr then .offen else .nein)
+
 /-- **Vorbehalt:** Ohne Ausnahme gilt alles, ganz ausgenommen nichts; Versicherer führen nur die Sparbezeichnungsregel und
     § 38 Abs 4; das Förder-Kreditinstitut behält §§ 38 bis 39b, nicht §§ 31 bis 37a; die Wechselstube behält Bankgeheimnis und
     Sorgfalt; Vorsorgekassen keine Compliance-Pflicht, keine §§ 39a und 39e; beim Investmentgeschäft bleibt alles offen. -/
@@ -160,13 +170,16 @@ theorem bwg_sorgfalt_geltung :
     gilt false (.teilweise .notarielleTreuhand) .kapital = .offen ∧ gilt false (.teilweise .foerderdarlehen) .sorgfalt = .nein ∧
     gilt true .keine .sorgfalt = .offen ∧
     unter false .ganz .sorgfalt .ja = .nein ∧ nurWennGilt false .ganz .sorgfalt .nein = .offen ∧
-    nurWennGilt false .keine .sorgfalt .nein = .nein ∧ unter false .keine .sorgfalt .ja = .ja := by
+    nurWennGilt false .keine .sorgfalt .nein = .nein ∧ unter false .keine .sorgfalt .ja = .ja ∧
+    beiErheblicherBedeutung false .keine .ausschuesse true = .ja ∧ beiErheblicherBedeutung false .keine .ausschuesse false = .nein ∧
+    beiErheblicherBedeutung false (.teilweise .oekbAusfuhr) .ausschuesse false = .offen ∧
+    beiErheblicherBedeutung false (.teilweise .oekbAusfuhr) .compliance true = .ja := by
   decide
 
 /-- Alle Regelungen, in der Reihenfolge der Paragrafen. -/
 def alleRegelungen : List Regelung :=
   [.ausschuesse, .gruppe, .verbund, .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information,
-   .bankgeheimnis, .bankgeheimnisAbs4, .sorgfalt, .liquiditaet, .risikoabteilung, .compliance, .kapital, .verguetung,
+   .bankgeheimnis, .bankgeheimnisAbs4, .sorgfalt, .zinsrisiko, .liquiditaet, .risikoabteilung, .compliance, .kapital, .verguetung,
    .beschwerde, .schluesselfunktion]
 
 /-- Welche Regelungen jede Teilausnahme herausnimmt oder offen lässt, vollständig über alle Regelungen. -/
@@ -174,22 +187,22 @@ theorem bwg_sorgfalt_herausgenommen :
     alleRegelungen.filter (fun r => gilt false (.teilweise .oekbAusfuhr) r == .nein) = [] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .foerderdarlehen) r == .nein) = [.ausschuesse, .gruppe, .verbund,
       .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information, .bankgeheimnis,
-      .bankgeheimnisAbs4, .sorgfalt, .liquiditaet, .risikoabteilung, .compliance, .kapital, .verguetung, .beschwerde,
+      .bankgeheimnisAbs4, .sorgfalt, .zinsrisiko, .liquiditaet, .risikoabteilung, .compliance, .kapital, .verguetung, .beschwerde,
       .schluesselfunktion] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .wechselstube) r == .nein) = [.gruppe, .sparbezeichnung, .sparbuch,
       .verbraucher, .jugend, .wertstellung, .liquiditaet, .kapital] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .kstgInstitut) r == .nein) = [.kapital] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .foerderKreditinstitut) r == .nein) = [.ausschuesse, .gruppe, .verbund,
-      .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information, .beschwerde,
+      .sparbezeichnung, .sparbuch, .verbraucher, .aushang, .jugend, .wertstellung, .information, .zinsrisiko, .beschwerde,
       .schluesselfunktion] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .bankartigeNebendienstleistung) r == .nein) = [] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .liquiditaet) r == .nein) = [.liquiditaet] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .liquiditaetUndVerschuldung) r == .nein) = [.liquiditaet] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .ohneCrrGleichstellungUndPuffer) r == .nein) = [] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .notarielleTreuhand) r == .nein) = [] ∧
-    alleRegelungen.filter (fun r => gilt false (.teilweise .immobilienfonds) r == .nein) = [.liquiditaet, .compliance, .kapital] ∧
-    alleRegelungen.filter (fun r => gilt false (.teilweise .vorsorgekasse) r == .nein) = [.compliance, .kapital, .beschwerde] ∧
-    alleRegelungen.filter (fun r => gilt false (.teilweise .oekbAusfuhr) r == .offen) = [.liquiditaet] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .immobilienfonds) r == .nein) = [.zinsrisiko, .liquiditaet, .compliance, .kapital] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .vorsorgekasse) r == .nein) = [.zinsrisiko, .compliance, .kapital, .beschwerde] ∧
+    alleRegelungen.filter (fun r => gilt false (.teilweise .oekbAusfuhr) r == .offen) = [.zinsrisiko, .liquiditaet] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .wechselstube) r == .offen) = [.verbund] ∧
     alleRegelungen.filter (fun r => gilt false (.teilweise .notarielleTreuhand) r == .offen) = [.kapital] := by
   decide

@@ -47,7 +47,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "BWG §38" --gericht Justiz --text` (31 Treffer, die ersten zehn gelesen).
+Abgefragt am 2. Jänner 2027: „BWG §38“ und „BWG 1993 §38“ (Justiz 31, VwGH 22, VfGH 0 Rechtssätze), alle im Text gelesen.
 * **OGH RS0013538 (1 Ob 609/93 u. a., ECLI:AT:OGH0002:1993:RS0013538):** »Dem Kunden und nach seinem Tod dem zur Vertretung des Nachlasses bestellten
   Verlassenschaftskurator ist das Kreditinstitut jederzeit zur Auskunft über den Stand der Konten oder über Einzelheiten der Geschäftsbeziehung verpflichtet.«
   Das Bankgeheimnis gilt also nicht gegenüber dem Kunden: `Anfrager.kunde` und `Anfrager.nachlassvertreter` ergeben `Ergebnis.kundeAuskunft`.
@@ -67,13 +67,19 @@ Abgefragt: `ris.py judikatur "BWG §38" --gericht Justiz --text` (31 Treffer, di
   (zur Wirksamkeit der Erklärung des Kunden, nicht zum Mitinhaber). **OGH 6 Ob 287/08m (16. 4. 2009):** „… eine Auskunftserteilung durch die Bank jedenfalls insoweit nicht verweigert werden kann, als durch die Auskunft nicht in die Rechte der Kontomitinhaber des Erblassers eingegriffen wird“ (Verlassenschaftsgericht, Z 3);
   weiter geht RS0130973 (2 Ob 183/15y u. a., siehe oben), wonach Z 3 »nicht zwischen Geheimnissen des verstorbenen Kunden und solchen anderer Personen« differenziert. Der Wortlaut der Z 5 nennt „der Kunde“ im Singular und regelt Mitinhaber nicht. Das Modell bleibt bei der Lesart, den Widerspruch nicht zu werten; offen.
 
-Weitere Rechtssätze (Abfrage „BWG §38“, Justiz und VwGH, am 2. Jänner 2027; Überschriften gelesen, nicht modelliert):
+Weitere Rechtssätze (nicht modelliert; sie widersprechen dem Modell nicht):
 * **OGH RS0115218:** Nach der damaligen Fassung setzte eine Entbindung die Unterschrift des Kunden voraus; eine Klausel in AGB erweckt den irreführenden Eindruck,
   sie werde dadurch Vertragsinhalt. Seit der Novelle genügt auch eine eindeutig bestätigende elektronische Handlung (Z 5).
 * **OGH RS0128520, RS0131821:** Die Abtretung einer nicht titulierten Kreditforderung an einen Zessionar ohne Bankgeheimnis ohne Zustimmung verstößt gegen § 38.
 * **OGH RS0105909:** Z 1 verlangt einen unmittelbaren und konkreten Konnex zwischen dem Verdacht und den geschützten Informationen (`massgabeErfuellt`).
 * **VwGH 94/17/0297:** Gesetzliche Auskunftspflichten wie die devisenrechtliche des § 20 DevG können das Bankgeheimnis auch ohne Ausnahme in § 38 durchbrechen
   (`Anfrager.dritter` mit `geheimnisGilt` ist dann nicht das Ende der Prüfung).
+* **OGH RS0131824:** Offenbarung ist »die Mitteilung an eine Person […], der das Geheimnis bisher nicht bekannt oder zumindest nicht sicher bekannt war«.
+* **OGH RS0129871:** Klagt die Bank frühere Organe auf Schadenersatz, steht ihr das Bankgeheimnis nicht entgegen; die Öffentlichkeit ist dann (teilweise) auszuschließen.
+* **OGH RS0111077, RS0108971:** Die Ausnahmen der Z 3 und Z 1 gelten auch gegenüber ausländischen Abhandlungsgerichten (Rechtshilfe) und für ausländische Strafverfahren.
+* **VwGH 2007/15/0120:** Konten Dritter darf die Finanzstrafbehörde nur einsehen, wenn der Verdacht gegen den Beschuldigten mit ihnen in sachlichem Zusammenhang steht.
+* **VwGH 96/15/0267:** Was die Behörde durch eine Beschlagnahme beim Rechtsanwalt der Bank erfährt, darf nicht zum Nachteil des Kunden herangezogen werden.
+* **LG Klagenfurt RKL0000036:** Bilder der Überwachungskamera eines Geldausgabeautomaten unterliegen nicht dem Bankgeheimnis.
 
 ## Befunde
 

@@ -57,7 +57,7 @@ Keine.
 
 Keine.
 
-**Annahmen:** Ein Lebensjahr ist mit Beginn des Geburtstages vollendet. „Regelmäßige Einkünfte“, „ausdrückliche Zustimmung“ und die Wochensumme der Bargeldbezüge sind Eingaben. Beim „folgenden Werktag“ ist offen, ob der Samstag zählt. Die Monatsfristen des § 37a Abs 5 sind vom Tag der Mitteilung gerechnet. Beträge in Cent. Die Anlage zu § 37a (Informationsbogen) ist nicht abgebildet.
+**Annahmen:** Ein Lebensjahr ist mit Beginn des Geburtstages vollendet. „Regelmäßige Einkünfte“, „ausdrückliche Zustimmung“ und die Wochensumme der Bargeldbezüge sind Eingaben. Beim „folgenden Werktag“ ist offen, ob der Samstag zählt. Bankarbeitstag ist jeder Tag außer Samstag, Sonntag, Feiertag, Karfreitag und 24. Dezember. Die Monatsfristen des § 37a Abs 5 sind vom Tag der Mitteilung gerechnet. Beträge in Cent. Die Anlage zu § 37a (Informationsbogen) ist nicht abgebildet.
 
 ## Nicht modelliert
 
@@ -146,24 +146,35 @@ structure Zahlung where
   zaDiGWertstellung : Bool
   deriving DecidableEq, Repr
 
-/-- Fällt die Zahlung unter § 37 Abs 1?
+/-- Was das Institut mit dem Betrag tut. -/
+inductive Vorgang where
+  /-- Gutschrift mit Wertstellung auf dem Empfängerkonto. -/
+  | gutschrift
+  /-- Weiterleitung an ein anderes Institut. -/
+  | weiterleitung
+  deriving DecidableEq, Repr
+
+/-- Fällt die Zahlung unter § 37 Abs 1? Die gleiche Währung verlangt nur die Z 1 (Wertstellung), nicht die Z 2 (Weiterleitung).
     * @key p37/abs1/satz1 -/
-def unterAbs1 (z : Zahlung) : Bool := z.verbraucher && z.sparKreditOderGirokonto && !z.zaDiGWertstellung && z.gleicheWaehrung
+def unterAbs1 (v : Vorgang) (z : Zahlung) : Bool :=
+  z.verbraucher && z.sparKreditOderGirokonto && !z.zaDiGWertstellung && (v == .weiterleitung || z.gleicheWaehrung)
 
 /-- Ist am Tag `wert` rechtzeitig wertgestellt beziehungsweise weitergeleitet, wenn der Betrag am Tag `eingang` eingegangen oder
-    verfügbar ist? Nach Abs 1 taggleich, sonst spätestens am folgenden Werktag (Abs 2). Außerhalb beider Absätze (ZaDiG,
-    Unternehmergeschäft) `offen`.
+    verfügbar ist? Nach Abs 1 taggleich; nach Abs 2 die Gutschrift spätestens am folgenden Werktag, die Weiterleitung am folgenden
+    Bankarbeitstag. Außerhalb beider Absätze (ZaDiG, Unternehmergeschäft) `offen`.
     * @key p37/abs1/z1/satz1
     * @key p37/abs1/z1/lita
     * @key p37/abs1/z1/litb
     * @key p37/abs1/z1/s1
     * @key p37/abs1/z2
     * @key p37/abs2/satz1 -/
-def rechtzeitigWertgestellt (investment : Bool) (u : Umfang) (z : Zahlung) (eingang wert : Datum) : Wertung :=
-  if unterAbs1 z then nurWennGilt investment u .wertstellung (if Datum.le wert eingang then .ja else .nein)
+def rechtzeitigWertgestellt (investment : Bool) (u : Umfang) (v : Vorgang) (z : Zahlung) (eingang wert : Datum) : Wertung :=
+  if unterAbs1 v z then nurWennGilt investment u .wertstellung (if Datum.le wert eingang then .ja else .nein)
   else if z.verbraucher && !z.zaDiG then
     nurWennGilt investment u .wertstellung
-      (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage eingang 1) wert)
+      (match v with
+       | .gutschrift => Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage eingang 1) wert
+       | .weiterleitung => if Datum.le wert (Fristende.fristendeAvg33 (Datum.plusTage eingang 1)) then .ja else .nein)
   else .offen
 
 /-- Genügt der Informationsbogen vor Vertragsabschluss? Nach der Anlage, mit Website der Sicherungseinrichtung, in der
@@ -269,20 +280,25 @@ theorem bwg_jugend :
 def eingangGiro : Zahlung := ⟨true, true, true, false, false⟩
 
 set_option maxRecDepth 8192 in
-/-- **Wertstellung:** taggleich nach Abs 1 (auch bei ZaDiG ohne §§ 77, 78), sonst folgender Werktag; Freitag zu Samstag oder Montag. -/
+/-- **Wertstellung:** taggleich nach Abs 1 (auch bei ZaDiG ohne §§ 77, 78), sonst folgender Werktag; Freitag zu Samstag oder Montag.
+    Weitergeleitet wird in jeder Währung taggleich, nach Abs 2 am folgenden Bankarbeitstag (nach Freitag der Montag). -/
 theorem bwg_wertstellung :
-    rechtzeitigWertgestellt false .keine eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .ja ∧
-    rechtzeitigWertgestellt false .keine eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .nein ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with zaDiG := true } ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .nein ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with zaDiG := true, zaDiGWertstellung := true } ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .offen ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .ja ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 12⟩ = .nein ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 9⟩ = .ja ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 11⟩ = .offen ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 12⟩ = .nein ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with verbraucher := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .offen ∧
-    rechtzeitigWertgestellt false .keine { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 11⟩ ⟨2027, 1, 13⟩ = .nein ∧
-    rechtzeitigWertgestellt false .ganz eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .offen := by
+    rechtzeitigWertgestellt false .keine .gutschrift eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .ja ∧
+    rechtzeitigWertgestellt false .keine .gutschrift eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with zaDiG := true } ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with zaDiG := true, zaDiGWertstellung := true } ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .offen ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .ja ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 12⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 9⟩ = .ja ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 11⟩ = .offen ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 12⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with verbraucher := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .offen ∧
+    rechtzeitigWertgestellt false .keine .gutschrift { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 11⟩ ⟨2027, 1, 13⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 7⟩ = .ja ∧
+    rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with gleicheWaehrung := false } ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .nein ∧
+    rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 11⟩ = .ja ∧
+    rechtzeitigWertgestellt false .keine .weiterleitung { eingangGiro with sparKreditOderGirokonto := false } ⟨2027, 1, 8⟩ ⟨2027, 1, 12⟩ = .nein ∧
+    rechtzeitigWertgestellt false .ganz .gutschrift eingangGiro ⟨2027, 1, 7⟩ ⟨2027, 1, 8⟩ = .offen := by
   decide
 
 set_option maxRecDepth 8192 in

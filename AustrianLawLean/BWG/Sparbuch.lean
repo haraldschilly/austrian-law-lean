@@ -165,7 +165,8 @@ inductive Auszahlung where
 /-- Schwelle des § 31 Abs 3 und § 32 Abs 4 BWG: 15 000 Euro, in Cent. -/
 def schwelleCent : Nat := 1500000
 
-/-- Berechtigung zur Auszahlung nach § 32 Abs 2 und 4 BWG und § 31 Abs 3.
+/-- Berechtigung zur Auszahlung nach § 32 Abs 2 und 4 BWG und § 31 Abs 3. `vertreterZulaessig` wählt, ob der bevollmächtigte
+    Vertreter wie der Kunde behandelt wird (Rechtsprechung, OGH RS0122157; `true`) oder nur der Kunde selbst (bloßer Wortlaut; `false`).
     * @key 10004827/p32/abs2/satz1
     * @key 10004827/p32/abs4/satz1
     * @key 10004827/p32/abs4/z1
@@ -173,8 +174,7 @@ def schwelleCent : Nat := 1500000
     * @key 10004827/p32/abs4/z3
     * @key 10004827/p32/abs4/s1
     * @key 10004827/p31/abs3/satz3
-    * @key 10004827/p31/abs3/satz5 `vertreterZulaessig` wählt, ob der bevollmächtigte Vertreter wie der Kunde behandelt wird (Rechtsprechung,
-    OGH RS0122157; `true`) oder nur der Kunde selbst (bloßer Wortlaut; `false`). -/
+    * @key 10004827/p31/abs3/satz5 -/
 def auszahlungMit (vertreterZulaessig : Bool) (s : Sparurkunde) (v : Vorlage) : Auszahlung :=
   if !v.urkundeVorgelegt then .keineSparurkunde
   else if v.hemmung then .gehemmt

@@ -184,10 +184,15 @@ def geschaeftsleitungPrueftRechtzeitig (investment : Bool) (u : Umfang) (letzte 
   nurWennGilt investment u .sorgfalt (wenigstensAlle 2 letzte naechste)
 
 /-- Prüft die interne Revision oft genug? Mindestens einmal jährlich.
-    * @key p39/abs2/s1/satz7
-    * @key p39a/abs2 -/
+    * @key p39/abs2/s1/satz7 -/
 def jaehrlichGeprueft (investment : Bool) (u : Umfang) (letzte naechste : Datum) : Wertung :=
   nurWennGilt investment u .sorgfalt (wenigstensAlle 1 letzte naechste)
+
+/-- Werden die Kapitalverfahren (ICAAP) oft genug intern überprüft? Zumindest jährlich; die Regel ist eine andere als § 39 Abs 2 und
+    fällt nach § 3 öfter weg.
+    * @key p39a/abs2 -/
+def kapitalverfahrenGeprueft (investment : Bool) (u : Umfang) (letzte naechste : Datum) : Wertung :=
+  nurWennGilt investment u .kapital (wenigstensAlle 1 letzte naechste)
 
 /-- Darf sich das Institut für Rating-Verfahren einer gemeinsamen Risikoklassifizierungseinrichtung bedienen? Nicht ohne
     vorherige Anzeige an die FMA.
@@ -203,18 +208,18 @@ def datenAnInstitut (anMeldendesInstitut : Bool) : Wertung := if anMeldendesInst
     klein und nicht komplex sind und die Methode geeignet ist.
     * @key p39/abs2d/satz2 -/
 def vereinfachteMethode (investment : Bool) (u : Umfang) (kleinNichtKomplex geeignet : Bool) : Wertung :=
-  nurWennGilt investment u .sorgfalt (if kleinNichtKomplex && geeignet then .ja else .nein)
+  nurWennGilt investment u .zinsrisiko (if kleinNichtKomplex && geeignet then .ja else .nein)
 
 /-- Muss eine vom operativen Geschäft unabhängige Risikomanagementabteilung eingerichtet werden? Bei Instituten von erheblicher
     Bedeutung.
     * @key p39/abs5/satz1 -/
 def risikoabteilungPflicht (investment : Bool) (u : Umfang) (erheblicheBedeutung : Bool) : Wertung :=
-  unter investment u .risikoabteilung (if erheblicheBedeutung then .ja else .nein)
+  beiErheblicherBedeutung investment u .risikoabteilung erheblicheBedeutung
 
 /-- Muss eine Compliance-Funktion eingerichtet werden? Bei Instituten von erheblicher Bedeutung.
     * @key p39/abs6/z2/satz1 -/
 def complianceFunktionPflicht (investment : Bool) (u : Umfang) (erheblicheBedeutung : Bool) : Wertung :=
-  unter investment u .compliance (if erheblicheBedeutung then .ja else .nein)
+  beiErheblicherBedeutung investment u .compliance erheblicheBedeutung
 
 /-- Wer die Leitung übernimmt. -/
 structure Leitung where
@@ -330,7 +335,12 @@ theorem bwg_org_intervalle :
     geschaeftsleitungPrueftRechtzeitig false .keine ⟨2027, 12, 31⟩ ⟨2030, 1, 1⟩ = .nein ∧
     geschaeftsleitungPrueftRechtzeitig false .ganz ⟨2027, 1, 2⟩ ⟨2029, 1, 2⟩ = .offen ∧
     jaehrlichGeprueft false .keine ⟨2027, 1, 2⟩ ⟨2028, 1, 2⟩ = .ja ∧ jaehrlichGeprueft false .keine ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .offen ∧
-    jaehrlichGeprueft false .keine ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .nein := by
+    jaehrlichGeprueft false .keine ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .nein ∧
+    jaehrlichGeprueft false (.teilweise .vorsorgekasse) ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .nein ∧
+    kapitalverfahrenGeprueft false (.teilweise .vorsorgekasse) ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .offen ∧
+    kapitalverfahrenGeprueft false .keine ⟨2027, 1, 2⟩ ⟨2028, 1, 2⟩ = .ja ∧
+    kapitalverfahrenGeprueft false .keine ⟨2027, 1, 2⟩ ⟨2028, 1, 3⟩ = .offen ∧
+    kapitalverfahrenGeprueft false .keine ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .nein := by
   decide
 
 /-- Muster: geeignet, eigens zuständig. -/
@@ -355,7 +365,8 @@ theorem bwg_org_funktionen :
     ratingEinrichtung false .keine false = .nein ∧ ratingEinrichtung false .keine true = .offen ∧
     datenAnInstitut false = .nein ∧ datenAnInstitut true = .offen ∧
     vereinfachteMethode false .keine true true = .ja ∧ vereinfachteMethode false .keine false true = .nein ∧
-    vereinfachteMethode false .keine true false = .nein ∧
+    vereinfachteMethode false .keine true false = .nein ∧ vereinfachteMethode false (.teilweise .vorsorgekasse) false true = .offen ∧
+    risikoabteilungPflicht false (.teilweise .oekbAusfuhr) false = .offen ∧ complianceFunktionPflicht false (.teilweise .oekbAusfuhr) false = .offen ∧
     esgPlan true = .grundlegend ∧ esgPlan false = .mitQuantifizierbarenZielen ∧
     stresstestTaetigkeit true = .nein ∧ stresstestTaetigkeit false = .offen ∧
     kapitalverfahrenEinzeln false .keine true false false = .nein ∧ kapitalverfahrenEinzeln false .keine false true false = .nein ∧

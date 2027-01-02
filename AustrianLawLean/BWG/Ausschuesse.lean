@@ -90,12 +90,12 @@ inductive Ausschuss where
   deriving DecidableEq, Repr
 
 /-- Muss der Aufsichtsrat den Ausschuss einrichten? Nur bei Kreditinstituten von erheblicher Bedeutung (§ 5 Abs 4) und wenn
-    die Regel gilt. Für andere Institute verlangt das Gesetz ihn hier nicht.
+    die Regel gilt; bei der Oesterreichischen Kontrollbank jedenfalls (`beiErheblicherBedeutung`).
     * @key p29/t1/satz1
     * @key p39c/abs1
     * @key p39d/abs1 -/
 def pflicht (investment : Bool) (u : Umfang) (erheblicheBedeutung : Bool) : Wertung :=
-  unter investment u .ausschuesse (if erheblicheBedeutung then .ja else .nein)
+  beiErheblicherBedeutung investment u .ausschuesse erheblicheBedeutung
 
 /-- Darf beim Nominierungsausschuss auch der nichthauptamtliche Vorstand einrichten? Nur bei Kreditgenossenschaften sagt es das
     Gesetz.
@@ -147,7 +147,7 @@ structure Bewerber where
     * @key p39c/abs3/satz5
     * @key p39d/abs3/satz3 -/
 def vorsitzMoeglich (p : Bewerber) : Wertung :=
-  if p.leiterInDenLetztenDreiJahren then .nein else p.unabhaengig
+  if p.leiterInDenLetztenDreiJahren || p.unabhaengig == .nein then .nein else .offen
 
 /-- Wird die Sitzungspflicht erfüllt? Mindestens eine Sitzung im Jahr.
     * @key p39c/abs4
@@ -166,6 +166,7 @@ def unabhaengigBesetzt (systemrelevant : Bool) (mitglieder unabhaengige : Nat) (
 theorem bwg_ausschuss_pflicht :
     pflicht false .keine true = .ja ∧ pflicht false .keine false = .nein ∧
     pflicht false (.teilweise .foerderKreditinstitut) true = .nein ∧ pflicht true .keine true = .offen ∧
+    pflicht false (.teilweise .oekbAusfuhr) false = .offen ∧
     vorstandDarfEinrichten true true = .ja ∧ vorstandDarfEinrichten false true = .offen ∧
     vorstandDarfEinrichten true false = .offen := by
   decide
@@ -192,7 +193,7 @@ theorem bwg_ausschuss_zusammensetzung :
 
 /-- **Vorsitz:** Wer in den letzten drei Jahren leitend war, scheidet aus, auch wenn er unabhängig wäre. -/
 theorem bwg_ausschuss_vorsitz :
-    vorsitzMoeglich ⟨true, .ja⟩ = .nein ∧ vorsitzMoeglich ⟨false, .ja⟩ = .ja ∧ vorsitzMoeglich ⟨false, .nein⟩ = .nein ∧
+    vorsitzMoeglich ⟨true, .ja⟩ = .nein ∧ vorsitzMoeglich ⟨false, .ja⟩ = .offen ∧ vorsitzMoeglich ⟨false, .nein⟩ = .nein ∧
     vorsitzMoeglich ⟨false, .offen⟩ = .offen := by
   decide
 
