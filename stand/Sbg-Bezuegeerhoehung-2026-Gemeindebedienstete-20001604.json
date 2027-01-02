@@ -1,0 +1,40 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001604",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. Bezügeerhöhung 2026 (Gemeindebedienstete)",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001604",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030664",
+      "hash": "sha256:f0e254368df41599b76995d82f0cfd475c4ed10872a03fa2c551942a83ce13e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "notiz": "nur Abs 1 Z 2 (Dienstklasse VII) und Abs 6 (Leiterzulage)",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Kinderdienst.lean",
+        "AustrianLawLean/SbgGVBG/Befoerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Bezügeerhöhung 2026 (Gemeindebedienstete)",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001604",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40030665",
+      "hash": "sha256:84351bcb1fce22b6a30cfca7d61f7e751320fa5d87340217f5a5c6fc2486a971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "notiz": "nur Dienstklasse V, Gehaltsstufe 2",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Fahrtkosten.lean"
+      ]
+    }
+  ]
+}

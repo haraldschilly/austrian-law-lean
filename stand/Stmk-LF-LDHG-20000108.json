@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000108",
+  "indizes": [
+    "2610 Land- und forstwirtschaftliche Lehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk LF-LDHG",
+      "gesetzesnummer": "20000108",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40013501",
+      "hash": "sha256:b0d038d6e7a6f3bbe05ae345a84bdd99a2220af8d7013558a60a9343494299a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LF-LDHG",
+      "gesetzesnummer": "20000108",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40013502",
+      "hash": "sha256:533b66383c80caf31571c8308f1173bda22f3f1048f6095eef323db07ffc7cea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LF-LDHG",
+      "gesetzesnummer": "20000108",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40013503",
+      "hash": "sha256:a37cb0cbfdcd90e1626d33bf7547d5ba899baa1f6b2b07d502a7798b0e0e1868",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StmkLFDHG/Kommission.lean"
+      ]
+    }
+  ]
+}
