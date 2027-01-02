@@ -79,16 +79,16 @@ die hier nicht gelesen ist (`meldungAm` gibt für Fristtage davor `none`; `melde
 
 ## Stellen
 
-@nicht-modelliert 20000210/p1: Zweck und Anwendungsbereich; ob ein Boden darunter fällt, ist Eingabe
+@nicht-modelliert 20000210/p1@LSB40004239: Zweck und Anwendungsbereich; ob ein Boden darunter fällt, ist Eingabe
 @nicht-modelliert 20000210/p2: Begriffsbestimmungen (Klärschlammmischung, Kompost, Qualitätskompost), Eingaben
 @nicht-modelliert 20000210/p6/abs1: laufende Registerführung der Hersteller, ohne Frist
 @nicht-modelliert 20000210/p6/abs3: Aufnahme in das Materialregister durch das Land
-@nicht-modelliert 20000210/p7/abs1: laufende Registerführung der Kompost-Hersteller, ohne Frist
-@nicht-modelliert 20000210/p7/abs3/satz1: Pflicht zur Bestätigung bei der Abgabe, ohne Frist
-@nicht-modelliert 20000210/p7/abs4: Aufnahme in das Materialregister durch das Land
-@nicht-modelliert 20000210/p8/t1/satz2: gleichzeitiges Inkrafttreten einer Bestimmung des Bodenschutzgesetzes
+@nicht-modelliert 20000210/p7@LSB40004245/abs1: laufende Registerführung der Kompost-Hersteller, ohne Frist
+@nicht-modelliert 20000210/p7@LSB40004245/abs3/satz1: Pflicht zur Bestätigung bei der Abgabe, ohne Frist
+@nicht-modelliert 20000210/p7@LSB40004245/abs4: Aufnahme in das Materialregister durch das Land
+@nicht-modelliert 20000210/p8@LSB40004246/t1/satz2: gleichzeitiges Inkrafttreten einer Bestimmung des Bodenschutzgesetzes
 @nicht-modelliert 20000210/p9: Umsetzung von Richtlinien
-@nicht-modelliert 20000210/p10: Notifikation
+@nicht-modelliert 20000210/p10@LSB40004248: Notifikation
 
 -/
 
@@ -102,7 +102,7 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Beginn der Verordnung (§ 8): 1. November 2002.
-    @key 20000210/p8/t1/satz1 -/
+    @key 20000210/p8@LSB40004246/t1/satz1 -/
 def gesetzBeginn : Datum := ⟨2002, 11, 1⟩
 
 /-- Gilt die Verordnung am Stichtag? -/
@@ -141,8 +141,8 @@ def klaerschlammVerboten (ausnahme1 ausnahme2 : Wertung) : Wertung :=
   nicht (oder ausnahme1 ausnahme2)
 
 /-- § 4 Z 1: Verwendung von Klärschlammkompost verboten vom 1. November bis 31. März (ganze Monate).
-    @key 20000210/p4/t1/satz1
-    @key 20000210/p4/z1 -/
+    @key 20000210/p4@LSB40004242/t1/satz1
+    @key 20000210/p4@LSB40004242/z1 -/
 def winterVerbot (d : Datum) : Bool :=
   decide (11 ≤ d.monat) || decide (d.monat ≤ 3)
 
@@ -179,18 +179,18 @@ inductive Ort where
 
 /-- § 4 Z 3 lit. a bis k: verboten an diesem Ort (`ja`), erlaubt (`nein`), unbekannt (`offen`). Die Entfernungen sind Lesart:
     der Rand des Streifens gehört zum Streifen.
-    @key 20000210/p4/z3/satz1
-    @key 20000210/p4/z3/lita
-    @key 20000210/p4/z3/litb
-    @key 20000210/p4/z3/litc
-    @key 20000210/p4/z3/litd
-    @key 20000210/p4/z3/lite
-    @key 20000210/p4/z3/litf
-    @key 20000210/p4/z3/litg
-    @key 20000210/p4/z3/lith
-    @key 20000210/p4/z3/liti
-    @key 20000210/p4/z3/litj
-    @key 20000210/p4/z3/litk -/
+    @key 20000210/p4@LSB40004242/z3/satz1
+    @key 20000210/p4@LSB40004242/z3/lita
+    @key 20000210/p4@LSB40004242/z3/litb
+    @key 20000210/p4@LSB40004242/z3/litc
+    @key 20000210/p4@LSB40004242/z3/litd
+    @key 20000210/p4@LSB40004242/z3/lite
+    @key 20000210/p4@LSB40004242/z3/litf
+    @key 20000210/p4@LSB40004242/z3/litg
+    @key 20000210/p4@LSB40004242/z3/lith
+    @key 20000210/p4@LSB40004242/z3/liti
+    @key 20000210/p4@LSB40004242/z3/litj
+    @key 20000210/p4@LSB40004242/z3/litk -/
 def ortsVerbot : Ort → Wertung
   | .moorUndAlpin w => w
   | .geschuetzt w => w
@@ -240,7 +240,7 @@ def zulaessigAnders (klasseB landschaftsbau umfangErforderlich : Wertung) : Wert
 /-- § 4 Z 1 und 3 und § 5: Ist die Verwendung von Klärschlammkompost an diesem Tag und Ort erlaubt? Der Fall der anderen
     Vorschriften geht vor. Auf landwirtschaftlichen Böden ist `zulaessig` die Fassung des § 5 Abs 1, sonst die des Abs 2
     (Aufruf durch den Fall, nicht durch die Funktion).
-    @key 20000210/p4/z2 -/
+    @key 20000210/p4@LSB40004242/z2 -/
 def kompostErlaubt (stichtag : Datum) (ortsVerbotWert andereVorschriftVerbietet zulaessig : Wertung) : Wertung :=
   if winterVerbot stichtag then nein
   else und (nicht ortsVerbotWert) (und (nicht andereVorschriftVerbietet) zulaessig)
@@ -268,7 +268,7 @@ def rechtzeitig (jahr : Nat) (eingang : Datum) : Wertung :=
 /-- § 7 Abs 3 Satz 2: Wird die Durchschrift der Abgabebestätigung ab dem Tag `weg` nicht mehr aufbewahrt, ist die Dauer von zehn
     Jahren ab der Abgabe `abgabe` gewahrt? Vor dem zehnten Jahrestag `nein`, nach dem 31. Dezember des zehnten Jahres `ja`,
     dazwischen `offen` (der Beginn ist nicht genannt). Nicht geprüft: Ordnung nach Grundstücken.
-    @key 20000210/p7/abs3/satz2 -/
+    @key 20000210/p7@LSB40004245/abs3/satz2 -/
 def durchschriftDauerGewahrt (abgabe weg : Datum) : Wertung :=
   if Datum.lt weg (Datum.plusJahre abgabe 10) then nein
   else if Datum.le weg ⟨abgabe.jahr + 10, 12, 31⟩ then offen
@@ -289,7 +289,7 @@ def meldungAm (jahr : Nat) (eingang : Datum) : Option Wertung :=
   if Datum.le fassungAbs2Register (meldefristJahr jahr) then some (rechtzeitig jahr eingang) else none
 
 /-- Kompost-Meldung innerhalb von drei Monaten nach dem Jahresende (§ 7 Abs 2), Ereignistag der 31. Dezember.
-    @key 20000210/p7/abs2 -/
+    @key 20000210/p7@LSB40004245/abs2 -/
 def kompostRechtzeitig (jahr : Nat) (eingang : Datum) : Wertung :=
   rechtzeitigMitFrist ⟨jahr, 12, 31⟩ (kompostMeldefrist jahr) eingang
 

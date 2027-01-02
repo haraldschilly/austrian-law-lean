@@ -765,6 +765,7 @@ import AustrianLawLean.Altersgrenzen.VBG1
 import AustrianLawLean.Altersgrenzen.VBG9
 import AustrianLawLean.Altersgrenzen.VbgSpielG
 import AustrianLawLean.Altersgrenzen.VbgVolksabstG
+import AustrianLawLean.Altersgrenzen.WrPetitionenG
 import AustrianLawLean.Altersgrenzen.WrSBBG
 import AustrianLawLean.Altersgrenzen.WrUnterweisung
 import AustrianLawLean.AlVG.Altersteilzeit82
@@ -1613,6 +1614,7 @@ import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KKAO
 import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KOVG
+import AustrianLawLean.Betraege.KrntLSchG
 import AustrianLawLean.Betraege.KtnChG
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
@@ -1623,6 +1625,7 @@ import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
 import AustrianLawLean.Betraege.NOeKAG
 import AustrianLawLean.Betraege.NoeVergNG
 import AustrianLawLean.Betraege.OoeKAG
+import AustrianLawLean.Betraege.OoeLFSchG
 import AustrianLawLean.Betraege.OoeTourismus
 import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
@@ -1651,6 +1654,7 @@ import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.VlbgSpitalG
 import AustrianLawLean.Betraege.WHLKG
 import AustrianLawLean.Betraege.WrBauprodG
+import AustrianLawLean.Betraege.WrFeuerpolG
 import AustrianLawLean.Betraege.WrKAG
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -3682,6 +3686,7 @@ import AustrianLawLean.Fragen.LandtagswahlSalzburg
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.LandtagUntersuchung
 import AustrianLawLean.Fragen.LandwirtschaftskammerwahlNOe
+import AustrianLawLean.Fragen.LandwirtschaftsschulenKrntOoe
 import AustrianLawLean.Fragen.LandwirtschaftsschulenSbgTir
 import AustrianLawLean.Fragen.Langzeitpension
 import AustrianLawLean.Fragen.Lebensalter
@@ -3817,6 +3822,7 @@ import AustrianLawLean.Fragen.PersonalvertretungGemeindeBetrieb
 import AustrianLawLean.Fragen.PersonalvertretungLand
 import AustrianLawLean.Fragen.PersonalvertretungVorarlberg
 import AustrianLawLean.Fragen.Personenstand
+import AustrianLawLean.Fragen.PetitionenWien
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzBescheinigung
 import AustrianLawLean.Fragen.PflanzenschutzLaender
@@ -4009,6 +4015,7 @@ import AustrianLawLean.Fragen.StiftungUmwelthaftung
 import AustrianLawLean.Fragen.StmkBedienstetenschutz
 import AustrianLawLean.Fragen.StmkGemVerbOG
 import AustrianLawLean.Fragen.StmkHKanl
+import AustrianLawLean.Fragen.StmkLehrerDiensthoheit
 import AustrianLawLean.Fragen.StmkStrassenOeffentlich
 import AustrianLawLean.Fragen.StmkZusammenlegung
 import AustrianLawLean.Fragen.Strafprozess
@@ -4175,6 +4182,7 @@ import AustrianLawLean.Fragen.VlbgSchulerhaltung
 import AustrianLawLean.Fragen.VolksabstimmungVorarlbergStimmrecht
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
+import AustrianLawLean.Fragen.VolksbefragungKaernten
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Volksrechte
 import AustrianLawLean.Fragen.VolksrechteLaender
@@ -4227,6 +4235,7 @@ import AustrianLawLean.Fragen.WettenLaender
 import AustrianLawLean.Fragen.WettenSalzburgKunden
 import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WettenVoraussetzungen
+import AustrianLawLean.Fragen.WienADG
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
@@ -4256,7 +4265,9 @@ import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.WrEnergieeffizienz
+import AustrianLawLean.Fragen.WrFeuerpolG
 import AustrianLawLean.Fragen.WrLandarbeitsOrganisation
+import AustrianLawLean.Fragen.WrOelG
 import AustrianLawLean.Fragen.WrSBBG
 import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.WWFSGSanierung
@@ -5520,6 +5531,8 @@ import AustrianLawLean.KrntLFG.Wildbach
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
+import AustrianLawLean.KrntLSchG.Berufsschulpflicht
+import AustrianLawLean.KrntLSchG.Fachschule
 import AustrianLawLean.KrntLSG.Landessymbole
 import AustrianLawLean.KrntLWG.Alm
 import AustrianLawLean.KrntPPAG.Anwaltschaft
@@ -5758,6 +5771,9 @@ import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Gebuehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
+import AustrianLawLean.KtnVolksbefragung.Anordnung
+import AustrianLawLean.KtnVolksbefragung.Antrag
+import AustrianLawLean.KtnVolksbefragung.Kosten
 import AustrianLawLean.KtnWBFG.Baubeginn
 import AustrianLawLean.KtnWBFG.Eigenmittelersatz
 import AustrianLawLean.KtnWBFG.Ersterwerb
@@ -6030,6 +6046,7 @@ import AustrianLawLean.Meldepflichten.MusThG
 import AustrianLawLean.Meldepflichten.NOeBZG
 import AustrianLawLean.Meldepflichten.OoeBQAG
 import AustrianLawLean.Meldepflichten.OoeBZG
+import AustrianLawLean.Meldepflichten.OoeLFSchG
 import AustrianLawLean.Meldepflichten.OoeLuftEG
 import AustrianLawLean.Meldepflichten.OoeSammlG
 import AustrianLawLean.Meldepflichten.OoeSFG
@@ -6621,6 +6638,8 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLDHG.Kommissionen
+import AustrianLawLean.OoeLFSchG.Berufsschulpflicht
+import AustrianLawLean.OoeLFSchG.Fachschule
 import AustrianLawLean.OoeLinzStatut.Gemeinderat
 import AustrianLawLean.OoeLKFG.Landesbeitrag
 import AustrianLawLean.OoeLRH.Pruefung
@@ -7556,6 +7575,8 @@ import AustrianLawLean.StKJHG.Kostentragung
 import AustrianLawLean.StKJHG.Pflege
 import AustrianLawLean.StKJHG.Strafen
 import AustrianLawLean.StKJHG.Zustaendigkeit
+import AustrianLawLean.StLLDAG.Gesetz
+import AustrianLawLean.StLLDAG.Verordnung
 import AustrianLawLean.StLSG.Hundekunde
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StLSG.Tatbestaende
@@ -7774,6 +7795,8 @@ import AustrianLawLean.StmkWFG.Mietzins
 import AustrianLawLean.StmkWFG.Nutzung
 import AustrianLawLean.StmkWFG.Sanierung
 import AustrianLawLean.StmkZLG.Zusammenlegung
+import AustrianLawLean.StMuLG.Besoldung
+import AustrianLawLean.StMuLG.Dienstrecht
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
 import AustrianLawLean.StPO.AbstimmungWahrspruch
@@ -9452,6 +9475,7 @@ import AustrianLawLean.WHLKG.Mittelgross
 import AustrianLawLean.WHLKG.Pruefberechtigte
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
+import AustrianLawLean.WienADG.Geltendmachung
 import AustrianLawLean.WienVergaberechtsschutz.Fristen
 import AustrianLawLean.WienVergaberechtsschutz.Rechtsfolgen
 import AustrianLawLean.WienWIWG.Ersuchen
@@ -9507,6 +9531,7 @@ import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
 import AustrianLawLean.WrEEffG.Oeffentliche
+import AustrianLawLean.WrFeuerpolG.Kehrpflicht
 import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Ausschuss
@@ -9615,7 +9640,9 @@ import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrLDHG.Kommissionen
 import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
+import AustrianLawLean.WrOelG.Lagerung
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.WrPetitionen.Voraussetzungen
 import AustrianLawLean.WrPPAG.Anwaltschaft
 import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
