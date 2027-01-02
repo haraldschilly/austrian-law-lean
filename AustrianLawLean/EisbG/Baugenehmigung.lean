@@ -15,7 +15,16 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §31`, `§31a` bis `§31h` (VwGH, VfGH) und `EisbG §…` (OGH). Ältere Entscheidungen zu den früheren §§ 32 bis 36 sind vergleichbar, wo der Wortlaut entspricht.
+
+* **Partei** (VwGH Ra 2022/03/0044, `ECLI:AT:VWGH:2022:RA2022030044.L06`): Eigentümer betroffener Liegenschaften sind die in Anspruch genommenen, die im Bauverbots- oder Feuerbereich und die im Gefährdungsbereich beschränkten. Der Bauverbotsbereich verlangt eine Lage höchstens 12 m vom konkreten Vorhaben (VwGH 2009/03/0090, `ECLI:AT:VWGH:2011:2009030090.X02`). Befürchtete Schäden am eigenen Grundstück, etwa Setzungsrisse, »können Parteistellung« begründen (VwGH Ra 2018/03/0073, `ECLI:AT:VWGH:2018:RA2018030073.L06`; `parteiNach31e` gibt dann `offen`). Die Stellungnahme einer Gemeinde nach § 31d begründet keine Parteistellung (VwGH Ro 2014/03/0034, `ECLI:AT:VWGH:2014:RO2014030034.J03`).
+* **Was eine Partei einwenden kann** (VwGH 2010/03/0018, `ECLI:AT:VWGH:2012:2010030018.X01`): nur unmittelbare Beeinträchtigungen eigener subjektiv öffentlicher Rechte; eine schlechtere Straßenanbindung oder eine befürchtete Wertminderung zählen nicht (X02; VwGH 2012/03/0003, `ECLI:AT:VWGH:2014:2012030003.X07`). Sie kann eine für sie weniger nachteilige Ausführung einwenden (VwGH 2011/03/0160, `ECLI:AT:VWGH:2013:2011030160.X56`), nicht aber eine andere Trasse (VwGH 2012/03/0003 RS 8). Leben und Gesundheit schützt die Behörde von Amts wegen durch Auflagen (VwGH Ro 2024/03/0005, `ECLI:AT:VWGH:2026:RO2024030005.J15`).
+* **Grundzustimmung** (VwGH Ro 2014/03/0034, `ECLI:AT:VWGH:2014:RO2014030034.J01`): Die Zustimmung des Grundeigentümers zum Eigentumsübergang ist keine Voraussetzung der Genehmigung.
+* **Gutachten** (VwGH 2011/03/0160, `ECLI:AT:VWGH:2013:2011030160.X01`): Der Kreis der Gutachter ist abschließend; sie dürfen sich keiner anderen bedienen. Das Gutachten ist ein Privatgutachten und von der Behörde zu prüfen; die frühere Richtigkeitsvermutung hat der VfGH aufgehoben (VfGH G118/2012, `ECLI:AT:VFGH:2013:G118.2012`).
+* **Sicherungstechnik nach § 36 Abs 3** (VwGH Ra 2023/03/0140, `ECLI:AT:VWGH:2024:RA2023030140.L04`): Auch als Teil eines Gesamtvorhabens werden die Voraussetzungen des § 31f für sie nicht geprüft.
+* **Fristverlängerung** (VwGH 2013/03/0022, `ECLI:AT:VWGH:2014:2013030022.X02`): nur aus Gründen, die mit der Ausführung notwendig zusammenhängen (`verlaengerungMoeglich`).
+
+Nicht übernommen: Entscheidungen zum Enteignungsverfahren und zur Rückübereignung, zur Bindungswirkung, zur dinglichen Wirkung, zu UVP, Trassenverordnung und Lärmgrenzwerten, zur Änderungsgenehmigung vor Bauausführung (VwGH Ra 2020/03/0054 L13), zu Ladung und Zustellung und zu Landesrecht; sie betreffen keine hier gerechnete Frage.
 
 ## Annahmen
 
@@ -180,27 +189,29 @@ inductive Rolle where
   | bauwerber
   | eigentuemer
   | dinglichBerechtigter
+  /-- Träger einer rechtmäßig geübten Wassernutzung, deren Berührung durch das Vorhaben nicht von vornherein ausgeschlossen ist (VwGH 95/03/0338, zum früheren § 34 Abs 4). -/
   | wasserberechtigter
   | bergwerksberechtigter
   /-- Nur Nachbar oder Anrainer ohne eine dieser Rollen. -/
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 31e: Ist die Person nach dieser Bestimmung Partei? Bei Eigentümern und dinglich Berechtigten zählt, ob ihre Liegenschaft betroffen ist; Wasser- und Bergwerksberechtigte sind Partei. `false` heißt: § 31e gibt die Parteistellung nicht; andere Rechtsgrundlagen sind nicht geprüft.
+/-- § 31e: Ist die Person Partei? Eigentümer und dinglich Berechtigte jeder betroffenen Liegenschaft, Wasser- und Bergwerksberechtigte. Bei nicht betroffener Liegenschaft ist es `offen`, wenn Schäden am eigenen Grundstück zu befürchten sind: Solche Schäden können Parteistellung begründen (VwGH Ra 2018/03/0073). `nein` heißt: § 31e gibt die Parteistellung nicht; andere Rechtsgrundlagen sind nicht geprüft.
     * @key 10011302/p31e/t1/satz1 -/
-def parteiNach31e (r : Rolle) (l : Liegenschaft) : Bool :=
+def parteiNach31e (r : Rolle) (l : Liegenschaft) (schaedenAmGrundstueckZuBefuerchten : Bool) : Wertung :=
   match r with
-  | .bauwerber | .wasserberechtigter | .bergwerksberechtigter => true
-  | .eigentuemer | .dinglichBerechtigter => betroffen l
-  | .sonstiger => false
+  | .bauwerber | .wasserberechtigter | .bergwerksberechtigter => .ja
+  | .eigentuemer | .dinglichBerechtigter => if betroffen l then .ja else if schaedenAmGrundstueckZuBefuerchten then .offen else .nein
+  | .sonstiger => .nein
 
-/-- **Nachbar ist nicht schon Partei:** Ohne betroffene Liegenschaft keine Parteistellung als Eigentümer, und wer nur Nachbar ist, ist es nach § 31e nicht. -/
+/-- **Nachbar ist nicht schon Partei:** Ohne betroffene Liegenschaft und ohne befürchtete Schäden keine Parteistellung als Eigentümer, und wer nur Nachbar ist, ist es nach § 31e nicht. -/
 theorem eisbg_partei_nur_mit_betroffener_liegenschaft :
-    parteiNach31e .eigentuemer ⟨false, false, false, false⟩ = false ∧ parteiNach31e .eigentuemer ⟨true, false, false, false⟩ = true ∧
-    parteiNach31e .eigentuemer ⟨false, true, false, false⟩ = true ∧ parteiNach31e .dinglichBerechtigter ⟨false, false, true, false⟩ = true ∧
-    parteiNach31e .eigentuemer ⟨false, false, false, true⟩ = true ∧ parteiNach31e .sonstiger ⟨true, true, true, true⟩ = false ∧
-    parteiNach31e .dinglichBerechtigter ⟨false, false, false, false⟩ = false ∧ parteiNach31e .bauwerber ⟨false, false, false, false⟩ = true ∧
-    parteiNach31e .wasserberechtigter ⟨false, false, false, false⟩ = true ∧ parteiNach31e .bergwerksberechtigter ⟨false, false, false, false⟩ = true := by
+    parteiNach31e .eigentuemer ⟨false, false, false, false⟩ false = .nein ∧ parteiNach31e .eigentuemer ⟨true, false, false, false⟩ false = .ja ∧
+    parteiNach31e .eigentuemer ⟨false, true, false, false⟩ false = .ja ∧ parteiNach31e .dinglichBerechtigter ⟨false, false, true, false⟩ false = .ja ∧
+    parteiNach31e .eigentuemer ⟨false, false, false, true⟩ false = .ja ∧ parteiNach31e .sonstiger ⟨true, true, true, true⟩ true = .nein ∧
+    parteiNach31e .dinglichBerechtigter ⟨false, false, false, false⟩ false = .nein ∧ parteiNach31e .bauwerber ⟨false, false, false, false⟩ false = .ja ∧
+    parteiNach31e .wasserberechtigter ⟨false, false, false, false⟩ false = .ja ∧ parteiNach31e .bergwerksberechtigter ⟨false, false, false, false⟩ false = .ja ∧
+    parteiNach31e .eigentuemer ⟨false, false, false, false⟩ true = .offen := by
   decide
 
 /-! ## Genehmigungsvoraussetzungen (§ 31f) -/
@@ -294,14 +305,16 @@ example : ausfuehrungsstand true .nein false = .aufrecht ∧ ausfuehrungsstand f
     ausfuehrungsstand false .nein false = .fuerErloschenZuErklaeren ∧ ausfuehrungsstand false .offen false = .offen ∧
     ausfuehrungsstand false .nein true = .fuerErloschenErklaert := by decide
 
-/-- § 31g Satz 2: Kann die Behörde die Frist auf diesen Antrag verlängern? Nur auf rechtzeitig gestellten Antrag, und dann nach Ermessen (`offen`). `nein` heißt: Satz 2 gibt die Befugnis nicht.
+/-- § 31g Satz 2: Kann die Behörde die Frist auf diesen Antrag verlängern? Nur auf rechtzeitig gestellten Antrag und nur aus Gründen, die mit der Ausführung notwendig zusammenhängen (VwGH 2013/03/0022: der Wunsch, aus wirtschaftlichen Erwägungen zuzuwarten, genügt nicht); dann nach Ermessen (`offen`). `nein` heißt: Satz 2 gibt die Befugnis nicht.
     * @key 10011302/p31g/t1/satz2 -/
-def verlaengerungMoeglich (antrag fristEnde : Datum) : Wertung :=
-  match rechtzeitigMitOderOhneVerschiebung fristEnde antrag with
+def verlaengerungMoeglich (antrag fristEnde : Datum) (grundAusDerAusfuehrung : Wertung) : Wertung :=
+  if rechtzeitigMitOderOhneVerschiebung fristEnde antrag = .nein then .nein else
+  match grundAusDerAusfuehrung with
   | .nein => .nein
   | _ => .offen
 
-example : verlaengerungMoeglich ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ = .offen ∧ verlaengerungMoeglich ⟨2027, 3, 12⟩ ⟨2027, 3, 11⟩ = .nein := by decide +kernel
+example : verlaengerungMoeglich ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ .ja = .offen ∧ verlaengerungMoeglich ⟨2027, 3, 12⟩ ⟨2027, 3, 11⟩ .ja = .nein ∧
+    verlaengerungMoeglich ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ .nein = .nein ∧ verlaengerungMoeglich ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ .offen = .offen := by decide +kernel
 
 /-! ## Weiterbau nach höchstgerichtlicher Aufhebung (§ 31h) -/
 
