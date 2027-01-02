@@ -1,0 +1,38 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000059",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)",
+    "10/10 Baurecht sowie Straßen- und Wegerecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. ÖlfG",
+      "gesetzesnummer": "20000059",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40001376",
+      "hash": "sha256:09b35a3261fa50111431f7be990bc7023a944af8e0ce1ac02fc358152dcfd1af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrOelG/Lagerung.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. ÖlfG",
+      "gesetzesnummer": "20000059",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40001390",
+      "hash": "sha256:cfe79c00bcbe268c4adf73194cc4c13a8671f33f667b84229270ec2b8be3455d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/WrOelG/Lagerung.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

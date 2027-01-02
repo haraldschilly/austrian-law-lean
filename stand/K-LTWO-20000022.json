@@ -132,6 +132,20 @@
       "dateien": [
         "AustrianLawLean/Wahlen/Wahlkarte.lean"
       ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LKT40021291",
+      "hash": "sha256:9a393fb69988adc7423532e48cd183a7823a96e7f9365827e391c871750c7d88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Anordnung.lean"
+      ]
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000210",
+  "indizes": [
+    "2600 Lehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40026892",
+      "hash": "sha256:ef41614bce5303742a3533211f435dcf151a5f0bd4065ed47350e70cf5c3eb54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Dienstrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40026895",
+      "hash": "sha256:8d3e86e876214fc0f8750a7c5bd33bff4f1b0e0a4cbc369a3bef7caaaef0d7ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Dienstrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40026900",
+      "hash": "sha256:16333eb1b56456e9f02997048c0f9f70ab6ed33bdbb81913f0c019b2fd17080f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Dienstrecht.lean"
+      ],
+      "historisch": [
+        "LST40003180"
+      ]
+    },
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LST40026899",
+      "hash": "sha256:d32878734bb234ee39e2cc868836b4145d160f2646e613cb1665c8c3081a928f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Dienstrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40003179",
+      "hash": "sha256:72fcf92683a676a1a3af5f2fe8f1a374fa3655d71806331c76566880eaf2a604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Besoldung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk MusikLG",
+      "gesetzesnummer": "20000210",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40003182",
+      "hash": "sha256:a700b34cc98f27254d9d3d6fc8ff0055c881f68abde3ec160a1100a5f91d6036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StMuLG/Besoldung.lean"
+      ]
+    }
+  ]
+}
