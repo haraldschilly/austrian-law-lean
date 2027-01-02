@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Beamte im Dienstklassensystem: Die Dienstalterszulage für die Verwendungsgruppen C bis E und P 1 bis P 5 kommt zwei Jahre früher als für A und B.** Wer in der höchsten Stufe einer Dienstklasse ohne Zeitvorrückung ist und kein Gehalt der Vorrückungsklasse beanspruchen kann, bekommt sie dort nach zwei Jahren, in A und B erst nach vier (§ 119 Abs 1 Gehaltsgesetz, `gehg_daz119_frueher_ohne_hochschulgruppe`).
+- **Beamte in Unteroffiziersfunktion: Ob die Sanitätsprüfung die Berechtigung für die Pflege-Chargenzulage ersetzt, ist offen.** Für die Pflegedienstzulage zählt die Prüfung wie der Krankenpflegefachdienst; für die zusätzliche Chargenzulage verlangt das Gesetz eine Berechtigung nach dem Gesundheits- und Krankenpflegegesetz (§§ 124 und 131 Gehaltsgesetz, `gehg_chargenzulage_nur_pruefung_offen`).

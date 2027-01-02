@@ -3338,6 +3338,7 @@ import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
+import AustrianLawLean.Fragen.GehaltBeamteDienstklassen
 import AustrianLawLean.Fragen.GehaltBeamteExekutive
 import AustrianLawLean.Fragen.GehaltBeamteLehrerZulagen
 import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
@@ -4418,11 +4419,14 @@ import AustrianLawLean.GehG.Abgeltungen
 import AustrianLawLean.GehG.Ausland
 import AustrianLawLean.GehG.Ausscheiden
 import AustrianLawLean.GehG.Bezuege
+import AustrianLawLean.GehG.Dienstklassen
+import AustrianLawLean.GehG.DienstklassenZulagen
 import AustrianLawLean.GehG.Einstufung
 import AustrianLawLean.GehG.ExekutivAbgeltungen
 import AustrianLawLean.GehG.ExekutivAenderung
 import AustrianLawLean.GehG.ExekutivGehalt
 import AustrianLawLean.GehG.ExekutivVerguetungen
+import AustrianLawLean.GehG.Fernmeldebehoerde
 import AustrianLawLean.GehG.Funktionszulage
 import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.GehG.Grundsaetze
@@ -4441,8 +4445,10 @@ import AustrianLawLean.GehG.Mehrdienste
 import AustrianLawLean.GehG.Nebengebuehren
 import AustrianLawLean.GehG.Pensionsbeitrag
 import AustrianLawLean.GehG.SchulqualitaetsManagement
+import AustrianLawLean.GehG.UebergangLehrpersonen
 import AustrianLawLean.GehG.Ueberstellung
 import AustrianLawLean.GehG.Universitaetsgehalt
+import AustrianLawLean.GehG.Unteroffiziersfunktion
 import AustrianLawLean.GehG.Verwendungsaenderung
 import AustrianLawLean.GehG.Zulagen
 import AustrianLawLean.GelverkG.Ausuebung
