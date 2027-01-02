@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Nach der Fusion Ihrer Bank das, was über der Einlagensicherung liegt, ohne Entgelt abheben oder zu einer anderen Bank übertragen (höchstens den Betrag beim Vorgang) | 3 Monate | Mitteilung der Fusion | nicht sicher, früher handeln | Die Abhebung ist nicht mehr entgeltfrei | [§ 37a BWG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40174436/NOR40174436.html) · [Modell](AustrianLawLean/BWG/JugendWertstellung.lean) |

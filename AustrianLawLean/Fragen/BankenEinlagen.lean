@@ -56,9 +56,9 @@ open BWG.Sparbuch in
     (§ 32 Abs 4 Z 2 BWG). Hat die Bank innerhalb der letzten vier Wochen eine Verlustmeldung bekommen, gibt es in beiden Fällen nichts
     (§ 31 Abs 4 BWG). -/
 theorem frage_sparbuch_losungswort :
-    auszahlung ⟨999900, false⟩ ⟨true, true, false, false, true, false, false⟩ = .gegenLosungswort ∧
-    auszahlung ⟨2000000, false⟩ ⟨true, true, false, false, true, false, false⟩ = .nichtBerechtigt ∧
-    auszahlung ⟨999900, false⟩ ⟨true, true, false, false, true, true, false⟩ = .gehemmt := by
+    auszahlung ⟨999900, false⟩ ⟨true, true, false, false, true, false, false, false, false, false⟩ = .gegenLosungswort ∧
+    auszahlung ⟨2000000, false⟩ ⟨true, true, false, false, true, false, false, false, false, false⟩ = .nichtBerechtigt ∧
+    auszahlung ⟨999900, false⟩ ⟨true, true, false, false, true, true, false, false, false, false⟩ = .gehemmt := by
   decide
 
 /-! ## Bankgeheimnis -/
