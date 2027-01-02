@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.EisbG.Genehmigung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Eisenbahnkreuzungen: Kosten, Auflassung und Sicherungsart (§§ 48, 49 EisbG; §§ 3, 32, 35, 37, 38, 39 EisbKrV 2012)
@@ -137,15 +138,16 @@ Satzes 2 knüpft nicht an das Fehlen eines Einvernehmens an; ob eine Vereinbarun
 
 ## Nicht modelliert
 
-* § 48 Abs 1 Z 2 (Anordnung der Auflassung: Verkehrserfordernisse, wirtschaftliche Zumutbarkeit, Wegenetz; Ra 2024/03/0114), § 48 Abs 3
-  (Entscheidung der Behörde über die Höhe und die Berücksichtigung von Ersparnissen und Sonderinteressen; nur die Hälfte als Auffangregel ist modelliert), § 48 Abs 4
-  (Sachverständigenkommission), § 35 Abs 2 EisbKrV (Sicherung durch Sichtraum unter der Bedingung, dass der Sichtraum innerhalb einer Frist hergestellt wird), § 8 Abs 2 EisbG
-  (das Gesetz gilt nicht für bestimmte Materialbahnen ohne beschränkt-öffentlichen Verkehr: Bestandteil eines Bergwerks, eines gewerblichen oder land- oder forstwirtschaftlichen
-  Betriebes, Feldbahnen; das Modell prüft das nicht) und die Kosten über die Umsetzung der festgelegten Sicherung hinaus (Ra 2022/03/0283: nur die Maßnahmen zur Umsetzung der
-  konkret festgelegten Sicherung sind aufzuteilen).
-* § 49 Abs 1 (Verordnungsermächtigung und kostenlose Duldung durch die Straßenverwaltungen), § 49 Abs 3 und die Verhaltensregeln (siehe `EisbG.Verhalten`),
-  § 5 EisbKrV (Entscheidung über die Art der Sicherung), § 36 EisbKrV (akustische Signale), die Beschaffenheit der Sicherungseinrichtungen
-  (Abschnitte 3 bis 5), § 32 EisbKrV im Übrigen (Sperrlinie, Leitlinie, Länge der Breite).
+* @nicht-modelliert 10011302/p48/abs3/s1/satz2: Maßstäbe der Kostenfestsetzung (Verkehrsänderung, Verbesserung, Ersparnisse, Sonderinteresse) ohne Rechenformel; Ermessen der Behörde.
+* @nicht-modelliert 10011302/p48/abs4/satz1: Die Behörde kann ein Gutachten der Kommission heranziehen; Ermessen.
+* @nicht-modelliert 10011302/p48/abs4/satz2: Geschäftsführung bei der Schieneninfrastruktur-Dienstleistungsgesellschaft, reine Organisation.
+* @nicht-modelliert 10011302/p48/abs4/satz5: Bestellung durch den Bundesminister, reine Organisation.
+* @nicht-modelliert 10011302/p48/abs4/satz8: Soll-Vorschrift zur Ortskenntnis der Straßenfachperson ohne Rechtsfolge.
+* @nicht-modelliert 10011302/p48/abs4/satz9: Anspruch der Mitglieder auf Reisekosten, Barauslagen und Sitzungsgeld; Höhe nach Verordnung.
+* @nicht-modelliert 10011302/p48/abs4/satz10: Verordnungsermächtigung für pauschaliertes Sitzungsgeld.
+* @nicht-modelliert 10011302/p49/abs1/satz1: Verordnungsermächtigung zur Art der Sicherung; die Verordnung wird unten gerechnet.
+* @nicht-modelliert 10011302/p49/abs3: Verordnungsermächtigung zu den Verhaltensregeln; siehe `EisbG/Verhalten.lean`.
+* § 35 Abs 2 EisbKrV (Sicherung durch Sichtraum unter Bedingung), § 8 Abs 2 EisbG (das Modell prüft nicht, ob das Gesetz für eine Materialbahn gar nicht gilt) und die Kosten über die Umsetzung der festgelegten Sicherung hinaus (Ra 2022/03/0283).
 * Ob zweckgebundene Förderungen, Vereinbarungen nach § 20 oder Enteignung (Eisenbahn-Enteignungsentschädigungsgesetz) die Kostentragung
   verschieben; die Schadenersatzfolgen eines Unfalls (siehe `EKHG.Haftung`).
 
@@ -159,6 +161,8 @@ namespace AustrianLawLean.EisbG.Kreuzung
 open Grundlagen
 open Grundlagen.Datum
 open EisbG.Genehmigung (Bahnart)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## Kostentragung (§ 48 Abs 2, § 49 Abs 2) -/
 
@@ -184,7 +188,9 @@ structure Massnahme where
   deriving DecidableEq, Repr
 
 /-- § 48 Abs 2: Wer trägt welche Kosten? Mit Einvernehmen gilt die Vereinbarung für alle Kosten (Lesart, Annahme 8: der Satz 2 des Abs 2 knüpft nicht an das Fehlen
-    eines Einvernehmens an), sonst die Hälfte der Umgestaltungskosten für jeden Teil und die Abtragungs- und Absperrungskosten zur Gänze das Eisenbahnunternehmen. -/
+    eines Einvernehmens an), sonst die Hälfte der Umgestaltungskosten für jeden Teil und die Abtragungs- und Absperrungskosten zur Gänze das Eisenbahnunternehmen.
+    * @key 10011302/p48/abs2/satz1
+    * @key 10011302/p48/abs2/satz2 -/
 def kosten (m : Massnahme) (einvernehmen : Option Anteile) : Anteile :=
   match einvernehmen with
   | some a => a
@@ -210,7 +216,8 @@ theorem haelfte_fast_gleich (k : Nat) : (haelfte k).strasse ≤ (haelfte k).eise
 
 /-- § 49 Abs 2: Wer trägt die Kosten der Sicherungseinrichtungen, wenn die Behörde eine Sicherung festlegt (siehe `sicherungskostenNachEntscheidung`)? Ohne Vereinbarung:
     Materialbahn ohne beschränkt-öffentlichen Verkehr das Eisenbahnunternehmen allein, sonst nach § 48 Abs 2 sinngemäß je zur Hälfte (Ra 2024/03/0085, Ro 2021/03/0016;
-    für die Straßenbahn Lesart, siehe Annahme 3). -/
+    für die Straßenbahn Lesart, siehe Annahme 3).
+    * @key 10011302/p49/abs2 -/
 def sicherungskosten (art : Bahnart) (beschraenktOeffentlich : Bool) (k : Nat) (vereinbarung : Option Anteile) : Anteile :=
   match vereinbarung with
   | some a => a
@@ -264,7 +271,8 @@ example :
 
 /-! ## Fristen (§ 48 Abs 1 und 3) -/
 
-/-- § 48 Abs 1: Für die Durchführung der Anordnung ist eine Frist von mindestens zwei Jahren (24 Monate) zu setzen. -/
+/-- § 48 Abs 1: Für die Durchführung der Anordnung ist eine Frist von mindestens zwei Jahren (24 Monate) zu setzen.
+    * @key 10011302/p48/abs1/s1/satz2 -/
 def durchfuehrungsfristZulaessig (monate : Nat) : Bool := decide (24 ≤ monate)
 
 /-- Grenzfälle: 24 Monate (genau zwei Jahre) reichen, 23 nicht. -/
@@ -276,7 +284,8 @@ theorem durchfuehrungsfrist_grenze :
     Samstag, Sonntag oder Feiertag, verschiebt das Modell nicht). -/
 def antragsfristEnde (rechtskraft : Datum) : Datum := plusJahre rechtskraft 3
 
-/-- Ist der Antrag am `tag` noch rechtzeitig? -/
+/-- Ist der Antrag am `tag` noch rechtzeitig?
+    * @key 10011302/p48/abs3/s1/satz3 -/
 def antragRechtzeitig (rechtskraft tag : Datum) : Bool := le tag (antragsfristEnde rechtskraft)
 
 /-- Grenzfälle: Rechtskraft am 15. März 2027: Antrag am 15. März 2030 rechtzeitig, am 16. März 2030 nicht mehr. -/
@@ -285,6 +294,128 @@ theorem antrag_frist_grenze :
 
 /-- Beispiel: Fällt der Rechtskrafttag auf den 29. Februar (2028), endet die Frist nach der Klemmregel am 28. Februar 2031. -/
 example : antragsfristEnde ⟨2028, 2, 29⟩ = ⟨2031, 2, 28⟩ := by decide
+
+/-! ## Anordnung der Umgestaltung und Auflassung (§ 48 Abs 1 bis 4, § 49 Abs 1) -/
+
+/-- Die Maßnahme mit ihrer eigenen Voraussetzung. -/
+inductive Anordnungsfall where
+  /-- Z 1: bauliche Umgestaltung an einer bestehenden Kreuzung; `erforderlich` zur besseren Abwicklung des sich kreuzenden Verkehrs. -/
+  | umgestaltung (erforderlich : Wertung)
+  /-- Z 2: Auflassung schienengleicher Übergänge in einem Gemeindegebiet; `netzEntspricht`: Das verbleibende oder umzugestaltende Wegenetz und die Ersatzmaßnahmen genügen den Verkehrserfordernissen. -/
+  | auflassung (netzEntspricht : Wertung)
+  deriving DecidableEq, Repr
+
+/-- Die Voraussetzung des Falls. -/
+def Anordnungsfall.voraussetzung : Anordnungsfall → Wertung
+  | .umgestaltung w => w
+  | .auflassung w => w
+
+/-- Wer den Anstoß gibt. -/
+inductive Anstoss where
+  /-- Antrag eines zum Bau und Betrieb berechtigten Eisenbahnunternehmens oder eines Trägers der Straßenbaulast. -/
+  | antragBerechtigter
+  /-- Von Amts wegen. -/
+  | vonAmtsWegen
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 1: Gehört die Bahn zu den Kreuzungsbahnen? Straßenbahnen nennt die Bestimmung nicht; ob „mit beschränkt-öffentlichem Verkehr“ auch die Anschlussbahn einschränkt, ist nach dem Wortlaut nicht klar (dann offen).
+    * @key 10011302/p48/abs1/satz1 -/
+def kreuzungsbahn (art : Bahnart) (beschraenktOeffentlicherVerkehr : Bool) : Wertung :=
+  match art with
+  | .hauptbahn => .ja
+  | .vernetzteNebenbahn => .ja
+  | .nichtVernetzteNebenbahn => .ja
+  | .anschlussbahn => if beschraenktOeffentlicherVerkehr then .ja else .offen
+  | .materialbahn => .ofBool beschraenktOeffentlicherVerkehr
+  | .strassenbahn => .nein
+
+example : kreuzungsbahn .hauptbahn false = .ja ∧ kreuzungsbahn .anschlussbahn false = .offen ∧ kreuzungsbahn .materialbahn false = .nein ∧
+    kreuzungsbahn .materialbahn true = .ja ∧ kreuzungsbahn .strassenbahn true = .nein := by decide
+
+/-- Ergebnis zur Anordnung. -/
+inductive Anordnungsergebnis where
+  /-- Die Behörde hat anzuordnen. -/
+  | anzuordnen
+  /-- Sie kann unter denselben Voraussetzungen von Amts wegen anordnen. -/
+  | kannVonAmtsWegen
+  /-- § 48 Abs 1 trägt keine Anordnung. -/
+  | nichtNachAbs1
+  /-- Nicht entschieden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 1 Z 1, Z 2 und Schlussteil Satz 1: `fall` trägt die Voraussetzung der Z 1 oder Z 2, `zumutbar` die wirtschaftliche Zumutbarkeit für beide Verkehrsträger.
+    * @key 10011302/p48/abs1/z1
+    * @key 10011302/p48/abs1/z2
+    * @key 10011302/p48/abs1/s1/satz1 -/
+def anordnung (art : Bahnart) (beschraenktOeffentlich strasseOeffentlich : Bool) (anstoss : Anstoss) (fall : Anordnungsfall) (zumutbar : Wertung) : Anordnungsergebnis :=
+  match und (kreuzungsbahn art beschraenktOeffentlich) (und (.ofBool strasseOeffentlich) (und fall.voraussetzung zumutbar)) with
+  | .nein => .nichtNachAbs1
+  | .offen => .offen
+  | .ja => match anstoss with
+    | .antragBerechtigter => .anzuordnen
+    | .vonAmtsWegen => .kannVonAmtsWegen
+
+example : anordnung .hauptbahn false true .antragBerechtigter (.umgestaltung .ja) .ja = .anzuordnen ∧
+    anordnung .hauptbahn false true .vonAmtsWegen (.auflassung .ja) .ja = .kannVonAmtsWegen ∧
+    anordnung .strassenbahn false true .antragBerechtigter (.umgestaltung .ja) .ja = .nichtNachAbs1 ∧
+    anordnung .hauptbahn false false .antragBerechtigter (.umgestaltung .ja) .ja = .nichtNachAbs1 ∧
+    anordnung .hauptbahn false true .antragBerechtigter (.auflassung .nein) .offen = .nichtNachAbs1 ∧
+    anordnung .hauptbahn false true .antragBerechtigter (.umgestaltung .ja) .offen = .offen := by decide
+
+/-- § 48 Abs 1 Schlussteil Satz 3: Auf rechtzeitig gestellten Antrag kann die Behörde die Durchführungsfrist verlängern. `ja` heißt Ermessen, kein Anspruch.
+    * @key 10011302/p48/abs1/s1/satz3 -/
+def fristVerlaengerbar (antragRechtzeitigGestellt : Bool) : Bool := antragRechtzeitigGestellt
+
+/-- § 48 Abs 2 Satz 3: Die Art allenfalls erforderlicher Absperrungen ist im Einvernehmen festzulegen.
+    * @key 10011302/p48/abs2/satz3 -/
+def absperrungsartFestgelegt (einvernehmenBahnUndStrasse : Bool) : Bool := einvernehmenBahnUndStrasse
+
+/-- § 48 Abs 3 Satz 1, Z 1 und 2 und Schlussteil Satz 1: Entscheidet die Behörde ohne Rücksicht auf die Hälfteregel, welche Kosten (Z 1: technische Anpassung der Umgestaltung im Ausstrahlungsbereich; Z 2: Wegenetz und Ersatzmaßnahmen) in die Teilungsmasse gehören und wer wie viel trägt? Nur auf rechtzeitigen Antrag eines der beiden Verkehrsträger.
+    * @key 10011302/p48/abs3/satz1
+    * @key 10011302/p48/abs3/z1
+    * @key 10011302/p48/abs3/z2
+    * @key 10011302/p48/abs3/s1/satz1 -/
+def entscheidungNachAbs3 (antragEinesTraegers antragRechtzeitig : Bool) : Bool := antragEinesTraegers && antragRechtzeitig
+
+/-- § 48 Abs 3 Schlussteil Satz 4: Bis zur rechtskräftigen Entscheidung über die Kosten gilt die Regel des Abs 2.
+    * @key 10011302/p48/abs3/s1/satz4 -/
+def kostenregelBisEntscheidung (m : Massnahme) (einvernehmen : Option Anteile) (rechtskraeftigNachAbs3 : Option Anteile) : Anteile :=
+  match rechtskraeftigNachAbs3 with
+  | some a => a
+  | none => kosten m einvernehmen
+
+example : kostenregelBisEntscheidung ⟨100, 20⟩ none none = ⟨70, 50⟩ ∧ kostenregelBisEntscheidung ⟨100, 20⟩ none (some ⟨10, 110⟩) = ⟨10, 110⟩ ∧
+    entscheidungNachAbs3 true true = true ∧ entscheidungNachAbs3 true false = false ∧ entscheidungNachAbs3 false true = false ∧
+    fristVerlaengerbar false = false ∧ fristVerlaengerbar true = true ∧ absperrungsartFestgelegt false = false := by decide
+
+/-- Die Sachverständigenkommission nach § 48 Abs 4. -/
+structure Kommission where
+  mitgliederOhneVorsitz : Nat
+  ersatzmitgliederJeMitglied : Bool
+  vorsitzRechtskundig : Bool
+  fachpersonEisenbahn : Bool
+  fachpersonStrasse : Bool
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 4 Satz 3, 4, 6 und 7: Vorsitz und zwei Mitglieder, je ein Ersatzmitglied, Vorsitz rechtskundig, je eine Fachperson für Eisenbahn und Straße.
+    * @key 10011302/p48/abs4/satz3
+    * @key 10011302/p48/abs4/satz4
+    * @key 10011302/p48/abs4/satz6
+    * @key 10011302/p48/abs4/satz7 -/
+def kommissionRichtigBesetzt (k : Kommission) : Bool :=
+  k.mitgliederOhneVorsitz == 2 && k.ersatzmitgliederJeMitglied && k.vorsitzRechtskundig && k.fachpersonEisenbahn && k.fachpersonStrasse
+
+example : kommissionRichtigBesetzt ⟨2, true, true, true, true⟩ = true ∧ kommissionRichtigBesetzt ⟨1, true, true, true, true⟩ = false ∧
+    kommissionRichtigBesetzt ⟨2, false, true, true, true⟩ = false ∧ kommissionRichtigBesetzt ⟨2, true, false, true, true⟩ = false ∧
+    kommissionRichtigBesetzt ⟨2, true, true, false, true⟩ = false ∧ kommissionRichtigBesetzt ⟨2, true, true, true, false⟩ = false := by decide
+
+/-- § 49 Abs 1 Satz 2: Die Straßenverwaltungen müssen Sicherheitseinrichtungen und Verkehrszeichen (auch Geschwindigkeitstafeln) kostenlos dulden. Gibt an, ob für die Duldung ein Entgelt verlangt werden kann.
+    * @key 10011302/p49/abs1/satz2 -/
+def duldungsentgeltDerStrassenverwaltung (sicherheitseinrichtungOderVerkehrszeichen : Bool) (verlangt : Nat) : Nat :=
+  if sicherheitseinrichtungOderVerkehrszeichen then 0 else verlangt
+
+example : duldungsentgeltDerStrassenverwaltung true 500 = 0 ∧ duldungsentgeltDerStrassenverwaltung false 500 = 500 := by decide
 
 /-! ## Zulässige Arten der Sicherung (§§ 35, 37, 38, 39 EisbKrV 2012) -/
 
