@@ -1,0 +1,124 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000058",
+  "indizes": [
+    "04 Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-VbefrG",
+      "gesetzesnummer": "10000058",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40011598",
+      "hash": "sha256:c27750201d9b44e30cd7978194b0f0367377efc9b6a625155b0cf294f13d71d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Anordnung.lean",
+        "AustrianLawLean/KtnVolksbefragung/Antrag.lean"
+      ],
+      "historisch": [
+        "LKT12000453"
+      ]
+    },
+    {
+      "kurz": "K-VbefrG",
+      "gesetzesnummer": "10000058",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000454",
+      "hash": "sha256:47115cd51274c66415b875235e374a1bb2681c339cd7da7c4e0318fdb7af9457",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Anordnung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbefrG",
+      "gesetzesnummer": "10000058",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40011599",
+      "hash": "sha256:86bf624580d6d0e085b3e2ba9e67921570591ffb46e597bb49996628109e1376",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Antrag.lean"
+      ],
+      "historisch": [
+        "LKT12000455"
+      ]
+    },
+    {
+      "kurz": "K-VbefrG",
+      "gesetzesnummer": "10000058",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40012744",
+      "hash": "sha256:d48cccfbb8e427ae4070d11c74405bf28699819ec130809edc5bea686c2553c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Antrag.lean"
+      ],
+      "historisch": [
+        "LKT40007509"
+      ]
+    },
+    {
+      "kurz": "K-VbefrG",
+      "gesetzesnummer": "10000058",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009605",
+      "hash": "sha256:7004854dd74099d7e68d08c40add123ee73d75ebe6ebac5ede155f835a982595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Antrag.lean"
+      ],
+      "historisch": [
+        "LKT12000457"
+      ]
+    },
+    {
+      "kurz": "K-VbefrG",
+      "gesetzesnummer": "10000058",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT12000470",
+      "hash": "sha256:75db7ff7aacd78827c8f981ed0fae01fdec4de57e02877b402f56e6b0149034d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Kosten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-VbefrG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Anordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-VbefrG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Antrag.lean"
+      ]
+    }
+  ]
+}

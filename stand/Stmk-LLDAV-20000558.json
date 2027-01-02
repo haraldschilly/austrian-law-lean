@@ -1,0 +1,121 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000558",
+  "indizes": [
+    "2610 Land- und forstwirtschaftliche Lehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40009254",
+      "hash": "sha256:ffed3e1ab2e8d6cbc07b1b33da96618550ec7183b3bce52499a3b02773958d4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40009255",
+      "hash": "sha256:a31f14898b3c9cfc39f1bd867bb8667d276b5c197c67cf7739edb88a080e3f41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40009256",
+      "hash": "sha256:1b3644e6fc941116083ce759644890f94f5b9fbde735233718d149f41159251c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40009257",
+      "hash": "sha256:ec44bc47a803d02484dce3cf68065ef9ff4eacf2f680cbff8e541250d212bd11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40009258",
+      "hash": "sha256:421b9cf9b4c210dc7fb3ce7e572c9f8908fe5a74475b6a02380096325566372d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40009259",
+      "hash": "sha256:28afde675528a8efc5641fdd474cc9b9369867e2e6f666d73ebd1fc2d2d57421",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40009260",
+      "hash": "sha256:dcd79637cdee6ea5404e4f4b71c73091d1f43e10d1fb3cd3b815971d91032b37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LLDAV",
+      "gesetzesnummer": "20000558",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40009261",
+      "hash": "sha256:9dccb7c938dadde16e3787850d61cc760035383072e16824aed9bfed65a0137b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/StLLDAG/Verordnung.lean"
+      ]
+    }
+  ]
+}

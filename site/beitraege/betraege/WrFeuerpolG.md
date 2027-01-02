@@ -1,0 +1,2 @@
+## Zwang durch Behörden
+| Wien, Feuerpolizei: Geldstrafe höchstens, wenn jemand gegen bestimmte Pflichten verstößt, etwa zur Überprüfung der Abgasanlagen; ist die Strafe uneinbringlich, Ersatzhaft bis sechs Wochen | bis 21 000 € | unverändert | [§ 23 WFPolG 2015](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016651/LWI40016651.html) · [Modell](AustrianLawLean/WrFeuerpolG/Kehrpflicht.lean) |
