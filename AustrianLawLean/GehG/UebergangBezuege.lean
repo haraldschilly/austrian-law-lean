@@ -115,7 +115,7 @@ example : vorschussFassung ⟨2002, 12, 31⟩ = .bis2002 ∧ vorschussFassung �
 
 /-- § 112j Abs 1: Kann einer Beamtin oder einem Beamten eine Leistungsprämie oder Belohnung gewährt werden? Wer nicht zum haushaltsrechtlichen Erfolg beigetragen
     hat, nicht; sonst gilt dieselbe Antwort wie für Vertragsbedienstete nach § 22b VBG (`VBG.Nebengebuehren.leistungspraemieMoeglich`): seit 2013 offen, weil das
-    Bundeshaushaltsgesetz 1986 außer Kraft ist. @key 10008163/p112j/abs1 -/
+    Bundeshaushaltsgesetz 1986 außer Kraft ist, und vor dem 1. Jänner 2004, weil die gelesene Fassung erst ab dann gilt. @key 10008163/p112j/abs1 -/
 def praemieMoeglich (beigetragen : Bool) (tag : Datum) : Wertung := VBG.Nebengebuehren.leistungspraemieMoeglich beigetragen tag
 
 example : praemieMoeglich true ⟨2012, 12, 31⟩ = .ja ∧ praemieMoeglich true ⟨2027, 1, 1⟩ = .offen ∧ praemieMoeglich false ⟨2027, 1, 1⟩ = .nein := by decide
