@@ -42,8 +42,8 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Zeitliche Geltung:** § 23h gibt nur den Rahmen. Die Kreditinstitute-Immobilienfinanzierungsmaßnahmen-Verordnung (KIM-V, BGBl. II
-Nr. 230/2022) war am 30. Juni 2025 in Kraft; eine Abfrage zum 1. Juli 2025 und eine zum heutigen Stand (2. Jänner 2027) fanden unter
-diesem Titel nichts. Nach anderen Titeln wurde nicht gesucht. Ob eine Verordnung für laufende Kredite von damals noch nachwirkt, ist
+Nr. 230/2022) galt vom 1. August 2022 bis 30. Juni 2025; das RIS nennt bei allen ihren Bestimmungen diesen Tag als letzten
+Geltungstag. Zum 1. Juli 2025 und zum 2. Jänner 2027 fand sich unter diesem Titel nichts; nach anderen Titeln wurde nicht gesucht. Ob eine Verordnung für laufende Kredite von damals noch nachwirkt, ist
 hier nicht geprüft.
 
 ## Rechtsprechung

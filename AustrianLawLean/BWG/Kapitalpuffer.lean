@@ -198,7 +198,7 @@ Keine.
 Gesamtrisikobetrag gegen Zehntausendfaches des Kapitals). Ob ein Institut systemrelevant ist und welche Quote gilt, legt die FMA mit
 Bescheid und Verordnung fest; beides ist Eingabe. Für bedeutende Institute kann nach § 77d BWG und Art. 4 Abs 1 und Art. 5 der
 Verordnung (EU) Nr. 1024/2013 die Europäische Zentralbank zuständig sein. Bei § 23b Abs 4 ist „die Pufferquote“ als die der
-Drittlandsbehörde gelesen (so Art. 139 Abs 3 der Richtlinie 2013/36/EU nach eigenem Verständnis, nicht nachgelesen). Bei § 23d Abs 10
+Drittlandsbehörde gelesen (Art. 139 Abs 3 der Richtlinie 2013/36/EU, über CELLAR gelesen, ist ebenso mehrdeutig). Bei § 23d Abs 10
 ersetzt eine von der Kommission genehmigte Quote die 3 vH.
 
 ## Nicht modelliert
@@ -423,7 +423,8 @@ def gsriStufenZulaessig (l : List Nat) : Bool :=
     l.getD 1 0 - l.getD 0 0 == l.getD 2 0 - l.getD 1 0 && l.getD 2 0 - l.getD 1 0 == l.getD 3 0 - l.getD 2 0
 
 /-- § 23c Abs 8 Satz 2 und 3: Muss die FMA das Verfahren nach § 23d Abs 6 anwenden, weil Systemrisikopuffer und
-    Systemrelevanz-Puffer zusammen erstmals oder erneut über 5 vH steigen? Unverändert oder gesenkt über 5 vH nicht.
+    Systemrelevanz-Puffer zusammen erstmals oder erneut über 5 vH steigen? Unverändert oder gesenkt über 5 vH nicht. Eine weitere
+    Erhöhung von über 5 vH aus nennt keiner der beiden Sätze; sie zählt hier mit, weil Satz 3 nur Gleichbleiben und Senken ausnimmt.
     * @key p23c/abs8/satz2
     * @key p23c/abs8/satz3 -/
 def verfahrenUeberFuenf (summeAlt summeNeu : Nat) : Bool := decide (500 < summeNeu) && decide (summeAlt < summeNeu)

@@ -140,7 +140,8 @@ def verstoesst (investment : Bool) (u : Umfang) (f : Folgen) (schriftlich : Bool
   unter investment u .auslagerung
     (if wesentlich f && !(schriftlich && ohneVerboteneWirkung w && anlageErfuellt a) then .ja else .offen)
 
-/-- § 25 Abs 5 Satz 1: War die schriftliche Anzeige an die FMA vor Abschluss? Am Tag des Abschlusses `offen`.
+/-- § 25 Abs 5 Satz 1: War die schriftliche Anzeige an die FMA vor Abschluss? Nötig ist sie nur bei wesentlichen Aufgaben
+    (`wesentlich`). Am Tag des Abschlusses `offen`.
     * @key p25/abs5/satz1 -/
 def anzeigeVorAbschluss (schriftlich : Bool) (anzeige abschluss : Datum) : Wertung :=
   if !schriftlich then .nein

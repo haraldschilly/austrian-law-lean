@@ -166,13 +166,14 @@ def unbedenklich (e : Eignung) : Bool :=
   !e.gewoAusschlussgrund && !(e.konkurs && !e.sanierungsplanErfuellt) && e.geordneteVerhaeltnisse && !e.zweifel
 
 /-- § 28a Abs 3: Erfüllt der Vorsitzende die Anforderungen? `fachlich`: fachlich geeignet mit Kenntnissen im bankbetrieblichen
-    Finanz- und Rechnungswesen. Ohne die Voraussetzungen `nein`, sonst `offen` (andere Bundesgesetze bleiben).
+    Finanz- und Rechnungswesen. Ohne die Voraussetzungen `nein`, sonst `offen` (andere Bundesgesetze bleiben); ebenso
+    `offen` bei Instituten, für die § 28a nach § 3 nicht gilt.
     * @key p28a/abs3/satz1
     * @key p28a/abs3/z1
     * @key p28a/abs3/z2
     * @key p28a/abs3/z3 -/
 def vorsitzGeeignet (investment : Bool) (u : Umfang) (e : Eignung) (fachlich : Bool) : Wertung :=
-  unter investment u .aufsichtsrat (if unbedenklich e && fachlich then .offen else .nein)
+  nurWennGilt investment u .aufsichtsrat (if unbedenklich e && fachlich then .offen else .nein)
 
 /-- § 28a Abs 5 Z 1, 2 und 5 (Zeit): Erfüllt ein Mitglied die persönlichen Anforderungen? `genugZeit`: wendet ausreichend Zeit auf;
     `mandate`: Ergebnis von `mandateEingehalten`.
@@ -181,7 +182,7 @@ def vorsitzGeeignet (investment : Bool) (u : Umfang) (e : Eignung) (fachlich : B
     * @key p28a/abs5/z2
     * @key p28a/abs5/z5/satz1 -/
 def mitgliedGeeignet (investment : Bool) (u : Umfang) (e : Eignung) (genugZeit : Bool) (mandate : Wertung) : Wertung :=
-  unter investment u .aufsichtsrat (if !unbedenklich e || !genugZeit || mandate == .nein then .nein else .offen)
+  nurWennGilt investment u .aufsichtsrat (if !unbedenklich e || !genugZeit || mandate == .nein then .nein else .offen)
 
 /-- § 28a Abs 6b: Was hat das Institut zu tun, wenn die Prüfung nach Abs 6a Mängel ergibt? Wie § 5 Abs 1b.
     * @key p28a/abs6b/satz1
@@ -261,10 +262,10 @@ def unabhaengigeNoetig (erheblicheBedeutung boersennotiert tochter : Bool) : Nat
   if erheblicheBedeutung || boersennotiert then 2 else if tochter then 0 else 1
 
 /-- § 28a Abs 5a: Sind genug unabhängige Mitglieder da? `ohneBetriebsrat`: Zahl der unabhängigen Mitglieder, die nicht nach § 110
-    ArbVG entsandt sind. * @key p28a/abs5a/s1/satz1 -/
+    ArbVG entsandt sind. Institute, die § 3 von Abs 5a ausnimmt, brauchen keines (`ja`). * @key p28a/abs5a/s1/satz1 -/
 def genugUnabhaengige (investment : Bool) (u : Umfang) (erheblicheBedeutung boersennotiert tochter : Bool)
     (ohneBetriebsrat : Nat) : Wertung :=
-  unter investment u .unabhaengigkeit
+  (gilt investment u .unabhaengigkeit).nicht.oder
     (Wertung.ofBool (decide (unabhaengigeNoetig erheblicheBedeutung boersennotiert tochter ≤ ohneBetriebsrat)))
 
 /-- Die Merkmale des Abs 5b. Ein Zeitraum ist der Tag, an dem die Funktion oder Beziehung endete (`none`: nie; läuft sie noch,
@@ -367,7 +368,7 @@ theorem bwg_ar_anforderungen :
     mitgliedGeeignet false .keine unbescholten true .ja = .offen ∧ mitgliedGeeignet false .keine unbescholten false .ja = .nein ∧
     mitgliedGeeignet false .keine unbescholten true .nein = .nein ∧
     pruefungsfolge true true = .nichtUebernehmen ∧ pruefungsfolge true false = .abberufenOderZusatzmassnahmen ∧
-    vorsitzGeeignet false .ganz unbescholten true = .nein ∧ mitgliedGeeignet false .ganz unbescholten true .ja = .nein := by
+    vorsitzGeeignet false .ganz unbescholten false = .offen ∧ mitgliedGeeignet false .ganz unbescholten false .ja = .offen := by
   decide
 
 /-- **Anzeige und Antrag 2027:** Änderung am 20. April 2027: die zwei Wochen enden am Dienstag, 4. Mai. Fällt das Ende auf
@@ -406,7 +407,8 @@ theorem bwg_ar_unabhaengige :
     unabhaengigeNoetig true false true = 2 ∧ unabhaengigeNoetig false true true = 2 ∧ unabhaengigeNoetig false false true = 0 ∧
     unabhaengigeNoetig false false false = 1 ∧ genugUnabhaengige false .keine false false false 0 = .nein ∧
     genugUnabhaengige false .keine true false false 1 = .nein ∧ genugUnabhaengige false .keine true false false 2 = .ja ∧
-    genugUnabhaengige false (.teilweise .wechselstube) false false false 1 = .nein ∧
+    genugUnabhaengige false (.teilweise .wechselstube) false false false 0 = .ja ∧ genugUnabhaengige true .keine false false false 0 = .offen ∧
+    genugUnabhaengige true .keine false false false 1 = .ja ∧
     genugUnabhaengige false .keine false true false 1 = .nein := by
   decide
 

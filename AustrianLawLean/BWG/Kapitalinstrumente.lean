@@ -78,7 +78,8 @@ Keine.
 
 Keine.
 
-**Annahmen:** Beträge in Cent. Das Vielfache, die Börsenkurse und ob die Lage angespannt oder die Verwässerung unangemessen ist, sind Eingaben. Bei der Zuzahlung ist eine negative Kursdifferenz als 0 gerechnet. „Innerhalb von sechs Monaten vor der
+**Annahmen:** Beträge in Cent. Gelten die §§ 26 bis 27 nach § 3 für ein Institut nicht, ist das Ergebnis `offen`: Dann entscheidet anderes
+Recht. Das Vielfache, die Börsenkurse und ob die Lage angespannt oder die Verwässerung unangemessen ist, sind Eingaben. Bei der Zuzahlung ist eine negative Kursdifferenz als 0 gerechnet. „Innerhalb von sechs Monaten vor der
 Bekanntmachung“ zählt den Tag sechs Monate davor mit und den Tag der Bekanntmachung nicht.
 
 ## Nicht modelliert
@@ -126,7 +127,7 @@ inductive Rechtsform where
     * @key p26/abs2/satz2 -/
 def pflichtwandelAusgabe (investment : Bool) (u : Umfang) (r : Rechtsform) (wandlungBeiEreignis verhaeltnisBestimmbar
     beitrittserklaerung : Bool) : Wertung :=
-  unter investment u .gesellschaft (match r with
+  nurWennGilt investment u .gesellschaft (match r with
     | .aktiengesellschaft => if wandlungBeiEreignis && verhaeltnisBestimmbar then .offen else .nein
     | .genossenschaft => if wandlungBeiEreignis && verhaeltnisBestimmbar && beitrittserklaerung then .offen else .nein
     | .sonstige => .offen)
@@ -141,7 +142,7 @@ def pflichtwandelAusgabe (investment : Bool) (u : Umfang) (r : Rechtsform) (wand
     * @key p26a/abs7/satz2 -/
 def stimmrechtslosZulaessig (investment : Bool) (u : Umfang) (nachzuzahlenderVorzug : Bool) (instrumente vorzugsaktien grundkapital : Nat) :
     Wertung :=
-  unter investment u .gesellschaft
+  nurWennGilt investment u .gesellschaft
     (if nachzuzahlenderVorzug || decide (grundkapital < 3 * instrumente) || decide (grundkapital < 2 * (instrumente + vorzugsaktien))
      then .nein else .offen)
 
@@ -194,7 +195,7 @@ structure Einziehung where
     * @key p26b/abs8/satz2 -/
 def einziehungZulaessig (investment : Bool) (u : Umfang) (umfang : Einziehungsumfang) (boersennotiert angebot : Bool)
     (e : Einziehung) : Wertung :=
-  unter investment u .gesellschaft
+  nurWennGilt investment u .gesellschaft
     (if umfangZulaessig umfang && e.bewilligung && e.beschluss && (!boersennotiert || angebot) && !e.angespannt &&
       !e.verwaesserung && e.deckungOderErsatz then .offen else .nein)
 
@@ -216,7 +217,7 @@ def zuzahlungZulaessig (zuzahlung aktienkurs instrumentkurs : Nat) : Bool := dec
     anrechenbare Haftsummenzuschläge, braucht es das Gutachten des Revisors (sonst `nein`). Im Übrigen gilt § 33a GenG (`offen`).
     * @key p27/t1/satz2 -/
 def haftungsbeschraenkungBeschliessbar (investment : Bool) (u : Umfang) (entfaelltZuschlag revisorBestaetigt : Bool) : Wertung :=
-  unter investment u .gesellschaft (if entfaelltZuschlag && !revisorBestaetigt then .nein else .offen)
+  nurWennGilt investment u .gesellschaft (if entfaelltZuschlag && !revisorBestaetigt then .nein else .offen)
 
 private def einziehungMuster : Einziehung := ⟨true, true, false, false, true⟩
 
@@ -229,7 +230,7 @@ theorem bwg_pflichtwandel :
     pflichtwandelAusgabe false .keine .genossenschaft true true false = .nein ∧
     pflichtwandelAusgabe false .keine .genossenschaft true true true = .offen ∧
     pflichtwandelAusgabe false .keine .sonstige false false false = .offen ∧
-    pflichtwandelAusgabe false .ganz .aktiengesellschaft true true true = .nein := by
+    pflichtwandelAusgabe false .ganz .aktiengesellschaft false false false = .offen := by
   decide
 
 /-- **Höchstmaße:** Genau ein Drittel ist zulässig, ein Cent mehr nicht; mit Vorzugsaktien die Hälfte; eigene Instrumente 10 vH. -/
@@ -238,7 +239,7 @@ theorem bwg_stimmrechtslos :
     stimmrechtslosZulaessig false .keine false 100 50 300 = .offen ∧ stimmrechtslosZulaessig false .keine false 100 51 300 = .nein ∧
     stimmrechtslosZulaessig false .keine true 1 0 300 = .nein ∧
     eigeneInstrumenteZulaessig 5 3 2 100 = true ∧ eigeneInstrumenteZulaessig 5 3 3 100 = false ∧
-    stimmrechtslosZulaessig false .ganz false 0 0 100 = .nein := by
+    stimmrechtslosZulaessig false .ganz true 100 0 100 = .offen := by
   decide
 
 /-- **Einziehung:** Bewilligung, Beschluss und Deckung sind nötig; in angespannter Lage oder bei Verwässerung ist sie unzulässig;
@@ -268,7 +269,7 @@ theorem bwg_einziehung_angebot :
     angebotRechtzeitig ⟨2027, 9, 14⟩ ⟨2027, 9, 15⟩ = true ∧ angebotRechtzeitig ⟨2027, 9, 15⟩ ⟨2027, 9, 15⟩ = false ∧
     zuzahlungZulaessig 30 130 100 = true ∧ zuzahlungZulaessig 31 130 100 = false ∧ zuzahlungZulaessig 0 90 100 = true ∧
     zuzahlungZulaessig 1 90 100 = false ∧
-    einziehungZulaessig false .ganz .gesamt false false einziehungMuster = .nein := by
+    einziehungZulaessig false .ganz .gesamt true false einziehungMuster = .offen := by
   decide +kernel
 
 /-- **Genossenschaftshaftung:** Fallen Haftsummenzuschläge weg, braucht es das Revisorgutachten. -/
@@ -276,7 +277,7 @@ theorem bwg_genossenschaft :
     haftungsbeschraenkungBeschliessbar false .keine true false = .nein ∧
     haftungsbeschraenkungBeschliessbar false .keine true true = .offen ∧
     haftungsbeschraenkungBeschliessbar false .keine false false = .offen ∧
-    haftungsbeschraenkungBeschliessbar false .ganz false false = .nein := by
+    haftungsbeschraenkungBeschliessbar false .ganz true false = .offen := by
   decide
 
 end AustrianLawLean.BWG.Kapitalinstrumente

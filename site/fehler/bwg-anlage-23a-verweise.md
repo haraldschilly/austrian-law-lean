@@ -9,9 +9,14 @@ kurz: Die Anlage zum antizyklischen Kapitalpuffer nennt Absätze und Buchstaben,
 
 ## Wortlaut
 
-Geltende Fassung am 2. Jänner 2027:
+Geltende Fassung am 2. Jänner 2027 (`NOR40239169`):
 
-> Z 2 verweist auf „§ 23 Abs. 9“, Z 7 lit. a auf „§ 23a Abs. 4 lit. e“ und „§ 23 Abs. 5“, Z 3 auf „§ 136 Abs. 1 der Richtlinie“.
+> Z 2: „Setzt die FMA gemäß § 23 Abs. 9 für die Kapitalpufferanforderung […] eine Quote von über 2,5 vH […] fest […]“
+
+> Z 3: „Überschreitet die von einer benannten Behörde gemäß § 136 Abs. 1 der Richtlinie 2013/36/EU für den betreffenden
+> Mitgliedstaat festgesetzte Pufferquote 2,5 vH […] für die wesentlichen Kreditrisikopositionen in diesem Drittland“
+
+> Z 7 lit. a: „[…] ab dem Datum, das in der gemäß § 23a Abs. 4 lit. e oder § 23 Abs. 5 veröffentlichten Information angegeben ist […]“
 
 ## Was ungereimt ist
 

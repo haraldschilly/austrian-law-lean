@@ -9,9 +9,10 @@ kurz: § 24 Abs 1 verlangt den Kapitalerhaltungsplan „gemäß Abs. 2“; desse
 
 ## Wortlaut
 
-Geltende Fassung am 2. Jänner 2027:
+Geltende Fassung am 2. Jänner 2027 (`NOR40234574`):
 
-> § 24 Abs 1 verlangt einen „Kapitalerhaltungsplan gemäß Abs. 2“.
+> § 24 Abs 1: „[…] haben der FMA binnen fünf Werktagen, nachdem das Kreditinstitut […] festgestellt hat, dass es die
+> Kapitalpuffer-Anforderung nicht mehr erfüllt, einen Kapitalerhaltungsplan gemäß Abs. 2 vorzulegen.“
 
 ## Was ungereimt ist
 

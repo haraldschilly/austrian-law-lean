@@ -121,7 +121,8 @@ open AustrianLawLean.BWG.PufferGeltung
 /-- Wer mit dem Institut das Geschäft schließt. -/
 inductive Person where
   | geschaeftsleiter
-  /-- Vorstandsmitglied; zählt nur, wenn das Institut eine Genossenschaft ist. -/
+  /-- Vorstandsmitglied, das nicht Geschäftsleiter ist; zählt nur, wenn das Institut eine Genossenschaft ist. Der Vorstand einer
+      Aktiengesellschaft führt die Geschäfte und ist `geschaeftsleiter` (§ 2 Z 1). -/
   | vorstandsmitglied
   /-- Mitglied des Aufsichtsrats oder eines anderen Aufsichtsorgans. -/
   | aufsichtsratsmitglied

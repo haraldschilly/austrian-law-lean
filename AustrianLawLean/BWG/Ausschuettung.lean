@@ -144,8 +144,8 @@ open AustrianLawLean.ESAEG.Erstattung (plusArbeitstage)
 
 /-! ## Erfüllt: §§ 24b und 24d -/
 
-/-- Die Eigenmittelquoten eines Instituts, in Basispunkten des Gesamtrisikobetrags, nach Abzug dessen, was andere Anforderungen
-    binden; die zusätzliche Anforderung nach Art. 104 Abs 1 lit a der Richtlinie 2013/36/EU steht daneben. -/
+/-- Die gesamten Eigenmittelquoten eines Instituts in Basispunkten des Gesamtrisikobetrags, ohne Abzug für andere Anforderungen;
+    die zusätzliche Anforderung nach Art. 104 Abs 1 lit a der Richtlinie 2013/36/EU steht daneben. -/
 structure Quoten where
   /-- Harte Kernkapitalquote. -/
   hart : Nat
@@ -207,7 +207,7 @@ def faktorZehntel (frei anforderung : Nat) : Option Nat :=
   else if 4 * frei < 4 * anforderung then some 6
   else none
 
-/-- § 24 Abs 2 Satz 2 und Anlage zu § 24 Z 2: Die zu multiplizierende Summe (Cent). Zwischen- und Jahresgewinne, die nicht dem
+/-- Anlagen zu §§ 24 und 24c, jeweils Z 2: Die zu multiplizierende Summe (Cent). Zwischen- und Jahresgewinne, die nicht dem
     harten Kernkapital zugerechnet sind, abzüglich Ausschüttungen und Zahlungen und der Steuern, die beim Einbehalten anfielen. -/
 def summe (zwischengewinn jahresgewinn ausgeschuettet steuern : Nat) : Nat := (zwischengewinn + jahresgewinn) - ausgeschuettet - steuern
 
@@ -290,7 +290,8 @@ def beschraenkbar (verringertKapitalOderGewinn aussetzenIstAusfallOderInsolvenzg
 
 /-- Ist die beschränkte Maßnahme jetzt zulässig? `investment`, `u`: § 3; `anforderungErfuellt`: § 24b bzw. § 24d;
     `betragBerechnet`: der maximal ausschüttungsfähige Betrag ist berechnet und angezeigt; `betrag`, `hoechstbetrag`: Cent.
-    Erfüllt das Institut die Anforderung, darf es nur nicht so ausschütten, dass sie danach nicht mehr erfüllt wäre
+    `verschuldung`: geprüft wird der Puffer der Verschuldungsquote (§ 24c) statt der kombinierten Anforderung (§ 24); wer beiden
+    unterliegt, muss beide Prüfungen bestehen. Erfüllt das Institut die Anforderung, darf es nur nicht so ausschütten, dass sie danach nicht mehr erfüllt wäre
     (`danachErfuellt`, § 24c Abs 1 für den Verschuldungspuffer; für die kombinierte Anforderung nach Art. 141 Abs 1 der Richtlinie, im
     BWG nicht ausgesprochen: `offen`). Ohne Erfüllung vor der Berechnung nie, danach nur bis zum Höchstbetrag.
     * @key p24/abs1/satz1

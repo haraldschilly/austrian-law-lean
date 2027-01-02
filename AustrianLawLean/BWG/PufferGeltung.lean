@@ -118,12 +118,19 @@ def gilt (investment : Bool) (u : Umfang) (r : Regelung) : Wertung :=
 /-- Eine Rechtsfolge unter dem Vorbehalt des § 3. -/
 def unter (investment : Bool) (u : Umfang) (r : Regelung) (folge : Wertung) : Wertung := (gilt investment u r).und folge
 
+/-- Ergebnis einer Prüfung „zulässig“ oder „geeignet“ unter dem Vorbehalt des § 3: Gilt die Regelung für das Institut nicht oder
+    ist das unklar, bleibt es `offen`, denn eine Regel, die nicht gilt, kann weder erfüllt noch verletzt sein. -/
+def nurWennGilt (investment : Bool) (u : Umfang) (r : Regelung) (folge : Wertung) : Wertung :=
+  if gilt investment u r == .ja then folge else .offen
+
 /-- **Vorbehalt:** Ohne Ausnahme gilt alles, bei der Nationalbank nichts, beim Investmentgeschäft bleibt es offen. -/
 theorem bwg_puffer_geltung :
     gilt false .keine .puffer = .ja ∧ gilt false .ganz .organgeschaeft = .nein ∧
     gilt false .ganzAusserUebertrageneAufgaben .puffer = .nein ∧ gilt false .insoweitEigentuemlich .grosskredit = .nein ∧
     gilt false .insoweitMitGegenausnahmen .puffer = .nein ∧ gilt true .keine .organgeschaeft = .offen ∧
-    unter false .keine .puffer .nein = .nein ∧ unter false .ganz .puffer .ja = .nein := by
+    unter false .keine .puffer .nein = .nein ∧ unter false .ganz .puffer .ja = .nein ∧
+    nurWennGilt false .keine .puffer .nein = .nein ∧ nurWennGilt false .keine .puffer .ja = .ja ∧
+    nurWennGilt false .ganz .puffer .nein = .offen ∧ nurWennGilt true .keine .puffer .nein = .offen := by
   decide
 
 /-- **Teilausnahmen:** Vorsorgekassen brauchen keinen Puffer, aber Organgeschäfte und Aufsichtsratsregeln gelten; das

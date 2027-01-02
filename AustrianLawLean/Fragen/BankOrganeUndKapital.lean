@@ -33,7 +33,7 @@ theorem frage_bank_kredit_beschaeftigte :
   decide +kernel
 
 /-- **Frage:** Meine Frau ist Geschäftsleiterin einer österreichischen Bank. Darf ich dort einen Kredit bekommen?
-    **Antwort:** Ja, aber bei den meisten Banken nur mit einstimmigem Beschluss aller Geschäftsleiter und Zustimmung des Aufsichtsrats, und Ihre Frau stimmt dabei nicht mit. Dasselbe gilt für Lebensgefährten, Kinder, Wahl- und Pflegekinder von Geschäftsleitern und Aufsichtsratsmitgliedern und für jemanden, der für deren Rechnung handelt. Ausgenommen sind Kredite bis zu einem Viertel des Jahresbezugs, wobei das Gesetz nicht sagt, wessen Bezug gemeint ist, und Bankgeschäfte des täglichen Lebens zu marktüblichen Bedingungen. Ist es zudem ein Großkredit ab 500 000 Euro, braucht er eine eigene vorherige Zustimmung des Aufsichtsrats. -/
+    **Antwort:** Ja, aber bei den meisten Banken nur mit einstimmigem Beschluss aller Geschäftsleiter und Zustimmung des Aufsichtsrats, und Ihre Frau sollte dabei nicht mitstimmen, denn der Betroffene hat kein Stimmrecht. Dasselbe gilt für Lebensgefährten, Kinder, Wahl- und Pflegekinder von Geschäftsleitern und Aufsichtsratsmitgliedern und für jemanden, der für deren Rechnung handelt. Ausgenommen sind Kredite bis zu einem Viertel des Jahresbezugs, wobei das Gesetz nicht sagt, wessen Bezug gemeint ist, und Bankgeschäfte des täglichen Lebens zu marktüblichen Bedingungen. Ist es zudem ein Großkredit ab 500 000 Euro, braucht er eine eigene vorherige Zustimmung des Aufsichtsrats. -/
 theorem frage_bank_kredit_ehefrau_geschaeftsleiterin :
     genuegtParagraph28 false .keine false .angehoerigerOrgan (.kredit 10000000) none ⟨true, true, false, true⟩ = .ja ∧
     genuegtParagraph28 false .keine false .angehoerigerOrgan (.kredit 10000000) (some 4000000) ⟨true, false, false, true⟩ = .nein ∧
@@ -76,7 +76,7 @@ theorem frage_bank_vorsitz_nach_geschaeftsleitung :
 /-! ## Dividende und Wohnkredit -/
 
 /-- **Frage:** Ich halte Aktien einer österreichischen Bank, deren Kapitalpuffer knapp ist. Darf sie trotzdem unbeschränkt Dividende zahlen?
-    **Antwort:** Nein. Hält sie die kombinierte Kapitalpufferanforderung nicht, darf sie nichts ausschütten, bevor sie den höchstmöglichen Betrag berechnet hat, und danach höchstens diesen Betrag. Das gilt auch für Bonusaktien, Rückkäufe, variable Vergütungen und Zinsen auf zusätzliches Kernkapital. Sie muss außerdem binnen fünf Werktagen einen Kapitalerhaltungsplan vorlegen; die Finanzmarktaufsicht kann die Frist auf zehn Werktage verlängern. -/
+    **Antwort:** Nein, sobald sie die kombinierte Kapitalpufferanforderung nicht mehr erfüllt. Dann darf sie nichts ausschütten, bevor sie den höchstmöglichen Betrag berechnet hat, und danach höchstens diesen Betrag. Das gilt auch für Bonusaktien, Rückkäufe, in dieser Zeit zugesagte variable Vergütungen und Zinsen auf zusätzliches Kernkapital. Sie muss außerdem binnen fünf Werktagen einen Kapitalerhaltungsplan vorlegen; die Finanzmarktaufsicht kann die Frist auf zehn Werktage verlängern. -/
 theorem frage_bank_dividende_puffer :
     Ausschuettung.ausschuettungZulaessig false .keine false .dividende true false false false 100 none = .nein ∧
     Ausschuettung.ausschuettungZulaessig false .keine false .dividende true false false true 100 (some 500) = .ja ∧
@@ -86,7 +86,7 @@ theorem frage_bank_dividende_puffer :
   decide +kernel
 
 /-- **Frage:** Gibt es in Österreich noch eine gesetzliche Obergrenze dafür, wie hoch mein Wohnkredit bei einer Bank sein darf?
-    **Antwort:** Nein, im Bankwesengesetz selbst steht keine; es erlaubt der Finanzmarktaufsicht nur, solche Grenzen durch Verordnung festzulegen. Die Verordnung KIM-V war am 30. Juni 2025 noch in Kraft und war danach unter diesem Titel nicht mehr zu finden. Die Bank muss Ihre Kreditwürdigkeit trotzdem prüfen und kann eigene Grenzen setzen. -/
+    **Antwort:** Nein, im Bankwesengesetz selbst steht keine; es erlaubt der Finanzmarktaufsicht nur, solche Grenzen durch Verordnung festzulegen. Die letzte solche Verordnung (KIM-V) galt nur bis 30. Juni 2025; eine Nachfolgerin haben wir nicht gefunden. Die Bank muss Ihre Kreditwürdigkeit trotzdem prüfen und kann eigene Grenzen setzen. -/
 theorem frage_bank_wohnkredit_obergrenze :
     Immobilienkredite.massnahmenGelten false .keine ⟨2022, 8, 1⟩ ⟨2025, 6, 30⟩ ⟨2027, 3, 1⟩ .sonstiger 30000000 = .nein := by
   decide
