@@ -1,0 +1,2 @@
+## Arbeit
+| Beamtinnen und Beamte des Bundes: nach Eheschließung oder Geburt freiwillig austreten, um die Abfertigung zu bekommen (nur ohne Anspruch auf laufende Ruhestandsleistung) | 6 Monate | Eheschließung oder Geburt | nicht sicher, früher handeln | Keine Abfertigung | [§ 26 GehG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249892/NOR40249892.html) · [Modell](AustrianLawLean/GehG/Abfertigung.lean) |
