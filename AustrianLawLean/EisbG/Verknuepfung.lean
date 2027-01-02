@@ -19,7 +19,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_PLATZHALTER
+Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `EisenbahnG 1957 §N`, Justiz `EisbG §N`. Treffer: § 53a VwGH 2; § 53c VwGH 1; §§ 53b, 53d, 53f keine (VfGH und Justiz 0).
+* **VwGH 2010/03/0004:** Die Anschluss-, Mitbenützungs- und Zugangsrechte dienen dem öffentlichen Verkehr und dem Wettbewerb auf dem Schienenverkehrsmarkt.
+* **Nicht übernommen:** 2011/07/0094 (§ 53c gegenüber dem Abfallrecht).
 
 ## Annahmen
 
@@ -141,6 +143,9 @@ theorem eisbg_beschwerde_nach_drei_monaten :
     beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 2, 20⟩ true false = true ∧ beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 5, 16⟩ false true = false ∧
     beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 2, 14⟩ true false = false := by decide +kernel
 
+/-- Beschwerde am Tag des Einlangens bei Ablehnung möglich. -/
+example : beschwerdeMoeglich ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ true false = true := by decide +kernel
+
 /-- § 53c Abs 1 Satz 2: Die Beschwerde ist schriftlich und enthält einen Antrag samt dem wesentlichen Inhalt des angestrebten Vertrages.
     * @key 10011302/p53c/abs1/satz2 -/
 def beschwerdeInForm (schriftlich antrag wesentlicherInhalt : Bool) : Bool := schriftlich && antrag && wesentlicherInhalt
@@ -155,6 +160,9 @@ def unterlagenRechtzeitig (angefordert vorgelegt : Datum) : Wertung :=
 
 example : unterlagenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ unterlagenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧
     unterlagenRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 15⟩ = .offen ∧ unterlagenRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 5⟩ = .offen := by decide +kernel
+
+/-- Vorlage am Tag der Anforderung ist rechtzeitig. -/
+example : unterlagenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 /-- Wozu die Kommission die Angaben aus den Unterlagen verwenden will. -/
 inductive Verwendungszweck where
@@ -186,6 +194,9 @@ def vertragRechtzeitigVorgelegt (abschluss vorgelegt : Datum) (zurGaenze : Bool)
 example : vertragRechtzeitigVorgelegt ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ true = .ja ∧ vertragRechtzeitigVorgelegt ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ true = .nein ∧
     vertragRechtzeitigVorgelegt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ false = .nein ∧ vertragRechtzeitigVorgelegt ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ true = .offen ∧
     vertragRechtzeitigVorgelegt ⟨2027, 2, 13⟩ ⟨2027, 3, 15⟩ true = .offen := by decide +kernel
+
+/-- Vorlage am Tag des Abschlusses ist rechtzeitig. -/
+example : vertragRechtzeitigVorgelegt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = .ja := by decide +kernel
 
 /-- Die Befugnisse der Kommission nach § 53f Abs 1. -/
 inductive Massnahme where

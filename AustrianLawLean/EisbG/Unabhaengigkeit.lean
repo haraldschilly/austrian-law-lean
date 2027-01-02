@@ -19,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_PLATZHALTER
+Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `EisenbahnG 1957 §N`, Justiz `EisbG §N` für die §§ 55 bis 55k: keine Treffer.
 
 ## Annahmen
 
@@ -197,6 +197,9 @@ example : finanzierungsvertragEntspricht ⟨true, true, 5, true⟩ = true ∧ fi
 example : vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ true = .ja ∧ vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ true = .nein ∧
     vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ false = .nein ∧ vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ true = .offen := by decide +kernel
 
+/-- Veröffentlichung am Tag des Abschlusses ist rechtzeitig. -/
+example : vertragRechtzeitigVeroeffentlicht ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = .ja := by decide +kernel
+
 /-! ## Unabhängigkeit (§§ 55c, 55d, 55e) -/
 
 /-- § 55c Abs 1: Hat eine andere rechtliche Einheit eines vertikal integrierten Unternehmens bestimmenden Einfluss auf die wesentlichen Funktionen, ist die Organisation unzulässig.
@@ -242,7 +245,8 @@ theorem eisbg_vorstand_unvereinbar :
     unvereinbar EisbG.Zugangsausnahmen.ohneAusnahme .vorstandBeider = true ∧ unvereinbar EisbG.Zugangsausnahmen.ohneAusnahme .wesentlicheFunktionUndVerkehrsvorstand = true ∧
     unvereinbar EisbG.Zugangsausnahmen.ohneAusnahme .aufsichtsratBeider = true ∧ unvereinbar EisbG.Zugangsausnahmen.ohneAusnahme .aufsichtsratMutterUndInfrastrukturvorstand = true ∧
     unvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .aufsichtsratBeider = false ∧
-    unvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .vorstandBeider = true := by decide
+    unvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .vorstandBeider = true ∧
+    unvereinbar { EisbG.Zugangsausnahmen.ohneAusnahme with zuweisungUndEntgeltUebertragen := true } .aufsichtsratMutterUndInfrastrukturvorstand = false := by decide
 
 /-- § 55c Abs 5: Leistungsbezogene Vergütungen von anderen Einheiten und Boni, die im Wesentlichen an der Leistung einzelner Verkehrsunternehmen hängen, sind Vorstand und Entscheidungsträgern eines vertikal integrierten Unternehmens verboten.
     * @key 10011302/p55c/abs5 -/
@@ -473,6 +477,9 @@ example : funktionenAuslagerbar false true true true ⟨false, false, false⟩ =
 
 example : vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
     vorlageRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
+
+/-- Vorlage am Tag des Abschlusses ist rechtzeitig. -/
+example : vorlageRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 /-- § 55h Abs 1: Dürfen Zuweisung, Entgelterhebung oder Verkehrsmanagement von mehreren Infrastrukturunternehmen wahrgenommen werden? Mit schriftlichem Kooperationsvertrag und nur, wenn alle den §§ 55c bis 55f genügen.
     * @key 10011302/p55h/abs1/satz1

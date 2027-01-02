@@ -2050,6 +2050,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "EisenbahnVorhaben": 6,  # AustrianLawLean/Fragen/EisenbahnVorhaben.lean (Bahnbau, Zaun, Stilllegung, Unfallzeugen; §§ 19 bis 31e EisbG)
+    "EisenbahnAnrainer": 6,  # AustrianLawLean/Fragen/EisenbahnAnrainer.lean (Anrainer, Vorarbeiten, Gleise, Kamera; §§ 40a bis 50 EisbG)
     "GehaltBeamteBezuege": 2,  # AustrianLawLean/Fragen/GehaltBeamteBezuege.lean
     "GehaltBeamteZulagen": 2,  # AustrianLawLean/Fragen/GehaltBeamteZulagen.lean
     "GehaltBeamteExekutive": 2,  # AustrianLawLean/Fragen/GehaltBeamteExekutive.lean

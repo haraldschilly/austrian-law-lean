@@ -18,7 +18,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_PLATZHALTER
+Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `EisenbahnG 1957 §N`, Justiz `EisbG §N`. Treffer: § 46 VwGH 1; § 47 Justiz 1; § 47a VwGH 10, Justiz 2; § 47b VwGH 2; § 47c keine; § 50 VwGH 3 (alle VfGH 0).
+* **OGH RS0130136** (9 Ob 59/14p): § 47 Abs 1 schützt das Infrastrukturunternehmen vor Schäden durch unbefugtes Betreten. **OGH RS0143804** (9 Ob 22/26i): Die Nutzungsbedingungen nach § 47a sind ein privatrechtlicher Akt und vor den ordentlichen Gerichten überprüfbar.
+  **OGH RS0129710** (5 Ob 30/14v): Vor 1941 ersessene Rechte an nicht-öffentlichen Übergängen bleiben; danach gibt es keine Ersitzung mehr.
+* **VwGH Ra 2019/03/0038, Ro 2023/03/0027** (§ 47a): Die Bedingungen legt das Unternehmen fest, nicht die Behörde; nicht-öffentliche Übergänge liegen an nicht-öffentlichen Wegen. **Ra 2019/03/0035:** Feststellungsinteresse.
+* **VwGH Ro 2022/03/0039** (§§ 46, 47b): § 46 richtet sich an alle, § 47b an die Bahnbenützenden; § 47b Abs 1 beschränkt sich nicht auf unmittelbare Beeinträchtigungen.
+* **Nicht übernommen:** die übrigen VwGH-Rechtssätze zu § 47a (Zuständigkeit) und die 3 zu § 50 (1277/79, 1952/76, 0419/62: Eisenbahnnebenbetriebe nach altem § 50).
 
 ## Spannungen
 

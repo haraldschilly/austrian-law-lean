@@ -12,7 +12,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_PLATZHALTER
+Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `EisenbahnG 1957 §N`, Justiz `EisbG §N`. Treffer: § 54 VwGH 21 (VfGH und Justiz 0); § 54a keine.
+Die 21 betreffen den Zweck des 6. Teiles bei der Auslegung der Wettbewerbsaufsicht (2012/03/0087, 2013/03/0112, Ro 2015/03/0045, Ro 2019/03/0029, Ro 2020/03/0042, Ro 2021/03/0001) oder den früheren § 54 als Strafbestimmung (0297/62, 0641/62,
+1107/77, 1119/62, 1230/62, 2071/62, 84/02/0255, 98/02/0191, 2001/11/0149). § 54 ist Programmsatz und hier nicht modelliert; für § 54a gibt es keine Rechtsprechung.
 
 ## Annahmen
 
@@ -295,6 +297,12 @@ structure Profil where
 /-- Ein Profil ohne jede Ausnahme. -/
 def ohneAusnahme : Profil :=
   ⟨.anderes, false, .anderes, .andere, false, false, false, ⟨false, 0, false, false, false⟩, false, ⟨false, false, false, false, false⟩⟩
+
+/-- `ohneAusnahme` setzt jedes Merkmal auf den Wert, mit dem keine Ausnahme greift. -/
+example : ohneAusnahme.verkehr = .anderes ∧ ohneAusnahme.kontrolliertVonAnderemVerkehrsunternehmen = false ∧ ohneAusnahme.nebenbahn = .anderes ∧
+    ohneAusnahme.art = .andere ∧ ohneAusnahme.kommissionEntschieden = false ∧ ohneAusnahme.serviceAnAnschlussbahn = false ∧
+    ohneAusnahme.zuweisungUndEntgeltUebertragen = false ∧ ohneAusnahme.gueterbahn = ⟨false, 0, false, false, false⟩ ∧
+    ohneAusnahme.weitererBegehrtGueterkapazitaet = false ∧ ohneAusnahme.personenbahn = ⟨false, false, false, false, false⟩ := by decide
 
 /-- § 54a: Ist die Bestimmung für dieses Profil ausgenommen? Eine der Ausnahmen genügt. -/
 def ausgenommen (p : Profil) (b : Bestimmung) : Bool :=

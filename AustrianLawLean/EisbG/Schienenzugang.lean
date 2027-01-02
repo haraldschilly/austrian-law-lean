@@ -20,7 +20,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_PLATZHALTER
+Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `EisenbahnG 1957 §N`, Justiz `EisbG §N`. Treffer: § 56 VwGH 17; § 57 VwGH 9; §§ 57a bis 57c keine; § 58 VwGH 23; § 58a keine; § 58b VwGH 4 (VfGH und Justiz 0).
+Viele betreffen die Fassung vor BGBl. I Nr. 137/2015 (Serviceleistungen in § 58 Abs 2 bis 4).
+* **VwGH Ro 2021/03/0001** und **Ro 2023/03/0001** (§ 58b): § 58b Abs 1 knüpft an das Eisenbahnverkehrsunternehmen nach § 1b an (nicht an internationale Gruppierungen); vorausschauende Vertragsgestaltung ohne angemeldeten Bedarf verlangt das Gesetz nicht.
+* **VwGH Ro 2020/03/0042, Ro 2021/03/0001, Ro 2019/03/0029** (§§ 54, 56): Schienennetz-Nutzungsbedingungen sichern Transparenz und diskriminierungsfreien Zugang. **2011/03/0152** (§ 56): Bei Engpässen ist nach §§ 56, 63 diskriminierungsfrei zuzuweisen.
+* **Nicht übernommen:** die übrigen Rechtssätze zur früheren Fassung der Serviceleistungen und zur Wettbewerbsaufsicht (2012/03/0026, 2012/03/0087, 2012/03/0141, 2013/03/0034, 2013/03/0092, 2013/03/0112, 2013/03/0150, Ro 2014/03/0007, Ro 2015/03/0045, AW 2011/03/0019, 2010/03/0004), 93/10/0239 (Landesrecht) und alte Strafsachen zu § 54 (Eisenbahnkreuzungs-Verordnung).
 
 ## Annahmen
 
@@ -194,6 +198,9 @@ example : zugangEingeschraenkt ⟨true, true⟩ .ja = .ja ∧ zugangEingeschraen
 example : mitteilungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ mitteilungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
     mitteilungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 
+/-- Mitteilung am Tag der Veröffentlichung ist rechtzeitig. -/
+example : mitteilungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
+
 /-! ## Mindestzugangspaket (§ 58) -/
 
 /-- Die vier Leistungen des § 58 Abs 1. -/
@@ -205,7 +212,7 @@ inductive Mindestleistung where
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 1: Das Mindestzugangspaket für Zugangsberechtigte, die es begehren.
-    * @key 10011302/p58/abs1/t1/satz1
+    * @key 10011302/p58/abs1/satz1
     * @key 10011302/p58/abs1/z1
     * @key 10011302/p58/abs1/z2
     * @key 10011302/p58/abs1/z3
@@ -289,9 +296,9 @@ def gruppe : Leistung → Gruppe
   | .telekommunikation | .zusaetzlicheInformation | .technischeInspektion | .fahrscheinverkauf | .schwereInstandhaltung => .nebenleistung
 
 /-- § 58b: Muss der Betreiber einem Verkehrsunternehmen, das es begehrt, die Leistung diskriminierungsfrei gewähren? Einrichtungen immer, Zusatz- und Nebenleistungen nur, wenn er sie anbietet.
-    * @key 10011302/p58b/abs1/t1/satz1
-    * @key 10011302/p58b/abs2/t1/satz1
-    * @key 10011302/p58b/abs3/t1/satz1 -/
+    * @key 10011302/p58b/abs1/satz1
+    * @key 10011302/p58b/abs2/satz1
+    * @key 10011302/p58b/abs3/satz1 -/
 def gewaehrungspflicht (p : Profil) (l : Leistung) (angeboten verkehrsunternehmenBegehrt : Bool) : Bool :=
   !ausgenommen p .s58b && verkehrsunternehmenBegehrt && (decide (gruppe l = .einrichtung) || angeboten)
 

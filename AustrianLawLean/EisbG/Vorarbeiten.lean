@@ -19,7 +19,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_PLATZHALTER
+Abfragen (Normzusatz, nur Rechtssätze, Stand 2. Jänner 2027): VwGH und VfGH `EisenbahnG 1957 §N`, Justiz `EisbG §N`. Treffer: § 40 VwGH 1; § 40a VwGH 9; § 40b keine; § 41 VwGH 21, VfGH 1; § 41b keine; Justiz überall 0.
+* **VwGH Ra 2017/03/0069** (9 Rechtssätze zu § 40a): Das Recht zu den Vorarbeiten besteht von Gesetzes wegen, eine Bewilligung ist nicht nötig; gegen den Widerstand des Eigentümers darf der Bauherr erst nach der
+  Entscheidung nach Abs 3 arbeiten; die Arbeiten müssen nach dem Stand der Technik zur Vorbereitung erforderlich und verhältnismäßig sein; der Widersprechende ist im Verfahren Partei; eine bloße Hausverwaltung
+  kann die Rechte der Wohnungseigentümer nicht geltend machen. In `vorarbeitenRecht` steht die Erforderlichkeit, in `betretenHeute` der Duldungsfall.
+* **Nicht übernommen:** § 40 VwGH 2000/03/0149 (alte Fassung zu Dampftriebfahrzeugen, heute § 43a); die 21 VwGH-Treffer und der VfGH-Treffer (B2528/94) zu § 41 betreffen den früheren § 41 (Beseitigung, heute §§ 44, 45) oder Baumschutzrecht und
+  sind für die heutigen ausländischen Rechtsakte ohne Bezug.
 
 ## Annahmen
 
@@ -67,7 +72,7 @@ theorem eisbg_verstaendigung_vier_wochen :
 
 /-- Was ein Eigentümer oder Nutzungsberechtigter beim Betreten erwarten kann. -/
 inductive Betreten where
-  /-- Die Arbeiten sind vom Recht nach Abs 1 gedeckt und rechtzeitig angekündigt. -/
+  /-- Die Arbeiten sind vom Recht nach Abs 1 gedeckt und rechtzeitig angekündigt. Gegen den Widerstand des Eigentümers darf der Bauherr erst nach der Entscheidung nach Abs 3 arbeiten (VwGH Ra 2017/03/0069). -/
   | zuDulden
   /-- § 40a gibt dafür kein Recht (keine Vorarbeiten für einen Bauentwurf oder nicht erforderlich). -/
   | keinRechtNachParagraf40a
