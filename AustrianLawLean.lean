@@ -3335,6 +3335,7 @@ import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.GehaltBeamteBezuege
+import AustrianLawLean.Fragen.GehaltBeamteLehreUndSchule
 import AustrianLawLean.Fragen.GehaltBeamteNebengebuehren
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
@@ -3555,6 +3556,7 @@ import AustrianLawLean.Fragen.KinderbildungInklusion
 import AustrianLawLean.Fragen.KinderbildungKaernten
 import AustrianLawLean.Fragen.KinderbildungKaerntenPersonal
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.KinderJugendhilfeGremien
 import AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
 import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
 import AustrianLawLean.Fragen.Kinderschutz
@@ -3606,6 +3608,7 @@ import AustrianLawLean.Fragen.KrntGTG
 import AustrianLawLean.Fragen.KrntHeizG
 import AustrianLawLean.Fragen.KrntHeizVOGrenzwerte
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnDienstrechtEnde
 import AustrianLawLean.Fragen.KtnDienstrechtUrlaub
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
 import AustrianLawLean.Fragen.KtnGemeindeorgane
@@ -3754,6 +3757,7 @@ import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OldtimerUndAutostrafen
 import AustrianLawLean.Fragen.OoeEnergieeffizienz
+import AustrianLawLean.Fragen.OoeFahrrad
 import AustrianLawLean.Fragen.OoeGemeindeMandat
 import AustrianLawLean.Fragen.OoeGemeindeNovelle2027
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
@@ -4409,11 +4413,16 @@ import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.GehG.Einstufung
 import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.GehG.Grundsaetze
+import AustrianLawLean.GehG.HochschulGehalt
+import AustrianLawLean.GehG.Kollegiengeld
 import AustrianLawLean.GehG.Kuerzungen
+import AustrianLawLean.GehG.LehrpersonenGehalt
+import AustrianLawLean.GehG.Leiterzulage
 import AustrianLawLean.GehG.Mehrdienste
 import AustrianLawLean.GehG.Nebengebuehren
 import AustrianLawLean.GehG.Pensionsbeitrag
 import AustrianLawLean.GehG.Ueberstellung
+import AustrianLawLean.GehG.Universitaetsgehalt
 import AustrianLawLean.GehG.Zulagen
 import AustrianLawLean.GelverkG.Ausuebung
 import AustrianLawLean.GelverkG.Berufszugang
@@ -5586,8 +5595,12 @@ import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnCPG.Strafen
 import AustrianLawLean.KtnCPG.Verfahren
+import AustrianLawLean.KtnDRG.Abfertigung
+import AustrianLawLean.KtnDRG.Beendigung
 import AustrianLawLean.KtnDRG.Erholungsurlaub
 import AustrianLawLean.KtnDRG.Freistellungen
+import AustrianLawLean.KtnDRG.Jubilaeum
+import AustrianLawLean.KtnDRG.Ruhestand
 import AustrianLawLean.KtnFischG.Bewirtschaftung
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
@@ -6508,6 +6521,7 @@ import AustrianLawLean.OoeBZG.Zucht
 import AustrianLawLean.OoeEEffG.Oeffentliche
 import AustrianLawLean.OoeElWOG.Bewilligung
 import AustrianLawLean.OoeElWOG.Strafen
+import AustrianLawLean.OoeFahrradV.Zurverfuegung
 import AustrianLawLean.OoeFGSVG.Gesetz
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
@@ -8242,6 +8256,7 @@ import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren
 import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirKAG.Patient
+import AustrianLawLean.TirKJHBeirat.Verguetung
 import AustrianLawLean.TirKJHEV.Voraussetzungen
 import AustrianLawLean.TirKKMG.Kraefte
 import AustrianLawLean.TirKKMG.Lagebild
@@ -8959,6 +8974,8 @@ import AustrianLawLean.VbgKHG.Entschaedigung
 import AustrianLawLean.VbgKHG.Strafen
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
+import AustrianLawLean.VbgKJHRGO.Sitzungen
+import AustrianLawLean.VbgKJHUebertragung.Zustaendigkeit
 import AustrianLawLean.VbgLDBG.Berufsausweis
 import AustrianLawLean.VbgLDBG.Fristen
 import AustrianLawLean.VbgLSG.Draussen
@@ -8971,6 +8988,7 @@ import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgPFG.Sanktionen
 import AustrianLawLean.VbgPFG.Wahl
 import AustrianLawLean.VbgPflegeheimG.Anzeige
+import AustrianLawLean.VbgPflegekindergeldV.Pflegekindergeld
 import AustrianLawLean.VbgSFG.Fristen
 import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung

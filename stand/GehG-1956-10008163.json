@@ -258,6 +258,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean",
         "AustrianLawLean/VBG/Universitaetsprofessoren.lean"
       ],
       "notiz": "Gehalt der Universitätsprofessoren (Eingabe beim Rahmen des § 49j VBG)"
@@ -418,6 +419,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean",
         "AustrianLawLean/VBG/Abfertigung.lean"
       ],
       "notiz": "nur Abs 3 zitiert (§ 84a VBG)"
@@ -1005,6 +1007,267 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/GehG/Pensionsbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40274375",
+      "hash": "sha256:f89c59b39a4bab193b50e8c5bb89233b5d9cf21bd59fc3ee6e4a0af6fc3023e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrpersonenGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40206492",
+      "hash": "sha256:0d9299722ee66fe4818e2f6675bc13562684e70b40d5aab934b8e49a1b0d057d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrpersonenGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40274376",
+      "hash": "sha256:8dde436d5c6d8bb941013285ffb70942de232ff26b655feac0c773b43c6d3281",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrpersonenGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40274378",
+      "hash": "sha256:6110e89bae9e9fb702267b1bde43dae840123a71d7abd3bf3c42bc16c85c0eab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/LehrpersonenGehalt.lean",
+        "AustrianLawLean/GehG/Leiterzulage.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40274368",
+      "hash": "sha256:e3d99d192679f89710d3cd152b3471275445b6ccac24d926657a54b8ddb2a3af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40274369",
+      "hash": "sha256:a107c198d453844468e31e927ab94d8c4877f4b849a608b87a5e62ce00a194b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40168436",
+      "hash": "sha256:104d767d44e9edd0716481f60f0c1a4e857a29f99852e956509a97c11c92039c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "49b",
+      "dokumentnummer": "NOR40168437",
+      "hash": "sha256:29c6e5c21fcdca580e6bdce0f83887a549694dd7d6a3433b5828093812594cd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40274370",
+      "hash": "sha256:bf64dee1886737ee137cbefbbbf5392086eaa298a37b8d2da4c262e22f2abf99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "NOR40159151",
+      "hash": "sha256:15084cddcad4f47863d0b761a0ad1b0c49b58e4e52917893094c98a2e44c1526",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "53b",
+      "dokumentnummer": "NOR40274372",
+      "hash": "sha256:ddc3d474908d64bb9b0100fa018f8b2150e45faa4b9cf1349f9e7489015650e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Universitaetsgehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40168439",
+      "hash": "sha256:20fe97db4dbb220302bbd9d33d3f44e1dc676eef10ff606de202c45692d09474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Kollegiengeld.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "51a",
+      "dokumentnummer": "NOR40168440",
+      "hash": "sha256:7d32318eaa07335fdb7e936209349c45ee4c9dc5cb1b5d33b493574e00e558a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Kollegiengeld.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40274371",
+      "hash": "sha256:a833ccc38d5585d1c661c2d5dba173f36b01b89558e7e2a36cbe3bcad9ae9b0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Kollegiengeld.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40206491",
+      "hash": "sha256:2cda222809c078cac01570824dd1b466eb2a47c0d5c82b06f12e1d9b60f60ada",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/HochschulGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54b",
+      "dokumentnummer": "NOR40139618",
+      "hash": "sha256:6cfd6b4cf289a481a506139eccf9a46b56e3f8b27870aa5bafd675c6dc060a55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/HochschulGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54c",
+      "dokumentnummer": "NOR40274373",
+      "hash": "sha256:1e7726d89001f4a2902572f17fa6cf4b5a666dfe2a046b2f4b6cdb5073fb8c4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/HochschulGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54d",
+      "dokumentnummer": "NOR40274374",
+      "hash": "sha256:8482b4385a768fcc9873fb58aaa54bd017802cf493a9a46e858a817cc7bd5d2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/HochschulGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "54e",
+      "dokumentnummer": "NOR40139621",
+      "hash": "sha256:529a8a9e175c8dd1f82dc27315e6be4324f5599f288ec46d0550ddac3298793f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/HochschulGehalt.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40274377",
+      "hash": "sha256:5b8abed4b1526cf65ce28998d67285a0a6f7b6ab51ab18198f65614604ab5ccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Leiterzulage.lean"
       ]
     }
   ],

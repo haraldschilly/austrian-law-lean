@@ -20,8 +20,8 @@ open AustrianLawLean.BWG.Beteiligung AustrianLawLean.BWG.Beurteilungsverfahren
 
 /-- **Frage:** Ich wohne in Österreich und will privat Aktien einer österreichischen Bank kaufen. Muss ich das der FMA melden?
     **Antwort:** Ja, sobald Sie damit erstmals 10 % der Stimmrechte oder des Kapitals erreichen. Dasselbe gilt, wenn Sie schon
-    darunter maßgeblichen Einfluss bekommen, und wieder beim Erreichen von 20, 30 oder 50 %. Melden Sie vor dem Kauf schriftlich an
-    die FMA, mit den verlangten Unterlagen (§§ 20 Abs 1 und 20b Abs 3 BWG). Eine bloße Erhöhung, die keine dieser Grenzen
+    darunter maßgeblichen Einfluss bekommen, und wieder beim Erreichen von 20, 30 oder 50 % oder wenn die Bank Ihr Tochterunternehmen
+    würde. Melden Sie vor dem Kauf schriftlich an die Finanzmarktaufsicht (FMA), mit den verlangten Unterlagen (§§ 20 Abs 1 und 20b Abs 3 BWG). Eine bloße Erhöhung, die keine dieser Grenzen
     berührt, ist nicht anzuzeigen. -/
 theorem frage_bankaktien_ab_wann :
     anzeigepflichtErwerb .keine ⟨0, 0, .nein, false⟩ ⟨1000, 900, .nein, false⟩ = .ja ∧
@@ -42,7 +42,7 @@ theorem frage_bankaktien_gemeinsam :
   decide
 
 /-- **Frage:** Ich habe mindestens 10 % an einer österreichischen Bank gekauft und die Meldung vergessen. Darf ich bei der Versammlung abstimmen?
-    **Antwort:** Nein, Ihre Stimmrechte für diese Anteile ruhen von Gesetzes wegen. Das endet, wenn die FMA feststellt, dass der
+    **Antwort:** Nein, Ihre Stimmrechte aus Ihren Aktien der Bank ruhen von Gesetzes wegen. Das endet, wenn die FMA feststellt, dass der
     Erwerb nicht untersagt worden wäre oder dass der Grund einer Untersagung weggefallen ist (§ 20 Abs 4 BWG). Wenden Sie sich mit
     der Anzeige an die FMA, sie muss außerdem Maßnahmen gegen Sie ergreifen. Für ein Förder-Kreditinstitut gilt diese Regel nicht. -/
 theorem frage_bankanzeige_vergessen :
@@ -60,8 +60,12 @@ theorem frage_bankanzeige_vergessen :
     sind. Verlangt die FMA weitere Informationen, ruht die Frist bis zu 20, in manchen Fällen 30 Arbeitstage. Erwerben
     Sie nicht, bevor die Frist abgelaufen ist, sonst ruhen die Stimmrechte. -/
 theorem frage_bankanteile_pruefdauer :
-    erwerbsErgebnis ⟨[], []⟩ (some ⟨2027, 3, 1⟩) .keines false false none none ⟨2027, 5, 25⟩ = .genehmigt ∧
-    erwerbsErgebnis ⟨[], []⟩ none .keines false false none none ⟨2027, 5, 25⟩ = .offen ∧
+    -- bestätigt am 1. März 2027; Ostermontag, Himmelfahrt, Pfingstmontag und Fronleichnam sind frei, der Karfreitag ist strittig
+    erwerbsErgebnis ⟨[⟨2027, 3, 29⟩, ⟨2027, 5, 6⟩, ⟨2027, 5, 17⟩, ⟨2027, 5, 27⟩], [⟨2027, 3, 26⟩]⟩ (some ⟨2027, 3, 1⟩) .keines
+      false false none none ⟨2027, 6, 1⟩ = .genehmigt ∧
+    erwerbsErgebnis ⟨[⟨2027, 3, 29⟩, ⟨2027, 5, 6⟩, ⟨2027, 5, 17⟩, ⟨2027, 5, 27⟩], [⟨2027, 3, 26⟩]⟩ (some ⟨2027, 3, 1⟩) .keines
+      false false none none ⟨2027, 5, 28⟩ = .laeuft ∧
+    erwerbsErgebnis ⟨[], []⟩ none .keines false false none none ⟨2027, 6, 1⟩ = .offen ∧
     hemmungsHoechstdauer false false = 20 ∧ hemmungsHoechstdauer true true = 30 ∧
     stimmrechteRuhen .keine (some .imBeurteilungszeitraum) false false = .ja := by
   decide +kernel

@@ -292,9 +292,9 @@ structure SpaeterEndtermin where
 Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 genügt das mit der Anpassung, danach nur ein späterer Endtermin.
 `anschlussZuAltgeschaeft`: Es ist eine Anschlussfinanzierung oder risikoreduzierende Absicherung im direkten Zusammenhang mit einem vor
 Inkrafttreten abgeschlossenen Geschäft. `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
-@key 20000360/p13/abs1
-@key 20000360/p13/abs3
-@nicht-modelliert 20000360/p13/abs2: Empfänger der Strategie (Landes-Rechnungshof oder Landesregierung); die Übermittlung ist in `strategie` enthalten. -/
+@key 20000360/p13@LVB40004964/abs1
+@key 20000360/p13@LVB40004964/abs3
+@nicht-modelliert 20000360/p13@LVB40004964/abs2: Empfänger der Strategie (Landes-Rechnungshof oder Landesregierung); die Übermittlung ist in `strategie` enthalten. -/
 def uebergangRollierung (anschlussZuAltgeschaeft strategie anpassung : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) :
     Wertung :=
   und anschlussZuAltgeschaeft (und strategie (und anpassung

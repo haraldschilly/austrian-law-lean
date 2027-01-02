@@ -1,15 +1,16 @@
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.KtnDRG.Erholungsurlaub
 import AustrianLawLean.KtnDRG.Freistellungen
+import AustrianLawLean.KtnDRG.Jubilaeum
 
 /-!
-# Fristen zu Urlaub und Freistellungen der Kärntner Landesbeamten (§§ 74, 79c, 82 K-DRG 1994)
+# Fristen zu Urlaub, Freistellungen und Verjährung der Kärntner Landesbeamten (§§ 74, 79c, 82, 149 K-DRG 1994)
 
 Die Zeilen dieses Gesetzes auf der Seite Fristen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Urlaub, Sabbatical und Frühkarenz der Kärntner Landesbeamten (§§ 74, 79c, 82) | `ktn_urlaub_ein_jahr`
+-- Modultabelle: Übersichtsseite Fristen: Urlaub, Sabbatical und Frühkarenz, Verjährung der Ansprüche der Kärntner Landesbeamten (§§ 74, 79c, 82, 149) | `ktn_urlaub_ein_jahr`, `ktnDrg_fristen_anspruch`
 
 namespace AustrianLawLean.Alltagsfristen.KtnDRG
 
@@ -25,6 +26,8 @@ inductive Zeile where
   | fruehkarenzMelden
   /-- Karenzurlaub zur Pflege eines behinderten Kindes über drei Monate (§ 79a Abs 5). -/
   | pflegeKarenzAntrag
+  /-- Verjährung eines Anspruchs auf Leistungen (§ 149 Abs 1). -/
+  | anspruchVerjaehrung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
@@ -32,18 +35,21 @@ def dauer : Zeile → Dauer
   | .sabbaticalAntrag => .monate 3
   | .fruehkarenzMelden => .wochen 4
   | .pflegeKarenzAntrag => .monate 2
+  | .anspruchVerjaehrung => .jahre 3
 
 def beginn : Zeile → Beginn
   | .urlaubVerbrauchen => .urlaubsjahrEnde
   | .sabbaticalAntrag => .rueckwaertsGewollterBeginn
   | .fruehkarenzMelden => .rueckwaertsGewollterBeginn
   | .pflegeKarenzAntrag => .rueckwaertsGewollterBeginn
+  | .anspruchVerjaehrung => .leistungOderAufwand
 
 def frei : Zeile → Frei
   | .urlaubVerbrauchen => .offen
   | .sabbaticalAntrag => .offen
   | .fruehkarenzMelden => .offen
   | .pflegeKarenzAntrag => .offen
+  | .anspruchVerjaehrung => .offen
 
 /-- Urlaub 2026: am 31. Dezember 2027 noch nicht verfallen, am 1. Jänner 2028 verfallen (mit Hinwirken der Vorgesetzten). -/
 theorem ktn_urlaub_ein_jahr :
@@ -72,5 +78,11 @@ theorem ktn_pflegekarenz_zwei_monate :
     dauer .pflegeKarenzAntrag = .monate 2 ∧
     AustrianLawLean.KtnDRG.Freistellungen.antragPflegeKindRechtzeitig 4 0 ⟨2027, 4, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧
     AustrianLawLean.KtnDRG.Freistellungen.antragPflegeKindRechtzeitig 4 0 ⟨2027, 4, 2⟩ ⟨2027, 6, 1⟩ = .nein := by decide +kernel
+
+/-- Drei Jahre ab der Leistung: am gleichbenannten Tag noch nicht verjährt, vier Tage später schon, wenn nichts die Frist hemmt. -/
+theorem ktnDrg_fristen_anspruch :
+    dauer .anspruchVerjaehrung = .jahre 3 ∧
+    AustrianLawLean.KtnDRG.Jubilaeum.verjaehrt ⟨2027, 3, 15⟩ ⟨2030, 3, 15⟩ .nein = .nein ∧
+    AustrianLawLean.KtnDRG.Jubilaeum.verjaehrt ⟨2027, 3, 15⟩ ⟨2030, 3, 19⟩ .nein = .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.KtnDRG

@@ -1,0 +1,121 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000420",
+  "indizes": [
+    "52 Familie, Jugend und Frauen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40005985",
+      "hash": "sha256:6e39b882dbf5d0aa55575ccb993cf0f53b45c54759b98837381d2628e4901fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40005986",
+      "hash": "sha256:6ae4bac81be51ff46b4c7237338c7595917f7ac69ce1e9f02a23704cac441431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40005987",
+      "hash": "sha256:efe5139b46a89c8c3fdb700d70c3cb8637ef3614fd5ee655c23ae2146b6a572e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40005988",
+      "hash": "sha256:5ae1014ab1a7c5c5f709183225cbb32d124a20afb91f5deb4acbb46f1f60a2e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40005989",
+      "hash": "sha256:06f1e82c398a27087817634b1a06cc7e78773d35ea7ed75d9bc218203c06ca42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40005990",
+      "hash": "sha256:cd64d107dfb5f4944edb5032580fef7b97bcbbd05eb5afb028c1e0b0d46a77c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40005991",
+      "hash": "sha256:cafeb3d061e75ab454b5a1d4129fb1bb41cc72c1d22672c408175837fcbd847a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg KJHR-GO",
+      "gesetzesnummer": "20000420",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40005992",
+      "hash": "sha256:309a1275d66227bac180943784de9f54250366153703fda381d11d0abf49b915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/VbgKJHRGO/Sitzungen.lean"
+      ]
+    }
+  ]
+}

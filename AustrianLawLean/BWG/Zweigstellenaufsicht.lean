@@ -43,7 +43,7 @@ Abgefragt am 2. Jänner 2027: VwGH, VfGH und Justiz zu §§ 15 bis 19f, je 0 Tre
 
 **Art:** Wortlaut
 
-**Wortlaut:** Nach § 19a Abs 4 dient die Einstufung „ausschließlich den Zwecken des § 19g“; § 19f Abs 3 staffelt aber gerade nach ihr
+**Wortlaut:** Nach § 19a Abs 4 dient die Einstufung ‚ausschließlich den Zwecken des § 19g‘; § 19f Abs 3 staffelt aber gerade nach ihr
 die Meldungen. So steht es auch in BGBl. I Nr. 93/2026.
 
 **Rechtsprechung:** keine übernommen.

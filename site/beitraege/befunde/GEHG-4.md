@@ -1,0 +1,5 @@
+## 2. Ausbildung, Arbeit und Soziales
+
+- **Die Dienstzulage der Universitätsassistenz braucht mehr als sechs Jahre.** Beamtete Universitätsassistentinnen und -assistenten ohne Lehrbefugnis bekommen sie erst nach mehr als sechs Jahren tatsächlicher Verwendung; Zeiten als Vertragsassistenz zählen mit, bei Teilzeit zu 75 Prozent (§ 49 Abs 2 Gehaltsgesetz, `gehg_uni_dienstzulage_frist`).
+- **Die Leiterzulage folgt dem Besoldungsdienstalter.** Bei beamteten Schulleitungen des Bundes steigt die Stufe der Dienstzulage je nach Verwendungsgruppe nach 13½ bis 19 und nach 21½ bis 29 Jahren, mindestens gebührt die erste Stufe (§ 57 Abs 2a Gehaltsgesetz, `gehg_leiter_stufe_nach_bda`).
+- **Nach dem Schulcluster schmilzt die Leiterzulage ab.** Endet die Funktion, weil ein Schulcluster errichtet wurde, gebührt die bisherige Zulage drei Jahre voll und danach ein Jahr zu 90, eines zu 75 und eines zu 50 Prozent, sofern keine neue Leitung oder Überstellung sie früher beendet (§ 57 Abs 12 Gehaltsgesetz, `gehg_leiter_abschmelzung`).

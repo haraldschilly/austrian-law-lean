@@ -1,0 +1,30 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000113",
+  "indizes": [
+    "10 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GG 2001",
+      "gesetzesnummer": "20000113",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LOO40026732",
+      "hash": "sha256:3cd6d12101e4e673f5a462155c91923aaf2f4df1c067c21fa011eceadf864cf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LOO40025717"
+      ],
+      "notiz": "nur der Betrag in Abs 3 Z 2 (Maß der Erhöhung nach § 3 Abs 4 Oö. Fahrrad-Verordnung)",
+      "dateien": [
+        "AustrianLawLean/OoeFahrradV/Zurverfuegung.lean"
+      ],
+      "bekannt": [
+        "LOO40027303"
+      ]
+    }
+  ]
+}

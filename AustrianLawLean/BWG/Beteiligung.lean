@@ -68,7 +68,7 @@ nationalen Behörde, die einen Beschlussentwurf vorlegt (dort Art. 4 Abs 1 lit c
 Zentralbank, soweit diese entscheidet. Für Förder-Kreditinstitute und Investmentgeschäft gilt `BWG.Geltungsausnahme`; das Verfahren (§ 20a) setzt voraus, dass die
 Anzeigepflicht besteht. Die Anteile sind nach dem Börsegesetz 2018 zugerechnet (§ 20 Abs 7). Anteile in Hundertstel Prozent. Der erstmalige
 Erwerb einer qualifizierten Beteiligung ist anzeigepflichtig (das stützt Abs 1 Satz 2, Abs 3); der Nachsatz „mit der Folge“ gilt
-für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: `offen` (Wortlaut „erreichen oder überschreiten“); § 21 Abs 1 Z 2 sagt dagegen „jedes Erreichen, Überschreiten“,
+für die Erhöhung. Wer genau auf einer Schwelle steht und darüber hinausgeht: `offen` (Wortlaut „erreichen oder überschreiten“); § 21 Abs 1 Z 2 sagt dagegen ‚jedes Erreichen, Überschreiten‘,
 dort zählt dieser Fall (`BWG/Bewilligungen`).
 
 ## Nicht modelliert
