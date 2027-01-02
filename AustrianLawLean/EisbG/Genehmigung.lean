@@ -56,6 +56,9 @@ liefert die Abfrage beim VwGH null Treffer).
 * **VwGH Ro 2024/03/0005** (ECLI:AT:VWGH:2026:RO2024030005.J04), im Wortlaut: »für die Errichtung von Eisenbahnanlagen nach § 31 EisbG
   (vorbehaltlich des § 36 EisbG) eine umfassende eisenbahnrechtliche Baugenehmigung erforderlich ist«. Das Modell wendet § 36 als Ausnahme
   von § 31 an (`baugenehmigung`).
+* **VwGH Ra 2018/03/0073** (ECLI:AT:VWGH:2018:RA2018030073.L02): Nach § 36 Abs 1 Z 1 brauchen auch umfangreiche Arbeiten keine Baugenehmigung, wenn sie die
+  Gesamtleistung der Eisenbahn nicht verbessern; zu prüfen ist jede geplante Maßnahme konkret (L03). Die Eingabe zu den Ausschlussgründen fragt deshalb nach
+  umfangreichen Arbeiten, die zu einer Verbesserung führen.
 
 ## Befunde
 

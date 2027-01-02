@@ -18,6 +18,7 @@ Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §28
 * **Nachnutzung statt Auflassung** (VwGH Ra 2021/03/0156, `ECLI:AT:VWGH:2022:RA2021030156.L02`): Seit der Novelle BGBl I 124/2011 muss nicht aufgelassen werden, was weiter Eisenbahnzwecken dienen soll. Die Rechtsprechung zur früheren, ausnahmslosen Auflassungspflicht (VwGH 2011/03/0131) ist insoweit überholt.
 * **§ 29 Abs 2 nur für Sicherheit und Schäden** (VwGH Ro 2020/03/0043, `ECLI:AT:VWGH:2021:RO2020030043.J01`): Ungefährliche Hinweisschilder müssen nicht weg. Was zu beseitigen ist, richtet sich nach Sicherheitserfordernissen (VwGH 2010/03/0030, `ECLI:AT:VWGH:2012:2010030030.X02`).
 * **Keine Parteistellung von Nachbarn und Gemeinde** im Einstellungs- und Auflassungsverfahren (VwGH 2004/03/0080, `ECLI:AT:VWGH:2006:2004030080.X02`; 94/03/0194; 87/03/0169; 1488/67).
+* **Aufsichtsorgane sind Beliehene** (VwGH Ro 2022/03/0039, `ECLI:AT:VWGH:2022:RO2022030039.J02`): Sie sind »als mit hoheitlichen Befugnissen beliehene Organe tätig«. Wer für ihr Handeln haftet oder wie man sich dagegen beschwert, ist nicht gerechnet.
 
 Nicht übernommen: VwGH 2008/03/0046 X03 (Zuständigkeit für Anschlussbahnen), 2005/03/0219 X04 (kein gesondertes Baugenehmigungsverfahren für den Abtrag), 2002/03/0303 (Zustellung) und die Beschlüsse zur aufschiebenden Wirkung betreffen keine hier gerechnete Frage.
 

@@ -71,12 +71,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 Treffer, die ersten zehn gelesen; keine zu § 19a, § 19c oder § 21 gefunden) und zum Bauverbotsbereich
-`"EisenbahnG 1957 §31"` (30 Treffer, die ersten zehn gelesen).
+`"EisenbahnG 1957 §31"` (30 Treffer, die ersten zehn gelesen). Am 2. Jänner 2027 zusätzlich alle Rechtssätze zu §§ 19 bis 21c gelesen.
 * **VwGH Ro 2024/03/0005** (ECLI:AT:VWGH:2026:RO2024030005.J04), im Wortlaut: »Die Bestimmungen über den Bauverbotsbereich in § 42 EisbG regeln lediglich die Errichtung
   "bahnfremder Anlagen". Damit sind Anlagen gemeint, die keine Eisenbahnanlagen im Sinne des § 10 EisbG sind.« Das Modell wendet das Bauverbot deshalb nur auf bahnfremde
   Anlagen an (`bauverbot`).
 * **VwGH Ra 2025/03/0012** (ECLI:AT:VWGH:2025:RA2025030012.L06): Nach der Betriebseinstellung bleibt die Bahn bis zur Feststellung ihrer Auflassung rechtlich eine Eisenbahn (Wortlaut: »Während des Zeitraumes einer Betriebseinstellung einer Eisenbahn bis zur Feststellung ihrer Auflassung liegen rechtlich betrachtet weiterhin eine Eisenbahn iSd
   EisbG und Eisenbahnkreuzungen iSd EisbKrV vor.«). Für §§ 19a, 21 und 42 ist das hier nicht ausgewertet (Wertung außerhalb des Modells).
+* **VwGH 94/03/0087** (ECLI:AT:VWGH:1994:1994030087.X02, zu § 21 Abs 1): Wer als Betriebsleiter genannt ist, hat weder einen Anspruch auf Genehmigung der Bestellung noch
+  darauf, dass die Genehmigung nicht widerrufen wird. Die Person selbst wird im Modell nicht zur Antragstellerin.
 
 ## Befunde
 

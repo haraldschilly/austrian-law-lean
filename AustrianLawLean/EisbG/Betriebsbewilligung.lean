@@ -15,7 +15,14 @@ Fassung: RIS, Eisenbahngesetz 1957 (Gesetzesnummer `10011302`), geltende Fassung
 
 ## Rechtsprechung
 
-RS-PLATZ
+Abfrage am 2. Jänner 2027, RIS-Rechtssätze zu den Normen `EisenbahnG 1957 §34` (VwGH 153 Treffer, VfGH 3), `§34a` (1), `§34b` (4), `§35` (191, VfGH 2), `§35a` (keine), `§36` (59) und `EisbG §…` (OGH, keine). Die Rechtssätze dieser Treffer sind gelesen. Der Großteil betrifft die §§ 34 bis 36 in der Fassung vor der Novelle BGBl I 125/2006 (Bauverhandlung, Baugenehmigung, Parteien), heute §§ 31 bis 31h; dazu `EisbG/Baugenehmigung.lean`.
+
+* **Gegenstand** (VwGH 2010/03/0100, `ECLI:AT:VWGH:2013:2010030100.X01`): Im Verfahren zur Betriebsbewilligung »bestimmt in erster Linie der Antragsteller, was Gegenstand dieses Verfahrens ist«. Bau- und Betriebsbewilligung sind zwei verschiedene Bewilligungen (X02).
+* **Prüfbescheinigung** (VwGH 2010/03/0100, `ECLI:AT:VWGH:2013:2010030100.X03`): Ausstellen dürfen sie die Personen und Einrichtungen des § 31a Abs 2 (`antragVollstaendig`).
+* **Sicherer Betrieb** (VwGH 2010/03/0100, `ECLI:AT:VWGH:2013:2010030100.X05`): Zu beurteilen ist nicht ein noch tolerierbares Restrisiko, sondern wieweit ein sicherer Betrieb gewährleistet ist. Das ist eine Rechtsfrage der Behörde, Sachverständige liefern die Tatsachen (X06).
+* **Genehmigungsfrei heißt nicht ohne Arbeitnehmerschutz** (VwGH Ra 2023/03/0140, `ECLI:AT:VWGH:2024:RA2023030140.L02`): Die Vorschriften sind auch bei Vorhaben nach § 36 zu beachten, und Schutzmaßnahmen können nach § 94 ASchG vorgeschrieben werden (nicht gerechnet).
+
+Nicht übernommen: Entscheidungen zum Baugenehmigungsverfahren und zu den Einwendungen dort, zur Enteignung und Rückübereignung, zu Wasserrecht, UVP, Trassenverordnung, Eisenbahnkreuzungen, Landesrecht, aufschiebender Wirkung und Zustellung sowie zur Seilbahn; sie betreffen keine hier gerechnete Frage.
 
 ## Annahmen
 
