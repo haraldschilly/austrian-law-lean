@@ -1,0 +1,51 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000391",
+  "indizes": [
+    "13 Schul- und Erziehungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg LF-LDHG",
+      "gesetzesnummer": "10000391",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40012972",
+      "hash": "sha256:a8ced67451a3115d9597e1a519ce34fbc9edcb1308c290648f58c451f91d2b20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LF-LDHG",
+      "gesetzesnummer": "10000391",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40008233",
+      "hash": "sha256:eaaa5a06890518183472136f4658b335476b900b4f9eabb65ed660b25fecd6e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LF-LDHG",
+      "gesetzesnummer": "10000391",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40022848",
+      "hash": "sha256:9239821248e1b71a77540f4544ca84be6c7e64751877f4df7e8c08f8c70b65e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgLFDHG/Kommission.lean"
+      ]
+    }
+  ]
+}

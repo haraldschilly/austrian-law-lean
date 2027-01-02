@@ -1602,6 +1602,7 @@ import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.Fleischuntersuchung
 import AustrianLawLean.Betraege.ForstG
 import AustrianLawLean.Betraege.GebAG
+import AustrianLawLean.Betraege.GemVBGSbg
 import AustrianLawLean.Betraege.GSVG1
 import AustrianLawLean.Betraege.GSVG2
 import AustrianLawLean.Betraege.GSVG3
@@ -3389,6 +3390,7 @@ import AustrianLawLean.Fragen.GemeindebedienstetenBgld
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.GemeindedienstSbgBezug
 import AustrianLawLean.Fragen.GemeindedienstSbgPflichten
+import AustrianLawLean.Fragen.GemeindedienstSbgReise
 import AustrianLawLean.Fragen.GemeindedienstStmkAufnahme
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
 import AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
@@ -3542,6 +3544,7 @@ import AustrianLawLean.Fragen.JagdBurgenlandOrganisation
 import AustrianLawLean.Fragen.JagdBurgenlandWild
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
+import AustrianLawLean.Fragen.JagdKaerntenRevier
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Jagdpacht
 import AustrianLawLean.Fragen.JagdpachtKaernten
@@ -3716,6 +3719,7 @@ import AustrianLawLean.Fragen.Langzeitpension
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.LehrerDiensthoheit
+import AustrianLawLean.Fragen.LehrerDiensthoheitLandwirtschaft
 import AustrianLawLean.Fragen.LehrerDiensthoheitRest
 import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Lehrplaene
@@ -5716,9 +5720,13 @@ import AustrianLawLean.KtnHG.Innovativ
 import AustrianLawLean.KtnHG.Strafen
 import AustrianLawLean.KtnHG.Uebergang
 import AustrianLawLean.KtnJG.Abschuss
+import AustrianLawLean.KtnJG.Gehege
+import AustrianLawLean.KtnJG.Greifvoegel
 import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.KtnJG.Jagdschutz
 import AustrianLawLean.KtnJG.Pacht
+import AustrianLawLean.KtnJG.Sperren
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Verwertung
 import AustrianLawLean.KtnJG.Wildschaden
@@ -6080,6 +6088,7 @@ import AustrianLawLean.Meldepflichten.KtnBiWG
 import AustrianLawLean.Meldepflichten.KtnChG
 import AustrianLawLean.Meldepflichten.KtnDRG
 import AustrianLawLean.Meldepflichten.KtnGrStBG
+import AustrianLawLean.Meldepflichten.KtnJGGehege
 import AustrianLawLean.Meldepflichten.KtnSFG
 import AustrianLawLean.Meldepflichten.LAG
 import AustrianLawLean.Meldepflichten.MusThG
@@ -6411,6 +6420,7 @@ import AustrianLawLean.NOeLAKWO.Wahl
 import AustrianLawLean.NOeLGBezG.Bezug
 import AustrianLawLean.NOeLGBezG.Pension
 import AustrianLawLean.NOeLKFG.Klubbeitrag
+import AustrianLawLean.NoeLLDHG.Kommission
 import AustrianLawLean.NOeLSRG.Gesetz
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
@@ -6678,6 +6688,7 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLDHG.Kommissionen
+import AustrianLawLean.OoeLFDHG.Kommission
 import AustrianLawLean.OoeLFSchG.Berufsschulpflicht
 import AustrianLawLean.OoeLFSchG.Fachschule
 import AustrianLawLean.OoeLinzStatut.Gemeinderat
@@ -7032,15 +7043,19 @@ import AustrianLawLean.SbgGSG.Anlagen
 import AustrianLawLean.SbgGSG.Bringungsrecht
 import AustrianLawLean.SbgGSG.Gemeinschaft
 import AustrianLawLean.SbgGVBG.Aufloesung
+import AustrianLawLean.SbgGVBG.Befoerderung
 import AustrianLawLean.SbgGVBG.Bezug
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
 import AustrianLawLean.SbgGVBG.Entgeltfortzahlung
+import AustrianLawLean.SbgGVBG.Fahrtkosten
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.SbgGVBG.Kinderdienst
 import AustrianLawLean.SbgGVBG.Mandat
 import AustrianLawLean.SbgGVBG.Mehrdienst
 import AustrianLawLean.SbgGVBG.Nebengebuehren
 import AustrianLawLean.SbgGVBG.Pflichten
+import AustrianLawLean.SbgGVBG.Reisegebuehren
 import AustrianLawLean.SbgGVBG.Ruhezeit
 import AustrianLawLean.SbgGVBG.Teilzeit
 import AustrianLawLean.SbgGVBG.Urlaub
@@ -7091,6 +7106,7 @@ import AustrianLawLean.SbgLBG.Ueberfuehrung
 import AustrianLawLean.SbgLDLG.Dienstleistung
 import AustrianLawLean.SbgLEG.Strafen
 import AustrianLawLean.SbgLehrerPVWO.Wahl
+import AustrianLawLean.SbgLFDHG.Kommission
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLSRG.Gesetz
@@ -7756,6 +7772,7 @@ import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
+import AustrianLawLean.StmkLFDHG.Kommission
 import AustrianLawLean.StmkLGlBG.Antidiskriminierung
 import AustrianLawLean.StmkLGlBG.Berichte
 import AustrianLawLean.StmkLGlBG.Entschaedigung

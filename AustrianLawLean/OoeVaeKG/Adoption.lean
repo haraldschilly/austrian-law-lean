@@ -168,9 +168,9 @@ structure Verhinderung where
 
 /-- § 6 Abs 1 bis 3: Anspruch auf Verhinderungskarenz. `ja` und `offen` nur bei einem genannten Ereignis und gemeinsamem Haushalt.
 
-@key 20000108/p6/abs1
-@key 20000108/p6/abs2
-@key 20000108/p6/abs3 -/
+@key 20000108/p6@LOO40002687/abs1
+@key 20000108/p6@LOO40002687/abs2
+@key 20000108/p6@LOO40002687/abs3 -/
 def verhinderungsAnspruch (v : Verhinderung) : Wertung.Wertung :=
   if !v.ereignis.genannt || !v.gemeinsamerHaushalt || !v.innerhalbAltersgrenze then .nein
   else Wertung.Wertung.und v.nichtNurKurz v.kannNichtSelbstBetreuen
@@ -194,7 +194,7 @@ example : verhinderungsAnspruch musterSpital = .ja ∧ verhinderungsAnspruch { m
 ‚zulässigerweise‘ Karenz nach dem zweiten Lebensjahr (Satz 2), gilt ‚dasselbe‘; dann ist diese Kappung nach dem Text nicht sinnvoll, und
 die Grenze ist nicht genannt (`none`). `none` auch für Geburten vor dem 1. Jänner 2002.
 
-@key 20000108/p6/abs1 -/
+@key 20000108/p6@LOO40002687/abs1 -/
 def verhinderungsEnde (geburt endeVerhinderung : Datum) (mutterKarenzUeberZweiJahre : Bool) : Option Datum :=
   if Datum.lt geburt ⟨2002, 1, 1⟩ || mutterKarenzUeberZweiJahre then none
   else if Datum.le endeVerhinderung (fristEnde geburt 24) then some endeVerhinderung
@@ -205,8 +205,8 @@ example : verhinderungsEnde ⟨2027, 3, 1⟩ ⟨2028, 1, 31⟩ false = some ⟨2
     verhinderungsEnde ⟨2027, 3, 1⟩ ⟨2030, 1, 31⟩ true = none ∧
     verhinderungsEnde ⟨2001, 12, 31⟩ ⟨2002, 1, 31⟩ false = none := by decide +kernel
 
-/-! @nicht-modelliert 20000108/p6/abs4: ‚unverzüglich‘ ist eine Wertung.
-@nicht-modelliert 20000108/p6/abs5: Verweis auf § 12; der Kündigungsschutz steht in § 12 Abs 1 Z 3 (`OoeVaeKG.Karenz`). -/
+/-! @nicht-modelliert 20000108/p6@LOO40002687/abs4: ‚unverzüglich‘ ist eine Wertung.
+@nicht-modelliert 20000108/p6@LOO40002687/abs5: Verweis auf § 12; der Kündigungsschutz steht in § 12 Abs 1 Z 3 (`OoeVaeKG.Karenz`). -/
 
 /-! ## Beschäftigung während der Karenz (§ 8a) -/
 

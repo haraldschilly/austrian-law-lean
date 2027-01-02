@@ -1,0 +1,79 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000264",
+  "indizes": [
+    "12 Dienst- und Personalvertretungsrecht der Landeslehrer"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö LF-LDHG",
+      "gesetzesnummer": "10000264",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1c",
+      "dokumentnummer": "LOO40019920",
+      "hash": "sha256:6d3e491ac5c853ea05709edad31b50444c1a3edaf5a25ad2709cdb6f768d4bb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LF-LDHG",
+      "gesetzesnummer": "10000264",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40019916",
+      "hash": "sha256:78af608164a827de9f7f0a5b136a74a602e5efb2487633ce31f53cbe1ac5937b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LF-LDHG",
+      "gesetzesnummer": "10000264",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LOO40019921",
+      "hash": "sha256:18c265bcf6002549153f222b7f64f929dfe9b520d71cf8751bba76381321d9c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LF-LDHG",
+      "gesetzesnummer": "10000264",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "LOO40019922",
+      "hash": "sha256:9faa90c631d5f3e90d7c78b7d474a69a7d7e2450252534aaae1f3a5ed0476549",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LF-LDHG",
+      "gesetzesnummer": "10000264",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40027117",
+      "hash": "sha256:7bdc34cec26da21fea0118be168bdd69b85867f362de331af58fe0d26f17e082",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/OoeLFDHG/Kommission.lean"
+      ]
+    }
+  ]
+}

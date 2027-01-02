@@ -74,7 +74,7 @@ Gemeinde-Vertragsbedienstetengesetz‘ bei der Justiz brachte neun Treffer; ihre
 
 ## Nicht modelliert
 
-* Welche Abgeltungsart angeordnet wird (§ 30 Abs 3 und 4), die Pauschalierung und die Nebengebühren der §§ 90, 91, 95 bis 103,
+* Welche Abgeltungsart angeordnet wird (§ 30 Abs 3 und 4), die Pauschalierung und die Nebengebühren der §§ 90, 91, 95 bis 102 (§ 103 steht in `SbgGVBG.Fahrtkosten`),
   Journaldienst und Bereitschaft (§§ 95, 96; dort gelten `verguetung` und `sonntagsZuschlag` nicht),
   der Grenzwert im Katalog der Gemeinde (§ 70 Abs 4, Eingabe), die Verwendungsabgeltung, § 92 Abs 5, 7 und 8, § 94 Abs 4 (Zulage für Dienst im Turnus nach § 29 Abs 6), § 1 (Geltungsbereich, nicht die Stadt Salzburg), § 104 Abs 2 (Anrechnung der Zeiten), Abs 4 (Hinterbliebene).
 -/
