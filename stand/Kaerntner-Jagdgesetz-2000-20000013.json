@@ -602,6 +602,148 @@
       "historisch": [
         "LKT40015327"
       ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015326",
+      "hash": "sha256:4c1ab6310d28f91ee1de50fb35b65d1e7b0a63bd386f8161747291b7ff72ff79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Gehege.lean"
+      ],
+      "historisch": [
+        "LKT40004179"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "45",
+      "dokumentnummer": "LKT40020197",
+      "hash": "sha256:6c8aacce92c4220b87e1af312389fcf89c4a757d793c7b88e785dacee0055064",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdschutz.lean"
+      ],
+      "historisch": [
+        "LKT40004219",
+        "LKT40012034"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "46",
+      "dokumentnummer": "LKT40004220",
+      "hash": "sha256:1e35aaa0d89aab601d7bee3b2861a72fc45e7f3fdab09f224d94fa9b19620ed4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "54a",
+      "dokumentnummer": "LKT40004230",
+      "hash": "sha256:ad6675dc2135b959c5af46c40dd7c31c787f3473632419af93823d7a28072848",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Greifvoegel.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "54b",
+      "dokumentnummer": "LKT40004231",
+      "hash": "sha256:c84d6fe44f5826de8171026f181cc9914f3a073f6df59bf64d6d1e8b17070948",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Greifvoegel.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "54c",
+      "dokumentnummer": "LKT40019761",
+      "hash": "sha256:d623f445e7acfa1d23a1251c4f0c75f6c49bd3f86cb9a727adbeba3587386506",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Greifvoegel.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "63",
+      "dokumentnummer": "LKT40020206",
+      "hash": "sha256:fcea7042c86b6bb1a6aa3df76c3743d9ebb4ba24986969cddd071512e7591c2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Sperren.lean"
+      ],
+      "historisch": [
+        "LKT40012051"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "70",
+      "dokumentnummer": "LKT40020210",
+      "hash": "sha256:d4ca66770ff8a893fc21fe9f3a491ef0005637c99520d9f857957e787c5c9e59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Sperren.lean"
+      ],
+      "historisch": [
+        "LKT40004250"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "land": "Kärnten",
+      "nummer": "90",
+      "dokumentnummer": "LKT40020217",
+      "hash": "sha256:11943a49a2fab9708bfd0188336c3ca76a196e7913c4f8d5f84b1fb3667647f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdschutz.lean"
+      ],
+      "historisch": [
+        "LKT40009364"
+      ]
     }
   ],
   "judikatur": [
@@ -635,6 +777,38 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KtnJG/Verwertung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Gehege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Sperren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdschutz.lean"
       ]
     }
   ]
