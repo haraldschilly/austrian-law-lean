@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000964",
+  "indizes": [
+    "04 Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-VbefrG-Bauschbetrag",
+      "gesetzesnummer": "20000964",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020095",
+      "hash": "sha256:76a5addaf57d06c64809f699edc3e41f3846a5d0955f0ec3914dd106b9948919",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbefrG-Bauschbetrag",
+      "gesetzesnummer": "20000964",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40020096",
+      "hash": "sha256:44ab3ebf3c7666de5bc6d7cf9e3afefeb35a569c525565f4a93703d725f5fb89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/KtnVolksbefragung/Kosten.lean"
+      ]
+    }
+  ]
+}
