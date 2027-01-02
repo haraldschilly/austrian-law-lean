@@ -352,7 +352,10 @@ theorem bwg_organ_zulaessig :
     genuegtParagraph28 false .keine false .arbeitnehmer (.anderes 5000000) jb { alles with aufsichtsrat := false } = .ja ∧
     genuegtParagraph28 false .keine false .arbeitnehmer (.kredit 5000000) jb { alles with geschaeftsleiterEinstimmig := false } = .offen ∧
     genuegtParagraph28 false .keine false .sonst (.kredit 5000000) jb alles = .offen ∧
-    genuegtParagraph28 false .ganz false .geschaeftsleiter (.kredit 5000000) jb alles = .offen := by
+    genuegtParagraph28 false .ganz false .geschaeftsleiter (.kredit 5000000) jb alles = .offen ∧
+    genuegtParagraph28 false .keine true .vorstandsmitglied (.kredit 5000000) jb alles = .ja ∧
+    genuegtParagraph28 false .keine true .vorstandsmitglied (.kredit 5000000) jb { alles with aufsichtsrat := false } = .nein ∧
+    beschlussGenuegt .keine (.kredit 1) ⟨false, false, false, false⟩ = .ja := by
   decide
 
 /-- **Unternehmen:** Nur bei Verflechtung und nicht ausgenommenem Geschäft braucht es die Zustimmung; eine Vorauszustimmung
@@ -363,7 +366,8 @@ theorem bwg_organ_unternehmen :
     unternehmenZustimmungNoetig false .keine false (.anderes 5000000) jb = .nein ∧
     unternehmenZustimmungNoetig false .keine true (.kredit 5000000) none = .offen ∧
     vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ true = true ∧ vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ true = false ∧
-    vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ true = false ∧ vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ false = false := by
+    vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ true = false ∧ vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ false = false ∧
+    vorauszustimmungDeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = true := by
   decide +kernel
 
 /-- **Folgen:** Kredit ohne Zustimmung: sofort zurück, außer bei nachträglicher Zustimmung; die Haftung braucht Wissen und
@@ -377,7 +381,8 @@ theorem bwg_organ_folgen :
     haftetFuerRueckzahlung (.kredit 1) true true false true = .offen ∧
     haftetFuerSchaden (.anderes 1) true true true false false = true ∧ haftetFuerSchaden (.anderes 1) true true true false true = false ∧
     haftetFuerSchaden (.anderes 1) true false true false false = false ∧ haftetFuerSchaden (.anderes 1) true true false false false = false ∧
-    haftetFuerSchaden (.kredit 1) true true true false false = false := by
+    haftetFuerSchaden (.kredit 1) true true true false false = false ∧
+    sofortZurueckzuzahlen (.dauerschuld 1) true false = false ∧ sofortZurueckzuzahlen (.taeglich false) true false = false := by
   decide
 
 /-- **Dokumentation:** Auch Elternteile zählen; Unternehmen nur mit Beteiligung, Einfluss oder Organstellung. -/
@@ -386,7 +391,9 @@ theorem bwg_organ_dokumentation :
     dokumentationspflicht false .keine (.unternehmen false false false) = .nein ∧
     dokumentationspflicht false .keine (.unternehmen true false false) = .ja ∧
     dokumentationspflicht false .keine (.unternehmen false false true) = .ja ∧
-    dokumentationspflicht false .ganz .geschaeftsleiter = .nein := by
+    dokumentationspflicht false .ganz .geschaeftsleiter = .nein ∧
+    dokumentationspflicht false .keine .geschaeftsleiter = .ja ∧ dokumentationspflicht false .keine .aufsichtsratsmitglied = .ja ∧
+    dokumentationspflicht false .ganz .aufsichtsratsmitglied = .nein := by
   decide
 
 end AustrianLawLean.BWG.Organgeschaefte

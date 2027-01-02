@@ -344,7 +344,8 @@ theorem bwg_antizyklisch :
     anzuwendendeQuote .inlandsinstitut 300 false = 300 ∧ anzuwendendeQuote .inlandUeberFreiheit 300 false = 250 ∧
     anzuwendendeQuote .inlandUeberFreiheit 300 true = 300 ∧ anzuwendendeQuote .ausland 300 false = 250 ∧
     anzuwendendeQuote .ausland 300 true = 300 ∧ anzuwendendeQuote .ausland 250 false = 250 ∧
-    anzuwendendeQuote .ausland 225 false = 225 := by
+    anzuwendendeQuote .ausland 225 false = 225 ∧ anzuwendendeQuote .ausland 251 false = 250 ∧
+    gedeckt 10000 10001 10000 = false ∧ antizyklischGedeckt [(10001, 1)] 10000 10000 = .nein := by
   decide
 
 /-- § 23a Abs 9: Darf die FMA diese Quote festsetzen? Von 0 bis 250 in Schritten von 25 Basispunkten; darüber nur mit
@@ -396,7 +397,7 @@ def fmaDrittlandQuoteZulaessig (fma drittland : Nat) : Bool := decide (250 < dri
 /-- **Quoten und Fristen:** 25er-Schritte bis 2,5 vH, darüber nur gerechtfertigt; höchstens zwölf Monate Vorlauf, der Tag danach
     ist zu spät; Anhebungen aus Drittländern gelten nach zwölf Monaten, Senkungen sofort. -/
 theorem bwg_quoten_und_tage :
-    quoteFestlegbar 0 false = .ja ∧ quoteFestlegbar 250 false = .ja ∧ quoteFestlegbar 240 false = .nein ∧
+    quoteFestlegbar 251 true = .offen ∧ quoteFestlegbar 0 false = .ja ∧ quoteFestlegbar 250 false = .ja ∧ quoteFestlegbar 240 false = .nein ∧
     quoteFestlegbar 275 false = .nein ∧ quoteFestlegbar 275 true = .ja ∧ quoteFestlegbar 260 true = .offen ∧
     anwendungstagZulaessig ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ false = .ja ∧
     anwendungstagZulaessig ⟨2027, 1, 15⟩ ⟨2028, 1, 16⟩ true = .nein ∧
@@ -435,7 +436,9 @@ theorem bwg_gsri_stufen :
     gsriStufenZulaessig [100, 160, 210, 260, 360] = false ∧ gsriStufenZulaessig [100, 150, 210, 260, 360] = false ∧
     gsriStufenZulaessig [100, 150, 200, 260, 360] = false ∧ gsriStufenZulaessig [100, 200, 300, 400, 450, 500] = true ∧
     verfahrenUeberFuenf 450 500 = false ∧ verfahrenUeberFuenf 450 501 = true ∧ verfahrenUeberFuenf 600 700 = true ∧
-    verfahrenUeberFuenf 600 600 = false ∧ verfahrenUeberFuenf 700 600 = false := by
+    verfahrenUeberFuenf 600 600 = false ∧ verfahrenUeberFuenf 700 600 = false ∧
+    gsriStufenZulaessig [100, 149, 198, 247, 300] = false ∧ gsriStufenZulaessig [100, 160, 210, 260, 310] = false ∧
+    gsriStufenZulaessig [100, 150, 210, 260, 320] = false ∧ gsriStufenZulaessig [100, 150, 200, 260, 320] = false := by
   decide
 
 /-! ## Systemrelevante Institute -/

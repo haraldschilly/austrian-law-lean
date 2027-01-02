@@ -238,7 +238,8 @@ theorem bwg_srb_schwellen :
     srbSchritt .kommissionUndEsrb 300 true true = .nein ∧ srbSchritt .kommissionUndEsrb 501 true true = .nein ∧
     srbSchritt .kommissionZustimmung 500 true false = .nein ∧ srbSchritt .kommissionZustimmung 501 false false = .ja ∧
     srbSchrittZulaessig 100 150 = true ∧ srbSchrittZulaessig 150 100 = true ∧ srbSchrittZulaessig 100 175 = false ∧
-    srbSchrittZulaessig 175 100 = false ∧ srbSchrittZulaessig 100 100 = true := by
+    srbSchrittZulaessig 175 100 = false ∧ srbSchrittZulaessig 100 100 = true ∧ srbSchrittZulaessig 10 60 = true ∧
+    srbSchritt .kommissionUndEsrb 301 true true = .ja ∧ srbSchritt .kommissionUndEsrb 500 true true = .ja := by
   decide
 
 /-- **Fristen beim Erlass:** Zwei Monate ohne Ablehnung; der letzte Tag bleibt offen; eine EBA-Sache hält an. -/
@@ -256,6 +257,7 @@ theorem bwg_srb_formel :
     srbBetrag 100 1000 [(200, 500), (50, 100)] = 205000 ∧ srbBetrag 100 1000 [] = 100000 ∧
     beschraenktWegenSrb false .keine 21 100 1000 [(200, 500), (50, 100)] = .nein ∧
     beschraenktWegenSrb false .keine 20 100 1000 [(200, 500), (50, 100)] = .ja ∧
+    beschraenktWegenSrb false .keine 1 10001 1 [] = .ja ∧
     beschraenktWegenSrb false .keine 10 100 1000 [] = .nein ∧ beschraenktWegenSrb false .keine 9 100 1000 [] = .ja ∧
     beschraenktWegenSrb false .ganz 0 100 1000 [] = .nein ∧ beschraenktWegenSrb true .keine 0 100 1000 [] = .offen := by
   decide

@@ -107,7 +107,8 @@ theorem bwg_liquiditaet_reserve :
     reserveReicht 140 500 500 = true ∧ reserveReicht 139 500 500 = false ∧
     anpassungVerlangbar 1000 800 = false ∧ anpassungVerlangbar 1000 799 = true ∧
     kuendigungsfristZulaessig 12 = true ∧ kuendigungsfristZulaessig 11 = false ∧
-    haltestelleGeeignet true true true true = .offen ∧ haltestelleGeeignet true true false true = .nein := by
+    haltestelleGeeignet true true true true = .offen ∧ haltestelleGeeignet true true false true = .nein ∧
+    reserveReicht 110 900 100 = true ∧ reserveReicht 109 900 100 = false := by
   decide
 
 end AustrianLawLean.BWG.Liquiditaetsverbund

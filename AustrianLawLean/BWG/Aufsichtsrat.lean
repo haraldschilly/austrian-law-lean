@@ -110,7 +110,7 @@ Abgefragt am 2. Jänner 2027 (Rechtssätze mit Norm-Index): Justiz „BWG §…�
 Keine.
 
 **Annahmen:** Die Fristen des Abs 4 (Anzeige, Antrag) sind als materielle Fristen mit Verschiebung nach § 903 ABGB und Art 5
-EuFrÜb gerechnet (`Grundlagen.MaterielleFrist`); ob für den Antrag Verfahrensrecht gilt, ist nicht geprüft. Ein Zeitraum „in den
+EuFrÜb gerechnet (`Grundlagen.MaterielleFrist`); ob für den Antrag Verfahrensrecht gilt, ist nicht geprüft. Die Fristenunterbrechung im Frühjahr 2020 ist nicht eingerechnet. Ein Zeitraum „in den
 letzten n Jahren“ (Abs 5b) ist am letzten Tag (genau n Jahre zuvor) `offen`. Ob jemand die sachlichen Anforderungen erfüllt
 (Zuverlässigkeit, Eignung, Zeit), ist Eingabe. Unabhängig ist, wer keines der Merkmale des Abs 5b erfüllt; so verwendet Abs 5a das
 Wort.
@@ -366,7 +366,8 @@ theorem bwg_ar_anforderungen :
     vorsitzGeeignet false .keine { unbescholten with geordneteVerhaeltnisse := false } true = .nein ∧
     mitgliedGeeignet false .keine unbescholten true .ja = .offen ∧ mitgliedGeeignet false .keine unbescholten false .ja = .nein ∧
     mitgliedGeeignet false .keine unbescholten true .nein = .nein ∧
-    pruefungsfolge true true = .nichtUebernehmen ∧ pruefungsfolge true false = .abberufenOderZusatzmassnahmen := by
+    pruefungsfolge true true = .nichtUebernehmen ∧ pruefungsfolge true false = .abberufenOderZusatzmassnahmen ∧
+    vorsitzGeeignet false .ganz unbescholten true = .nein ∧ mitgliedGeeignet false .ganz unbescholten true .ja = .nein := by
   decide
 
 /-- **Anzeige und Antrag 2027:** Änderung am 20. April 2027: die zwei Wochen enden am Dienstag, 4. Mai. Fällt das Ende auf
@@ -376,7 +377,10 @@ theorem bwg_ar_fristen :
     anzeigeRechtzeitig ⟨2027, 4, 22⟩ ⟨2027, 5, 7⟩ = .ja ∧ anzeigeRechtzeitig ⟨2027, 4, 22⟩ ⟨2027, 5, 10⟩ = .nein ∧
     antragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = .ja ∧ antragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = .nein ∧
     funktionRuht (some ⟨2027, 3, 10⟩) none ⟨2027, 3, 10⟩ = .ja ∧ funktionRuht none none ⟨2027, 3, 10⟩ = .offen ∧
-    funktionRuht (some ⟨2027, 3, 10⟩) (some ⟨2027, 9, 1⟩) ⟨2027, 9, 1⟩ = .nein := by
+    funktionRuht (some ⟨2027, 3, 10⟩) (some ⟨2027, 9, 1⟩) ⟨2027, 9, 1⟩ = .nein ∧
+    anzeigeRechtzeitig ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ = .offen ∧ antragRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    antragRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 29⟩ = .ja ∧ antragRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 4, 30⟩ = .nein ∧
+    funktionRuht (some ⟨2027, 3, 10⟩) none ⟨2027, 3, 9⟩ = .offen := by
   decide +kernel
 
 /-- **Mandate:** Eine Leitung und zwei Aufsichtsräte oder vier Aufsichtsräte; ein Mandat mehr mit Genehmigung; Vereine und
@@ -392,7 +396,8 @@ theorem bwg_ar_mandate :
     mandateEingehalten true false false [ar, ar, ar, { ar with verbund := some 1 }, { ar with verbund := some 1 }] = .ja ∧
     mandateEingehalten true false false [ar, ar, ar, ar, { leitung with verbund := some 1 }, { ar with verbund := some 1 }] = .nein ∧
     mandateEingehalten true false false [ar, ar, { leitung with verbund := some 1 }, { ar with verbund := some 1 }] = .ja ∧
-    mandateEingehalten true false false [ar, ar, ar, { leitung with verbund := some 1 }, { ar with verbund := some 1 }] = .offen := by
+    mandateEingehalten true false false [ar, ar, ar, { leitung with verbund := some 1 }, { ar with verbund := some 1 }] = .offen ∧
+    mandateEingehalten true false true [ar, ar, ar, ar, ar, ar] = .nein := by
   decide
 
 /-- **Wie viele Unabhängige:** Bedeutende oder börsennotierte Institute zwei, 100-vH-Töchter sonst keines; der Betriebsrat zählt
@@ -401,7 +406,8 @@ theorem bwg_ar_unabhaengige :
     unabhaengigeNoetig true false true = 2 ∧ unabhaengigeNoetig false true true = 2 ∧ unabhaengigeNoetig false false true = 0 ∧
     unabhaengigeNoetig false false false = 1 ∧ genugUnabhaengige false .keine false false false 0 = .nein ∧
     genugUnabhaengige false .keine true false false 1 = .nein ∧ genugUnabhaengige false .keine true false false 2 = .ja ∧
-    genugUnabhaengige false (.teilweise .wechselstube) false false false 1 = .nein := by
+    genugUnabhaengige false (.teilweise .wechselstube) false false false 1 = .nein ∧
+    genugUnabhaengige false .keine false true false 1 = .nein := by
   decide
 
 /-- **Unabhängig:** Ohne Merkmal ja; die Frist von fünf Jahren ist am letzten Tag offen; beim ersten unabhängigen Mitglied hilft
@@ -418,7 +424,24 @@ theorem bwg_ar_unabhaengig :
     unabhaengig { leer with angestellter := true, betriebsratEntsandt := true } ⟨2027, 6, 1⟩ true false = .ja ∧
     unabhaengig { leer with angestellter := true } ⟨2027, 6, 1⟩ true false = .nein ∧
     unabhaengig { leer with angestellter := true, betriebsratEntsandt := true, hoeheresManagement := true } ⟨2027, 6, 1⟩ true false = .nein ∧
-    unabhaengig { leer with vertragspartnerBis := some ⟨2027, 1, 1⟩ } ⟨2027, 6, 1⟩ false false = .nein := by
+    unabhaengig { leer with vertragspartnerBis := some ⟨2027, 1, 1⟩ } ⟨2027, 6, 1⟩ false false = .nein ∧
+    merkmalTrifftZu { leer with hoeheresManagementBis := some ⟨2024, 6, 1⟩ } ⟨2027, 5, 31⟩ = .ja ∧
+    merkmalTrifftZu { leer with hoeheresManagementBis := some ⟨2024, 6, 1⟩ } ⟨2027, 6, 1⟩ = .offen ∧
+    merkmalTrifftZu { leer with hoeheresManagementBis := some ⟨2024, 6, 1⟩ } ⟨2027, 6, 2⟩ = .nein ∧
+    merkmalTrifftZu { leer with pruefungBis := some ⟨2024, 6, 1⟩ } ⟨2027, 5, 31⟩ = .ja ∧
+    merkmalTrifftZu { leer with pruefungBis := some ⟨2024, 6, 1⟩ } ⟨2027, 6, 1⟩ = .offen ∧
+    merkmalTrifftZu { leer with pruefungBis := some ⟨2024, 6, 1⟩ } ⟨2027, 6, 2⟩ = .nein ∧
+    merkmalTrifftZu { leer with vertragspartnerBis := some ⟨2026, 6, 1⟩ } ⟨2027, 5, 31⟩ = .ja ∧
+    merkmalTrifftZu { leer with vertragspartnerBis := some ⟨2026, 6, 1⟩ } ⟨2027, 6, 1⟩ = .offen ∧
+    merkmalTrifftZu { leer with vertragspartnerBis := some ⟨2026, 6, 1⟩ } ⟨2027, 6, 2⟩ = .nein ∧
+    merkmalTrifftZu { leer with beherrschenderAnteilseigner := true } ⟨2027, 6, 1⟩ = .ja ∧
+    merkmalTrifftZu { leer with wesentlicheBeziehung := true } ⟨2027, 6, 1⟩ = .ja ∧
+    merkmalTrifftZu { leer with beimAnteilseigner := true } ⟨2027, 6, 1⟩ = .ja ∧
+    merkmalTrifftZu { leer with zusatzzahlungen := true } ⟨2027, 6, 1⟩ = .ja ∧
+    merkmalTrifftZu { leer with naheFamilie := true } ⟨2027, 6, 1⟩ = .ja ∧
+    unabhaengig { leer with geschaeftsleiterBis := some ⟨2022, 6, 1⟩ } ⟨2027, 6, 1⟩ false true = .ja ∧
+    unabhaengig { leer with geschaeftsleiterBis := some ⟨2022, 6, 1⟩ } ⟨2027, 6, 1⟩ false false = .offen ∧
+    unabhaengig { leer with geschaeftsleiterBis := some ⟨2022, 6, 1⟩ } ⟨2027, 6, 1⟩ true true = .offen := by
   decide +kernel
 
 end AustrianLawLean.BWG.Aufsichtsrat

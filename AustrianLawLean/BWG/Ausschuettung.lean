@@ -223,7 +223,8 @@ theorem bwg_faktor_quartile :
     faktorZehntel 201 400 = some 4 ∧ faktorZehntel 300 400 = none ∧ faktorZehntel 301 400 = some 6 ∧
     faktorZehntel 399 400 = some 6 ∧ faktorZehntel 400 400 = none ∧ faktorZehntel 500 400 = none ∧
     summe 1000 500 300 200 = 1000 ∧ summe 100 0 500 0 = 0 ∧ mda 101 400 1000 0 = some 200 ∧
-    mda 301 400 1000 100 = some 500 ∧ mda 10 400 1000 0 = some 0 ∧ mda 200 400 1000 0 = none := by
+    mda 301 400 1000 100 = some 500 ∧ mda 10 400 1000 0 = some 0 ∧ mda 200 400 1000 0 = none ∧
+    faktorZehntel 250 400 = some 4 := by
   decide
 
 /-! ## Verbote: §§ 24 und 24c -/
@@ -325,7 +326,9 @@ theorem bwg_ausschuettung :
     ausschuettungZulaessig true .keine false .dividende true false false false 100 none = .offen ∧
     ausschuettungZulaessig true .keine false .dividende true true true false 100 none = .ja ∧
     beschraenkbar true false = true ∧ beschraenkbar false false = false ∧ beschraenkbar true true = false ∧
-    anzeigeVorMassnahme false true = true ∧ anzeigeVorMassnahme true true = false ∧ anzeigeVorMassnahme false false = false := by
+    anzeigeVorMassnahme false true = true ∧ anzeigeVorMassnahme true true = false ∧ anzeigeVorMassnahme false false = false ∧
+    erfasst .dividende = true ∧ erfasst .bonusaktien = true ∧ erfasst .rueckkauf = true ∧ erfasst .rueckzahlung = true ∧
+    erfasst .ruecklagen = true ∧ erfasst .at1Zahlung = true ∧ erfasst (.verguetung true) = true ∧ erfasst (.verguetung false) = false := by
   decide
 
 /-! ## Kapitalerhaltungsplan -/
@@ -363,7 +366,10 @@ theorem bwg_plan_frist :
     planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ false = .nein ∧ planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 2⟩ false = .offen ∧
     planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 14⟩ true = .ja ∧ planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 21⟩ true = .nein ∧
     planRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 1, 8⟩ false = .ja ∧ planRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 1, 10⟩ false = .offen ∧
-    planRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 1, 11⟩ false = .nein := by
+    planRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 1, 11⟩ false = .nein ∧
+    planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 3⟩ false = .ja ∧ planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 15⟩ true = .ja ∧
+    planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 18⟩ true = .offen ∧ planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 19⟩ true = .offen ∧
+    planRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ true = .nein := by
   decide +kernel
 
 end AustrianLawLean.BWG.Ausschuettung

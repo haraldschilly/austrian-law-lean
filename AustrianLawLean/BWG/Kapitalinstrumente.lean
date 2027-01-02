@@ -236,7 +236,8 @@ theorem bwg_stimmrechtslos :
     stimmrechtslosZulaessig false .keine false 100 0 300 = .offen ∧ stimmrechtslosZulaessig false .keine false 101 0 300 = .nein ∧
     stimmrechtslosZulaessig false .keine false 100 50 300 = .offen ∧ stimmrechtslosZulaessig false .keine false 100 51 300 = .nein ∧
     stimmrechtslosZulaessig false .keine true 1 0 300 = .nein ∧
-    eigeneInstrumenteZulaessig 5 3 2 100 = true ∧ eigeneInstrumenteZulaessig 5 3 3 100 = false := by
+    eigeneInstrumenteZulaessig 5 3 2 100 = true ∧ eigeneInstrumenteZulaessig 5 3 3 100 = false ∧
+    stimmrechtslosZulaessig false .ganz false 0 0 100 = .nein := by
   decide
 
 /-- **Einziehung:** Bewilligung, Beschluss und Deckung sind nötig; in angespannter Lage oder bei Verwässerung ist sie unzulässig;
@@ -272,7 +273,8 @@ theorem bwg_einziehung_angebot :
 theorem bwg_genossenschaft :
     haftungsbeschraenkungBeschliessbar false .keine true false = .nein ∧
     haftungsbeschraenkungBeschliessbar false .keine true true = .offen ∧
-    haftungsbeschraenkungBeschliessbar false .keine false false = .offen := by
+    haftungsbeschraenkungBeschliessbar false .keine false false = .offen ∧
+    haftungsbeschraenkungBeschliessbar false .ganz false false = .nein := by
   decide
 
 end AustrianLawLean.BWG.Kapitalinstrumente

@@ -42,7 +42,7 @@ Keine eigenen Stellen: § 3 ist in `BWG/Ausnahmen` gerechnet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 3 BWG als Eingang der §§ 22 bis 28b: welche Institute bei welchen Regeln ausgenommen sind | `bwg_puffer_geltung`, `bwg_puffer_geltung_teile`
+-- Modultabelle: § 3 BWG als Eingang der §§ 22 bis 28b: welche Institute bei welchen Regeln ausgenommen sind | `bwg_puffer_geltung`, `bwg_puffer_geltung_teile`, `bwg_puffer_geltung_listen`
 
 namespace AustrianLawLean.BWG.PufferGeltung
 
@@ -140,6 +140,22 @@ theorem bwg_puffer_geltung_teile :
     gilt false (.teilweise .oekbAusfuhr) .grosskredit = .ja ∧ gilt false (.teilweise .notarielleTreuhand) .puffer = .offen ∧
     gilt false (.teilweise .bankartigeNebendienstleistung) .puffer = .nein ∧ gilt false (.teilweise .kstgInstitut) .puffer = .ja ∧
     gilt false (.teilweise .foerderdarlehen) .auslagerung = .nein := by
+  decide
+
+/-- **Die Listen:** welche Gruppen jede Teilausnahme herausnimmt. -/
+theorem bwg_puffer_geltung_listen :
+    ausgenommen .oekbAusfuhr = [] ∧
+    ausgenommen .foerderdarlehen = [.puffer, .auslagerung, .gesellschaft, .liquiditaetsverbund, .organgeschaeft, .aufsichtsrat, .unabhaengigkeit, .grosskredit] ∧
+    ausgenommen .wechselstube = [.liquiditaetsverbund, .organgeschaeft, .aufsichtsrat, .unabhaengigkeit, .grosskredit] ∧
+    ausgenommen .kstgInstitut = [] ∧
+    ausgenommen .foerderKreditinstitut = [.puffer, .auslagerung, .gesellschaft, .liquiditaetsverbund, .organgeschaeft, .aufsichtsrat, .unabhaengigkeit, .grosskredit] ∧
+    ausgenommen .bankartigeNebendienstleistung = [.puffer] ∧
+    ausgenommen .liquiditaet = [.liquiditaetsverbund] ∧
+    ausgenommen .liquiditaetUndVerschuldung = [.liquiditaetsverbund] ∧
+    ausgenommen .ohneCrrGleichstellungUndPuffer = [.puffer] ∧
+    ausgenommen .notarielleTreuhand = [] ∧
+    ausgenommen .immobilienfonds = [.puffer, .auslagerung, .liquiditaetsverbund, .unabhaengigkeit] ∧
+    ausgenommen .vorsorgekasse = [.puffer, .liquiditaetsverbund, .unabhaengigkeit] := by
   decide
 
 end AustrianLawLean.BWG.PufferGeltung

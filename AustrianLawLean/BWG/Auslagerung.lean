@@ -172,7 +172,10 @@ theorem bwg_auslagerung_verstoss :
     verstoesst false .keine folgenLiquiditaet true wirkungKeine { anlageMuster with drittland := true } = .ja ∧
     verstoesst false .keine folgenKeine false wirkungKeine anlageMuster = .offen ∧
     verstoesst false .ganz folgenLiquiditaet false wirkungKeine anlageMuster = .nein ∧
-    verstoesst true .keine folgenLiquiditaet false wirkungKeine anlageMuster = .offen := by
+    verstoesst true .keine folgenLiquiditaet false wirkungKeine anlageMuster = .offen ∧
+    ohneVerboteneWirkung wirkungKeine = true ∧ ohneVerboteneWirkung ⟨false, true, false, false, false, false⟩ = false ∧
+    ohneVerboteneWirkung ⟨false, false, true, false, false, false⟩ = false ∧ ohneVerboteneWirkung ⟨false, false, false, true, false, false⟩ = false ∧
+    ohneVerboteneWirkung ⟨false, false, false, false, true, false⟩ = false := by
   decide
 
 /-- **Anzeige:** Vor dem Vertrag ja, nach ihm nein, am selben Tag offen; mündlich genügt nicht. -/
