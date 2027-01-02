@@ -1010,6 +1010,122 @@
         "AustrianLawLean/SbgGVBG/Mehrdienst.lean",
         "AustrianLawLean/SbgGVBG/Ruhezeit.lean"
       ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LSB40031465",
+      "hash": "sha256:7b7116c4c955ad77a55d9ce0c10a7dc0ffe3f098be692493635288cbb7dddaed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LSB40026953"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Kinderdienst.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LSB40031467",
+      "hash": "sha256:617e397fbf2a6b3a50fce0e5708668ba0ca93554d5e2a8682551a4578ad948c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LSB40026962"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Befoerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LSB40026965",
+      "hash": "sha256:da5c01d9c94e97852d232a330268695c35fc25ba4147e162c5fed86171184d87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LSB40017970"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Befoerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LSB40017971",
+      "hash": "sha256:59046d9680dd2dd512bc69ed8fead835af777aff61547e7eafe6e54f519ccf97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Befoerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LSB40031469",
+      "hash": "sha256:29eb6f7833836419f2fc80a597457ff88994ce3fc9b2c750467bcc25c53b7143",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Fahrtkosten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LSB40031473",
+      "hash": "sha256:62817555da85462de938219c5c7dcdad94d8cdec78aa51d44de5e7505aa0a75e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LSB40022088",
+        "LSB40017976"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Fahrtkosten.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LSB40031477",
+      "hash": "sha256:ffa053a8c419a3246ede477973bcae50ebe190b70dc7e72d02bb162800b6bff0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "historisch": [
+        "LSB40031475",
+        "LSB40029177",
+        "LSB40013229"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Reisegebuehren.lean"
+      ]
     }
   ]
 }

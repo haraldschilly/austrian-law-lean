@@ -1586,6 +1586,7 @@
 | [`Betraege/Fleischuntersuchung.lean`](AustrianLawLean/Betraege/Fleischuntersuchung.lean) | Übersichtsseite Beträge: Fleischuntersuchungsgebühren Steiermark und Kärnten | `zeileStmkPauschale`, `zeileKtnBasis` |
 | [`Betraege/ForstG.lean`](AustrianLawLean/Betraege/ForstG.lean) | Übersichtsseite Beträge: Waldbrand-Pauschaltarife je Waldbrand | `zeileWaldbrandPauschale` |
 | [`Betraege/GebAG.lean`](AustrianLawLean/Betraege/GebAG.lean) | Übersichtsseite Beträge: Dolmetschgebühr je halbe Stunde (§ 54 Abs 1 Z 2 GebAG), Gebühr für die elektronische Übermittlung (§ 31 Abs 1a) | `zeileDolmetschen`, `zeileUebermittlung` |
+| [`Betraege/GemVBGSbg.lean`](AustrianLawLean/Betraege/GemVBGSbg.lean) | Übersichtsseite Beträge: Kilometergeld für das eigene Auto im Salzburger Gemeindedienst (§ 105 Gem-VBG) | `zeileKilometergeldGemeindeSbg` |
 | [`Betraege/HDG.lean`](AustrianLawLean/Betraege/HDG.lean) | Übersichtsseite Beträge: Höchstbetrag des Kostenbeitrags im Disziplinarverfahren beim Bundesheer (§ 38 Abs 1 HDG) | `zeileKostenbeitrag` |
 | [`Betraege/IGL2027.lean`](AustrianLawLean/Betraege/IGL2027.lean) | Übersichtsseite Beträge: Geldstrafe, Organmandat und vorläufige Sicherheit nach IG-L | `zeileIglStrafen` |
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
@@ -4345,9 +4346,13 @@
 | [`KtnHG/Strafen.lean`](AustrianLawLean/KtnHG/Strafen.lean) | § 20 K-HG (Landesrecht Kärnten) | `wiederholung_rahmen`, `khg_keine_ersatzfreiheitsstrafe`, `dauerdelikt_endet` |
 | [`KtnHG/Uebergang.lean`](AustrianLawLean/KtnHG/Uebergang.lean) | § 22 K-HG, Artikel II LGBl Nr 9/2003 und 69/2005 (Altbestand; Landesrecht Kärnten) | `altbewilligung_wochenende`, `ansuchen_grenze`, `fuenf_jahre_grenze_ktnheim` |
 | [`KtnJG/Abschuss.lean`](AustrianLawLean/KtnJG/Abschuss.lean) | §§ 36, 51, 52, 55, 57, 57a, 58, 59 und 98 Kärntner Jagdgesetz 2000: ganzjährig geschontes Wild, krankes Wild, Abschussplanfristen, Zustellung bis 28. April, Abschussmeldung, Strafrahmen | `zustellung_grenze`, `ganzjaehrig_beispiele` |
+| [`KtnJG/Gehege.lean`](AustrianLawLean/KtnJG/Gehege.lean) | § 8 Kärntner Jagdgesetz 2000: Gehege – Anzeige, drei Wochen Anhörung, acht Wochen Untersagungsfrist, Baubeginn, Tötung, Auflassung | `unvollstaendig_nie_ja`, `gemeindejagd_vor_pachtende` |
+| [`KtnJG/Greifvoegel.lean`](AustrianLawLean/KtnJG/Greifvoegel.lean) | §§ 54a bis 54c Kärntner Jagdgesetz 2000: Haltung von Taggreifvögeln und Eulen, Zuchtfristen, Beschwerde der Umweltorganisationen | `widerruf_schliesst_aus`, `beschwerde_feiertag` |
 | [`KtnJG/Grund.lean`](AustrianLawLean/KtnJG/Grund.lean) | §§ 5 und 15 Kärntner Jagdgesetz 2000: Eigenjagd ab 115 Hektar, Ruhen der Jagd auf Hausgärten und auf Antrag bei fester Umfriedung | `fest_genuegt` |
 | [`KtnJG/Jagdkarte.lean`](AustrianLawLean/KtnJG/Jagdkarte.lean) | §§ 37 bis 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte` |
+| [`KtnJG/Jagdschutz.lean`](AustrianLawLean/KtnJG/Jagdschutz.lean) | §§ 45, 46 und 90 Kärntner Jagdgesetz 2000: Bestellung der Jagdschutzorgane (fünf Jahre, Vorschlagsfenster), Disziplinarfrist der Jägerschaft | `ktnjg_fenster_grenzen`, `pause_verlaengert` |
 | [`KtnJG/Pacht.lean`](AustrianLawLean/KtnJG/Pacht.lean) | §§ 16 bis 23 Kärntner Jagdgesetz 2000 (Jagdpacht) | `gemeindeklausel_nur_gemeinde`, `rest_unter_zwoelf_monaten` |
+| [`KtnJG/Sperren.lean`](AustrianLawLean/KtnJG/Sperren.lean) | §§ 63 und 70 Kärntner Jagdgesetz 2000: Zustimmung für Jagdeinrichtungen, Rotwildfütterung (2,8 km, 400 m, acht Wochen), Jagdsperren | `selbst_nie_bei_nurBehoerde`, `fuetterung_betreten` |
 | [`KtnJG/Verbote.lean`](AustrianLawLean/KtnJG/Verbote.lean) | § 68 Kärntner Jagdgesetz 2000: verbotene Waffen, Munition und Methoden, Fütterungsradius, Nachtjagd, Brackenjagd, Treiber, Aussetzen, Hochsitze | `schrot_grenze`, `hochsitz_ohne_bescheid_offen` |
 | [`KtnJG/Verwertung.lean`](AustrianLawLean/KtnJG/Verwertung.lean) | §§ 24 bis 35 Kärntner Jagdgesetz 2000 (Verwertung der Gemeindejagd) | `ktnjg_lesarten_verschieden`, `zwei_drittel_genuegen` |
 | [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
@@ -4700,6 +4705,7 @@
 | [`Meldepflichten/KtnChG.lean`](AustrianLawLean/Meldepflichten/KtnChG.lean) | Übersichtsseite Meldepflichten: Änderungsanzeige in der Kärntner Chancengleichheit (§ 29 Abs 1) | `ktn_chg_aenderung_melden` |
 | [`Meldepflichten/KtnDRG.lean`](AustrianLawLean/Meldepflichten/KtnDRG.lean) | Übersichtsseite Meldepflichten: Kärntner Landesbeamte, Krankheit im Urlaub (§ 76 K-DRG) | `ktn_drg_krank_im_urlaub_melden` |
 | [`Meldepflichten/KtnGrStBG.lean`](AustrianLawLean/Meldepflichten/KtnGrStBG.lean) | Übersichtsseite Meldepflichten: Änderung der Zweckbestimmung bei der Kärntner Grundsteuerbefreiung | `ktngrstbg_bekanntgabe_ein_monat` |
+| [`Meldepflichten/KtnJGGehege.lean`](AustrianLawLean/Meldepflichten/KtnJGGehege.lean) | Übersichtsseite Meldepflichten: Wildgehege in Kärnten vorher anzeigen, Baubeginn (§ 8 K-JG) | `ktnjg_zeile_gehege` |
 | [`Meldepflichten/KtnSFG.lean`](AustrianLawLean/Meldepflichten/KtnSFG.lean) | Übersichtsseite Meldepflichten: Organwechsel bei Stiftungen in Kärnten (§ 10 Abs 4) | `ktn_stiftung_organwechsel` |
 | [`Meldepflichten/LAG.lean`](AustrianLawLean/Meldepflichten/LAG.lean) | Übersichtsseite Meldepflichten: Arbeitgeberzusammenschluss in der Land- und Forstwirtschaft, Gründung und Änderungen (§ 415 Abs 6 und 7 LAG) | `lag_agz_meldung_gruendung`, `lag_agz_meldung_aenderung` |
 | [`Meldepflichten/MusThG.lean`](AustrianLawLean/Meldepflichten/MusThG.lean) | Übersichtsseite Meldepflichten: Musiktherapie (§§ 24, 32 MusThG) | `musth_aenderung_zeile`, `musth_anzeige_zeile` |
@@ -5623,15 +5629,19 @@
 | [`SbgGSG/Bringungsrecht.lean`](AustrianLawLean/SbgGSG/Bringungsrecht.lean) | § 2 Abs 2 und Abs 10, § 14 Abs 4, § 16 Abs 2, § 22 Abs 1 und § 24 Abs 2 S.GSG (Einräumung, Fristen, Strafrahmen) | `dreiJahresfrist`, `entschaedigungsfrist`, `zweiWochenFrist`, `strafrahmen`, `faelligkeit` |
 | [`SbgGSG/Gemeinschaft.lean`](AustrianLawLean/SbgGSG/Gemeinschaft.lean) | §§ 13, 14 Abs 4, 15 Abs 2, 16, 20 Abs 3 S.GSG (Bringungsgemeinschaft, Beiträge, Mitgliedschaft) | `bildetGemeinschaft`, `beitragErloschen`, `mitgliedschaftErloschen` |
 | [`SbgGVBG/Aufloesung.lean`](AustrianLawLean/SbgGVBG/Aufloesung.lean) | §§ 114, 116 Abs 2 Z 7, Abs 5, 6, 118, 119 Gem-VBG (Salzburg) | `sbg_ausbildung_monoton`, `sbg_gvbg_sechs_wochen_grenze` |
+| [`SbgGVBG/Befoerderung.lean`](AustrianLawLean/SbgGVBG/Befoerderung.lean) | §§ 79, 82, 83 Gem-VBG (Salzburg): Arbeitserfolg, Beförderungstermine, Ergänzungszulage, Stufen im Schema HD | `sbggvbg_neu_strenger_als_alt`, `hd_neu_hoeher_als_alt` |
 | [`SbgGVBG/Bezug.lean`](AustrianLawLean/SbgGVBG/Bezug.lean) | §§ 84, 86, 87 Gem-VBG (Salzburg): Teilmonat, Auszahlungstag, Verjährung | `teilbezug_le`, `februar_dreissigstel` |
 | [`SbgGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean) | §§ 10a, 11 Abs 1 und 2, 116 Abs 1, 117 Gem-VBG (Salzburg) | `sbg_frist_monoton`, `sbg_begruendung_grenze`, `sbg_probezeit_grenze`, `sbg_befristung_grenze` |
 | [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
+| [`SbgGVBG/Fahrtkosten.lean`](AustrianLawLean/SbgGVBG/Fahrtkosten.lean) | § 103 Gem-VBG (Salzburg): Jobticket, Fahrtkostenzuschuss, Wirksamwerden, Ruhen | `jobticket_schliesst_zuschuss_aus`, `sprung_ruhen` |
 | [`SbgGVBG/Freistellung.lean`](AustrianLawLean/SbgGVBG/Freistellung.lean) | §§ 49, 50, 51, 52a, 55, 55a, 55b, 56 Gem-VBG (Salzburg) | `sbg_vorrueckung_voll`, `sbg_begleitung_bis_vierzehn` |
+| [`SbgGVBG/Kinderdienst.lean`](AustrianLawLean/SbgGVBG/Kinderdienst.lean) | § 73 Gem-VBG (Salzburg): Leiterzulage nach der Verordnung, Gruppenführungs- und Sonderzulage | `verordnung_ueber_gesetz`, `sonderzulage_bei_voller_verwendung` |
 | [`SbgGVBG/Mandat.lean`](AustrianLawLean/SbgGVBG/Mandat.lean) | §§ 57, 58, 60 Gem-VBG (Salzburg): freie Zeit für politische Funktionen | `zweite_luecke` |
 | [`SbgGVBG/Mehrdienst.lean`](AustrianLawLean/SbgGVBG/Mehrdienst.lean) | §§ 30, 32, 34, 36, 37 Gem-VBG (Salzburg) | `erstreckung_nie_kuerzer` |
 | [`SbgGVBG/Nebengebuehren.lean`](AustrianLawLean/SbgGVBG/Nebengebuehren.lean) | §§ 92, 94, 104 Gem-VBG (Salzburg): Überstunden, Sonntagsdienst, Jubiläum | `nachtmehrstunde_reform`, `termin_nach_jubilaeum` |
 | [`SbgGVBG/Pflichten.lean`](AustrianLawLean/SbgGVBG/Pflichten.lean) | §§ 16, 16a, 19, 22, 23, 26 Gem-VBG (Salzburg) | `schutz_geht_vor` |
+| [`SbgGVBG/Reisegebuehren.lean`](AustrianLawLean/SbgGVBG/Reisegebuehren.lean) | § 105 Gem-VBG (Salzburg): Dienstreise, Beförderungszuschuss, Kilometergeld, Verpflegung, Antragsfrist | `acht_km_doppelt`, `deckel_ab_640` |
 | [`SbgGVBG/Ruhezeit.lean`](AustrianLawLean/SbgGVBG/Ruhezeit.lean) | §§ 33 bis 36 Gem-VBG (Salzburg): Ruhezeiten, Nachtarbeit, Bereitschaft | `amtsleiter_ohne_ruhezeit`, `verlaengerung_fuellt` |
 | [`SbgGVBG/Teilzeit.lean`](AustrianLawLean/SbgGVBG/Teilzeit.lean) | §§ 24, 27a, 37a, 53 Gem-VBG (Salzburg) | `sbg_meldung_ohne_schwelle`, `sbg_kind_bis_dreissig` |
 | [`SbgGVBG/Urlaub.lean`](AustrianLawLean/SbgGVBG/Urlaub.lean) | §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall` |

@@ -2138,6 +2138,7 @@ FRAGEN_GRUPPE = {
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
     "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
     "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Wien, Burgenland)
+    "LehrerDiensthoheitLandwirtschaft": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheitLandwirtschaft.lean (NÖ, OÖ, Salzburg, Steiermark: land- und forstwirtschaftliche Landeslehrpersonen)
     "TirLehrerDienst": 2,  # AustrianLawLean/Fragen/TirLehrerDienst.lean (Tiroler Lehrer: Stellvertretung, Gleichbehandlung, Sicherheit, Dienstwohnung, Daten)
     "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
     "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
@@ -2324,6 +2325,7 @@ FRAGEN_GRUPPE = {
     "WienHeizung": 3,  # AustrianLawLean/Fragen/WienHeizung.lean (WHLKG 2015: Überprüfung, Mängel, Inspektion, Strafen)
     "StrassenMautVbg": 3,  # AustrianLawLean/Fragen/StrassenMautVbg.lean (Maut, Genossenschaft, öffentlicher Weg in Vorarlberg)
     "GemeindedienstSbgPflichten": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgPflichten.lean
+    "GemeindedienstSbgReise": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgReise.lean
     "Volksrechte": 3,  # AustrianLawLean/Fragen/Volksrechte.lean (Volksbegehren und Volksabstimmung in Burgenland und Steiermark)
     "VolksrechteSteiermarkGemeinde": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkGemeinde.lean (Stmk. Volksrechtegesetz: Gemeinde)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
@@ -2369,6 +2371,7 @@ FRAGEN_GRUPPE = {
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "JagdpachtSalzburg": 4,  # AustrianLawLean/Fragen/JagdpachtSalzburg.lean
     "JagdpachtKaernten": 4,  # AustrianLawLean/Fragen/JagdpachtKaernten.lean
+    "JagdKaerntenRevier": 4,  # AustrianLawLean/Fragen/JagdKaerntenRevier.lean
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)

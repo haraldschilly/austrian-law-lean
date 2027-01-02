@@ -1,0 +1,93 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001199",
+  "indizes": [
+    "26 Lehrerdienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LDHG",
+      "gesetzesnummer": "20001199",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40035388",
+      "hash": "sha256:ae64c320a2a8020a46e297d1936a47ce939262eb24a39a65a2114b479c048362",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NoeLLDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LDHG",
+      "gesetzesnummer": "20001199",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40080465",
+      "hash": "sha256:73ce4d101b2ba07683d1a92f88bef8d14a5dc52a42251b6e405bd616db90f085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NoeLLDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LDHG",
+      "gesetzesnummer": "20001199",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40035394",
+      "hash": "sha256:d291d9723b8cb1a4ede9a13a3ec9c9a2d387a70bc1773e7b46dc941db1bae48f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NoeLLDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LDHG",
+      "gesetzesnummer": "20001199",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40035395",
+      "hash": "sha256:a78aeddc6f7203db48f2824670e9eae588cf0a12b2d35646a4d69e157817655d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NoeLLDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LDHG",
+      "gesetzesnummer": "20001199",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40035396",
+      "hash": "sha256:bcb9b52e00d295098d05980c0636133c6d91b51c56165c85862006bb8ba225fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NoeLLDHG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LDHG",
+      "gesetzesnummer": "20001199",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40080471",
+      "hash": "sha256:5dfa3b6aa1804f8d31ab7a4700f380594af1eb9fddb05999f61192112038ca80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/NoeLLDHG/Kommission.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+## Arbeit und Versicherung
+| Kilometergeld im Salzburger Gemeindedienst (nicht Stadt Salzburg) für das eigene Auto auf der Dienstreise, wenn Bus und Bahn dafür nicht geeignet sind und das vor dem Antritt bestätigt ist (keines, wenn ein Dienstfahrzeug gratis zur Verfügung steht) | 0,50 € je km | unverändert | [§ 105 Gem-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40031477/LSB40031477.html) · [Modell](AustrianLawLean/SbgGVBG/Reisegebuehren.lean) |

@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/KtnJGGehege.lean", "zeilen": [{"summe": "ab651b0a3d", "id": "gehege", "satz": "ktnjg_zeile_gehege", "im_satz": "baubeginn", "im_text": "binnen acht Wochen"}], "saetze": {"ktnjg_zeile_gehege": "baubeginn musterVerfahren ⟨2027, 3, 1⟩ = some .nein ∧ baubeginn musterVerfahren ⟨2027, 3, 2⟩ = some .ja"}}
