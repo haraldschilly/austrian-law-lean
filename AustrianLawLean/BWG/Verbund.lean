@@ -85,7 +85,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 (Rechtssätze, Justiz, VwGH, VfGH): „BWG §30a“ bis „BWG §30d“ und „BWG 1993 §30a“ bis „§30d“; was sich zu §§ 30a bis 30d fand, ist im Bericht aufgeführt.
+Abgefragt am 2. Jänner 2027 (Rechtssätze; Justiz, VwGH, VfGH): „BWG §30a“ bis „§30d“ und „BWG 1993 §30a“ bis „§30d“. Die Volltextsuche ist nicht gemacht.
+* **VwGH Ro 2016/04/0048 (zu § 30a):** Die zugeordneten Kreditinstitute haben »vorrangig die Interessen des Kreditinstitute-Verbundes zu wahren, die den Einzelinteressen der zugeordneten Kreditinstitute vorgehen«; die Weigerung, dem Verbund beizutreten, ist kein wichtiger Grund nach § 19 Abs 2 Z 2 GenRevG (nicht modelliert).
 
 ## Spannungen
 

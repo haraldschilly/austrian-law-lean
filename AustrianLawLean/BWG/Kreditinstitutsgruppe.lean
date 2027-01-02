@@ -89,7 +89,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 2. Jänner 2027 (Rechtssätze, Justiz, VwGH, VfGH): „BWG §30“ und „BWG 1993 §30“: nichts zu § 30 gefunden. Die Volltextsuche ist nicht gemacht.
+Abgefragt am 2. Jänner 2027 (Rechtssätze; Justiz, VwGH, VfGH): „BWG §30“ und „BWG 1993 §30“. Die Volltextsuche ist nicht gemacht.
+* **VwGH Ra 2021/02/0068:** »Gemäß § 30 Abs. 1 zweiter Satz BWG 1993 gelten gemeinnützige Bauvereinigungen als Finanzinstitute im Sinne dieser Bestimmung.« Sie sind in den Konsolidierungskreis einzubeziehen (das Modell führt sie als eigene Unternehmensart).
+* **VwGH 2011/17/0187:** »§ 30 und § 2 Z 27 BWG enthalten lediglich Definitionen«; sie können allein nicht im Sinn des § 70 Abs. 4 BWG verletzt werden.
+* **OGH RS0120402:** zur Zuständigkeit des Kartellgerichts für Vereinbarungen in einer Kreditinstitutsgruppe im Sinn des § 30 Abs 2a (alte Fassung, Kartellrecht; nicht modelliert).
 
 ## Spannungen
 
