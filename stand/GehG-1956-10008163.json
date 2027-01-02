@@ -389,6 +389,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/Unteroffiziersfunktion.lean",
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
@@ -402,6 +403,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/Unteroffiziersfunktion.lean",
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
@@ -415,6 +417,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2027-01-02",
       "dateien": [
+        "AustrianLawLean/GehG/Unteroffiziersfunktion.lean",
         "AustrianLawLean/VBG/Unteroffiziere.lean"
       ]
     },
@@ -2214,6 +2217,318 @@
       "hash_stand": "2027-01-02",
       "dateien": [
         "AustrianLawLean/GehG/LehrerVerguetungen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40274420",
+      "hash": "sha256:dc257a67d0188dd7ab985e89f0021c2f7a24dde21d66c62165d3ec1b53641b25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12109247",
+      "hash": "sha256:1a73373749b092f109a02bc2fbba698c820e6d682f98ae53d1528e78561c0b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "116a",
+      "dokumentnummer": "NOR40013930",
+      "hash": "sha256:caa33e8afe144eb15a3ad8ca109e1e7be77d2c1d58cd188da05a0fce04677796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "116c",
+      "dokumentnummer": "NOR40072682",
+      "hash": "sha256:6e35255ed7fe49e6aeed1fdf9b6c68c3326b1c620cb968bbeef1ed48b58dfa98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "116d",
+      "dokumentnummer": "NOR40274421",
+      "hash": "sha256:6bfd891e536ed6828d9ca40baf72e2ffe3f30981d31e2af900fff0fb32a0c75a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "116e",
+      "dokumentnummer": "NOR40197600",
+      "hash": "sha256:5f9ba7c48306fbebb65f6a030608b1e47783bed530661d91ab8c16e920df1207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "116f",
+      "dokumentnummer": "NOR40220245",
+      "hash": "sha256:dbcfc1fe60b5243980ece0d58f80d5d3cbaa0b05958cbaa3db24da95b268aa94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/UebergangLehrpersonen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR12111228",
+      "hash": "sha256:84bb59b4b7b2498da5273b85987427e1c18e9917cd31b9f7ed34b8fe18e6fbd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Fernmeldebehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "NOR40274422",
+      "hash": "sha256:071c344863158c45c318bfd62da6fc304f8668bcc4251c94e82265b314e133f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Fernmeldebehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "117b",
+      "dokumentnummer": "NOR40274423",
+      "hash": "sha256:60759f2ed7489e16a31541bcb778524ad72c19566710421c67d196a77c2963d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Fernmeldebehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "117c",
+      "dokumentnummer": "NOR40274424",
+      "hash": "sha256:d5aeecf47681b8595ecb7531283f24d4735b5bb115a7783b659c032006c4ee16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Fernmeldebehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "117d",
+      "dokumentnummer": "NOR40230292",
+      "hash": "sha256:7a45738a750c94fff89a983404dbfc93eba99e22f965a2a4332729785ed9f47e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Fernmeldebehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "117e",
+      "dokumentnummer": "NOR40274425",
+      "hash": "sha256:bb87d0d719d776c2af6b8afd6dc580b7e95beb7488641b1fbc3cf92736aa34f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Fernmeldebehoerde.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40274426",
+      "hash": "sha256:743a0d8059cfbbb1d8b2892e0caa925f96322dc26cb497e5f30126013e763f55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Dienstklassen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40172428",
+      "hash": "sha256:038a430d91a03fe6dbe46c28d436bcb008c8fe7c76cc47a8ff861e00695d9abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Dienstklassen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40172429",
+      "hash": "sha256:8d2f0e03dfff266bd0f96c17123df16db1952c876a3cce1312b347895b42118e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Dienstklassen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12109279",
+      "hash": "sha256:b8983e735cb051bc3179b0f15d06146c31dabc0e7ab12ee41fad7facadf92766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Dienstklassen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40274427",
+      "hash": "sha256:67ad9ca141c0a64d99a22d1225b39b1de5d2ed634f03697cc579b686232c61a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/DienstklassenZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40168476",
+      "hash": "sha256:17b8242db43adebae97da3de8bb70f0e533124c030c1936e54c802412d681ee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/DienstklassenZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40047628",
+      "hash": "sha256:1ce7f40a8fe20da668251d2477249c489fc94785fc40b68b9457400619a52684",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/DienstklassenZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR12109281",
+      "hash": "sha256:0d4e24f5b2fecea4cf71e20f07dcf08a1c9b02ff878d4c4aa9393a14cbdb6e41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/DienstklassenZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40274430",
+      "hash": "sha256:7f81a137d7d05189fa446439532903644c2d05d430883e0280ebe31e1262e49e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/DienstklassenZulagen.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12109284",
+      "hash": "sha256:64473af2f7b14b850acae31c086e04dbaff9b2f7c671c590941f929512ab88eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Unteroffiziersfunktion.lean"
+      ]
+    },
+    {
+      "kurz": "GehG",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "132a",
+      "dokumentnummer": "NOR40089014",
+      "hash": "sha256:2968cb20f9f2a97494bff875b388ff6e5b832eaa9bc9f722e2b92d786eb75a55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2027-01-02",
+      "dateien": [
+        "AustrianLawLean/GehG/Unteroffiziersfunktion.lean"
       ]
     },
     {
