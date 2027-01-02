@@ -1,5 +1,6 @@
 import AustrianLawLean.EisbG.Genehmigung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Betrieb: Prüfung, Betriebsleiter, Eisenbahnbedienstete, Unfallmeldung und Bauverbotsbereich (§§ 19a, 19c, 21, 21b, 40, 42, 43 EisbG)
@@ -83,8 +84,8 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 T
   Sicherheitsmanagementsystem hat, unterliegt nicht der Fünfjahresprüfung; sonst ist sie bis zum fünften Jahrestag der letzten fällig, danach überfällig.
 * **Betriebsleiter immer mit Stellvertreter (`betriebsleiter_mit_stellvertreter`):** Wo die Pflicht zur Bestellung besteht, ist stets auch ein Stellvertreter zu
   bestellen; eine Genehmigung der Behörde ist nur nicht erforderlich bei Anschlussbahnen mit Eigenbetrieb mittels sonstiger Verschubeinrichtungen (§ 21 Abs 7).
-  Ein Sicherheitsmanagementsystem, eine Sicherheitsbescheinigung oder -genehmigung ersetzt die Betriebsleiterpflicht (§ 21 Abs 9).
-* **Freistellung nach einem Unfall: 72 Stunden, außer die Eignung ist festgestellt (`freistellung_regel`):** Triebfahrzeugführer und andere Betriebsbedienstete, die einen
+  Ein Sicherheitsmanagementsystem, eine Sicherheitsbescheinigung oder -genehmigung ersetzt die Betriebsleiterpflicht (§ 21 Abs 9), eine vor der Novelle 2020 erteilte und noch nicht erneuerte Genehmigung aber nicht (§ 243a Abs 1).
+* **Freistellung nach einem Unfall: 72 Stunden ab dem Ende der Aufgaben am Unfall, außer die Eignung ist festgestellt (`freistellung_regel`):** Triebfahrzeugführer und andere Betriebsbedienstete, die einen
   tödlichen oder schweren Unfall im Zusammenhang mit ihrer Tätigkeit unmittelbar miterlebt haben, sind von jeder Arbeitsleistung freizustellen; die Freistellung kann
   unterbleiben, wenn geschulte Kräfte die weitere Eignung feststellen (Ermessen, `Freistellung.absehenMoeglich`).
 * **Verzeichnis der Fachleute (`verzeichnis_grenze`):** Sieben Jahre praktische Betätigung (84 Monate), davon drei Jahre (36 Monate) im Fachgebiet, und ein
@@ -93,7 +94,7 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 T
 * **Bauverbot gilt bis einschließlich 12 m (`bauverbot_grenze`; freie Strecke, Annahme 4):** Eine bahnfremde Anlage 12,00 m von der Mitte des äußersten Gleises ist noch verboten, 12,01 m nicht
   mehr; eine Ausnahme der Behörde oder eine Einigung mit dem Eisenbahnunternehmen macht sie zulässig. Für die Eisenbahnanlage selbst gilt das Bauverbot nicht.
 
-**Annahmen:** (1) „Zeitraum von jeweils fünf Jahren“ (§ 19a) liest das Modell als fünf Jahre ab der letzten Prüfung bis zum Ablauf des Jahrestags (§ 902 Abs 2 ABGB; Lesart ohne Rechtsprechungsfund; fällt der
+**Annahmen:** (0) § 19a und § 21 Abs 9 gelten in der Fassung BGBl I 115/2024 erst ab dem Tag nach dessen Kundmachung (§ 245 Abs 14); für Sachverhalte davor ist das Modell nicht anwendbar. (1) „Zeitraum von jeweils fünf Jahren“ (§ 19a) liest das Modell als fünf Jahre ab der letzten Prüfung bis zum Ablauf des Jahrestags (§ 902 Abs 2 ABGB; Lesart ohne Rechtsprechungsfund; fällt der
 Jahrestag auf einen freien Tag, ist offen, ob die Frist rückt; die erste Prüfung
 und die Frist ab Inbetriebnahme sind nicht modelliert; COVID-Sonderrecht ist nicht gerechnet). (2) Praxiszeiten in Monaten (7 Jahre = 84, 3 Jahre = 36). (3) Ob Bedenken hinsichtlich Verlässlichkeit und Eignung
 bestehen, und der Nachweis der Befähigung auf andere Weise sind Parameter. (4) Abstände in Zentimetern; bei Bahnhöfen gilt statt des Gleisabstands die Bahnhofsgrenze (`bauverbot`
@@ -102,12 +103,11 @@ für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwer
 
 ## Nicht modelliert
 
-* Die Pflichten nach § 19 (Vorkehrungen, Sicherheit des Betriebs, Eignung und Zuverlässigkeit der Bediensteten), § 19b (Einstellung aus Sicherheitsgründen), § 21a (allgemeine Anordnungen
-  an Eisenbahnbedienstete) und § 30 (Eisenbahnaufsichtsorgane), das Sicherheitsmanagementsystem (§§ 188 ff), die Fahrerlaubnis der Triebfahrzeugführer (§§ 124 ff).
+* Die Pflichten nach § 19 und die Einstellung nach § 19b stehen in `EisbG/Vorkehrungen.lean`, § 21a und § 21c in `EisbG/Bedienstete.lean`, § 30 in `EisbG/Einstellung.lean`; nicht hier gerechnet sind das Sicherheitsmanagementsystem (§§ 188 ff), die Fahrerlaubnis der Triebfahrzeugführer (§§ 124 ff).
 * Der Umfang der Meldung nach § 19c (Verordnung), die Fristen im Untersuchungsverfahren und die Unfalluntersuchung nach dem Unfalluntersuchungsgesetz.
 * Das Alkoholmaß, bei dem ein Triebfahrzeugführer „beeinträchtigt“ ist (§ 21b Abs 1 nennt keinen Grenzwert), und die Folgen eines Verstoßes (siehe `EisbG.Strafen`, § 231).
-* § 21 Abs 2 (Betriebsleiter des Eisenbahnverkehrsunternehmens), Abs 3 (eine Person genügt bei Bau, Betrieb und Verkehrsdiensten), Abs 8 (fachlich zuständige Betriebsleiter) und den Widerruf
-  der Genehmigung (Abs 6 Satz 3); `betriebsleiter` unterscheidet nicht, ob das Unternehmen zum Bau und Betrieb (Abs 1) oder zu Verkehrsdiensten (Abs 2) berechtigt ist.
+* Die Verantwortungsbereiche nach § 21 Abs 1 und 2 (Bahn samt Fahrzeugen bzw. Anlagen und Fahrzeuge) ändern an der Bestellpflicht nichts und sind nicht unterschieden.
+* @nicht-modelliert 10011302/p19c/t1/satz2: Verordnungsermächtigung zu Umfang und Form der Meldungen.
 * Der Gefährdungsbereich außerhalb von Hochspannungsleitungen (§ 43 Abs 1 und 3, Bewilligungspflicht; § 43 Abs 4: Einigung), die Beseitigung (§ 44), Naturereignisse (§ 45) und die
   Bahnhofsgrenze im Bauverbotsbereich.
 
@@ -120,6 +120,8 @@ namespace AustrianLawLean.EisbG.Betrieb
 
 open EisbG.Genehmigung (Bahnart oeffentlich)
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Wiederkehrende Prüfung (§ 19a) -/
@@ -137,7 +139,8 @@ inductive Pruefstand where
   deriving DecidableEq, Repr
 
 /-- § 19a Abs 1: Wie steht es um die wiederkehrende Prüfung? `letzte` ist der Tag der letzten Prüfung. (Annahme 1: fünf Jahre
-    bis zum Ablauf des Jahrestags; an einem freien Jahrestag offen, ob er rückt.) -/
+    bis zum Ablauf des Jahrestags; an einem freien Jahrestag offen, ob er rückt.)
+    * @key 10011302/p19a/abs1/satz1 -/
 def pruefstand (hatSicherheitsmanagementsystem : Bool) (letzte heute : Datum) : Pruefstand :=
   if hatSicherheitsmanagementsystem then .keinePflichtWegenSicherheitsmanagement
   else match rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 5) heute with
@@ -165,7 +168,8 @@ inductive Meldung where
   | nichtAngeordnet
   deriving DecidableEq, Repr
 
-/-- § 19c: Meldepflichtig sind Unfälle und Störungen bei öffentlichen Eisenbahnen (§ 1 Z 1: Haupt-, Neben-, Straßenbahnen) und Anschlussbahnen. -/
+/-- § 19c: Meldepflichtig sind Unfälle und Störungen bei öffentlichen Eisenbahnen (§ 1 Z 1: Haupt-, Neben-, Straßenbahnen) und Anschlussbahnen.
+    * @key 10011302/p19c/t1/satz1 -/
 def meldung (art : Bahnart) : Meldung :=
   if oeffentlich art || art = .anschlussbahn then .unverzueglichMelden else .nichtAngeordnet
 
@@ -188,6 +192,10 @@ structure Unternehmen where
   sicherheitsgenehmigung : Bool
   /-- Abs 9 Z 3: freiwilliges, aufrecht zertifiziertes Sicherheitsmanagementsystem. -/
   zertifiziertesSicherheitsmanagement : Bool
+  /-- § 243a Abs 1: Die Sicherheitsgenehmigung wurde vor der Kundmachung der Novelle BGBl I 143/2020 erteilt und noch nicht nach § 201 erneuert. -/
+  genehmigungAltNichtErneuert : Bool
+  /-- § 243a Abs 2: Das vor der Kundmachung der Novelle BGBl I 143/2020 eingeführte Sicherheitsmanagementsystem entspricht noch nicht den §§ 189 bis 191 und der Verordnung (EU) 2018/762. -/
+  managementAltNichtAngepasst : Bool
   deriving DecidableEq, Repr
 
 /-- Die Betriebsleiterpflicht. -/
@@ -200,14 +208,26 @@ inductive Betriebsleiterpflicht where
   | ohneGenehmigung
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1 bis 9: Wer muss einen Betriebsleiter (mit Stellvertreter) bestellen, und braucht die Bestellung eine Genehmigung? -/
+/-- § 21 Abs 1, 2, 5, 7 und 9 mit § 243a Abs 1 und 2: Wer muss einen Betriebsleiter (mit Stellvertreter) bestellen, und braucht die Bestellung eine Genehmigung?
+    Die Befreiung durch eine alte Sicherheitsgenehmigung oder ein altes Sicherheitsmanagementsystem gilt erst nach Erneuerung oder Anpassung.
+    * @key 10011302/p21/abs1
+    * @key 10011302/p21/abs2
+    * @key 10011302/p21/abs5
+    * @key 10011302/p21/abs6/satz1
+    * @key 10011302/p21/abs7
+    * @key 10011302/p21/abs9/satz1
+    * @key 10011302/p21/abs9/z1
+    * @key 10011302/p21/abs9/z2
+    * @key 10011302/p21/abs9/z3 -/
 def betriebsleiter (u : Unternehmen) : Betriebsleiterpflicht :=
-  if u.einheitlicheSicherheitsbescheinigung || u.sicherheitsgenehmigung || u.zertifiziertesSicherheitsmanagement then .keine
+  if u.einheitlicheSicherheitsbescheinigung || (u.sicherheitsgenehmigung && !u.genehmigungAltNichtErneuert) ||
+      (u.zertifiziertesSicherheitsmanagement && !u.managementAltNichtAngepasst) then .keine
   else if u.nurAnschlussbahnOhneEigenbetrieb then .keine
   else if u.nurAnschlussbahnMitSonstigerVerschubeinrichtung then .ohneGenehmigung
   else .mitGenehmigung
 
-/-- § 21 Abs 4: Wo die Pflicht besteht (beide Pflichtfälle), ist auch ein Stellvertreter zu bestellen. -/
+/-- § 21 Abs 4: Wo die Pflicht besteht (beide Pflichtfälle), ist auch ein Stellvertreter zu bestellen.
+    * @key 10011302/p21/abs4 -/
 def stellvertreterNoetig (p : Betriebsleiterpflicht) : Bool :=
   match p with
   | .keine => false
@@ -224,14 +244,76 @@ theorem betriebsleiter_mit_stellvertreter (u : Unternehmen) :
 /-- Beispiele (alle Ausgänge): Das Unternehmen im Normalfall braucht einen genehmigten Betriebsleiter; eine Sicherheitsgenehmigung befreit; die Anschlussbahn
     ohne Eigenbetrieb braucht keinen; mit sonstiger Verschubeinrichtung braucht sie einen ohne Genehmigung. -/
 example :
-    let normal : Unternehmen := ⟨false, false, false, false, false⟩
+    let normal : Unternehmen := ⟨false, false, false, false, false, false, false⟩
     betriebsleiter normal = .mitGenehmigung ∧
     betriebsleiter { normal with sicherheitsgenehmigung := true } = .keine ∧
     betriebsleiter { normal with einheitlicheSicherheitsbescheinigung := true } = .keine ∧
     betriebsleiter { normal with zertifiziertesSicherheitsmanagement := true } = .keine ∧
+    betriebsleiter { normal with sicherheitsgenehmigung := true, genehmigungAltNichtErneuert := true } = .mitGenehmigung ∧
+    betriebsleiter { normal with zertifiziertesSicherheitsmanagement := true, managementAltNichtAngepasst := true } = .mitGenehmigung ∧
     betriebsleiter { normal with nurAnschlussbahnOhneEigenbetrieb := true } = .keine ∧
     betriebsleiter { normal with nurAnschlussbahnMitSonstigerVerschubeinrichtung := true } = .ohneGenehmigung := by
   decide
+
+/-- § 21 Abs 3: Wie viele Betriebsleiter muss mindestens bestellen, wer zum Bau und Betrieb und zu Verkehrsdiensten berechtigt ist? Für die getrennten Berechtigungen gilt je eine Person (Abs 1, 2); beide zusammen brauchen nicht zwei.
+    * @key 10011302/p21/abs3 -/
+def mindestzahlBetriebsleiter (bauUndBetrieb verkehrsdienste : Bool) : Nat := if bauUndBetrieb || verkehrsdienste then 1 else 0
+
+example : mindestzahlBetriebsleiter true true = 1 ∧ mindestzahlBetriebsleiter true false = 1 ∧ mindestzahlBetriebsleiter false true = 1 ∧
+    mindestzahlBetriebsleiter false false = 0 := by decide
+
+/-- Was § 21 Abs 6 über die Genehmigung der Bestellung sagt. -/
+inductive BetriebsleiterGenehmigung where
+  /-- Erteilen. -/
+  | zuErteilen
+  /-- Nicht erteilen bzw. eine erteilte widerrufen. -/
+  | widerrufenOderNichtErteilen
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 6 Satz 2 und 3: Erteilen, wenn weder zur Verlässlichkeit noch zur Eignung Bedenken bestehen; ergeben sich später solche, ist zu widerrufen.
+    * @key 10011302/p21/abs6/satz2
+    * @key 10011302/p21/abs6/satz3 -/
+def betriebsleiterGenehmigung (bedenkenVerlaesslichkeit bedenkenEignung : Wertung) : BetriebsleiterGenehmigung :=
+  match oder bedenkenVerlaesslichkeit bedenkenEignung with
+  | .nein => .zuErteilen
+  | .ja => .widerrufenOderNichtErteilen
+  | .offen => .offen
+
+example : betriebsleiterGenehmigung .nein .nein = .zuErteilen ∧ betriebsleiterGenehmigung .ja .nein = .widerrufenOderNichtErteilen ∧
+    betriebsleiterGenehmigung .nein .ja = .widerrufenOderNichtErteilen ∧ betriebsleiterGenehmigung .offen .nein = .offen ∧
+    betriebsleiterGenehmigung .nein .offen = .offen := by decide
+
+/-- Was mit fachlich zuständigen Betriebsleitern neben dem Betriebsleiter geschieht. -/
+inductive Fachleiter where
+  /-- Bestellbar; sie und ihre Stellvertreter sind der Behörde anzuzeigen. -/
+  | bestellbarMitAnzeige
+  /-- § 21 Abs 8 erlaubt das nur großen Unternehmen; ob ein anderer Weg offensteht, ist hier nicht geregelt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 8: Neben dem Betriebsleiter können große Unternehmen fachlich zuständige Betriebsleiter bestellen; ob ein Unternehmen groß ist, ist eine Wertung.
+    * @key 10011302/p21/abs8/satz1
+    * @key 10011302/p21/abs8/satz2 -/
+def fachlicheBetriebsleiter (grossesUnternehmen : Wertung) : Fachleiter := if grossesUnternehmen = .ja then .bestellbarMitAnzeige else .offen
+
+example : fachlicheBetriebsleiter .ja = .bestellbarMitAnzeige ∧ fachlicheBetriebsleiter .nein = .offen ∧ fachlicheBetriebsleiter .offen = .offen := by decide
+
+/-! ## Verbote beim Führen eines Triebfahrzeuges (§ 21b Abs 1 und 2) -/
+
+/-- § 21b Abs 1: Ist das selbständige Führen und Bedienen verboten? `beeintraechtigt`: durch Medikamente, Alkohol oder Suchtmittel oder durch Krankheit; `sonstUngeeignet`: sonst nicht geeignete körperliche oder geistige Verfassung. Einen Grenzwert für Alkohol nennt die Bestimmung nicht.
+    * @key 10011302/p21b/abs1 -/
+def fuehrenVerboten (beeintraechtigt sonstUngeeignet : Wertung) : Wertung := oder beeintraechtigt sonstUngeeignet
+
+example : fuehrenVerboten .ja .nein = .ja ∧ fuehrenVerboten .nein .ja = .ja ∧ fuehrenVerboten .nein .nein = .nein ∧ fuehrenVerboten .offen .nein = .offen := by decide
+
+/-- § 21b Abs 2: Ist die Einnahme während des selbständigen Bedienens und Führens verboten? Alkohol und Suchtmittel immer, Medikamente, wenn sie die körperliche und geistige Verfassung beeinträchtigen.
+    * @key 10011302/p21b/abs2 -/
+def einnahmeVerboten (waehrendSelbstaendigemFuehren alkoholOderSuchtmittel beeintraechtigendesMedikament : Bool) : Bool :=
+  waehrendSelbstaendigemFuehren && (alkoholOderSuchtmittel || beeintraechtigendesMedikament)
+
+example : einnahmeVerboten true true false = true ∧ einnahmeVerboten true false true = true ∧ einnahmeVerboten true false false = false ∧
+    einnahmeVerboten false true true = false := by decide
 
 /-! ## Freistellung nach einem Unfall (§ 21b Abs 3) -/
 
@@ -246,7 +328,9 @@ inductive Freistellung where
   deriving DecidableEq, Repr
 
 /-- § 21b Abs 3: Unmittelbarer Zeuge eines Unfalls mit Getöteten oder augenscheinlich Schwerverletzten im direkten Zusammenhang mit der Tätigkeit: 72 Stunden freistellen, es sei denn,
-    geschulte Kräfte stellen die weitere Eignung fest (dann kann abgesehen werden). -/
+    geschulte Kräfte stellen die weitere Eignung fest (dann kann abgesehen werden).
+    * @key 10011302/p21b/abs3/satz1
+    * @key 10011302/p21b/abs3/satz3 -/
 def freistellung (unmittelbarerZeuge totOderSchwerverletzt zusammenhangMitTaetigkeit eignungFestgestellt : Bool) : Freistellung :=
   if unmittelbarerZeuge && totOderSchwerverletzt && zusammenhangMitTaetigkeit then
     (if eignungFestgestellt then .absehenMoeglich else .freistellen 72)
@@ -257,6 +341,19 @@ theorem freistellung_regel :
     freistellung true true true false = .freistellen 72 ∧ freistellung true true true true = .absehenMoeglich ∧
     freistellung false true true false = .nichtAngeordnet ∧ freistellung true false true false = .nichtAngeordnet ∧
     freistellung true true false false = .nichtAngeordnet := by decide
+
+/-- § 21b Abs 3 Satz 2: Die notfallpsychologische Betreuung ist jedenfalls anzubieten, auch wenn von der Freistellung abgesehen wird.
+    * @key 10011302/p21b/abs3/satz2 -/
+def notfallpsychologieAnzubieten (unmittelbarerZeuge totOderSchwerverletzt zusammenhangMitTaetigkeit : Bool) : Bool :=
+  unmittelbarerZeuge && totOderSchwerverletzt && zusammenhangMitTaetigkeit
+
+/-- § 21b Abs 3 Satz 1: Die Freistellung dauert 72 Stunden ab dem Zeitpunkt, ab dem dem Bediensteten keine mit dem Unfall zusammenhängenden Aufgaben mehr zukommen (nicht ab dem Unfall). In Stunden auf einer gemeinsamen Zeitachse. -/
+def freistellungEndeStunde (ohneUnfallaufgabenAb : Nat) : Nat := ohneUnfallaufgabenAb + 72
+
+/-- Wer nach dem Unfall noch fünf Stunden Aufgaben hatte (Unfall in Stunde 10, frei ab Stunde 15), ist bis Stunde 87 frei, nicht nur bis 82. -/
+example : freistellungEndeStunde 15 = 87 ∧ freistellungEndeStunde 10 = 82 ∧ notfallpsychologieAnzubieten true true true = true ∧
+    notfallpsychologieAnzubieten false true true = false ∧ notfallpsychologieAnzubieten true false true = false ∧
+    notfallpsychologieAnzubieten true true false = false := by decide
 
 /-! ## Verzeichnis eisenbahntechnischer Fachgebiete (§ 40) -/
 
@@ -321,6 +418,66 @@ def darfPruefen (monateSeitEintragung : Nat) (monateSeitNachweis : Option Nat) :
 theorem pruefen_grenze :
     darfPruefen 59 none = true ∧ darfPruefen 60 none = false ∧
     darfPruefen 120 (some 59) = true ∧ darfPruefen 120 (some 60) = false ∧ darfPruefen 59 (some 60) = true := by decide
+
+/-! ## Wer prüft und was die Bescheinigung enthält (§ 19a Abs 1 Satz 2, Abs 2 und 3) -/
+
+/-- Die Prüfberechtigten des § 19a Abs 2. Die Wortfolge „im Rahmen“ ist je Gruppe die Eingabe. -/
+inductive Prueforgan where
+  /-- Z 1: Anstalt des Bundes oder eines Landes. -/
+  | anstalt
+  /-- Z 2: akkreditierte Konformitätsbewertungsstelle oder benannte Stelle, im Rahmen der Akkreditierung. -/
+  | konformitaetsstelle (imUmfang : Bool)
+  /-- Z 3: Ziviltechniker, im Rahmen der Befugnis. -/
+  | ziviltechniker (imUmfang : Bool)
+  /-- Z 4: Technisches Büro, Ingenieurbüro, im Rahmen der Fachgebiete. -/
+  | technischesBuero (imUmfang : Bool)
+  /-- Z 5: natürliche Person, die für Gutachten der erforderlichen Art im Allgemeinen beeidet ist. -/
+  | beeideterGutachter (fuerDieseArtBeeidet : Bool)
+  /-- Z 6: im Verzeichnis nach § 40 geführte Person, im Rahmen ihres Fachgebiets. -/
+  | verzeichnisperson (imFachgebiet : Bool) (monateSeitEintragung : Nat) (monateSeitNachweis : Option Nat)
+  /-- Jemand anderer. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 19a Abs 2 mit § 40 Abs 4: Nur diese dürfen prüfen.
+    * @key 10011302/p19a/abs2/satz1
+    * @key 10011302/p19a/abs2/z1
+    * @key 10011302/p19a/abs2/z2
+    * @key 10011302/p19a/abs2/z3
+    * @key 10011302/p19a/abs2/z4
+    * @key 10011302/p19a/abs2/z5
+    * @key 10011302/p19a/abs2/z6 -/
+def pruefberechtigt : Prueforgan → Bool
+  | .anstalt => true
+  | .konformitaetsstelle r => r
+  | .ziviltechniker r => r
+  | .technischesBuero r => r
+  | .beeideterGutachter r => r
+  | .verzeichnisperson r e n => r && darfPruefen e n
+  | .sonstige => false
+
+example : pruefberechtigt .anstalt = true ∧ pruefberechtigt (.konformitaetsstelle true) = true ∧ pruefberechtigt (.ziviltechniker false) = false ∧
+    pruefberechtigt (.technischesBuero true) = true ∧ pruefberechtigt (.beeideterGutachter false) = false ∧
+    pruefberechtigt (.verzeichnisperson true 59 none) = true ∧ pruefberechtigt (.verzeichnisperson true 60 none) = false ∧
+    pruefberechtigt (.verzeichnisperson false 1 none) = false ∧ pruefberechtigt .sonstige = false := by decide
+
+/-- § 19a Abs 1 Satz 2: Erfüllt die Prüfbescheinigung den Mindestinhalt? Sie ist auszustellen, der Behörde vorzulegen und hat festgestellte Mängel und Vorschläge zu ihrer Behebung zu enthalten („insbesondere“: weiteres ist möglich).
+    * @key 10011302/p19a/abs1/satz2 -/
+def bescheinigungMindestinhalt (ausgestellt vorgelegt maengelFestgestellt maengelEnthalten vorschlaegeEnthalten : Bool) : Bool :=
+  ausgestellt && vorgelegt && (!maengelFestgestellt || (maengelEnthalten && vorschlaegeEnthalten))
+
+example : bescheinigungMindestinhalt true true false false false = true ∧ bescheinigungMindestinhalt true true true true true = true ∧
+    bescheinigungMindestinhalt true true true true false = false ∧ bescheinigungMindestinhalt true true true false true = false ∧
+    bescheinigungMindestinhalt true false false false false = false ∧ bescheinigungMindestinhalt false true false false false = false := by decide
+
+/-- § 19a Abs 3: Muss der Prüfberechtigte die inhaltliche Richtigkeit der Unterlagen annehmen? Ja, wenn sie vollständig, schlüssig und nachvollziehbar sind, auf Grund des Gesetzes, der Verordnungen, Bescheide oder genehmigten allgemeinen Anordnungen erstellt wurden und der tatsächliche Zustand nicht augenscheinlich abweicht. `nein` heißt: § 19a Abs 3 ordnet die Annahme nicht an.
+    * @key 10011302/p19a/abs3 -/
+def unterlagenAlsRichtigAnzunehmen (vollstaendigSchluessig : Wertung) (aufGrundlageErstellt : Bool) (augenscheinlichAbweichend : Wertung) : Wertung :=
+  und vollstaendigSchluessig (und (.ofBool aufGrundlageErstellt) (nicht augenscheinlichAbweichend))
+
+example : unterlagenAlsRichtigAnzunehmen .ja true .nein = .ja ∧ unterlagenAlsRichtigAnzunehmen .ja true .ja = .nein ∧
+    unterlagenAlsRichtigAnzunehmen .ja false .nein = .nein ∧ unterlagenAlsRichtigAnzunehmen .nein true .nein = .nein ∧
+    unterlagenAlsRichtigAnzunehmen .ja true .offen = .offen := by decide
 
 /-! ## Bauverbotsbereich und Gefährdungsbereich (§§ 42, 43) -/
 
